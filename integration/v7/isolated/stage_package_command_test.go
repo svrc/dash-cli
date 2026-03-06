@@ -39,7 +39,7 @@ var _ = Describe("stage-package command", func() {
 				Eventually(session).Should(Say("NAME:"))
 				Eventually(session).Should(Say("stage-package - Stage a package into a droplet"))
 				Eventually(session).Should(Say("USAGE:"))
-				Eventually(session).Should(Say(`cf stage-package APP_NAME \[--package-guid PACKAGE_GUID\]`))
+				Eventually(session).Should(Say(`cf stage-package AGENT_NAME \[--package-guid PACKAGE_GUID\]`))
 				Eventually(session).Should(Say("ALIAS:"))
 				Eventually(session).Should(Say("stage"))
 				Eventually(session).Should(Say("OPTIONS:"))

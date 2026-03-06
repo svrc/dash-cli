@@ -26,7 +26,7 @@
 //	Endpoint: /v3/applications/:guid
 //	Action Name: Get
 //	Top Level Endpoint: applications
-//	Return Value: Application
+//	Return Value: Agent
 //
 //	Method Name: GetServiceInstances
 //	Endpoint: /v3/service_instances
@@ -99,8 +99,8 @@ type Client struct {
 
 // Config allows the Client to be configured
 type Config struct {
-	// AppName is the name of the application/process using the client.
-	AppName string
+	// AgentName is the name of the application/process using the client.
+	AgentName string
 
 	// AppVersion is the version of the application/process using the client.
 	AppVersion string

@@ -30,14 +30,14 @@ func (cmd *EnableSSH) MetaData() commandregistry.CommandMetadata {
 		Name:        "enable-ssh",
 		Description: T("Enable ssh for the application"),
 		Usage: []string{
-			T("CF_NAME enable-ssh APP_NAME"),
+			T("CF_NAME enable-ssh AGENT_NAME"),
 		},
 	}
 }
 
 func (cmd *EnableSSH) Requirements(requirementsFactory requirements.Factory, fc flags.FlagContext) ([]requirements.Requirement, error) {
 	if len(fc.Args()) != 1 {
-		cmd.ui.Failed(T("Incorrect Usage. Requires APP_NAME as argument\n\n") + commandregistry.Commands.CommandUsage("enable-ssh"))
+		cmd.ui.Failed(T("Incorrect Usage. Requires AGENT_NAME as argument\n\n") + commandregistry.Commands.CommandUsage("enable-ssh"))
 		return nil, fmt.Errorf("Incorrect usage: %d arguments of %d required", len(fc.Args()), 1)
 	}
 
@@ -63,14 +63,14 @@ func (cmd *EnableSSH) Execute(fc flags.FlagContext) error {
 	app := cmd.appReq.GetApplication()
 
 	if app.EnableSSH {
-		cmd.ui.Say(T("ssh support is already enabled for '{{.AppName}}'", map[string]interface{}{
-			"AppName": app.Name,
+		cmd.ui.Say(T("ssh support is already enabled for '{{.AgentName}}'", map[string]interface{}{
+			"AgentName": app.Name,
 		}))
 		return nil
 	}
 
-	cmd.ui.Say(T("Enabling ssh support for '{{.AppName}}'...", map[string]interface{}{
-		"AppName": app.Name,
+	cmd.ui.Say(T("Enabling ssh support for '{{.AgentName}}'...", map[string]interface{}{
+		"AgentName": app.Name,
 	}))
 	cmd.ui.Say("")
 

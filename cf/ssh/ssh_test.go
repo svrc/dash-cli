@@ -16,12 +16,6 @@ import (
 	"syscall"
 	"time"
 
-	"code.dash.sh/cli/v9/cf/models"
-	sshCmd "code.dash.sh/cli/v9/cf/ssh"
-	"code.dash.sh/cli/v9/cf/ssh/options"
-	"code.dash.sh/cli/v9/cf/ssh/sshfakes"
-	"code.dash.sh/cli/v9/cf/ssh/terminal"
-	"code.dash.sh/cli/v9/cf/ssh/terminal/terminalfakes"
 	"code.cloudfoundry.org/diego-ssh/server"
 	fake_server "code.cloudfoundry.org/diego-ssh/server/fakes"
 	"code.cloudfoundry.org/diego-ssh/test_helpers"
@@ -29,6 +23,12 @@ import (
 	"code.cloudfoundry.org/diego-ssh/test_helpers/fake_net"
 	"code.cloudfoundry.org/diego-ssh/test_helpers/fake_ssh"
 	"code.cloudfoundry.org/lager/v3/lagertest"
+	"code.dash.sh/cli/v9/cf/models"
+	sshCmd "code.dash.sh/cli/v9/cf/ssh"
+	"code.dash.sh/cli/v9/cf/ssh/options"
+	"code.dash.sh/cli/v9/cf/ssh/sshfakes"
+	"code.dash.sh/cli/v9/cf/ssh/terminal"
+	"code.dash.sh/cli/v9/cf/ssh/terminal/terminalfakes"
 	"github.com/creack/pty"
 	"github.com/moby/term"
 	"golang.org/x/crypto/ssh"
@@ -53,7 +53,7 @@ var _ = Describe("SSH", func() {
 
 		stdinPipe *fake_io.FakeWriteCloser
 
-		currentApp             models.Application
+		currentApp             models.Agent
 		sshEndpointFingerprint string
 		sshEndpoint            string
 		token                  string
@@ -68,7 +68,7 @@ var _ = Describe("SSH", func() {
 
 		keepAliveDuration = 30 * time.Second
 
-		currentApp = models.Application{}
+		currentApp = models.Agent{}
 		sshEndpoint = ""
 		sshEndpointFingerprint = ""
 		token = ""
@@ -121,7 +121,7 @@ var _ = Describe("SSH", func() {
 
 		BeforeEach(func() {
 			opts = &options.SSHOptions{
-				AppName: "app-1",
+				AgentName: "app-1",
 			}
 		})
 
@@ -141,7 +141,7 @@ var _ = Describe("SSH", func() {
 				})
 
 				It("returns an error", func() {
-					Expect(connectErr).To(MatchError(MatchRegexp("Application.*not in the STARTED state")))
+					Expect(connectErr).To(MatchError(MatchRegexp("Agent.*not in the STARTED state")))
 				})
 			})
 
@@ -169,8 +169,8 @@ var _ = Describe("SSH", func() {
 			sshEndpoint = "ssh.example.com:22"
 
 			opts = &options.SSHOptions{
-				AppName: "app-name",
-				Index:   2,
+				AgentName: "app-name",
+				Index:     2,
 			}
 
 			currentApp.State = "STARTED"
@@ -894,7 +894,7 @@ var _ = Describe("SSH", func() {
 			go echoServer.Serve()
 
 			opts = &options.SSHOptions{
-				AppName: "app-1",
+				AgentName: "app-1",
 				ForwardSpecs: []options.ForwardSpec{{
 					ListenAddress:  localAddress,
 					ConnectAddress: echoAddress,
@@ -1011,7 +1011,7 @@ var _ = Describe("SSH", func() {
 				}
 
 				opts = &options.SSHOptions{
-					AppName: "app-1",
+					AgentName: "app-1",
 					ForwardSpecs: []options.ForwardSpec{{
 						ListenAddress:  localAddress,
 						ConnectAddress: echoAddress,
@@ -1165,7 +1165,7 @@ var _ = Describe("SSH", func() {
 
 		BeforeEach(func() {
 			opts = &options.SSHOptions{
-				AppName: "app-1",
+				AgentName: "app-1",
 			}
 
 			currentApp.State = "STARTED"
@@ -1237,7 +1237,7 @@ var _ = Describe("SSH", func() {
 
 		BeforeEach(func() {
 			opts = &options.SSHOptions{
-				AppName: "app-1",
+				AgentName: "app-1",
 			}
 
 			currentApp.State = "STARTED"

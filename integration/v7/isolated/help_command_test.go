@@ -30,7 +30,7 @@ var _ = Describe("help command", func() {
 			Eventually(session).Should(Say(`\[global options\] command \[arguments...\] \[command options\]`))
 			Eventually(session).Should(Say("Before getting started:"))
 			Eventually(session).Should(Say(`  config\s+login,l\s+target,t`))
-			Eventually(session).Should(Say("Application lifecycle:"))
+			Eventually(session).Should(Say("Agent lifecycle:"))
 			Eventually(session).Should(Say(`  apps,a\s+run-task,rt\s+events`))
 			Eventually(session).Should(Say(`  restage,rg\s+scale`))
 

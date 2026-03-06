@@ -29,14 +29,14 @@ func (cmd *GetHealthCheck) MetaData() commandregistry.CommandMetadata {
 		Name:        "get-health-check",
 		Description: T("Get the health_check_type value of an app"),
 		Usage: []string{
-			T("CF_NAME get-health-check APP_NAME"),
+			T("CF_NAME get-health-check AGENT_NAME"),
 		},
 	}
 }
 
 func (cmd *GetHealthCheck) Requirements(requirementsFactory requirements.Factory, fc flags.FlagContext) ([]requirements.Requirement, error) {
 	if len(fc.Args()) != 1 {
-		cmd.ui.Failed(T("Incorrect Usage. Requires APP_NAME as argument\n\n") + commandregistry.Commands.CommandUsage("get-health-check"))
+		cmd.ui.Failed(T("Incorrect Usage. Requires AGENT_NAME as argument\n\n") + commandregistry.Commands.CommandUsage("get-health-check"))
 		return nil, fmt.Errorf("Incorrect usage: %d arguments of %d required", len(fc.Args()), 1)
 	}
 

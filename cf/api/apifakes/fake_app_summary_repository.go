@@ -9,36 +9,36 @@ import (
 )
 
 type FakeAppSummaryRepository struct {
-	GetSummariesInCurrentSpaceStub        func() ([]models.Application, error)
+	GetSummariesInCurrentSpaceStub        func() ([]models.Agent, error)
 	getSummariesInCurrentSpaceMutex       sync.RWMutex
 	getSummariesInCurrentSpaceArgsForCall []struct {
 	}
 	getSummariesInCurrentSpaceReturns struct {
-		result1 []models.Application
+		result1 []models.Agent
 		result2 error
 	}
 	getSummariesInCurrentSpaceReturnsOnCall map[int]struct {
-		result1 []models.Application
+		result1 []models.Agent
 		result2 error
 	}
-	GetSummaryStub        func(string) (models.Application, error)
+	GetSummaryStub        func(string) (models.Agent, error)
 	getSummaryMutex       sync.RWMutex
 	getSummaryArgsForCall []struct {
 		arg1 string
 	}
 	getSummaryReturns struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}
 	getSummaryReturnsOnCall map[int]struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}
 	invocations      map[string][][]interface{}
 	invocationsMutex sync.RWMutex
 }
 
-func (fake *FakeAppSummaryRepository) GetSummariesInCurrentSpace() ([]models.Application, error) {
+func (fake *FakeAppSummaryRepository) GetSummariesInCurrentSpace() ([]models.Agent, error) {
 	fake.getSummariesInCurrentSpaceMutex.Lock()
 	ret, specificReturn := fake.getSummariesInCurrentSpaceReturnsOnCall[len(fake.getSummariesInCurrentSpaceArgsForCall)]
 	fake.getSummariesInCurrentSpaceArgsForCall = append(fake.getSummariesInCurrentSpaceArgsForCall, struct {
@@ -62,39 +62,39 @@ func (fake *FakeAppSummaryRepository) GetSummariesInCurrentSpaceCallCount() int 
 	return len(fake.getSummariesInCurrentSpaceArgsForCall)
 }
 
-func (fake *FakeAppSummaryRepository) GetSummariesInCurrentSpaceCalls(stub func() ([]models.Application, error)) {
+func (fake *FakeAppSummaryRepository) GetSummariesInCurrentSpaceCalls(stub func() ([]models.Agent, error)) {
 	fake.getSummariesInCurrentSpaceMutex.Lock()
 	defer fake.getSummariesInCurrentSpaceMutex.Unlock()
 	fake.GetSummariesInCurrentSpaceStub = stub
 }
 
-func (fake *FakeAppSummaryRepository) GetSummariesInCurrentSpaceReturns(result1 []models.Application, result2 error) {
+func (fake *FakeAppSummaryRepository) GetSummariesInCurrentSpaceReturns(result1 []models.Agent, result2 error) {
 	fake.getSummariesInCurrentSpaceMutex.Lock()
 	defer fake.getSummariesInCurrentSpaceMutex.Unlock()
 	fake.GetSummariesInCurrentSpaceStub = nil
 	fake.getSummariesInCurrentSpaceReturns = struct {
-		result1 []models.Application
+		result1 []models.Agent
 		result2 error
 	}{result1, result2}
 }
 
-func (fake *FakeAppSummaryRepository) GetSummariesInCurrentSpaceReturnsOnCall(i int, result1 []models.Application, result2 error) {
+func (fake *FakeAppSummaryRepository) GetSummariesInCurrentSpaceReturnsOnCall(i int, result1 []models.Agent, result2 error) {
 	fake.getSummariesInCurrentSpaceMutex.Lock()
 	defer fake.getSummariesInCurrentSpaceMutex.Unlock()
 	fake.GetSummariesInCurrentSpaceStub = nil
 	if fake.getSummariesInCurrentSpaceReturnsOnCall == nil {
 		fake.getSummariesInCurrentSpaceReturnsOnCall = make(map[int]struct {
-			result1 []models.Application
+			result1 []models.Agent
 			result2 error
 		})
 	}
 	fake.getSummariesInCurrentSpaceReturnsOnCall[i] = struct {
-		result1 []models.Application
+		result1 []models.Agent
 		result2 error
 	}{result1, result2}
 }
 
-func (fake *FakeAppSummaryRepository) GetSummary(arg1 string) (models.Application, error) {
+func (fake *FakeAppSummaryRepository) GetSummary(arg1 string) (models.Agent, error) {
 	fake.getSummaryMutex.Lock()
 	ret, specificReturn := fake.getSummaryReturnsOnCall[len(fake.getSummaryArgsForCall)]
 	fake.getSummaryArgsForCall = append(fake.getSummaryArgsForCall, struct {
@@ -119,7 +119,7 @@ func (fake *FakeAppSummaryRepository) GetSummaryCallCount() int {
 	return len(fake.getSummaryArgsForCall)
 }
 
-func (fake *FakeAppSummaryRepository) GetSummaryCalls(stub func(string) (models.Application, error)) {
+func (fake *FakeAppSummaryRepository) GetSummaryCalls(stub func(string) (models.Agent, error)) {
 	fake.getSummaryMutex.Lock()
 	defer fake.getSummaryMutex.Unlock()
 	fake.GetSummaryStub = stub
@@ -132,28 +132,28 @@ func (fake *FakeAppSummaryRepository) GetSummaryArgsForCall(i int) string {
 	return argsForCall.arg1
 }
 
-func (fake *FakeAppSummaryRepository) GetSummaryReturns(result1 models.Application, result2 error) {
+func (fake *FakeAppSummaryRepository) GetSummaryReturns(result1 models.Agent, result2 error) {
 	fake.getSummaryMutex.Lock()
 	defer fake.getSummaryMutex.Unlock()
 	fake.GetSummaryStub = nil
 	fake.getSummaryReturns = struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}{result1, result2}
 }
 
-func (fake *FakeAppSummaryRepository) GetSummaryReturnsOnCall(i int, result1 models.Application, result2 error) {
+func (fake *FakeAppSummaryRepository) GetSummaryReturnsOnCall(i int, result1 models.Agent, result2 error) {
 	fake.getSummaryMutex.Lock()
 	defer fake.getSummaryMutex.Unlock()
 	fake.GetSummaryStub = nil
 	if fake.getSummaryReturnsOnCall == nil {
 		fake.getSummaryReturnsOnCall = make(map[int]struct {
-			result1 models.Application
+			result1 models.Agent
 			result2 error
 		})
 	}
 	fake.getSummaryReturnsOnCall[i] = struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}{result1, result2}
 }

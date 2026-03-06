@@ -20,7 +20,7 @@ import (
 var _ = Describe("env command", func() {
 	var (
 		ui                  *testterm.FakeUI
-		app                 models.Application
+		app                 models.Agent
 		appRepo             *applicationsfakes.FakeRepository
 		configRepo          coreconfig.Repository
 		requirementsFactory *requirementsfakes.FakeFactory
@@ -37,7 +37,7 @@ var _ = Describe("env command", func() {
 	BeforeEach(func() {
 		ui = &testterm.FakeUI{}
 
-		app = models.Application{}
+		app = models.Agent{}
 		app.Name = "my-app"
 		appRepo = new(applicationsfakes.FakeRepository)
 		appRepo.ReadReturns(app, nil)
@@ -75,7 +75,7 @@ var _ = Describe("env command", func() {
 	})
 
 	It("fails with usage when the app cannot be found", func() {
-		appRepo.ReadReturns(models.Application{}, errors.NewModelNotFoundError("app", "hocus-pocus"))
+		appRepo.ReadReturns(models.Agent{}, errors.NewModelNotFoundError("app", "hocus-pocus"))
 		runCommand("hocus-pocus")
 
 		Expect(ui.Outputs()).To(ContainSubstrings(
@@ -86,7 +86,7 @@ var _ = Describe("env command", func() {
 
 	Context("when the app has at least one env var", func() {
 		BeforeEach(func() {
-			app = models.Application{}
+			app = models.Agent{}
 			app.Name = "my-app"
 			app.GUID = "the-app-guid"
 
@@ -103,7 +103,7 @@ var _ = Describe("env command", func() {
 						"pump-yer-brakes": "drive-slow",
 					},
 				},
-				Application: map[string]interface{}{
+				Agent: map[string]interface{}{
 					"VCAP_APPLICATION": map[string]interface{}{
 						"dis-be-an-app-field": "wit-an-app-value",
 						"app-key-1":           0,
@@ -176,7 +176,7 @@ var _ = Describe("env command", func() {
 
 	Context("when the app has at least one running and staging environment variable", func() {
 		BeforeEach(func() {
-			app = models.Application{}
+			app = models.Agent{}
 			app.Name = "my-app"
 			app.GUID = "the-app-guid"
 

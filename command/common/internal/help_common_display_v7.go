@@ -10,12 +10,12 @@ var CommonHelpCategoryList = []HelpCategory{
 	},
 
 	{
-		CategoryName: "Application lifecycle:",
+		CategoryName: "Agent lifecycle:",
 		CommandList: [][]string{
-			{"apps", "run-task", "events"},
+			{"agents", "run-task", "events"},
 			{"push", "logs", "set-env"},
-			{"start", "ssh", "create-app-manifest"},
-			{"stop", "app", "delete"},
+			{"start", "ssh", "create-agent-manifest"},
+			{"stop", "agent", "delete"},
 			{"restart", "env", "apply-manifest"},
 			{"restage", "scale", "revisions"},
 		},

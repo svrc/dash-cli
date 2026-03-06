@@ -5,8 +5,8 @@ import (
 	"code.dash.sh/cli/v9/resources"
 )
 
-// CreateApplication resources.Task runs a command in the Application environment
-// associated with the provided Application GUID.
+// CreateApplication resources.Task runs a command in the Agent environment
+// associated with the provided Agent GUID.
 func (client *Client) CreateApplicationTask(appGUID string, task resources.Task) (resources.Task, Warnings, error) {
 	var responseBody resources.Task
 

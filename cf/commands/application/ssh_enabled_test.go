@@ -63,14 +63,14 @@ var _ = Describe("disable-ssh command", func() {
 
 	Describe("ssh-enabled", func() {
 		var (
-			app models.Application
+			app models.Agent
 		)
 
 		BeforeEach(func() {
 			requirementsFactory.NewLoginRequirementReturns(requirements.Passing{})
 			requirementsFactory.NewTargetedSpaceRequirementReturns(requirements.Passing{})
 
-			app = models.Application{}
+			app = models.Agent{}
 			app.Name = "my-app"
 			app.GUID = "my-app-guid"
 		})

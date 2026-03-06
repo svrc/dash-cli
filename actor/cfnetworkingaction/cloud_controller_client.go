@@ -8,8 +8,8 @@ import (
 //go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 . CloudControllerClient
 
 type CloudControllerClient interface {
-	GetApplicationByNameAndSpace(appName string, spaceGUID string) (resources.Application, ccv3.Warnings, error)
-	GetApplications(query ...ccv3.Query) ([]resources.Application, ccv3.Warnings, error)
+	GetApplicationByNameAndSpace(appName string, spaceGUID string) (resources.Agent, ccv3.Warnings, error)
+	GetApplications(query ...ccv3.Query) ([]resources.Agent, ccv3.Warnings, error)
 	GetOrganizations(query ...ccv3.Query) ([]resources.Organization, ccv3.Warnings, error)
 	GetSpaces(query ...ccv3.Query) ([]resources.Space, ccv3.IncludedResources, ccv3.Warnings, error)
 }

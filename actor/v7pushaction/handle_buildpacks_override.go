@@ -8,7 +8,7 @@ import (
 func HandleBuildpacksOverride(manifest manifestparser.Manifest, overrides FlagOverrides) (manifestparser.Manifest, error) {
 	if len(overrides.Buildpacks) > 0 {
 		if manifest.ContainsMultipleApps() {
-			return manifest, translatableerror.CommandLineArgsWithMultipleAppsError{}
+			return manifest, translatableerror.CommandLineArgsWithMultipleAgentsError{}
 		}
 
 		if manifest.Applications[0].Docker != nil {

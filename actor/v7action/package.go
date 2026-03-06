@@ -129,7 +129,7 @@ func (actor Actor) CreateAndUploadBitsPackageByApplicationNameAndSpace(appName s
 	return updatedPackage, append(allWarnings, updatedWarnings...), err
 }
 
-func (actor Actor) GetNewestReadyPackageForApplication(app resources.Application) (resources.Package, Warnings, error) {
+func (actor Actor) GetNewestReadyPackageForApplication(app resources.Agent) (resources.Package, Warnings, error) {
 	ccv3Packages, warnings, err := actor.CloudControllerClient.GetPackages(
 		ccv3.Query{Key: ccv3.AppGUIDFilter, Values: []string{app.GUID}},
 		ccv3.Query{Key: ccv3.StatesFilter, Values: []string{string(constant.PackageReady)}},
@@ -143,7 +143,7 @@ func (actor Actor) GetNewestReadyPackageForApplication(app resources.Application
 	}
 
 	if len(ccv3Packages) == 0 {
-		return resources.Package{}, Warnings(warnings), actionerror.NoEligiblePackagesError{AppName: app.Name}
+		return resources.Package{}, Warnings(warnings), actionerror.NoEligiblePackagesError{AgentName: app.Name}
 	}
 
 	return resources.Package(ccv3Packages[0]), Warnings(warnings), nil
@@ -229,7 +229,7 @@ func (actor Actor) PollPackage(pkg resources.Package) (resources.Package, Warnin
 	return pkg, allWarnings, nil
 }
 
-func (actor Actor) CopyPackage(sourceApp resources.Application, targetApp resources.Application) (resources.Package, Warnings, error) {
+func (actor Actor) CopyPackage(sourceApp resources.Agent, targetApp resources.Agent) (resources.Package, Warnings, error) {
 	var allWarnings Warnings
 	sourcePkg, warnings, err := actor.GetNewestReadyPackageForApplication(sourceApp)
 	allWarnings = append(allWarnings, warnings...)

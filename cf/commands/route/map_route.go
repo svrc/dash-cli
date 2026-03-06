@@ -62,7 +62,7 @@ func (cmd *MapRoute) MetaData() commandregistry.CommandMetadata {
 
 func (cmd *MapRoute) Requirements(requirementsFactory requirements.Factory, fc flags.FlagContext) ([]requirements.Requirement, error) {
 	if len(fc.Args()) != 2 {
-		cmd.ui.Failed(T("Incorrect Usage. Requires APP_NAME and DOMAIN as arguments\n\n") + commandregistry.Commands.CommandUsage("map-route"))
+		cmd.ui.Failed(T("Incorrect Usage. Requires AGENT_NAME and DOMAIN as arguments\n\n") + commandregistry.Commands.CommandUsage("map-route"))
 		return nil, fmt.Errorf("Incorrect usage: %d arguments of %d required", len(fc.Args()), 2)
 	}
 
@@ -121,10 +121,10 @@ func (cmd *MapRoute) Execute(c flags.FlagContext) error {
 	if err != nil {
 		return errors.New(T("Error resolving route:\n{{.Err}}", map[string]interface{}{"Err": err.Error()}))
 	}
-	cmd.ui.Say(T("Adding route {{.URL}} to app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
+	cmd.ui.Say(T("Adding route {{.URL}} to app {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
 		map[string]interface{}{
 			"URL":       terminal.EntityNameColor(route.URL()),
-			"AppName":   terminal.EntityNameColor(app.Name),
+			"AgentName": terminal.EntityNameColor(app.Name),
 			"OrgName":   terminal.EntityNameColor(cmd.config.OrganizationFields().Name),
 			"SpaceName": terminal.EntityNameColor(cmd.config.SpaceFields().Name),
 			"Username":  terminal.EntityNameColor(cmd.config.Username())}))

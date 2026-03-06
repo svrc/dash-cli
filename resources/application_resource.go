@@ -7,8 +7,8 @@ import (
 	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
 )
 
-// Application represents a Cloud Controller V3 Application.
-type Application struct {
+// Agent represents a Cloud Controller V3 Agent.
+type Agent struct {
 	// GUID is the unique application identifier.
 	GUID string
 	// StackName is the name of the stack on which the application runs.
@@ -31,14 +31,14 @@ type Application struct {
 	CurrentDropletGUID string
 }
 
-// ApplicationNameOnly represents only the name field of a Cloud Controller V3 Application
-type ApplicationNameOnly struct {
+// AgentNameOnly represents only the name field of a Cloud Controller V3 Agent
+type AgentNameOnly struct {
 	// Name is the name given to the application.
 	Name string `json:"name,omitempty"`
 }
 
-// MarshalJSON converts an Application into a Cloud Controller Application.
-func (a Application) MarshalJSON() ([]byte, error) {
+// MarshalJSON converts an Agent into a Cloud Controller Agent.
+func (a Agent) MarshalJSON() ([]byte, error) {
 	ccApp := ccApplication{
 		GUID:     a.GUID,
 		Name:     a.Name,
@@ -70,8 +70,8 @@ func (a Application) MarshalJSON() ([]byte, error) {
 	return json.Marshal(ccApp)
 }
 
-// UnmarshalJSON helps unmarshal a Cloud Controller Application response.
-func (a *Application) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON helps unmarshal a Cloud Controller Agent response.
+func (a *Agent) UnmarshalJSON(data []byte) error {
 	lifecycle := ccLifecycle{}
 	ccApp := ccApplication{
 		Lifecycle: &lifecycle,
@@ -97,15 +97,15 @@ func (a *Application) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (a Application) Started() bool {
+func (a Agent) Started() bool {
 	return a.State == constant.ApplicationStarted
 }
 
-func (a Application) Stopped() bool {
+func (a Agent) Stopped() bool {
 	return a.State == constant.ApplicationStopped
 }
 
-func (a Application) hasAutodetectedBuildpack() bool {
+func (a Agent) hasAutodetectedBuildpack() bool {
 	if len(a.LifecycleBuildpacks) == 0 {
 		return false
 	}
@@ -136,7 +136,7 @@ type ccApplication struct {
 	Metadata      *Metadata                 `json:"metadata,omitempty"`
 }
 
-func (ccApp *ccApplication) setAutodetectedBuildpackLifecycle(a Application) {
+func (ccApp *ccApplication) setAutodetectedBuildpackLifecycle(a Agent) {
 	var nullBuildpackLifecycle struct {
 		Type constant.AppLifecycleType `json:"type,omitempty"`
 		Data struct {
@@ -149,7 +149,7 @@ func (ccApp *ccApplication) setAutodetectedBuildpackLifecycle(a Application) {
 	ccApp.Lifecycle = nullBuildpackLifecycle
 }
 
-func (ccApp *ccApplication) setBuildpackLifecycle(a Application) {
+func (ccApp *ccApplication) setBuildpackLifecycle(a Agent) {
 	var lifecycle ccLifecycle
 	lifecycle.Type = a.LifecycleType
 	lifecycle.Data.Buildpacks = a.LifecycleBuildpacks

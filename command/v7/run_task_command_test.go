@@ -45,7 +45,7 @@ var _ = Describe("run-task Command", func() {
 			},
 		}
 
-		cmd.RequiredArgs.AppName = "some-app-name"
+		cmd.RequiredArgs.AgentName = "some-agent-name"
 		cmd.Command = "some command"
 
 		binaryName = "faceman"
@@ -107,11 +107,11 @@ var _ = Describe("run-task Command", func() {
 					nil)
 			})
 
-			When("provided a valid application name", func() {
+			When("provided a valid agent name", func() {
 				BeforeEach(func() {
 					fakeActor.GetApplicationByNameAndSpaceReturns(
-						resources.Application{GUID: "some-app-guid"},
-						v7action.Warnings{"get-application-warning-1", "get-application-warning-2"},
+						resources.Agent{GUID: "some-agent-guid"},
+						v7action.Warnings{"get-agent-warning-1", "get-agent-warning-2"},
 						nil)
 				})
 
@@ -122,7 +122,7 @@ var _ = Describe("run-task Command", func() {
 								Name:       "31337ddd",
 								SequenceID: 3,
 							},
-							v7action.Warnings{"get-application-warning-3"},
+							v7action.Warnings{"get-agent-warning-3"},
 							nil)
 					})
 
@@ -131,15 +131,15 @@ var _ = Describe("run-task Command", func() {
 
 						Expect(fakeActor.GetApplicationByNameAndSpaceCallCount()).To(Equal(1))
 						appName, spaceGUID := fakeActor.GetApplicationByNameAndSpaceArgsForCall(0)
-						Expect(appName).To(Equal("some-app-name"))
+						Expect(appName).To(Equal("some-agent-name"))
 						Expect(spaceGUID).To(Equal("some-space-guid"))
 
 						Expect(fakeActor.RunTaskCallCount()).To(Equal(1))
 						appGUID, task := fakeActor.RunTaskArgsForCall(0)
-						Expect(appGUID).To(Equal("some-app-guid"))
+						Expect(appGUID).To(Equal("some-agent-guid"))
 						Expect(task).To(Equal(resources.Task{Command: "some command"}))
 
-						Expect(testUI.Out).To(Say("Creating task for app some-app-name in org some-org / space some-space as some-user..."))
+						Expect(testUI.Out).To(Say("Creating task for agent some-agent-name in org some-org / space some-space as some-user..."))
 						Expect(testUI.Out).To(Say("Task has been submitted successfully for execution."))
 						Expect(testUI.Out).To(Say("OK"))
 
@@ -147,9 +147,9 @@ var _ = Describe("run-task Command", func() {
 						Expect(testUI.Out).To(Say(`task id:\s+3`))
 						Expect(testUI.Out).To(Say("OK"))
 
-						Expect(testUI.Err).To(Say("get-application-warning-1"))
-						Expect(testUI.Err).To(Say("get-application-warning-2"))
-						Expect(testUI.Err).To(Say("get-application-warning-3"))
+						Expect(testUI.Err).To(Say("get-agent-warning-1"))
+						Expect(testUI.Err).To(Say("get-agent-warning-2"))
+						Expect(testUI.Err).To(Say("get-agent-warning-3"))
 					})
 				})
 
@@ -163,7 +163,7 @@ var _ = Describe("run-task Command", func() {
 								Name:       "some-task-name",
 								SequenceID: 3,
 							},
-							v7action.Warnings{"get-application-warning-3"},
+							v7action.Warnings{"get-agent-warning-3"},
 							nil)
 					})
 
@@ -172,12 +172,12 @@ var _ = Describe("run-task Command", func() {
 
 						Expect(fakeActor.GetApplicationByNameAndSpaceCallCount()).To(Equal(1))
 						appName, spaceGUID := fakeActor.GetApplicationByNameAndSpaceArgsForCall(0)
-						Expect(appName).To(Equal("some-app-name"))
+						Expect(appName).To(Equal("some-agent-name"))
 						Expect(spaceGUID).To(Equal("some-space-guid"))
 
 						Expect(fakeActor.RunTaskCallCount()).To(Equal(1))
 						appGUID, task := fakeActor.RunTaskArgsForCall(0)
-						Expect(appGUID).To(Equal("some-app-guid"))
+						Expect(appGUID).To(Equal("some-agent-guid"))
 						Expect(task).To(Equal(resources.Task{
 							Command:    "some command",
 							Name:       "some-task-name",
@@ -185,7 +185,7 @@ var _ = Describe("run-task Command", func() {
 							MemoryInMB: 123,
 						}))
 
-						Expect(testUI.Out).To(Say("Creating task for app some-app-name in org some-org / space some-space as some-user..."))
+						Expect(testUI.Out).To(Say("Creating task for agent some-agent-name in org some-org / space some-space as some-user..."))
 						Expect(testUI.Out).To(Say("Task has been submitted successfully for execution."))
 						Expect(testUI.Out).To(Say("OK"))
 
@@ -193,9 +193,9 @@ var _ = Describe("run-task Command", func() {
 						Expect(testUI.Out).To(Say(`task id:\s+3`))
 						Expect(testUI.Out).To(Say("OK"))
 
-						Expect(testUI.Err).To(Say("get-application-warning-1"))
-						Expect(testUI.Err).To(Say("get-application-warning-2"))
-						Expect(testUI.Err).To(Say("get-application-warning-3"))
+						Expect(testUI.Err).To(Say("get-agent-warning-1"))
+						Expect(testUI.Err).To(Say("get-agent-warning-2"))
+						Expect(testUI.Err).To(Say("get-agent-warning-3"))
 					})
 				})
 
@@ -208,7 +208,7 @@ var _ = Describe("run-task Command", func() {
 								Name:       "some-task-name",
 								SequenceID: 3,
 							},
-							v7action.Warnings{"get-application-warning-3"},
+							v7action.Warnings{"get-agent-warning-3"},
 							nil)
 					})
 
@@ -217,28 +217,28 @@ var _ = Describe("run-task Command", func() {
 
 						Expect(fakeActor.GetApplicationByNameAndSpaceCallCount()).To(Equal(1))
 						appName, spaceGUID := fakeActor.GetApplicationByNameAndSpaceArgsForCall(0)
-						Expect(appName).To(Equal("some-app-name"))
+						Expect(appName).To(Equal("some-agent-name"))
 						Expect(spaceGUID).To(Equal("some-space-guid"))
 
 						Expect(fakeActor.RunTaskCallCount()).To(Equal(1))
 						appGUID, task := fakeActor.RunTaskArgsForCall(0)
-						Expect(appGUID).To(Equal("some-app-guid"))
+						Expect(appGUID).To(Equal("some-agent-guid"))
 						Expect(task).To(Equal(resources.Task{
 							Command:           "some command",
 							Name:              "some-task-name",
 							LogRateLimitInBPS: 1024 * 5,
 						}))
 
-						Expect(testUI.Out).To(Say("Creating task for app some-app-name in org some-org / space some-space as some-user..."))
+						Expect(testUI.Out).To(Say("Creating task for agent some-agent-name in org some-org / space some-space as some-user..."))
 						Expect(testUI.Out).To(Say("Task has been submitted successfully for execution."))
 						Expect(testUI.Out).To(Say("OK"))
 
 						Expect(testUI.Out).To(Say(`task name:\s+some-task-name`))
 						Expect(testUI.Out).To(Say(`task id:\s+3`))
 
-						Expect(testUI.Err).To(Say("get-application-warning-1"))
-						Expect(testUI.Err).To(Say("get-application-warning-2"))
-						Expect(testUI.Err).To(Say("get-application-warning-3"))
+						Expect(testUI.Err).To(Say("get-agent-warning-1"))
+						Expect(testUI.Err).To(Say("get-agent-warning-2"))
+						Expect(testUI.Err).To(Say("get-agent-warning-3"))
 					})
 				})
 
@@ -252,7 +252,7 @@ var _ = Describe("run-task Command", func() {
 								Name:       "some-task-name",
 								SequenceID: 3,
 							},
-							v7action.Warnings{"get-application-warning-3"},
+							v7action.Warnings{"get-agent-warning-3"},
 							nil)
 						fakeActor.GetProcessByTypeAndApplicationReturns(
 							resources.Process{
@@ -267,7 +267,7 @@ var _ = Describe("run-task Command", func() {
 
 						Expect(fakeActor.RunTaskCallCount()).To(Equal(1))
 						appGUID, task := fakeActor.RunTaskArgsForCall(0)
-						Expect(appGUID).To(Equal("some-app-guid"))
+						Expect(appGUID).To(Equal("some-agent-guid"))
 						Expect(task).To(Equal(resources.Task{
 							Command: "",
 							Name:    "some-task-name",
@@ -276,7 +276,7 @@ var _ = Describe("run-task Command", func() {
 							},
 						}))
 
-						Expect(testUI.Out).To(Say("Creating task for app some-app-name in org some-org / space some-space as some-user..."))
+						Expect(testUI.Out).To(Say("Creating task for agent some-agent-name in org some-org / space some-space as some-user..."))
 						Expect(testUI.Out).To(Say("Task has been submitted successfully for execution."))
 						Expect(testUI.Out).To(Say("OK"))
 
@@ -284,10 +284,10 @@ var _ = Describe("run-task Command", func() {
 						Expect(testUI.Out).To(Say(`task id:\s+3`))
 						Expect(testUI.Out).To(Say("OK"))
 
-						Expect(testUI.Err).To(Say("get-application-warning-1"))
-						Expect(testUI.Err).To(Say("get-application-warning-2"))
+						Expect(testUI.Err).To(Say("get-agent-warning-1"))
+						Expect(testUI.Err).To(Say("get-agent-warning-2"))
 						Expect(testUI.Err).To(Say("get-process-warning"))
-						Expect(testUI.Err).To(Say("get-application-warning-3"))
+						Expect(testUI.Err).To(Say("get-agent-warning-3"))
 					})
 				})
 
@@ -300,7 +300,7 @@ var _ = Describe("run-task Command", func() {
 								Name:       "some-task-name",
 								SequenceID: 3,
 							},
-							v7action.Warnings{"get-application-warning-3"},
+							v7action.Warnings{"get-agent-warning-3"},
 							nil)
 						fakeActor.GetProcessByTypeAndApplicationReturns(
 							resources.Process{
@@ -319,7 +319,7 @@ var _ = Describe("run-task Command", func() {
 
 						Expect(fakeActor.RunTaskCallCount()).To(Equal(1))
 						appGUID, task := fakeActor.RunTaskArgsForCall(0)
-						Expect(appGUID).To(Equal("some-app-guid"))
+						Expect(appGUID).To(Equal("some-agent-guid"))
 						Expect(task).To(Equal(resources.Task{
 							Command: "",
 							Name:    "some-task-name",
@@ -328,7 +328,7 @@ var _ = Describe("run-task Command", func() {
 							},
 						}))
 
-						Expect(testUI.Out).To(Say("Creating task for app some-app-name in org some-org / space some-space as some-user..."))
+						Expect(testUI.Out).To(Say("Creating task for agent some-agent-name in org some-org / space some-space as some-user..."))
 						Expect(testUI.Out).To(Say("Task has been submitted successfully for execution."))
 						Expect(testUI.Out).To(Say("OK"))
 
@@ -336,10 +336,10 @@ var _ = Describe("run-task Command", func() {
 						Expect(testUI.Out).To(Say(`task id:\s+3`))
 						Expect(testUI.Out).To(Say("OK"))
 
-						Expect(testUI.Err).To(Say("get-application-warning-1"))
-						Expect(testUI.Err).To(Say("get-application-warning-2"))
+						Expect(testUI.Err).To(Say("get-agent-warning-1"))
+						Expect(testUI.Err).To(Say("get-agent-warning-2"))
 						Expect(testUI.Err).To(Say("get-process-warning"))
-						Expect(testUI.Err).To(Say("get-application-warning-3"))
+						Expect(testUI.Err).To(Say("get-agent-warning-3"))
 					})
 				})
 
@@ -353,7 +353,7 @@ var _ = Describe("run-task Command", func() {
 								Name:       "some-task-name",
 								SequenceID: 3,
 							},
-							v7action.Warnings{"get-application-warning-3"},
+							v7action.Warnings{"get-agent-warning-3"},
 							nil)
 						fakeActor.PollTaskReturns(
 							resources.Task{
@@ -367,7 +367,7 @@ var _ = Describe("run-task Command", func() {
 					It("waits for the task to complete before exiting", func() {
 						Expect(executeErr).ToNot(HaveOccurred())
 
-						Expect(testUI.Out).To(Say("Creating task for app some-app-name in org some-org / space some-space as some-user..."))
+						Expect(testUI.Out).To(Say("Creating task for agent some-agent-name in org some-org / space some-space as some-user..."))
 
 						Expect(testUI.Out).To(Say("Task has been submitted successfully for execution."))
 						Expect(testUI.Out).To(Say(`task name:\s+some-task-name`))
@@ -378,9 +378,9 @@ var _ = Describe("run-task Command", func() {
 						Expect(testUI.Out).To(Say(`Task has completed successfully.`))
 						Expect(testUI.Out).To(Say("OK"))
 
-						Expect(testUI.Err).To(Say("get-application-warning-1"))
-						Expect(testUI.Err).To(Say("get-application-warning-2"))
-						Expect(testUI.Err).To(Say("get-application-warning-3"))
+						Expect(testUI.Err).To(Say("get-agent-warning-1"))
+						Expect(testUI.Err).To(Say("get-agent-warning-2"))
+						Expect(testUI.Err).To(Say("get-agent-warning-3"))
 						Expect(testUI.Err).To(Say("poll-warnings"))
 
 					})
@@ -389,7 +389,7 @@ var _ = Describe("run-task Command", func() {
 
 			When("there are errors", func() {
 				When("the error is translatable", func() {
-					When("getting the app returns the error", func() {
+					When("getting the agent returns the error", func() {
 						var (
 							returnedErr error
 							expectedErr error
@@ -399,7 +399,7 @@ var _ = Describe("run-task Command", func() {
 							expectedErr = errors.New("request-error")
 							returnedErr = ccerror.RequestError{Err: expectedErr}
 							fakeActor.GetApplicationByNameAndSpaceReturns(
-								resources.Application{GUID: "some-app-guid"},
+								resources.Agent{GUID: "some-agent-guid"},
 								nil,
 								returnedErr)
 						})
@@ -415,7 +415,7 @@ var _ = Describe("run-task Command", func() {
 						BeforeEach(func() {
 							returnedErr = ccerror.UnverifiedServerError{URL: "some-url"}
 							fakeActor.GetApplicationByNameAndSpaceReturns(
-								resources.Application{GUID: "some-app-guid"},
+								resources.Agent{GUID: "some-agent-guid"},
 								nil,
 								nil)
 							fakeActor.RunTaskReturns(
@@ -436,7 +436,7 @@ var _ = Describe("run-task Command", func() {
 							cmd.Wait = true
 							returnedErr = ccerror.UnverifiedServerError{URL: "some-url"}
 							fakeActor.GetApplicationByNameAndSpaceReturns(
-								resources.Application{GUID: "some-app-guid"},
+								resources.Agent{GUID: "some-agent-guid"},
 								nil,
 								nil)
 							fakeActor.RunTaskReturns(
@@ -456,22 +456,22 @@ var _ = Describe("run-task Command", func() {
 				})
 
 				When("the error is not translatable", func() {
-					When("getting the app returns the error", func() {
+					When("getting the agent returns the error", func() {
 						var expectedErr error
 
 						BeforeEach(func() {
 							expectedErr = errors.New("got bananapants??")
 							fakeActor.GetApplicationByNameAndSpaceReturns(
-								resources.Application{GUID: "some-app-guid"},
-								v7action.Warnings{"get-application-warning-1", "get-application-warning-2"},
+								resources.Agent{GUID: "some-agent-guid"},
+								v7action.Warnings{"get-agent-warning-1", "get-agent-warning-2"},
 								expectedErr)
 						})
 
 						It("return the error and all warnings", func() {
 							Expect(executeErr).To(MatchError(expectedErr))
 
-							Expect(testUI.Err).To(Say("get-application-warning-1"))
-							Expect(testUI.Err).To(Say("get-application-warning-2"))
+							Expect(testUI.Err).To(Say("get-agent-warning-1"))
+							Expect(testUI.Err).To(Say("get-agent-warning-2"))
 						})
 					})
 
@@ -481,8 +481,8 @@ var _ = Describe("run-task Command", func() {
 						BeforeEach(func() {
 							expectedErr = errors.New("got bananapants??")
 							fakeActor.GetApplicationByNameAndSpaceReturns(
-								resources.Application{GUID: "some-app-guid"},
-								v7action.Warnings{"get-application-warning-1", "get-application-warning-2"},
+								resources.Agent{GUID: "some-agent-guid"},
+								v7action.Warnings{"get-agent-warning-1", "get-agent-warning-2"},
 								nil)
 							fakeActor.RunTaskReturns(
 								resources.Task{},
@@ -493,8 +493,8 @@ var _ = Describe("run-task Command", func() {
 						It("returns the error and all warnings", func() {
 							Expect(executeErr).To(MatchError(expectedErr))
 
-							Expect(testUI.Err).To(Say("get-application-warning-1"))
-							Expect(testUI.Err).To(Say("get-application-warning-2"))
+							Expect(testUI.Err).To(Say("get-agent-warning-1"))
+							Expect(testUI.Err).To(Say("get-agent-warning-2"))
 							Expect(testUI.Err).To(Say("run-task-warning-1"))
 							Expect(testUI.Err).To(Say("run-task-warning-2"))
 						})

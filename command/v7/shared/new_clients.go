@@ -51,7 +51,7 @@ func NewWrappedCloudControllerClient(config command.Config, ui command.UI, extra
 	ccWrappers = append(ccWrappers, ccWrapper.NewRetryRequest(config.RequestRetryCount()))
 
 	return ccv3.NewClient(ccv3.Config{
-		AppName:            config.BinaryName(),
+		AgentName:          config.BinaryName(),
 		AppVersion:         config.BinaryVersion(),
 		JobPollingTimeout:  config.OverallPollingTimeout(),
 		JobPollingInterval: config.PollingInterval(),
@@ -99,7 +99,7 @@ func newWrappedUAAClient(config command.Config, ui command.UI) (*uaa.Client, err
 
 func newWrappedRoutingClient(config command.Config, ui command.UI, uaaClient *uaa.Client) (*router.Client, error) {
 	routingConfig := router.Config{
-		AppName:    config.BinaryName(),
+		AgentName:  config.BinaryName(),
 		AppVersion: config.BinaryVersion(),
 		ConnectionConfig: router.ConnectionConfig{
 			DialTimeout:       config.DialTimeout(),

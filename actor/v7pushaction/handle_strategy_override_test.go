@@ -33,7 +33,7 @@ var _ = Describe("HandleStrategyOverride", func() {
 		When("there are multiple apps in the manifest", func() {
 			BeforeEach(func() {
 				parsedManifest = manifestparser.Manifest{
-					Applications: []manifestparser.Application{
+					Applications: []manifestparser.Agent{
 						{},
 						{},
 					},
@@ -41,14 +41,14 @@ var _ = Describe("HandleStrategyOverride", func() {
 			})
 
 			It("returns an error", func() {
-				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 			})
 		})
 
 		When("there is a single app in the manifest", func() {
 			BeforeEach(func() {
 				parsedManifest = manifestparser.Manifest{
-					Applications: []manifestparser.Application{
+					Applications: []manifestparser.Agent{
 						{},
 					},
 				}
@@ -57,7 +57,7 @@ var _ = Describe("HandleStrategyOverride", func() {
 			It("returns the unchanged manifest", func() {
 				Expect(executeErr).NotTo(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{},
+					manifestparser.Agent{},
 				))
 			})
 		})
@@ -71,7 +71,7 @@ var _ = Describe("HandleStrategyOverride", func() {
 		When("there are multiple apps in the manifest", func() {
 			BeforeEach(func() {
 				parsedManifest = manifestparser.Manifest{
-					Applications: []manifestparser.Application{
+					Applications: []manifestparser.Agent{
 						{},
 						{},
 					},

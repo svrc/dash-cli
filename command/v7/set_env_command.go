@@ -9,8 +9,8 @@ type SetEnvCommand struct {
 	BaseCommand
 
 	RequiredArgs    flag.SetEnvironmentArgs `positional-args:"yes"`
-	usage           interface{}             `usage:"CF_NAME set-env APP_NAME ENV_VAR_NAME ENV_VAR_VALUE"`
-	relatedCommands interface{}             `related_commands:"apps, env, restart, set-running-environment-variable-group, set-staging-environment-variable-group, stage, unset-env"`
+	usage           interface{}             `usage:"CF_NAME set-env AGENT_NAME ENV_VAR_NAME ENV_VAR_VALUE"`
+	relatedCommands interface{}             `related_commands:"agents, env, restart, set-running-environment-variable-group, set-staging-environment-variable-group, stage, unset-env"`
 }
 
 func (cmd SetEnvCommand) Execute(args []string) error {
@@ -24,9 +24,9 @@ func (cmd SetEnvCommand) Execute(args []string) error {
 		return err
 	}
 
-	appName := cmd.RequiredArgs.AppName
-	cmd.UI.DisplayTextWithFlavor("Setting env variable {{.EnvVarName}} for app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
-		"AppName":    appName,
+	appName := cmd.RequiredArgs.AgentName
+	cmd.UI.DisplayTextWithFlavor("Setting env variable {{.EnvVarName}} for agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
+		"AgentName":  appName,
 		"EnvVarName": cmd.RequiredArgs.EnvironmentVariableName,
 		"OrgName":    cmd.Config.TargetedOrganization().Name,
 		"SpaceName":  cmd.Config.TargetedSpace().Name,
@@ -46,8 +46,8 @@ func (cmd SetEnvCommand) Execute(args []string) error {
 	}
 
 	cmd.UI.DisplayOK()
-	cmd.UI.DisplayText("TIP: Use 'cf restage {{.AppName}}' to ensure your env variable changes take effect.", map[string]interface{}{
-		"AppName": appName,
+	cmd.UI.DisplayText("TIP: Use 'cf restage {{.AgentName}}' to ensure your env variable changes take effect.", map[string]interface{}{
+		"AgentName": appName,
 	})
 
 	return nil

@@ -30,7 +30,7 @@ func (cmd *UnbindService) MetaData() commandregistry.CommandMetadata {
 		ShortName:   "us",
 		Description: T("Unbind a service instance from an app"),
 		Usage: []string{
-			T("CF_NAME unbind-service APP_NAME SERVICE_INSTANCE"),
+			T("CF_NAME unbind-service AGENT_NAME SERVICE_INSTANCE"),
 		},
 	}
 }
@@ -65,9 +65,9 @@ func (cmd *UnbindService) Execute(c flags.FlagContext) error {
 	app := cmd.appReq.GetApplication()
 	instance := cmd.serviceInstanceReq.GetServiceInstance()
 
-	cmd.ui.Say(T("Unbinding app {{.AppName}} from service {{.ServiceName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
+	cmd.ui.Say(T("Unbinding app {{.AgentName}} from service {{.ServiceName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
 		map[string]interface{}{
-			"AppName":     terminal.EntityNameColor(app.Name),
+			"AgentName":   terminal.EntityNameColor(app.Name),
 			"ServiceName": terminal.EntityNameColor(instance.Name),
 			"OrgName":     terminal.EntityNameColor(cmd.config.OrganizationFields().Name),
 			"SpaceName":   terminal.EntityNameColor(cmd.config.SpaceFields().Name),
@@ -82,8 +82,8 @@ func (cmd *UnbindService) Execute(c flags.FlagContext) error {
 	cmd.ui.Ok()
 
 	if !found {
-		cmd.ui.Warn(T("Binding between {{.InstanceName}} and {{.AppName}} did not exist",
-			map[string]interface{}{"InstanceName": instance.Name, "AppName": app.Name}))
+		cmd.ui.Warn(T("Binding between {{.InstanceName}} and {{.AgentName}} did not exist",
+			map[string]interface{}{"InstanceName": instance.Name, "AgentName": app.Name}))
 	}
 	return nil
 }

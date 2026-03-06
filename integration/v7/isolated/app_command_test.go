@@ -40,7 +40,7 @@ var _ = Describe("app command", func() {
 				Eventually(session).Should(Say("NAME:"))
 				Eventually(session).Should(Say("app - Display health and status for an app"))
 				Eventually(session).Should(Say("USAGE:"))
-				Eventually(session).Should(Say("cf app APP_NAME"))
+				Eventually(session).Should(Say("cf app AGENT_NAME"))
 				Eventually(session).Should(Say("OPTIONS:"))
 				Eventually(session).Should(Say("--guid      Retrieve and display the given app's guid.  All other health and status output for the app is suppressed."))
 				Eventually(session).Should(Say("SEE ALSO:"))

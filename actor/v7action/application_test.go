@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"time"
 
+	"code.cloudfoundry.org/clock/fakeclock"
 	"code.dash.sh/cli/v9/actor/actionerror"
 	. "code.dash.sh/cli/v9/actor/v7action"
 	"code.dash.sh/cli/v9/actor/v7action/v7actionfakes"
@@ -14,12 +15,11 @@ import (
 	"code.dash.sh/cli/v9/resources"
 	"code.dash.sh/cli/v9/types"
 	"code.dash.sh/cli/v9/util/batcher"
-	"code.cloudfoundry.org/clock/fakeclock"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )
 
-var _ = Describe("Application Actions", func() {
+var _ = Describe("Agent Actions", func() {
 	var (
 		actor                     *Actor
 		fakeCloudControllerClient *v7actionfakes.FakeCloudControllerClient
@@ -49,7 +49,7 @@ var _ = Describe("Application Actions", func() {
 
 		When("looking up the app guid fails", func() {
 			BeforeEach(func() {
-				fakeCloudControllerClient.GetApplicationsReturns([]resources.Application{}, ccv3.Warnings{"some-get-app-warning"}, errors.New("some-get-app-error"))
+				fakeCloudControllerClient.GetApplicationsReturns([]resources.Agent{}, ccv3.Warnings{"some-get-app-warning"}, errors.New("some-get-app-error"))
 			})
 
 			It("returns the warnings and error", func() {
@@ -60,7 +60,7 @@ var _ = Describe("Application Actions", func() {
 
 		When("looking up the app guid succeeds without routes", func() {
 			BeforeEach(func() {
-				fakeCloudControllerClient.GetApplicationsReturns([]resources.Application{{Name: "some-app", GUID: "abc123"}}, ccv3.Warnings{"some-get-app-warning"}, nil)
+				fakeCloudControllerClient.GetApplicationsReturns([]resources.Agent{{Name: "some-app", GUID: "abc123"}}, ccv3.Warnings{"some-get-app-warning"}, nil)
 				deleteMappedRoutes = false
 			})
 
@@ -107,7 +107,7 @@ var _ = Describe("Application Actions", func() {
 		When("looking up the app guid succeeds with routes", func() {
 			BeforeEach(func() {
 				deleteMappedRoutes = true
-				fakeCloudControllerClient.GetApplicationsReturns([]resources.Application{{Name: "some-app", GUID: "abc123"}}, nil, nil)
+				fakeCloudControllerClient.GetApplicationsReturns([]resources.Agent{{Name: "some-app", GUID: "abc123"}}, nil, nil)
 			})
 
 			When("getting the routes fails", func() {
@@ -188,7 +188,7 @@ var _ = Describe("Application Actions", func() {
 						})
 
 						It("refuses the entire operation", func() {
-							Expect(executeErr).To(MatchError(actionerror.RouteBoundToMultipleAppsError{AppName: "some-app", RouteURL: "route-2.example.com"}))
+							Expect(executeErr).To(MatchError(actionerror.RouteBoundToMultipleAppsError{AgentName: "some-app", RouteURL: "route-2.example.com"}))
 							Expect(warnings).To(BeEmpty())
 							Expect(fakeCloudControllerClient.DeleteApplicationCallCount()).To(Equal(0))
 							Expect(fakeCloudControllerClient.DeleteRouteCallCount()).To(Equal(0))
@@ -234,7 +234,7 @@ var _ = Describe("Application Actions", func() {
 		When("all of the requested apps exist", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							Name: "some-app-name",
 							GUID: "some-app-guid",
@@ -253,11 +253,11 @@ var _ = Describe("Application Actions", func() {
 				apps, warnings, err := actor.GetApplicationsByGUIDs([]string{"some-app-guid", "other-app-guid"})
 				Expect(err).ToNot(HaveOccurred())
 				Expect(apps).To(ConsistOf(
-					resources.Application{
+					resources.Agent{
 						Name: "some-app-name",
 						GUID: "some-app-guid",
 					},
-					resources.Application{
+					resources.Agent{
 						Name: "other-app-name",
 						GUID: "other-app-guid",
 					},
@@ -274,7 +274,7 @@ var _ = Describe("Application Actions", func() {
 		When("at least one of the requested apps does not exist", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							Name: "some-app-name",
 							GUID: "some-app-guid",
@@ -285,7 +285,7 @@ var _ = Describe("Application Actions", func() {
 				)
 			})
 
-			It("returns an ApplicationNotFoundError and the warnings", func() {
+			It("returns an AgentNotFoundError and the warnings", func() {
 				_, warnings, err := actor.GetApplicationsByGUIDs([]string{"some-app-guid", "nonexistent-app-guid"})
 				Expect(warnings).To(ConsistOf("some-warning"))
 				Expect(err).To(MatchError(actionerror.ApplicationsNotFoundError{}))
@@ -295,7 +295,7 @@ var _ = Describe("Application Actions", func() {
 		When("a single app has two routes", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							Name: "some-app-name",
 							GUID: "some-app-guid",
@@ -306,7 +306,7 @@ var _ = Describe("Application Actions", func() {
 				)
 			})
 
-			It("returns an ApplicationNotFoundError and the warnings", func() {
+			It("returns an AgentNotFoundError and the warnings", func() {
 				_, warnings, err := actor.GetApplicationsByGUIDs([]string{"some-app-guid", "some-app-guid"})
 				Expect(err).ToNot(HaveOccurred())
 				Expect(warnings).To(ConsistOf("some-warning"))
@@ -319,7 +319,7 @@ var _ = Describe("Application Actions", func() {
 			BeforeEach(func() {
 				expectedError = errors.New("I am a CloudControllerClient Error")
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{},
+					[]resources.Agent{},
 					ccv3.Warnings{"some-warning"},
 					expectedError)
 			})
@@ -336,11 +336,11 @@ var _ = Describe("Application Actions", func() {
 			var guids []string
 
 			BeforeEach(func() {
-				var apps []resources.Application
+				var apps []resources.Agent
 
 				for i := 0; i < batcher.BatchSize*batches; i++ {
 					guids = append(guids, fmt.Sprintf("app-%d-guid", i))
-					apps = append(apps, resources.Application{
+					apps = append(apps, resources.Agent{
 						Name: fmt.Sprintf("app-%d-name", i),
 						GUID: fmt.Sprintf("app-%d-guid", i),
 					})
@@ -375,7 +375,7 @@ var _ = Describe("Application Actions", func() {
 		When("all of the requested apps exist", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							Name: "some-app-name",
 							GUID: "some-app-guid",
@@ -394,11 +394,11 @@ var _ = Describe("Application Actions", func() {
 				apps, warnings, err := actor.GetApplicationsByNamesAndSpace([]string{"some-app-name", "other-app-name"}, "some-space-guid")
 				Expect(err).ToNot(HaveOccurred())
 				Expect(apps).To(ConsistOf(
-					resources.Application{
+					resources.Agent{
 						Name: "some-app-name",
 						GUID: "some-app-guid",
 					},
-					resources.Application{
+					resources.Agent{
 						Name: "other-app-name",
 						GUID: "other-app-guid",
 					},
@@ -416,7 +416,7 @@ var _ = Describe("Application Actions", func() {
 		When("at least one of the requested apps does not exist", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							Name: "some-app-name",
 						},
@@ -426,7 +426,7 @@ var _ = Describe("Application Actions", func() {
 				)
 			})
 
-			It("returns an ApplicationNotFoundError and the warnings", func() {
+			It("returns an AgentNotFoundError and the warnings", func() {
 				_, warnings, err := actor.GetApplicationsByNamesAndSpace([]string{"some-app-name", "other-app-name"}, "some-space-guid")
 				Expect(warnings).To(ConsistOf("some-warning"))
 				Expect(err).To(MatchError(actionerror.ApplicationsNotFoundError{}))
@@ -436,7 +436,7 @@ var _ = Describe("Application Actions", func() {
 		When("a given app has two routes", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							Name: "some-app-name",
 						},
@@ -446,7 +446,7 @@ var _ = Describe("Application Actions", func() {
 				)
 			})
 
-			It("returns an ApplicationNotFoundError and the warnings", func() {
+			It("returns an AgentNotFoundError and the warnings", func() {
 				_, warnings, err := actor.GetApplicationsByNamesAndSpace([]string{"some-app-name", "some-app-name"}, "some-space-guid")
 				Expect(err).ToNot(HaveOccurred())
 				Expect(warnings).To(ConsistOf("some-warning"))
@@ -459,7 +459,7 @@ var _ = Describe("Application Actions", func() {
 			BeforeEach(func() {
 				expectedError = errors.New("I am a CloudControllerClient Error")
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{},
+					[]resources.Agent{},
 					ccv3.Warnings{"some-warning"},
 					expectedError)
 			})
@@ -476,7 +476,7 @@ var _ = Describe("Application Actions", func() {
 		When("the app exists", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							Name: "some-app-name",
 							GUID: "some-app-guid",
@@ -495,7 +495,7 @@ var _ = Describe("Application Actions", func() {
 			It("returns the application and warnings", func() {
 				app, warnings, err := actor.GetApplicationByNameAndSpace("some-app-name", "some-space-guid")
 				Expect(err).ToNot(HaveOccurred())
-				Expect(app).To(Equal(resources.Application{
+				Expect(app).To(Equal(resources.Agent{
 					Name: "some-app-name",
 					GUID: "some-app-guid",
 					Metadata: &resources.Metadata{
@@ -518,7 +518,7 @@ var _ = Describe("Application Actions", func() {
 			BeforeEach(func() {
 				expectedError = errors.New("I am a CloudControllerClient Error")
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{},
+					[]resources.Agent{},
 					ccv3.Warnings{"some-warning"},
 					expectedError)
 			})
@@ -533,16 +533,16 @@ var _ = Describe("Application Actions", func() {
 		When("the app does not exist", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{},
+					[]resources.Agent{},
 					ccv3.Warnings{"some-warning"},
 					nil,
 				)
 			})
 
-			It("returns an ApplicationNotFoundError and the warnings", func() {
+			It("returns an AgentNotFoundError and the warnings", func() {
 				_, warnings, err := actor.GetApplicationByNameAndSpace("some-app-name", "some-space-guid")
 				Expect(warnings).To(ConsistOf("some-warning"))
-				Expect(err).To(MatchError(actionerror.ApplicationNotFoundError{Name: "some-app-name"}))
+				Expect(err).To(MatchError(actionerror.AgentNotFoundError{Name: "some-app-name"}))
 			})
 		})
 	})
@@ -551,7 +551,7 @@ var _ = Describe("Application Actions", func() {
 		When("the there are applications in the space", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							GUID: "some-app-guid-1",
 							Name: "some-app-1",
@@ -570,11 +570,11 @@ var _ = Describe("Application Actions", func() {
 				apps, warnings, err := actor.GetApplicationsBySpace("some-space-guid")
 				Expect(err).ToNot(HaveOccurred())
 				Expect(apps).To(ConsistOf(
-					resources.Application{
+					resources.Agent{
 						GUID: "some-app-guid-1",
 						Name: "some-app-1",
 					},
-					resources.Application{
+					resources.Agent{
 						GUID: "some-app-guid-2",
 						Name: "some-app-2",
 					},
@@ -594,7 +594,7 @@ var _ = Describe("Application Actions", func() {
 			BeforeEach(func() {
 				expectedError = errors.New("I am a CloudControllerClient Error")
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{},
+					[]resources.Agent{},
 					ccv3.Warnings{"some-warning"},
 					expectedError)
 			})
@@ -609,13 +609,13 @@ var _ = Describe("Application Actions", func() {
 
 	Describe("CreateApplicationInSpace", func() {
 		var (
-			application resources.Application
+			application resources.Agent
 			warnings    Warnings
 			err         error
 		)
 
 		JustBeforeEach(func() {
-			application, warnings, err = actor.CreateApplicationInSpace(resources.Application{
+			application, warnings, err = actor.CreateApplicationInSpace(resources.Agent{
 				Name:                "some-app-name",
 				LifecycleType:       constant.AppLifecycleTypeBuildpack,
 				LifecycleBuildpacks: []string{"buildpack-1", "buildpack-2"},
@@ -625,7 +625,7 @@ var _ = Describe("Application Actions", func() {
 		When("the app successfully gets created", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.CreateApplicationReturns(
-					resources.Application{
+					resources.Agent{
 						Name:                "some-app-name",
 						GUID:                "some-app-guid",
 						LifecycleType:       constant.AppLifecycleTypeBuildpack,
@@ -638,7 +638,7 @@ var _ = Describe("Application Actions", func() {
 
 			It("creates and returns the application and warnings", func() {
 				Expect(err).ToNot(HaveOccurred())
-				Expect(application).To(Equal(resources.Application{
+				Expect(application).To(Equal(resources.Agent{
 					Name:                "some-app-name",
 					GUID:                "some-app-guid",
 					LifecycleType:       constant.AppLifecycleTypeBuildpack,
@@ -647,7 +647,7 @@ var _ = Describe("Application Actions", func() {
 				Expect(warnings).To(ConsistOf("some-warning"))
 
 				Expect(fakeCloudControllerClient.CreateApplicationCallCount()).To(Equal(1))
-				Expect(fakeCloudControllerClient.CreateApplicationArgsForCall(0)).To(Equal(resources.Application{
+				Expect(fakeCloudControllerClient.CreateApplicationArgsForCall(0)).To(Equal(resources.Agent{
 					Name:                "some-app-name",
 					SpaceGUID:           "some-space-guid",
 					LifecycleType:       constant.AppLifecycleTypeBuildpack,
@@ -662,7 +662,7 @@ var _ = Describe("Application Actions", func() {
 			BeforeEach(func() {
 				expectedError = errors.New("I am a CloudControllerClient Error")
 				fakeCloudControllerClient.CreateApplicationReturns(
-					resources.Application{},
+					resources.Agent{},
 					ccv3.Warnings{"some-warning"},
 					expectedError,
 				)
@@ -677,7 +677,7 @@ var _ = Describe("Application Actions", func() {
 		When("the cc client returns an NameNotUniqueInSpaceError", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.CreateApplicationReturns(
-					resources.Application{},
+					resources.Agent{},
 					ccv3.Warnings{"some-warning"},
 					ccerror.NameNotUniqueInSpaceError{},
 				)
@@ -692,13 +692,13 @@ var _ = Describe("Application Actions", func() {
 
 	Describe("UpdateApplication", func() {
 		var (
-			submitApp, resultApp resources.Application
+			submitApp, resultApp resources.Agent
 			warnings             Warnings
 			err                  error
 		)
 
 		JustBeforeEach(func() {
-			submitApp = resources.Application{
+			submitApp = resources.Agent{
 				GUID:                "some-app-guid",
 				StackName:           "some-stack-name",
 				Name:                "some-app-name",
@@ -714,10 +714,10 @@ var _ = Describe("Application Actions", func() {
 		})
 
 		When("the app successfully gets updated", func() {
-			var apiResponseApp resources.Application
+			var apiResponseApp resources.Agent
 
 			BeforeEach(func() {
-				apiResponseApp = resources.Application{
+				apiResponseApp = resources.Agent{
 					GUID:                "response-app-guid",
 					StackName:           "response-stack-name",
 					Name:                "response-app-name",
@@ -733,7 +733,7 @@ var _ = Describe("Application Actions", func() {
 
 			It("creates and returns the application and warnings", func() {
 				Expect(err).ToNot(HaveOccurred())
-				Expect(resultApp).To(Equal(resources.Application{
+				Expect(resultApp).To(Equal(resources.Agent{
 					Name:                apiResponseApp.Name,
 					GUID:                apiResponseApp.GUID,
 					StackName:           apiResponseApp.StackName,
@@ -743,7 +743,7 @@ var _ = Describe("Application Actions", func() {
 				Expect(warnings).To(ConsistOf("some-warning"))
 
 				Expect(fakeCloudControllerClient.UpdateApplicationCallCount()).To(Equal(1))
-				Expect(fakeCloudControllerClient.UpdateApplicationArgsForCall(0)).To(Equal(resources.Application{
+				Expect(fakeCloudControllerClient.UpdateApplicationArgsForCall(0)).To(Equal(resources.Agent{
 					GUID:                submitApp.GUID,
 					StackName:           submitApp.StackName,
 					LifecycleType:       submitApp.LifecycleType,
@@ -760,7 +760,7 @@ var _ = Describe("Application Actions", func() {
 			BeforeEach(func() {
 				expectedError = errors.New("I am a CloudControllerClient Error")
 				fakeCloudControllerClient.UpdateApplicationReturns(
-					resources.Application{},
+					resources.Agent{},
 					ccv3.Warnings{"some-warning"},
 					expectedError,
 				)
@@ -775,7 +775,7 @@ var _ = Describe("Application Actions", func() {
 
 	Describe("UpdateApplicationName", func() {
 		var (
-			resultApp           resources.Application
+			resultApp           resources.Agent
 			newAppName, appGUID string
 			warnings            Warnings
 			err                 error
@@ -789,10 +789,10 @@ var _ = Describe("Application Actions", func() {
 		})
 
 		When("the app successfully gets updated", func() {
-			var apiResponseApp resources.Application
+			var apiResponseApp resources.Agent
 
 			BeforeEach(func() {
-				apiResponseApp = resources.Application{
+				apiResponseApp = resources.Agent{
 					GUID:                "response-app-guid",
 					StackName:           "response-stack-name",
 					Name:                "response-app-name",
@@ -808,7 +808,7 @@ var _ = Describe("Application Actions", func() {
 
 			It("creates and returns the application and warnings", func() {
 				Expect(err).ToNot(HaveOccurred())
-				Expect(resultApp).To(Equal(resources.Application{
+				Expect(resultApp).To(Equal(resources.Agent{
 					Name:                apiResponseApp.Name,
 					GUID:                apiResponseApp.GUID,
 					StackName:           apiResponseApp.StackName,
@@ -830,7 +830,7 @@ var _ = Describe("Application Actions", func() {
 			BeforeEach(func() {
 				expectedError = errors.New("I am a CloudControllerClient Error")
 				fakeCloudControllerClient.UpdateApplicationNameReturns(
-					resources.Application{},
+					resources.Agent{},
 					ccv3.Warnings{"some-warning"},
 					expectedError,
 				)
@@ -845,7 +845,7 @@ var _ = Describe("Application Actions", func() {
 
 	Describe("PollStart", func() {
 		var (
-			app                   resources.Application
+			app                   resources.Agent
 			noWait                bool
 			handleInstanceDetails func(string)
 
@@ -860,7 +860,7 @@ var _ = Describe("Application Actions", func() {
 			done = make(chan bool)
 			fakeConfig.StartupTimeoutReturns(2 * time.Second)
 			fakeConfig.PollingIntervalReturns(1 * time.Second)
-			app = resources.Application{GUID: "some-guid"}
+			app = resources.Agent{GUID: "some-guid"}
 			noWait = false
 
 			reportedInstanceDetails = []string{}
@@ -1035,7 +1035,7 @@ var _ = Describe("Application Actions", func() {
 
 	Describe("PollStartForDeployment", func() {
 		var (
-			app                   resources.Application
+			app                   resources.Agent
 			deploymentGUID        string
 			noWait                bool
 			handleInstanceDetails func(string)
@@ -1053,7 +1053,7 @@ var _ = Describe("Application Actions", func() {
 				reportedInstanceDetails = append(reportedInstanceDetails, instanceDetails)
 			}
 
-			app = resources.Application{GUID: "some-rolling-app-guid"}
+			app = resources.Agent{GUID: "some-rolling-app-guid"}
 			deploymentGUID = "some-deployment-guid"
 			noWait = false
 
@@ -1576,7 +1576,7 @@ var _ = Describe("Application Actions", func() {
 
 			warnings Warnings
 			err      error
-			app      resources.Application
+			app      resources.Agent
 		)
 
 		BeforeEach(func() {
@@ -1601,7 +1601,7 @@ var _ = Describe("Application Actions", func() {
 			BeforeEach(func() {
 				expectedErr = errors.New("some-error")
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{},
+					[]resources.Agent{},
 					ccv3.Warnings{"some-warning"},
 					expectedErr,
 				)
@@ -1614,15 +1614,15 @@ var _ = Describe("Application Actions", func() {
 		})
 
 		When("application exists", func() {
-			var ccv3App resources.Application
+			var ccv3App resources.Agent
 
 			BeforeEach(func() {
-				ccv3App = resources.Application{
+				ccv3App = resources.Agent{
 					GUID: "some-app-guid",
 				}
 
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{ccv3App},
+					[]resources.Agent{ccv3App},
 					ccv3.Warnings{"some-warning"},
 					nil,
 				)
@@ -1665,7 +1665,7 @@ var _ = Describe("Application Actions", func() {
 					Expect(err).NotTo(HaveOccurred())
 					Expect(warnings).To(ConsistOf("some-warning", "some-process-warning", "some-health-check-warning"))
 
-					Expect(app).To(Equal(resources.Application{
+					Expect(app).To(Equal(resources.Agent{
 						GUID: ccv3App.GUID,
 					}))
 
@@ -1698,7 +1698,7 @@ var _ = Describe("Application Actions", func() {
 		When("there are no client errors", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.UpdateApplicationStopReturns(
-					resources.Application{GUID: "some-app-guid"},
+					resources.Agent{GUID: "some-app-guid"},
 					ccv3.Warnings{"stop-application-warning"},
 					nil,
 				)
@@ -1718,7 +1718,7 @@ var _ = Describe("Application Actions", func() {
 			BeforeEach(func() {
 				expectedErr = errors.New("some set stop-application error")
 				fakeCloudControllerClient.UpdateApplicationStopReturns(
-					resources.Application{},
+					resources.Agent{},
 					ccv3.Warnings{"stop-application-warning"},
 					expectedErr,
 				)
@@ -1749,7 +1749,7 @@ var _ = Describe("Application Actions", func() {
 		When("there are no client errors", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.UpdateApplicationStartReturns(
-					resources.Application{GUID: "some-app-guid"},
+					resources.Agent{GUID: "some-app-guid"},
 					ccv3.Warnings{"start-application-warning"},
 					nil,
 				)
@@ -1770,7 +1770,7 @@ var _ = Describe("Application Actions", func() {
 			BeforeEach(func() {
 				expectedErr = errors.New("some set start-application error")
 				fakeCloudControllerClient.UpdateApplicationStartReturns(
-					resources.Application{},
+					resources.Agent{},
 					ccv3.Warnings{"start-application-warning"},
 					expectedErr,
 				)
@@ -1805,7 +1805,7 @@ var _ = Describe("Application Actions", func() {
 		When("restarting the application is successful", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.UpdateApplicationRestartReturns(
-					resources.Application{GUID: "some-app-guid"},
+					resources.Agent{GUID: "some-app-guid"},
 					ccv3.Warnings{"restart-application-warning"},
 					nil,
 				)
@@ -1823,7 +1823,7 @@ var _ = Describe("Application Actions", func() {
 			BeforeEach(func() {
 				expectedErr = errors.New("some set restart-application error")
 				fakeCloudControllerClient.UpdateApplicationRestartReturns(
-					resources.Application{},
+					resources.Agent{},
 					ccv3.Warnings{"restart-application-warning"},
 					expectedErr,
 				)
@@ -2088,16 +2088,16 @@ var _ = Describe("Application Actions", func() {
 		When("the app does not exist", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{},
+					[]resources.Agent{},
 					ccv3.Warnings{"some-warning"},
 					nil,
 				)
 			})
 
-			It("returns an ApplicationNotFoundError and the warnings", func() {
+			It("returns an AgentNotFoundError and the warnings", func() {
 				_, warnings, err := actor.RenameApplicationByNameAndSpaceGUID("old-app-name", "new-app-name", "space-guid")
 				Expect(warnings).To(ConsistOf("some-warning"))
-				Expect(err).To(MatchError(actionerror.ApplicationNotFoundError{Name: "old-app-name"}))
+				Expect(err).To(MatchError(actionerror.AgentNotFoundError{Name: "old-app-name"}))
 			})
 		})
 
@@ -2107,7 +2107,7 @@ var _ = Describe("Application Actions", func() {
 			BeforeEach(func() {
 				expectedError = errors.New("I am a CloudControllerClient Error")
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{},
+					[]resources.Agent{},
 					ccv3.Warnings{"some-warning"},
 					expectedError)
 			})
@@ -2125,7 +2125,7 @@ var _ = Describe("Application Actions", func() {
 			BeforeEach(func() {
 				expectedError = errors.New("I am a CloudControllerClient Error")
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							Name: "old-app-name",
 							GUID: "old-app-guid",
@@ -2134,7 +2134,7 @@ var _ = Describe("Application Actions", func() {
 					ccv3.Warnings{"get-app-warning"},
 					nil)
 				fakeCloudControllerClient.UpdateApplicationNameReturns(
-					resources.Application{},
+					resources.Agent{},
 					ccv3.Warnings{"update-app-warning"},
 					expectedError)
 			})
@@ -2149,7 +2149,7 @@ var _ = Describe("Application Actions", func() {
 		When("the app exists", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							Name: "old-app-name",
 							GUID: "old-app-guid",
@@ -2160,7 +2160,7 @@ var _ = Describe("Application Actions", func() {
 				)
 
 				fakeCloudControllerClient.UpdateApplicationNameReturns(
-					resources.Application{
+					resources.Agent{
 						Name: "new-app-name",
 						GUID: "old-app-guid",
 					},
@@ -2172,7 +2172,7 @@ var _ = Describe("Application Actions", func() {
 			It("changes the app name and returns the application and warnings", func() {
 				app, warnings, err := actor.RenameApplicationByNameAndSpaceGUID("old-app-name", "new-app-name", "some-space-guid")
 				Expect(err).ToNot(HaveOccurred())
-				Expect(app).To(Equal(resources.Application{
+				Expect(app).To(Equal(resources.Agent{
 					Name: "new-app-name",
 					GUID: "old-app-guid",
 				}))

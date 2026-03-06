@@ -8,7 +8,7 @@ import (
 func HandleTaskOverride(manifest manifestparser.Manifest, overrides FlagOverrides) (manifestparser.Manifest, error) {
 	if overrides.Task {
 		if manifest.ContainsMultipleApps() {
-			return manifest, translatableerror.CommandLineArgsWithMultipleAppsError{}
+			return manifest, translatableerror.CommandLineArgsWithMultipleAgentsError{}
 		}
 
 		app := manifest.GetFirstApp()

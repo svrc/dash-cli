@@ -83,7 +83,7 @@ func (actor Actor) NetworkPoliciesBySpaceAndAppName(spaceGUID string, srcAppName
 		return []Policy{}, allWarnings, err
 	}
 
-	policies, warnings, err := actor.getPoliciesForApplications([]resources.Application{srcApp})
+	policies, warnings, err := actor.getPoliciesForApplications([]resources.Agent{srcApp})
 	allWarnings = append(allWarnings, warnings...)
 	if err != nil {
 		return []Policy{}, allWarnings, err
@@ -151,7 +151,7 @@ func filterPoliciesWithoutMatchingSourceGUIDs(v1Policies []cfnetv1.Policy, srcAp
 	return toReturn
 }
 
-func uniqueSpaceGUIDs(applications []resources.Application) []string {
+func uniqueSpaceGUIDs(applications []resources.Agent) []string {
 	var spaceGUIDs []string
 	occurrences := map[string]struct{}{}
 	for _, app := range applications {
@@ -209,7 +209,7 @@ func (actor Actor) orgNamesBySpaceGUID(spaces []resources.Space) (map[string]str
 	return orgNamesBySpaceGUID, warnings, nil
 }
 
-func (actor Actor) getPoliciesForApplications(applications []resources.Application) ([]Policy, ccv3.Warnings, error) {
+func (actor Actor) getPoliciesForApplications(applications []resources.Agent) ([]Policy, ccv3.Warnings, error) {
 	var allWarnings ccv3.Warnings
 
 	var srcAppGUIDs []string
@@ -238,7 +238,7 @@ func (actor Actor) getPoliciesForApplications(applications []resources.Applicati
 
 	destAppGUIDs := uniqueDestGUIDs(v1Policies)
 
-	var destApplications []resources.Application
+	var destApplications []resources.Agent
 
 	warnings, err := batcher.RequestByGUID(destAppGUIDs, func(guids []string) (ccv3.Warnings, error) {
 		batch, warnings, err := actor.CloudControllerClient.GetApplications(ccv3.Query{

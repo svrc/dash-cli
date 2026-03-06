@@ -27,7 +27,7 @@ func (actor Actor) CreateSpaceQuota(spaceQuotaName string, orgGuid string, limit
 	spaceQuota := resources.SpaceQuota{
 		Quota: resources.Quota{
 			Name: spaceQuotaName,
-			Apps: resources.AppLimit{
+			Apps: resources.AgentLimit{
 				TotalMemory:       limits.TotalMemoryInMB,
 				InstanceMemory:    limits.PerProcessMemoryInMB,
 				TotalAppInstances: limits.TotalInstances,
@@ -130,7 +130,7 @@ func (actor Actor) UpdateSpaceQuota(currentName, orgGUID, newName string, limits
 		Quota: resources.Quota{
 			GUID: oldSpaceQuota.GUID,
 			Name: newName,
-			Apps: resources.AppLimit{
+			Apps: resources.AgentLimit{
 				TotalMemory:       limits.TotalMemoryInMB,
 				InstanceMemory:    limits.PerProcessMemoryInMB,
 				TotalAppInstances: limits.TotalInstances,

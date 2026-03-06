@@ -132,11 +132,11 @@ var _ = Describe("CopySource", func() {
 
 			Describe("when retrieving the app token succeeds", func() {
 				var (
-					sourceApp, targetApp models.Application
+					sourceApp, targetApp models.Agent
 				)
 
 				BeforeEach(func() {
-					sourceApp = models.Application{
+					sourceApp = models.Agent{
 						ApplicationFields: models.ApplicationFields{
 							Name: "source-app",
 							GUID: "source-app-guid",
@@ -144,7 +144,7 @@ var _ = Describe("CopySource", func() {
 					}
 					appRepo.ReadReturns(sourceApp, nil)
 
-					targetApp = models.Application{
+					targetApp = models.Agent{
 						ApplicationFields: models.ApplicationFields{
 							Name: "target-app",
 							GUID: "target-app-guid",
@@ -181,7 +181,7 @@ var _ = Describe("CopySource", func() {
 
 					Context("Failures", func() {
 						It("if we cannot obtain the source application", func() {
-							appRepo.ReadReturns(models.Application{}, errors.New("could not find source app"))
+							appRepo.ReadReturns(models.Agent{}, errors.New("could not find source app"))
 							runCommand("source-app", "target-app")
 
 							Expect(ui.Outputs()).To(ContainSubstrings(
@@ -191,7 +191,7 @@ var _ = Describe("CopySource", func() {
 						})
 
 						It("fails if we cannot obtain the target application", func() {
-							appRepo.ReadFromSpaceReturns(models.Application{}, errors.New("could not find target app"))
+							appRepo.ReadFromSpaceReturns(models.Agent{}, errors.New("could not find target app"))
 							runCommand("source-app", "target-app")
 
 							Expect(ui.Outputs()).To(ContainSubstrings(
@@ -356,7 +356,7 @@ var _ = Describe("CopySource", func() {
 								},
 							}, nil)
 
-							appRepo.ReadFromSpaceReturns(models.Application{}, errors.New("could not find app"))
+							appRepo.ReadFromSpaceReturns(models.Agent{}, errors.New("could not find app"))
 							runCommand("-o", "org-name", "-s", "space-name", "source-app", "target-app")
 
 							Expect(ui.Outputs()).To(ContainSubstrings(

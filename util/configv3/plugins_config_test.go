@@ -46,7 +46,7 @@ var _ = Describe("PluginsConfig", func() {
           "Alias": "",
           "HelpText": "enable Diego support for an app",
           "UsageDetails": {
-            "Usage": "cf enable-diego APP_NAME",
+            "Usage": "cf enable-diego AGENT_NAME",
             "Options": null
           }
         },
@@ -55,7 +55,7 @@ var _ = Describe("PluginsConfig", func() {
           "Alias": "",
           "HelpText": "disable Diego support for an app",
           "UsageDetails": {
-            "Usage": "cf disable-diego APP_NAME",
+            "Usage": "cf disable-diego AGENT_NAME",
             "Options": null
           }
         }
@@ -82,7 +82,7 @@ var _ = Describe("PluginsConfig", func() {
 					Alias:    "",
 					HelpText: "enable Diego support for an app",
 					UsageDetails: PluginUsageDetails{
-						Usage: "cf enable-diego APP_NAME",
+						Usage: "cf enable-diego AGENT_NAME",
 					},
 				},
 			))
@@ -121,7 +121,7 @@ var _ = Describe("PluginsConfig", func() {
           "Alias": "",
           "HelpText": "enable Diego support for an app",
           "UsageDetails": {
-            "Usage": "cf enable-diego APP_NAME",
+            "Usage": "cf enable-diego AGENT_NAME",
             "Options": null
           }
         }
@@ -140,7 +140,7 @@ var _ = Describe("PluginsConfig", func() {
           "Alias": "",
           "HelpText": "disable Diego support for an app",
           "UsageDetails": {
-            "Usage": "cf disable-diego APP_NAME",
+            "Usage": "cf disable-diego AGENT_NAME",
             "Options": null
           }
         }
@@ -338,7 +338,7 @@ var _ = Describe("PluginsConfig", func() {
 					"Alias": "",
 					"HelpText": "enable Diego support for an app",
 					"UsageDetails": {
-						"Usage": "cf enable-diego APP_NAME",
+						"Usage": "cf enable-diego AGENT_NAME",
 						"Options": null
 					}
 				}

@@ -44,7 +44,7 @@ var _ = Describe("tasks Command", func() {
 			},
 		}
 
-		cmd.RequiredArgs.AppName = "some-app-name"
+		cmd.RequiredArgs.AgentName = "some-agent-name"
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
@@ -105,11 +105,11 @@ var _ = Describe("tasks Command", func() {
 					nil)
 			})
 
-			When("provided a valid application name", func() {
+			When("provided a valid agent name", func() {
 				BeforeEach(func() {
 					fakeActor.GetApplicationByNameAndSpaceReturns(
-						resources.Application{GUID: "some-app-guid"},
-						v7action.Warnings{"get-application-warning-1", "get-application-warning-2"},
+						resources.Agent{GUID: "some-agent-guid"},
+						v7action.Warnings{"get-agent-warning-1", "get-agent-warning-2"},
 						nil)
 					fakeActor.GetApplicationTasksReturns(
 						[]resources.Task{
@@ -142,27 +142,27 @@ var _ = Describe("tasks Command", func() {
 						nil)
 				})
 
-				It("outputs all tasks associated with the application and all warnings", func() {
+				It("outputs all tasks associated with the agent and all warnings", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 
 					Expect(fakeActor.GetApplicationByNameAndSpaceCallCount()).To(Equal(1))
 					appName, spaceGUID := fakeActor.GetApplicationByNameAndSpaceArgsForCall(0)
-					Expect(appName).To(Equal("some-app-name"))
+					Expect(appName).To(Equal("some-agent-name"))
 					Expect(spaceGUID).To(Equal("some-space-guid"))
 
 					Expect(fakeActor.GetApplicationTasksCallCount()).To(Equal(1))
 					guid, order := fakeActor.GetApplicationTasksArgsForCall(0)
-					Expect(guid).To(Equal("some-app-guid"))
+					Expect(guid).To(Equal("some-agent-guid"))
 					Expect(order).To(Equal(v7action.Descending))
 
-					Expect(testUI.Out).To(Say("Getting tasks for app some-app-name in org some-org / space some-space as some-user..."))
+					Expect(testUI.Out).To(Say("Getting tasks for agent some-agent-name in org some-org / space some-space as some-user..."))
 
 					Expect(testUI.Out).To(Say(`id\s+name\s+state\s+start time\s+command`))
 					Expect(testUI.Out).To(Say(`3\s+task-3\s+RUNNING\s+Tue, 08 Nov 2016 22:26:02 UTC\s+some-command`))
 					Expect(testUI.Out).To(Say(`2\s+task-2\s+FAILED\s+Tue, 08 Nov 2016 22:26:02 UTC\s+some-command`))
 					Expect(testUI.Out).To(Say(`1\s+task-1\s+SUCCEEDED\s+Tue, 08 Nov 2016 22:26:02 UTC\s+some-command`))
-					Expect(testUI.Err).To(Say("get-application-warning-1"))
-					Expect(testUI.Err).To(Say("get-application-warning-2"))
+					Expect(testUI.Err).To(Say("get-agent-warning-1"))
+					Expect(testUI.Err).To(Say("get-agent-warning-2"))
 					Expect(testUI.Err).To(Say("get-tasks-warning-1"))
 				})
 
@@ -199,7 +199,7 @@ var _ = Describe("tasks Command", func() {
 					})
 				})
 
-				When("there are no tasks associated with the application", func() {
+				When("there are no tasks associated with the agent", func() {
 					BeforeEach(func() {
 						fakeActor.GetApplicationTasksReturns([]resources.Task{}, nil, nil)
 					})
@@ -207,7 +207,7 @@ var _ = Describe("tasks Command", func() {
 					It("outputs an empty table", func() {
 						Expect(executeErr).ToNot(HaveOccurred())
 
-						Expect(testUI.Out).To(Say(`No tasks found for application.`))
+						Expect(testUI.Out).To(Say(`No tasks found for agent.`))
 						Expect(testUI.Out).NotTo(Say("1"))
 					})
 				})
@@ -215,7 +215,7 @@ var _ = Describe("tasks Command", func() {
 
 			When("there are errors", func() {
 				When("the error is translatable", func() {
-					When("getting the application returns the error", func() {
+					When("getting the agent returns the error", func() {
 						var (
 							returnedErr error
 							expectedErr error
@@ -225,7 +225,7 @@ var _ = Describe("tasks Command", func() {
 							expectedErr = errors.New("request-error")
 							returnedErr = ccerror.RequestError{Err: expectedErr}
 							fakeActor.GetApplicationByNameAndSpaceReturns(
-								resources.Application{GUID: "some-app-guid"},
+								resources.Agent{GUID: "some-agent-guid"},
 								nil,
 								returnedErr)
 						})
@@ -235,13 +235,13 @@ var _ = Describe("tasks Command", func() {
 						})
 					})
 
-					When("getting the app's tasks returns the error", func() {
+					When("getting the agent's tasks returns the error", func() {
 						var returnedErr error
 
 						BeforeEach(func() {
 							returnedErr = ccerror.UnverifiedServerError{URL: "some-url"}
 							fakeActor.GetApplicationByNameAndSpaceReturns(
-								resources.Application{GUID: "some-app-guid"},
+								resources.Agent{GUID: "some-agent-guid"},
 								nil,
 								nil)
 							fakeActor.GetApplicationTasksReturns(
@@ -257,33 +257,33 @@ var _ = Describe("tasks Command", func() {
 				})
 
 				When("the error is not translatable", func() {
-					When("getting the app returns the error", func() {
+					When("getting the agent returns the error", func() {
 						var expectedErr error
 
 						BeforeEach(func() {
 							expectedErr = errors.New("bananapants")
 							fakeActor.GetApplicationByNameAndSpaceReturns(
-								resources.Application{GUID: "some-app-guid"},
-								v7action.Warnings{"get-application-warning-1", "get-application-warning-2"},
+								resources.Agent{GUID: "some-agent-guid"},
+								v7action.Warnings{"get-agent-warning-1", "get-agent-warning-2"},
 								expectedErr)
 						})
 
 						It("return the error and outputs all warnings", func() {
 							Expect(executeErr).To(MatchError(expectedErr))
 
-							Expect(testUI.Err).To(Say("get-application-warning-1"))
-							Expect(testUI.Err).To(Say("get-application-warning-2"))
+							Expect(testUI.Err).To(Say("get-agent-warning-1"))
+							Expect(testUI.Err).To(Say("get-agent-warning-2"))
 						})
 					})
 
-					When("getting the app's tasks returns the error", func() {
+					When("getting the agent's tasks returns the error", func() {
 						var expectedErr error
 
 						BeforeEach(func() {
 							expectedErr = errors.New("bananapants??")
 							fakeActor.GetApplicationByNameAndSpaceReturns(
-								resources.Application{GUID: "some-app-guid"},
-								v7action.Warnings{"get-application-warning-1", "get-application-warning-2"},
+								resources.Agent{GUID: "some-agent-guid"},
+								v7action.Warnings{"get-agent-warning-1", "get-agent-warning-2"},
 								nil)
 							fakeActor.GetApplicationTasksReturns(
 								nil,
@@ -294,8 +294,8 @@ var _ = Describe("tasks Command", func() {
 						It("returns the error and outputs all warnings", func() {
 							Expect(executeErr).To(MatchError(expectedErr))
 
-							Expect(testUI.Err).To(Say("get-application-warning-1"))
-							Expect(testUI.Err).To(Say("get-application-warning-2"))
+							Expect(testUI.Err).To(Say("get-agent-warning-1"))
+							Expect(testUI.Err).To(Say("get-agent-warning-2"))
 							Expect(testUI.Err).To(Say("get-tasks-warning-1"))
 							Expect(testUI.Err).To(Say("get-tasks-warning-2"))
 						})

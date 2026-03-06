@@ -6,9 +6,9 @@ import (
 
 type SetDropletCommand struct {
 	BaseCommand
-	RequiredArgs    flag.AppDroplet `positional-args:"yes"`
-	usage           interface{}     `usage:"CF_NAME set-droplet APP_NAME DROPLET_GUID"`
-	relatedCommands interface{}     `related_commands:"app, droplets, stage, push, packages, create-package"`
+	RequiredArgs    flag.AgentDroplet `positional-args:"yes"`
+	usage           interface{}       `usage:"CF_NAME set-droplet AGENT_NAME DROPLET_GUID"`
+	relatedCommands interface{}       `related_commands:"agent, droplets, stage, push, packages, create-package"`
 }
 
 func (cmd SetDropletCommand) Execute(args []string) error {
@@ -22,13 +22,13 @@ func (cmd SetDropletCommand) Execute(args []string) error {
 		return err
 	}
 
-	appName := cmd.RequiredArgs.AppName
+	appName := cmd.RequiredArgs.AgentName
 	dropletGUID := cmd.RequiredArgs.DropletGUID
 	org := cmd.Config.TargetedOrganization()
 	space := cmd.Config.TargetedSpace()
 
-	cmd.UI.DisplayTextWithFlavor("Setting app {{.AppName}} to droplet {{.DropletGUID}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
-		"AppName":     appName,
+	cmd.UI.DisplayTextWithFlavor("Setting agent {{.AgentName}} to droplet {{.DropletGUID}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
+		"AgentName":   appName,
 		"DropletGUID": dropletGUID,
 		"OrgName":     org.Name,
 		"SpaceName":   space.Name,

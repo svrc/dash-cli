@@ -24,7 +24,7 @@ var _ = Describe("scale command", func() {
 		appRepo             *applicationsfakes.FakeRepository
 		ui                  *testterm.FakeUI
 		config              coreconfig.Repository
-		app                 models.Application
+		app                 models.Agent
 		OriginalCommand     commandregistry.Command
 		deps                commandregistry.Dependency
 	)
@@ -59,7 +59,7 @@ var _ = Describe("scale command", func() {
 		ui = new(testterm.FakeUI)
 		config = testconfig.NewRepositoryWithDefaults()
 
-		app = models.Application{ApplicationFields: models.ApplicationFields{
+		app = models.Agent{ApplicationFields: models.ApplicationFields{
 			Name:          "my-app",
 			GUID:          "my-app-guid",
 			InstanceCount: 42,

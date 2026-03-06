@@ -1,7 +1,7 @@
 package v7pushaction_test
 
 import (
-    "code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
 	"code.dash.sh/cli/v9/command/translatableerror"
 	"code.dash.sh/cli/v9/util/manifestparser"
 
@@ -30,7 +30,7 @@ var _ = Describe("HandleLogRateLimitOverride", func() {
 
 	When("log rate limit is not set on a flag override", func() {
 		BeforeEach(func() {
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "web"},
@@ -43,7 +43,7 @@ var _ = Describe("HandleLogRateLimitOverride", func() {
 		It("does not change the manifest", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					Processes: []manifestparser.Process{
 						{Type: "web"},
 						{Type: "worker", LogRateLimit: "1B"},
@@ -57,7 +57,7 @@ var _ = Describe("HandleLogRateLimitOverride", func() {
 		BeforeEach(func() {
 			overrides.LogRateLimit = "64K"
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "web"},
@@ -69,7 +69,7 @@ var _ = Describe("HandleLogRateLimitOverride", func() {
 		It("changes the log rate limit of the web process in the manifest", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					Processes: []manifestparser.Process{
 						{Type: "web", LogRateLimit: "64K"},
 					},
@@ -83,7 +83,7 @@ var _ = Describe("HandleLogRateLimitOverride", func() {
 			overrides.LogRateLimit = "64K"
 			overrides.Strategy = constant.DeploymentStrategyRolling
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "web"},
@@ -95,7 +95,7 @@ var _ = Describe("HandleLogRateLimitOverride", func() {
 		It("does not change the manifest", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					Processes: []manifestparser.Process{
 						{Type: "web"},
 					},
@@ -108,7 +108,7 @@ var _ = Describe("HandleLogRateLimitOverride", func() {
 		BeforeEach(func() {
 			overrides.LogRateLimit = "32B"
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "worker"},
@@ -120,7 +120,7 @@ var _ = Describe("HandleLogRateLimitOverride", func() {
 		It("changes the log rate limit of the app in the manifest", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					LogRateLimit: "32B",
 					Processes: []manifestparser.Process{
 						{Type: "worker"},
@@ -134,7 +134,7 @@ var _ = Describe("HandleLogRateLimitOverride", func() {
 		BeforeEach(func() {
 			overrides.LogRateLimit = "4MB"
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "worker"},
@@ -148,7 +148,7 @@ var _ = Describe("HandleLogRateLimitOverride", func() {
 		It("changes the log rate limit of the web process in the manifest", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					Processes: []manifestparser.Process{
 						{Type: "worker"},
 						{Type: "web", LogRateLimit: "4MB"},
@@ -163,14 +163,14 @@ var _ = Describe("HandleLogRateLimitOverride", func() {
 		BeforeEach(func() {
 			overrides.LogRateLimit = "64M"
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{},
 				{},
 			}
 		})
 
 		It("returns an error", func() {
-			Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+			Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 		})
 	})
 })
@@ -195,7 +195,7 @@ var _ = Describe("HandleLogRateLimitOverrideForDeployment", func() {
 	When("log rate limit is not set on a flag override", func() {
 		BeforeEach(func() {
 			overrides.Strategy = constant.DeploymentStrategyRolling
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "web"},
@@ -208,7 +208,7 @@ var _ = Describe("HandleLogRateLimitOverrideForDeployment", func() {
 		It("does not change the manifest", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					Processes: []manifestparser.Process{
 						{Type: "web"},
 						{Type: "worker", LogRateLimit: "1B"},
@@ -223,7 +223,7 @@ var _ = Describe("HandleLogRateLimitOverrideForDeployment", func() {
 			overrides.LogRateLimit = "64K"
 			overrides.Strategy = constant.DeploymentStrategyCanary
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "web"},
@@ -235,7 +235,7 @@ var _ = Describe("HandleLogRateLimitOverrideForDeployment", func() {
 		It("changes the log rate limit of the web process in the manifest", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					Processes: []manifestparser.Process{
 						{Type: "web", LogRateLimit: "64K"},
 					},
@@ -248,7 +248,7 @@ var _ = Describe("HandleLogRateLimitOverrideForDeployment", func() {
 		BeforeEach(func() {
 			overrides.LogRateLimit = "64K"
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "web"},
@@ -260,7 +260,7 @@ var _ = Describe("HandleLogRateLimitOverrideForDeployment", func() {
 		It("does not change the manifest", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					Processes: []manifestparser.Process{
 						{Type: "web"},
 					},
@@ -276,7 +276,7 @@ var _ = Describe("HandleLogRateLimitOverrideForDeployment", func() {
 
 		When("manifest app has only non-web processes", func() {
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
@@ -288,7 +288,7 @@ var _ = Describe("HandleLogRateLimitOverrideForDeployment", func() {
 			It("changes the log rate limit of the app in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						LogRateLimit: "32B",
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
@@ -300,7 +300,7 @@ var _ = Describe("HandleLogRateLimitOverrideForDeployment", func() {
 
 		When("manifest app has web and non-web processes", func() {
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
@@ -314,7 +314,7 @@ var _ = Describe("HandleLogRateLimitOverrideForDeployment", func() {
 			It("changes the log rate limit of the web process in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
 							{Type: "web", LogRateLimit: "32B"},
@@ -327,14 +327,14 @@ var _ = Describe("HandleLogRateLimitOverrideForDeployment", func() {
 
 		When("there are multiple apps in the manifest", func() {
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{},
 					{},
 				}
 			})
 
 			It("returns an error", func() {
-				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 			})
 		})
 	})
@@ -347,7 +347,7 @@ var _ = Describe("HandleLogRateLimitOverrideForDeployment", func() {
 
 		When("manifest app has only non-web processes", func() {
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
@@ -359,7 +359,7 @@ var _ = Describe("HandleLogRateLimitOverrideForDeployment", func() {
 			It("changes the log rate limit of the app in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						LogRateLimit: "32B",
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
@@ -371,7 +371,7 @@ var _ = Describe("HandleLogRateLimitOverrideForDeployment", func() {
 
 		When("manifest app has web and non-web processes", func() {
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
@@ -385,7 +385,7 @@ var _ = Describe("HandleLogRateLimitOverrideForDeployment", func() {
 			It("changes the log rate limit of the web process in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
 							{Type: "web", LogRateLimit: "32B"},
@@ -398,14 +398,14 @@ var _ = Describe("HandleLogRateLimitOverrideForDeployment", func() {
 
 		When("there are multiple apps in the manifest", func() {
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{},
 					{},
 				}
 			})
 
 			It("returns an error", func() {
-				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 			})
 		})
 	})

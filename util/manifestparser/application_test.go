@@ -8,12 +8,12 @@ import (
 	. "github.com/onsi/gomega"
 )
 
-var _ = Describe("Application", func() {
+var _ = Describe("Agent", func() {
 	Describe("Unmarshal", func() {
 		var (
 			emptyMap    map[string]interface{}
 			rawYAML     []byte
-			application Application
+			application Agent
 			executeErr  error
 		)
 
@@ -22,7 +22,7 @@ var _ = Describe("Application", func() {
 		})
 
 		JustBeforeEach(func() {
-			application = Application{}
+			application = Agent{}
 			executeErr = yaml.Unmarshal(rawYAML, &application)
 		})
 
@@ -425,12 +425,12 @@ log-rate-limit-per-second: 5K
 
 	Describe("SetStartCommand", func() {
 		var (
-			app     Application
+			app     Agent
 			command string
 		)
 
 		BeforeEach(func() {
-			app = Application{}
+			app = Agent{}
 			command = "./start.sh"
 		})
 
@@ -467,12 +467,12 @@ log-rate-limit-per-second: 5K
 
 	Describe("SetBuildpacks", func() {
 		var (
-			app        Application
+			app        Agent
 			buildpacks []string
 		)
 
 		BeforeEach(func() {
-			app = Application{}
+			app = Agent{}
 			buildpacks = []string{"bp1", "bp2"}
 		})
 
@@ -509,14 +509,14 @@ log-rate-limit-per-second: 5K
 
 	Describe("HasBuildpacks", func() {
 		var (
-			app        Application
+			app        Agent
 			buildpacks []string
 		)
 
 		When("the app has buildpacks", func() {
 			BeforeEach(func() {
 				buildpacks = []string{"bp1", "bp2"}
-				app = Application{RemainingManifestFields: map[string]interface{}{"buildpacks": buildpacks}}
+				app = Agent{RemainingManifestFields: map[string]interface{}{"buildpacks": buildpacks}}
 			})
 
 			It("returns true", func() {
@@ -526,7 +526,7 @@ log-rate-limit-per-second: 5K
 
 		When("the app does not have buildpacks", func() {
 			BeforeEach(func() {
-				app = Application{}
+				app = Agent{}
 			})
 
 			It("returns false", func() {

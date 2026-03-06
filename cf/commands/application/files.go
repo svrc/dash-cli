@@ -33,7 +33,7 @@ func (cmd *Files) MetaData() commandregistry.CommandMetadata {
 		ShortName:   "f",
 		Description: T("Print out a list of files in a directory or the contents of a specific file of an app running on the DEA backend"),
 		Usage: []string{
-			T(`CF_NAME files APP_NAME [PATH] [-i INSTANCE]
+			T(`CF_NAME files AGENT_NAME [PATH] [-i INSTANCE]
 			
 TIP:
   To list and inspect files of an app running on the Diego backend, use 'CF_NAME ssh'`),
@@ -87,9 +87,9 @@ func (cmd *Files) Execute(c flags.FlagContext) error {
 		}
 	}
 
-	cmd.ui.Say(T("Getting files for app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
+	cmd.ui.Say(T("Getting files for app {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
 		map[string]interface{}{
-			"AppName":   terminal.EntityNameColor(app.Name),
+			"AgentName": terminal.EntityNameColor(app.Name),
 			"OrgName":   terminal.EntityNameColor(cmd.config.OrganizationFields().Name),
 			"SpaceName": terminal.EntityNameColor(cmd.config.SpaceFields().Name),
 			"Username":  terminal.EntityNameColor(cmd.config.Username())}))

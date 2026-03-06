@@ -2,11 +2,11 @@ package actionerror
 
 import "fmt"
 
-// ApplicationNotStartedError is returned when trying to ssh to an application that is not STARTED.
-type ApplicationNotStartedError struct {
+// AgentNotStartedError is returned when trying to ssh to an application that is not STARTED.
+type AgentNotStartedError struct {
 	Name string
 }
 
-func (e ApplicationNotStartedError) Error() string {
-	return fmt.Sprintf("Application '%s' is not in the STARTED state", e.Name)
+func (e AgentNotStartedError) Error() string {
+	return fmt.Sprintf("Agent '%s' is not in the STARTED state", e.Name)
 }

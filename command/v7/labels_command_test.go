@@ -139,7 +139,7 @@ var _ = Describe("labels command", func() {
 				checkOrg, checkSpace := fakeSharedActor.CheckTargetArgsForCall(0)
 
 				switch resourceType {
-				case "app", "route", "service-instance":
+				case "agent", "route", "service-instance":
 					Expect(checkOrg).To(BeTrue())
 					Expect(checkSpace).To(BeTrue())
 				case "space":
@@ -189,13 +189,13 @@ var _ = Describe("labels command", func() {
 			executeErr = cmd.Execute(nil)
 		})
 
-		Describe("for apps", func() {
+		Describe("for agents", func() {
 			BeforeEach(func() {
 				fakeLabelsActor.GetCurrentUserReturns(configv3.User{Name: "some-user"}, nil)
 				fakeConfig.TargetedOrganizationReturns(configv3.Organization{Name: "fake-org"})
 				fakeConfig.TargetedSpaceReturns(configv3.Space{Name: "fake-space", GUID: "some-space-guid"})
 				cmd.RequiredArgs = flag.LabelsArgs{
-					ResourceType: "app",
+					ResourceType: "agent",
 					ResourceName: "dora",
 				}
 				fakeLabelsActor.GetApplicationLabelsReturns(
@@ -213,17 +213,17 @@ var _ = Describe("labels command", func() {
 
 			It("displays a message that it is retrieving the labels", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
-				Expect(testUI.Out).To(Say(regexp.QuoteMeta(`Getting labels for app dora in org fake-org / space fake-space as some-user...`)))
+				Expect(testUI.Out).To(Say(regexp.QuoteMeta(`Getting labels for agent dora in org fake-org / space fake-space as some-user...`)))
 			})
 
-			It("retrieves the labels associated with the application", func() {
+			It("retrieves the labels associated with the agent", func() {
 				Expect(fakeLabelsActor.GetApplicationLabelsCallCount()).To(Equal(1))
 				appName, spaceGUID := fakeLabelsActor.GetApplicationLabelsArgsForCall(0)
 				Expect(appName).To(Equal("dora"))
 				Expect(spaceGUID).To(Equal("some-space-guid"))
 			})
 
-			It("displays the labels that are associated with the application, alphabetically", func() {
+			It("displays the labels that are associated with the agent, alphabetically", func() {
 				Expect(testUI.Out).To(Say(`key\s+value`))
 				Expect(testUI.Out).To(Say(`some-label\s+some-value`))
 				Expect(testUI.Out).To(Say(`some-other-label\s+some-other-value`))
@@ -246,7 +246,7 @@ var _ = Describe("labels command", func() {
 				})
 			})
 
-			When("there is an error retrieving the application", func() {
+			When("there is an error retrieving the agent", func() {
 				BeforeEach(func() {
 					fakeLabelsActor.GetApplicationLabelsReturns(
 						map[string]types.NullString{},

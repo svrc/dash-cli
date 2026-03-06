@@ -203,14 +203,14 @@ var _ = Describe("Routes", func() {
 
 	Describe("BindRoute", func() {
 		var (
-			expectedApp models.Application
+			expectedApp models.Agent
 		)
 
 		BeforeEach(func() {
 			expectedRoute = models.Route{
 				GUID: "route-guid",
 			}
-			expectedApp = models.Application{
+			expectedApp = models.Agent{
 				ApplicationFields: models.ApplicationFields{
 					Name: "app-name",
 					GUID: "app-guid",
@@ -265,10 +265,10 @@ var _ = Describe("Routes", func() {
 	})
 
 	Describe("UnbindAll", func() {
-		var app models.Application
+		var app models.Agent
 
 		BeforeEach(func() {
-			app = models.Application{
+			app = models.Agent{
 				ApplicationFields: models.ApplicationFields{
 					GUID: "my-app-guid",
 				},
@@ -525,7 +525,7 @@ var _ = Describe("Routes", func() {
 			appName := "app-name"
 			findAndBindRouteErr = routeActor.FindAndBindRoute(
 				routeName,
-				models.Application{
+				models.Agent{
 					ApplicationFields: models.ApplicationFields{
 						Name: appName,
 						GUID: "app-guid",

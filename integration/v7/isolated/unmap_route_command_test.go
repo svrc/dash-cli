@@ -27,9 +27,9 @@ var _ = Describe("unmap-route command", func() {
 
 			Eventually(session).Should(Say(`USAGE:`))
 			Eventually(session).Should(Say(`Unmap an HTTP route:`))
-			Eventually(session).Should(Say(`\s+cf unmap-route APP_NAME DOMAIN \[--hostname HOSTNAME\] \[--path PATH\]\n`))
+			Eventually(session).Should(Say(`\s+cf unmap-route AGENT_NAME DOMAIN \[--hostname HOSTNAME\] \[--path PATH\]\n`))
 			Eventually(session).Should(Say(`Unmap a TCP route:`))
-			Eventually(session).Should(Say(`\s+cf unmap-route APP_NAME DOMAIN --port PORT\n`))
+			Eventually(session).Should(Say(`\s+cf unmap-route AGENT_NAME DOMAIN --port PORT\n`))
 			Eventually(session).Should(Say(`\n`))
 
 			Eventually(session).Should(Say(`EXAMPLES:`))

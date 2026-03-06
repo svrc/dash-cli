@@ -38,7 +38,7 @@ var _ = BeforeEach(func() {
 
 func NewTestConfig() router.Config {
 	return router.Config{
-		AppName:    "TestApp",
+		AgentName:  "TestApp",
 		AppVersion: "1.2.3",
 	}
 }

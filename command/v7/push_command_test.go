@@ -115,8 +115,8 @@ var _ = Describe("push Command", func() {
 		fakeProgressBar = new(v7fakes.FakeProgressBar)
 		fakeLogCacheClient = new(sharedactionfakes.FakeLogCacheClient)
 
-		appName1 = "first-app"
-		appName2 = "second-app"
+		appName1 = "first-agent"
+		appName2 = "second-agent"
 		userName = "some-user"
 		spaceName = "some-space"
 		orgName = "some-org"
@@ -232,9 +232,9 @@ var _ = Describe("push Command", func() {
 						fakeManifestLocator.PathReturns("", true, nil)
 						fakeManifestParser.ParseManifestReturns(
 							manifestparser.Manifest{
-								Applications: []manifestparser.Application{
+								Applications: []manifestparser.Agent{
 									{
-										Name: "some-app-name",
+										Name: "some-agent-name",
 									},
 								},
 							},
@@ -247,8 +247,8 @@ var _ = Describe("push Command", func() {
 						actualManifest, actualFlagOverrides := fakeActor.HandleFlagOverridesArgsForCall(0)
 						Expect(actualManifest).To(Equal(
 							manifestparser.Manifest{
-								Applications: []manifestparser.Application{
-									{Name: "some-app-name"},
+								Applications: []manifestparser.Agent{
+									{Name: "some-agent-name"},
 								},
 							},
 						))
@@ -269,16 +269,16 @@ var _ = Describe("push Command", func() {
 						BeforeEach(func() {
 							fakeActor.HandleFlagOverridesReturns(
 								manifestparser.Manifest{
-									Applications: []manifestparser.Application{
-										{Name: "some-app-name"},
+									Applications: []manifestparser.Agent{
+										{Name: "some-agent-name"},
 									},
 								},
 								nil,
 							)
 							fakeActor.HandleDeploymentScaleFlagOverridesReturns(
 								manifestparser.Manifest{
-									Applications: []manifestparser.Application{
-										{Name: "some-app-name"},
+									Applications: []manifestparser.Agent{
+										{Name: "some-agent-name"},
 									},
 								},
 								nil,
@@ -290,9 +290,9 @@ var _ = Describe("push Command", func() {
 							BeforeEach(func() {
 								fakeActor.HandleFlagOverridesReturns(
 									manifestparser.Manifest{
-										Applications: []manifestparser.Application{
+										Applications: []manifestparser.Agent{
 											{
-												Name:   "some-app-name",
+												Name:   "some-agent-name",
 												Docker: &manifestparser.Docker{Username: "username", Image: "image"},
 											},
 										},
@@ -310,8 +310,8 @@ var _ = Describe("push Command", func() {
 							Expect(fakeManifestParser.MarshalManifestCallCount()).To(Equal(2))
 							Expect(fakeManifestParser.MarshalManifestArgsForCall(0)).To(Equal(
 								manifestparser.Manifest{
-									Applications: []manifestparser.Application{
-										{Name: "some-app-name"},
+									Applications: []manifestparser.Agent{
+										{Name: "some-agent-name"},
 									},
 								},
 							))
@@ -443,8 +443,8 @@ var _ = Describe("push Command", func() {
 									Expect(orgGUID).To(Equal("some-org-guid"))
 									Expect(manifest).To(Equal(
 										manifestparser.Manifest{
-											Applications: []manifestparser.Application{
-												{Name: "some-app-name"},
+											Applications: []manifestparser.Agent{
+												{Name: "some-agent-name"},
 											},
 										},
 									))
@@ -470,8 +470,8 @@ var _ = Describe("push Command", func() {
 									BeforeEach(func() {
 										fakeActor.CreatePushPlansReturns(
 											[]v7pushaction.PushPlan{
-												{Application: resources.Application{Name: "first-app", GUID: "potato"}},
-												{Application: resources.Application{Name: "second-app", GUID: "potato"}},
+												{Agent: resources.Agent{Name: "first-agent", GUID: "potato"}},
+												{Agent: resources.Agent{Name: "second-agent", GUID: "potato"}},
 											},
 											v7action.Warnings{"create-push-plans-warnings"},
 											nil,
@@ -487,7 +487,7 @@ var _ = Describe("push Command", func() {
 											BeforeEach(func() {
 												fakeActor.ActualizeStub = func(v7pushaction.PushPlan, v7pushaction.ProgressBar) <-chan *v7pushaction.PushEvent {
 													return FillInEvents([]Step{
-														{Plan: v7pushaction.PushPlan{Application: resources.Application{GUID: "potato"}}},
+														{Plan: v7pushaction.PushPlan{Agent: resources.Agent{GUID: "potato"}}},
 													})
 												}
 											})
@@ -497,40 +497,40 @@ var _ = Describe("push Command", func() {
 													fakeActor.ActualizeStub = func(pushPlan v7pushaction.PushPlan, _ v7pushaction.ProgressBar) <-chan *v7pushaction.PushEvent {
 														return FillInEvents([]Step{
 															{
-																Plan:  v7pushaction.PushPlan{Application: resources.Application{GUID: pushPlan.Application.GUID, Name: pushPlan.Application.Name}},
+																Plan:  v7pushaction.PushPlan{Agent: resources.Agent{GUID: pushPlan.Agent.GUID, Name: pushPlan.Agent.Name}},
 																Event: v7pushaction.CreatingArchive,
 															},
 															{
-																Plan:     v7pushaction.PushPlan{Application: resources.Application{GUID: pushPlan.Application.GUID, Name: pushPlan.Application.Name}},
+																Plan:     v7pushaction.PushPlan{Agent: resources.Agent{GUID: pushPlan.Agent.GUID, Name: pushPlan.Agent.Name}},
 																Event:    v7pushaction.UploadingApplicationWithArchive,
-																Warnings: v7pushaction.Warnings{"upload app archive warning"},
+																Warnings: v7pushaction.Warnings{"upload agent archive warning"},
 															},
 															{
-																Plan:     v7pushaction.PushPlan{Application: resources.Application{GUID: pushPlan.Application.GUID, Name: pushPlan.Application.Name}},
+																Plan:     v7pushaction.PushPlan{Agent: resources.Agent{GUID: pushPlan.Agent.GUID, Name: pushPlan.Agent.Name}},
 																Event:    v7pushaction.RetryUpload,
 																Warnings: v7pushaction.Warnings{"retry upload warning"},
 															},
 															{
-																Plan:  v7pushaction.PushPlan{Application: resources.Application{GUID: pushPlan.Application.GUID, Name: pushPlan.Application.Name}},
+																Plan:  v7pushaction.PushPlan{Agent: resources.Agent{GUID: pushPlan.Agent.GUID, Name: pushPlan.Agent.Name}},
 																Event: v7pushaction.UploadWithArchiveComplete,
 															},
 															{
-																Plan:  v7pushaction.PushPlan{Application: resources.Application{GUID: pushPlan.Application.GUID, Name: pushPlan.Application.Name}},
+																Plan:  v7pushaction.PushPlan{Agent: resources.Agent{GUID: pushPlan.Agent.GUID, Name: pushPlan.Agent.Name}},
 																Event: v7pushaction.RestartingApplication,
 															},
 															{
-																Plan:  v7pushaction.PushPlan{Application: resources.Application{GUID: pushPlan.Application.GUID, Name: pushPlan.Application.Name}},
+																Plan:  v7pushaction.PushPlan{Agent: resources.Agent{GUID: pushPlan.Agent.GUID, Name: pushPlan.Agent.Name}},
 																Event: v7pushaction.StartingDeployment,
 															},
 															{
-																Plan:  v7pushaction.PushPlan{Application: resources.Application{GUID: pushPlan.Application.GUID, Name: pushPlan.Application.Name}},
+																Plan:  v7pushaction.PushPlan{Agent: resources.Agent{GUID: pushPlan.Agent.GUID, Name: pushPlan.Agent.Name}},
 																Event: v7pushaction.WaitingForDeployment,
 															},
 														})
 													}
 												})
 
-												It("actualizes the application and displays events/warnings", func() {
+												It("actualizes the agent and displays events/warnings", func() {
 													Expect(executeErr).ToNot(HaveOccurred())
 
 													Expect(fakeProgressBar.ReadyCallCount()).Should(Equal(2))
@@ -539,30 +539,30 @@ var _ = Describe("push Command", func() {
 													Expect(testUI.Out).To(Say("Packaging files to upload..."))
 
 													Expect(testUI.Out).To(Say("Uploading files..."))
-													Expect(testUI.Err).To(Say("upload app archive warning"))
+													Expect(testUI.Err).To(Say("upload agent archive warning"))
 
 													Expect(testUI.Out).To(Say("Retrying upload due to an error..."))
 													Expect(testUI.Err).To(Say("retry upload warning"))
 
 													Expect(testUI.Out).To(Say("Waiting for API to complete processing files..."))
 
-													Expect(testUI.Out).To(Say("Waiting for app first-app to start..."))
+													Expect(testUI.Out).To(Say("Waiting for agent first-agent to start..."))
 
 													Expect(testUI.Out).To(Say("Packaging files to upload..."))
 
 													Expect(testUI.Out).To(Say("Uploading files..."))
-													Expect(testUI.Err).To(Say("upload app archive warning"))
+													Expect(testUI.Err).To(Say("upload agent archive warning"))
 
 													Expect(testUI.Out).To(Say("Retrying upload due to an error..."))
 													Expect(testUI.Err).To(Say("retry upload warning"))
 
 													Expect(testUI.Out).To(Say("Waiting for API to complete processing files..."))
 
-													Expect(testUI.Out).To(Say("Waiting for app second-app to start..."))
+													Expect(testUI.Out).To(Say("Waiting for agent second-agent to start..."))
 
-													Expect(testUI.Out).To(Say("Starting deployment for app second-app..."))
+													Expect(testUI.Out).To(Say("Starting deployment for agent second-agent..."))
 
-													Expect(testUI.Out).To(Say("Waiting for app to deploy..."))
+													Expect(testUI.Out).To(Say("Waiting for agent to deploy..."))
 												})
 											})
 
@@ -589,7 +589,7 @@ var _ = Describe("push Command", func() {
 													})
 
 													It("displays the staging logs and warnings", func() {
-														Expect(testUI.Out).To(Say("Staging app and tracing logs..."))
+														Expect(testUI.Out).To(Say("Staging agent and tracing logs..."))
 
 														Expect(testUI.Err).To(Say("log-warning-1"))
 														Expect(testUI.Err).To(Say("log-warning-2"))
@@ -622,7 +622,7 @@ var _ = Describe("push Command", func() {
 													})
 
 													It("displays the errors as warnings", func() {
-														Expect(testUI.Out).To(Say("Staging app and tracing logs..."))
+														Expect(testUI.Out).To(Say("Staging agent and tracing logs..."))
 
 														Expect(testUI.Err).To(Say("log-warning-1"))
 														Expect(testUI.Err).To(Say("log-warning-2"))
@@ -659,46 +659,46 @@ var _ = Describe("push Command", func() {
 												})
 											})
 
-											When("when getting the application summary succeeds", func() {
+											When("when getting the agent summary succeeds", func() {
 												BeforeEach(func() {
-													summary := v7action.DetailedApplicationSummary{
-														ApplicationSummary: v7action.ApplicationSummary{
-															Application:      resources.Application{},
+													summary := v7action.DetailedAgentSummary{
+														AgentSummary: v7action.AgentSummary{
+															Agent:            resources.Agent{},
 															ProcessSummaries: v7action.ProcessSummaries{},
 														},
 														CurrentDroplet: resources.Droplet{},
 													}
-													fakeVersionActor.GetDetailedAppSummaryReturnsOnCall(0, summary, v7action.Warnings{"app-1-summary-warning-1", "app-1-summary-warning-2"}, nil)
-													fakeVersionActor.GetDetailedAppSummaryReturnsOnCall(1, summary, v7action.Warnings{"app-2-summary-warning-1", "app-2-summary-warning-2"}, nil)
+													fakeVersionActor.GetDetailedAppSummaryReturnsOnCall(0, summary, v7action.Warnings{"agent-1-summary-warning-1", "agent-1-summary-warning-2"}, nil)
+													fakeVersionActor.GetDetailedAppSummaryReturnsOnCall(1, summary, v7action.Warnings{"agent-2-summary-warning-1", "agent-2-summary-warning-2"}, nil)
 												})
 
-												// TODO: Don't test the shared.AppSummaryDisplayer.AppDisplay method.
-												// Use DI to pass in a new AppSummaryDisplayer to the Command instead.
-												It("displays the app summary", func() {
+												// TODO: Don't test the shared.AgentSummaryDisplayer.AppDisplay method.
+												// Use DI to pass in a new AgentSummaryDisplayer to the Command instead.
+												It("displays the agent summary", func() {
 													Expect(executeErr).ToNot(HaveOccurred())
 													Expect(fakeVersionActor.GetDetailedAppSummaryCallCount()).To(Equal(2))
 												})
 											})
 
-											When("getting the application summary fails", func() {
+											When("getting the agent summary fails", func() {
 												BeforeEach(func() {
 													fakeVersionActor.GetDetailedAppSummaryReturns(
-														v7action.DetailedApplicationSummary{},
-														v7action.Warnings{"get-application-summary-warnings"},
-														errors.New("get-application-summary-error"),
+														v7action.DetailedAgentSummary{},
+														v7action.Warnings{"get-agent-summary-warnings"},
+														errors.New("get-agent-summary-error"),
 													)
 												})
 
-												It("does not display the app summary", func() {
+												It("does not display the agent summary", func() {
 													Expect(testUI.Out).ToNot(Say(`requested state:`))
 												})
 
 												It("returns the error from GetDetailedAppSummary", func() {
-													Expect(executeErr).To(MatchError("get-application-summary-error"))
+													Expect(executeErr).To(MatchError("get-agent-summary-error"))
 												})
 
 												It("prints the warnings", func() {
-													Expect(testUI.Err).To(Say("get-application-summary-warnings"))
+													Expect(testUI.Err).To(Say("get-agent-summary-warnings"))
 												})
 											})
 										})
@@ -729,7 +729,7 @@ var _ = Describe("push Command", func() {
 
 												It("returns the StartupTimeoutError and prints warnings", func() {
 													Expect(executeErr).To(MatchError(translatableerror.StartupTimeoutError{
-														AppName:    "first-app",
+														AgentName:  "first-agent",
 														BinaryName: binaryName,
 													}))
 												})
@@ -744,14 +744,14 @@ var _ = Describe("push Command", func() {
 													}
 												})
 
-												It("returns the ApplicationUnableToStartError", func() {
-													Expect(executeErr).To(MatchError(translatableerror.ApplicationUnableToStartError{
-														AppName:    "first-app",
+												It("returns the AgentUnableToStartError", func() {
+													Expect(executeErr).To(MatchError(translatableerror.AgentUnableToStartError{
+														AgentName:  "first-agent",
 														BinaryName: binaryName,
 													}))
 												})
 
-												It("displays the app summary", func() {
+												It("displays the agent summary", func() {
 													Expect(executeErr).To(HaveOccurred())
 													Expect(fakeVersionActor.GetDetailedAppSummaryCallCount()).To(Equal(1))
 												})
@@ -923,8 +923,8 @@ var _ = Describe("push Command", func() {
 					fakeManifestLocator.PathReturns("/manifest/path", true, nil)
 					fakeManifestParser.ParseManifestReturns(
 						manifestparser.Manifest{
-							Applications: []manifestparser.Application{
-								{Name: "new-app"},
+							Applications: []manifestparser.Agent{
+								{Name: "new-agent"},
 							},
 						},
 						nil,
@@ -935,8 +935,8 @@ var _ = Describe("push Command", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 					Expect(manifest).To(Equal(
 						manifestparser.Manifest{
-							Applications: []manifestparser.Application{
-								{Name: "new-app"},
+							Applications: []manifestparser.Agent{
+								{Name: "new-agent"},
 							},
 						}),
 					)
@@ -956,7 +956,7 @@ var _ = Describe("push Command", func() {
 
 			When("there is not a manifest in the current dir", func() {
 				BeforeEach(func() {
-					flagOverrides.AppName = "new-app"
+					flagOverrides.AgentName = "new-agent"
 					fakeManifestLocator.PathReturns("", false, nil)
 				})
 
@@ -968,8 +968,8 @@ var _ = Describe("push Command", func() {
 				It("returns a default empty manifest", func() {
 					Expect(manifest).To(Equal(
 						manifestparser.Manifest{
-							Applications: []manifestparser.Application{
-								{Name: "new-app"},
+							Applications: []manifestparser.Agent{
+								{Name: "new-agent"},
 							},
 						}),
 					)
@@ -1025,8 +1025,8 @@ var _ = Describe("push Command", func() {
 				fakeManifestLocator.PathReturns("/manifest/path", true, nil)
 				fakeManifestParser.ParseManifestReturns(
 					manifestparser.Manifest{
-						Applications: []manifestparser.Application{
-							{Name: "new-app"},
+						Applications: []manifestparser.Agent{
+							{Name: "new-agent"},
 						},
 					},
 					nil,
@@ -1044,8 +1044,8 @@ var _ = Describe("push Command", func() {
 				Expect(actualManifestPath).To(Equal("/manifest/path"))
 				Expect(manifest).To(Equal(
 					manifestparser.Manifest{
-						Applications: []manifestparser.Application{
-							{Name: "new-app"},
+						Applications: []manifestparser.Agent{
+							{Name: "new-agent"},
 						},
 					}),
 				)
@@ -1220,7 +1220,7 @@ var _ = Describe("push Command", func() {
 		Entry("when droplet and path flags are passed",
 			func() {
 				cmd.DropletPath = "some-droplet.tgz"
-				cmd.AppPath = "/my/app"
+				cmd.AppPath = "/my/agent"
 			},
 			translatableerror.ArgumentCombinationError{
 				Args: []string{

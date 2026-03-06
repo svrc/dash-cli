@@ -31,14 +31,14 @@ var _ = Describe("rollback Command", func() {
 		fakeSharedActor *commandfakes.FakeSharedActor
 		input           *Buffer
 		testUI          *ui.UI
-		app             resources.Application
+		app             resources.Agent
 
 		fakeAppStager *sharedfakes.FakeAppStager
 		cmd           v7.RollbackCommand
 	)
 
 	BeforeEach(func() {
-		appName = "some-app"
+		appName = "some-agent"
 		binaryName = "faceman"
 		fakeActor = new(v7fakes.FakeActor)
 		fakeAppStager = new(sharedfakes.FakeAppStager)
@@ -51,9 +51,9 @@ var _ = Describe("rollback Command", func() {
 			resources.Revision{Version: 2},
 			resources.Revision{Version: 1},
 		}
-		app = resources.Application{
+		app = resources.Agent{
 			GUID: "123",
-			Name: "some-app",
+			Name: "some-agent",
 		}
 
 		fakeActor.GetRevisionsByApplicationNameAndSpaceReturns(
@@ -73,7 +73,7 @@ var _ = Describe("rollback Command", func() {
 		})
 
 		cmd = v7.RollbackCommand{
-			RequiredArgs: flag.AppName{AppName: appName},
+			RequiredArgs: flag.AgentName{AgentName: appName},
 			BaseCommand: v7.BaseCommand{
 				UI:          testUI,
 				Config:      fakeConfig,
@@ -119,9 +119,9 @@ var _ = Describe("rollback Command", func() {
 		})
 	})
 
-	When("failing to retrieve the app", func() {
+	When("failing to retrieve the agent", func() {
 		BeforeEach(func() {
-			fakeActor.GetApplicationByNameAndSpaceReturns(resources.Application{}, v7action.Warnings{"warning-1", "warning-2"}, errors.New("oh no"))
+			fakeActor.GetApplicationByNameAndSpaceReturns(resources.Agent{}, v7action.Warnings{"warning-1", "warning-2"}, errors.New("oh no"))
 		})
 
 		It("returns an error and all warnings", func() {
@@ -152,11 +152,11 @@ var _ = Describe("rollback Command", func() {
 			cmd.Version = flag.Revision{NullInt: types.NullInt{Value: 1, IsSet: true}}
 		})
 
-		When("the app has at least one revision", func() {
+		When("the agent has at least one revision", func() {
 			BeforeEach(func() {
 				fakeActor.GetApplicationByNameAndSpaceReturns(
 					app,
-					v7action.Warnings{"app-warning-1"},
+					v7action.Warnings{"agent-warning-1"},
 					nil,
 				)
 
@@ -171,7 +171,7 @@ var _ = Describe("rollback Command", func() {
 				)
 			})
 
-			It("fetches the app and revision revision", func() {
+			It("fetches the agent and revision revision", func() {
 				Expect(fakeActor.GetApplicationByNameAndSpaceCallCount()).To(Equal(1), "GetApplicationByNameAndSpace call count")
 				appName, spaceGUID := fakeActor.GetApplicationByNameAndSpaceArgsForCall(0)
 				Expect(appName).To(Equal(appName))
@@ -200,7 +200,7 @@ var _ = Describe("rollback Command", func() {
 					Expect(testUI.Out).ToNot(Say("Rolling '%s' back to revision '1' will create a new revision. The new revision '3' will use the settings from revision '1'.", appName))
 					Expect(testUI.Out).ToNot(Say("Are you sure you want to continue?"))
 
-					Expect(testUI.Out).To(Say("Rolling back to revision 1 for app some-app in org some-org / space some-space as steve..."))
+					Expect(testUI.Out).To(Say("Rolling back to revision 1 for agent some-agent in org some-org / space some-space as steve..."))
 
 					Expect(testUI.Err).To(Say("warning-1"))
 					Expect(testUI.Err).To(Say("warning-2"))
@@ -228,7 +228,7 @@ var _ = Describe("rollback Command", func() {
 
 					Expect(testUI.Out).To(Say("Rolling '%s' back to revision '1' will create a new revision. The new revision will use the settings from revision '1'.", appName))
 					Expect(testUI.Out).To(Say("Are you sure you want to continue?"))
-					Expect(testUI.Out).To(Say("Rolling back to revision 1 for app some-app in org some-org / space some-space as steve..."))
+					Expect(testUI.Out).To(Say("Rolling back to revision 1 for agent some-agent in org some-org / space some-space as steve..."))
 
 					Expect(testUI.Err).To(Say("warning-1"))
 					Expect(testUI.Err).To(Say("warning-2"))
@@ -270,7 +270,7 @@ var _ = Describe("rollback Command", func() {
 					Expect(err).NotTo(HaveOccurred())
 				})
 
-				It("starts the app with the current droplet", func() {
+				It("starts the agent with the current droplet", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 					Expect(fakeAppStager.StartAppCallCount()).To(Equal(1))
 
@@ -295,9 +295,9 @@ var _ = Describe("rollback Command", func() {
 					Expect(fakeAppStager.StartAppCallCount()).To(Equal(0), "GetStartApp call count")
 
 					Expect(testUI.Out).To(Say("Rolling '%s' back to revision '1' will create a new revision. The new revision will use the settings from revision '1'.", appName))
-					Expect(testUI.Out).To(Say("App '%s' has not been rolled back to revision '1'.", appName))
+					Expect(testUI.Out).To(Say("Agent '%s' has not been rolled back to revision '1'.", appName))
 
-					Expect(testUI.Err).To(Say("app-warning-1"))
+					Expect(testUI.Err).To(Say("agent-warning-1"))
 					Expect(testUI.Err).To(Say("revision-warning-3"))
 				})
 			})
@@ -313,7 +313,7 @@ var _ = Describe("rollback Command", func() {
 
 					Expect(fakeAppStager.StartAppCallCount()).To(Equal(0), "GetStartApp call count")
 
-					Expect(testUI.Out).To(Say("App '%s' has not been rolled back to revision '1'.", appName))
+					Expect(testUI.Out).To(Say("Agent '%s' has not been rolled back to revision '1'.", appName))
 				})
 			})
 		})

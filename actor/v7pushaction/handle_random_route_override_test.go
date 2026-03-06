@@ -29,7 +29,7 @@ var _ = Describe("HandleRandomRouteOverride", func() {
 
 	When("manifest app does not specify random-route", func() {
 		BeforeEach(func() {
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{},
 			}
 		})
@@ -38,7 +38,7 @@ var _ = Describe("HandleRandomRouteOverride", func() {
 			It("does not change the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{},
+					manifestparser.Agent{},
 				))
 			})
 		})
@@ -51,7 +51,7 @@ var _ = Describe("HandleRandomRouteOverride", func() {
 			It("changes the random-route field of the only app in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						RandomRoute: true,
 					},
 				))
@@ -63,14 +63,14 @@ var _ = Describe("HandleRandomRouteOverride", func() {
 		BeforeEach(func() {
 			overrides.RandomRoute = true
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{},
 				{},
 			}
 		})
 
 		It("returns an error", func() {
-			Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+			Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 		})
 	})
 })

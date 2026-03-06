@@ -11,7 +11,7 @@ import (
 
 type DEAApplicationRequirement interface {
 	Requirement
-	GetApplication() models.Application
+	GetApplication() models.Agent
 }
 
 type deaApplicationRequirement struct {
@@ -19,7 +19,7 @@ type deaApplicationRequirement struct {
 	ui      terminal.UI
 	appRepo applications.Repository
 
-	application models.Application
+	application models.Agent
 }
 
 func NewDEAApplicationRequirement(name string, applicationRepo applications.Repository) DEAApplicationRequirement {
@@ -44,6 +44,6 @@ func (req *deaApplicationRequirement) Execute() error {
 	return nil
 }
 
-func (req *deaApplicationRequirement) GetApplication() models.Application {
+func (req *deaApplicationRequirement) GetApplication() models.Agent {
 	return req.application
 }

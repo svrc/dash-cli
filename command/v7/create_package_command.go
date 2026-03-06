@@ -12,11 +12,11 @@ import (
 type CreatePackageCommand struct {
 	BaseCommand
 
-	RequiredArgs    flag.AppName                `positional-args:"yes"`
+	RequiredArgs    flag.AgentName              `positional-args:"yes"`
 	DockerImage     flag.DockerImage            `long:"docker-image" short:"o" description:"Docker image to use (e.g. user/docker-image-name)"`
-	AppPath         flag.PathWithExistenceCheck `short:"p" description:"Path to app directory or to a zip file of the contents of the app directory"`
-	usage           interface{}                 `usage:"CF_NAME create-package APP_NAME [-p APP_PATH | --docker-image [REGISTRY_HOST:PORT/]IMAGE[:TAG]]"`
-	relatedCommands interface{}                 `related_commands:"app, droplets, packages, push"`
+	AppPath         flag.PathWithExistenceCheck `short:"p" description:"Path to agent directory or to a zip file of the contents of the agent directory"`
+	usage           interface{}                 `usage:"CF_NAME create-package AGENT_NAME [-p APP_PATH | --docker-image [REGISTRY_HOST:PORT/]IMAGE[:TAG]]"`
+	relatedCommands interface{}                 `related_commands:"agent, droplets, packages, push"`
 
 	PackageDisplayer shared.PackageDisplayer
 }
@@ -43,7 +43,7 @@ func (cmd CreatePackageCommand) Execute(args []string) error {
 	if err != nil {
 		return err
 	}
-	err = cmd.PackageDisplayer.DisplaySetupMessage(cmd.RequiredArgs.AppName, user.Name, isDockerImage)
+	err = cmd.PackageDisplayer.DisplaySetupMessage(cmd.RequiredArgs.AgentName, user.Name, isDockerImage)
 	if err != nil {
 		return err
 	}
@@ -53,9 +53,9 @@ func (cmd CreatePackageCommand) Execute(args []string) error {
 		warnings v7action.Warnings
 	)
 	if isDockerImage {
-		pkg, warnings, err = cmd.Actor.CreateDockerPackageByApplicationNameAndSpace(cmd.RequiredArgs.AppName, cmd.Config.TargetedSpace().GUID, v7action.DockerImageCredentials{Path: cmd.DockerImage.Path})
+		pkg, warnings, err = cmd.Actor.CreateDockerPackageByApplicationNameAndSpace(cmd.RequiredArgs.AgentName, cmd.Config.TargetedSpace().GUID, v7action.DockerImageCredentials{Path: cmd.DockerImage.Path})
 	} else {
-		pkg, warnings, err = cmd.Actor.CreateAndUploadBitsPackageByApplicationNameAndSpace(cmd.RequiredArgs.AppName, cmd.Config.TargetedSpace().GUID, string(cmd.AppPath))
+		pkg, warnings, err = cmd.Actor.CreateAndUploadBitsPackageByApplicationNameAndSpace(cmd.RequiredArgs.AgentName, cmd.Config.TargetedSpace().GUID, string(cmd.AppPath))
 	}
 
 	cmd.UI.DisplayWarnings(warnings)

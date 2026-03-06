@@ -41,7 +41,7 @@ var _ = Describe("packages Command", func() {
 		fakeConfig.BinaryNameReturns(binaryName)
 
 		cmd = v7.PackagesCommand{
-			RequiredArgs: flag.AppName{AppName: "some-app"},
+			RequiredArgs: flag.AgentName{AgentName: "some-agent"},
 			BaseCommand: v7.BaseCommand{
 				UI:          testUI,
 				Config:      fakeConfig,
@@ -94,7 +94,7 @@ var _ = Describe("packages Command", func() {
 		})
 	})
 
-	When("getting the application packages returns an error", func() {
+	When("getting the agent packages returns an error", func() {
 		var expectedErr error
 
 		BeforeEach(func() {
@@ -105,14 +105,14 @@ var _ = Describe("packages Command", func() {
 		It("returns the error and prints warnings", func() {
 			Expect(executeErr).To(Equal(ccerror.RequestError{}))
 
-			Expect(testUI.Out).To(Say(`Getting packages of app some-app in org some-org / space some-space as steve\.\.\.`))
+			Expect(testUI.Out).To(Say(`Getting packages of agent some-agent in org some-org / space some-space as steve\.\.\.`))
 
 			Expect(testUI.Err).To(Say("warning-1"))
 			Expect(testUI.Err).To(Say("warning-2"))
 		})
 	})
 
-	When("getting the application packages returns some packages", func() {
+	When("getting the agent packages returns some packages", func() {
 		var package1UTC, package2UTC string
 
 		BeforeEach(func() {
@@ -134,10 +134,10 @@ var _ = Describe("packages Command", func() {
 			fakeActor.GetApplicationPackagesReturns(packages, v7action.Warnings{"warning-1", "warning-2"}, nil)
 		})
 
-		It("prints the application packages and outputs warnings", func() {
+		It("prints the agent packages and outputs warnings", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 
-			Expect(testUI.Out).To(Say(`Getting packages of app some-app in org some-org / space some-space as steve\.\.\.`))
+			Expect(testUI.Out).To(Say(`Getting packages of agent some-agent in org some-org / space some-space as steve\.\.\.`))
 
 			Expect(testUI.Out).To(Say(`guid\s+state\s+created`))
 			package1UTCTime, err := time.Parse(time.RFC3339, package1UTC)
@@ -153,12 +153,12 @@ var _ = Describe("packages Command", func() {
 
 			Expect(fakeActor.GetApplicationPackagesCallCount()).To(Equal(1))
 			appName, spaceGUID := fakeActor.GetApplicationPackagesArgsForCall(0)
-			Expect(appName).To(Equal("some-app"))
+			Expect(appName).To(Equal("some-agent"))
 			Expect(spaceGUID).To(Equal("some-space-guid"))
 		})
 	})
 
-	When("getting the application packages returns no packages", func() {
+	When("getting the agent packages returns no packages", func() {
 		BeforeEach(func() {
 			fakeActor.GetApplicationPackagesReturns([]resources.Package{}, v7action.Warnings{"warning-1", "warning-2"}, nil)
 		})
@@ -166,7 +166,7 @@ var _ = Describe("packages Command", func() {
 		It("displays there are no packages", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 
-			Expect(testUI.Out).To(Say(`Getting packages of app some-app in org some-org / space some-space as steve\.\.\.`))
+			Expect(testUI.Out).To(Say(`Getting packages of agent some-agent in org some-org / space some-space as steve\.\.\.`))
 			Expect(testUI.Out).To(Say(`No packages found\.`))
 
 			Expect(testUI.Err).To(Say("warning-1"))

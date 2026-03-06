@@ -15,7 +15,7 @@ import (
 	. "github.com/onsi/gomega"
 )
 
-var _ = Describe("Application Manifest", func() {
+var _ = Describe("Agent Manifest", func() {
 	var (
 		client    *ccv3.Client
 		requester *ccv3fakes.FakeRequester

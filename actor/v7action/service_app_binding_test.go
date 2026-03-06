@@ -57,7 +57,7 @@ var _ = Describe("Service App Binding Action", func() {
 			)
 
 			fakeCloudControllerClient.GetApplicationByNameAndSpaceReturns(
-				resources.Application{
+				resources.Agent{
 					GUID: appGUID,
 					Name: appName,
 				},
@@ -83,7 +83,7 @@ var _ = Describe("Service App Binding Action", func() {
 			params = CreateServiceAppBindingParams{
 				SpaceGUID:           spaceGUID,
 				ServiceInstanceName: serviceInstanceName,
-				AppName:             appName,
+				AgentName:           appName,
 				BindingName:         bindingName,
 				Parameters: types.NewOptionalObject(map[string]interface{}{
 					"foo": "bar",
@@ -165,22 +165,22 @@ var _ = Describe("Service App Binding Action", func() {
 			When("not found", func() {
 				BeforeEach(func() {
 					fakeCloudControllerClient.GetApplicationByNameAndSpaceReturns(
-						resources.Application{},
+						resources.Agent{},
 						ccv3.Warnings{"get app warning"},
-						ccerror.ApplicationNotFoundError{Name: appName},
+						ccerror.AgentNotFoundError{Name: appName},
 					)
 				})
 
 				It("returns the error and warning", func() {
 					Expect(warnings).To(ContainElement("get app warning"))
-					Expect(executionError).To(MatchError(actionerror.ApplicationNotFoundError{Name: appName}))
+					Expect(executionError).To(MatchError(actionerror.AgentNotFoundError{Name: appName}))
 				})
 			})
 
 			When("fails", func() {
 				BeforeEach(func() {
 					fakeCloudControllerClient.GetApplicationByNameAndSpaceReturns(
-						resources.Application{},
+						resources.Agent{},
 						ccv3.Warnings{"get app warning"},
 						errors.New("boom"),
 					)
@@ -268,7 +268,7 @@ var _ = Describe("Service App Binding Action", func() {
 
 		BeforeEach(func() {
 			fakeCloudControllerClient.GetApplicationByNameAndSpaceReturns(
-				resources.Application{
+				resources.Agent{
 					GUID: appGUID,
 					Name: appName,
 				},
@@ -286,7 +286,7 @@ var _ = Describe("Service App Binding Action", func() {
 
 			params = ListAppBindingParams{
 				SpaceGUID: "fake-space-guid",
-				AppName:   "fake-app-name",
+				AgentName: "fake-app-name",
 			}
 		})
 
@@ -316,22 +316,22 @@ var _ = Describe("Service App Binding Action", func() {
 			When("not found", func() {
 				BeforeEach(func() {
 					fakeCloudControllerClient.GetApplicationByNameAndSpaceReturns(
-						resources.Application{},
+						resources.Agent{},
 						ccv3.Warnings{"get app warning"},
-						ccerror.ApplicationNotFoundError{Name: appName},
+						ccerror.AgentNotFoundError{Name: appName},
 					)
 				})
 
 				It("returns the error and warning", func() {
 					Expect(warnings).To(ContainElement("get app warning"))
-					Expect(executionError).To(MatchError(actionerror.ApplicationNotFoundError{Name: appName}))
+					Expect(executionError).To(MatchError(actionerror.AgentNotFoundError{Name: appName}))
 				})
 			})
 
 			When("fails", func() {
 				BeforeEach(func() {
 					fakeCloudControllerClient.GetApplicationByNameAndSpaceReturns(
-						resources.Application{},
+						resources.Agent{},
 						ccv3.Warnings{"get app warning"},
 						errors.New("boom"),
 					)
@@ -414,7 +414,7 @@ var _ = Describe("Service App Binding Action", func() {
 			)
 
 			fakeCloudControllerClient.GetApplicationByNameAndSpaceReturns(
-				resources.Application{
+				resources.Agent{
 					GUID: appGUID,
 					Name: appName,
 				},
@@ -433,7 +433,7 @@ var _ = Describe("Service App Binding Action", func() {
 			params = ListServiceAppBindingParams{
 				SpaceGUID:           "fake-space-guid",
 				ServiceInstanceName: "fake-service-instance-name",
-				AppName:             "fake-app-name",
+				AgentName:           "fake-app-name",
 			}
 		})
 
@@ -506,22 +506,22 @@ var _ = Describe("Service App Binding Action", func() {
 			When("not found", func() {
 				BeforeEach(func() {
 					fakeCloudControllerClient.GetApplicationByNameAndSpaceReturns(
-						resources.Application{},
+						resources.Agent{},
 						ccv3.Warnings{"get app warning"},
-						ccerror.ApplicationNotFoundError{Name: appName},
+						ccerror.AgentNotFoundError{Name: appName},
 					)
 				})
 
 				It("returns the error and warning", func() {
 					Expect(warnings).To(ContainElement("get app warning"))
-					Expect(executionError).To(MatchError(actionerror.ApplicationNotFoundError{Name: appName}))
+					Expect(executionError).To(MatchError(actionerror.AgentNotFoundError{Name: appName}))
 				})
 			})
 
 			When("fails", func() {
 				BeforeEach(func() {
 					fakeCloudControllerClient.GetApplicationByNameAndSpaceReturns(
-						resources.Application{},
+						resources.Agent{},
 						ccv3.Warnings{"get app warning"},
 						errors.New("boom"),
 					)

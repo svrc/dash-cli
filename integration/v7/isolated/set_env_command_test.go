@@ -43,7 +43,7 @@ var _ = Describe("set-env command", func() {
 				Eventually(session).Should(Say("NAME:"))
 				Eventually(session).Should(Say("set-env - Set an env variable for an app"))
 				Eventually(session).Should(Say("USAGE:"))
-				Eventually(session).Should(Say("cf set-env APP_NAME ENV_VAR_NAME ENV_VAR_VALUE"))
+				Eventually(session).Should(Say("cf set-env AGENT_NAME ENV_VAR_NAME ENV_VAR_VALUE"))
 				Eventually(session).Should(Say("ALIAS:"))
 				Eventually(session).Should(Say("se"))
 				Eventually(session).Should(Say("SEE ALSO:"))

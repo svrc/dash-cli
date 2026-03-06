@@ -15,7 +15,7 @@ func TestApplication(t *testing.T) {
 	i18n.T = i18n.Init(config)
 
 	RegisterFailHandler(Fail)
-	RunSpecs(t, "Application Suite")
+	RunSpecs(t, "Agent Suite")
 }
 
 type passingRequirement struct {

@@ -191,7 +191,7 @@ var _ = Describe("space command", func() {
 			It("displays a table of values and security group rules", func() {
 				Expect(testUI.Out).To(Say(`name:\s+some-space`))
 				Expect(testUI.Out).To(Say(`org:\s+some-org`))
-				Expect(testUI.Out).To(Say(`apps:\s+app1, app2, app3`))
+				Expect(testUI.Out).To(Say(`agents:\s+app1, app2, app3`))
 				Expect(testUI.Out).To(Say(`services:\s+instance1, instance2`))
 				Expect(testUI.Out).To(Say(`isolation segment:`))
 				Expect(testUI.Out).To(Say(`running security groups:\s+%s, %s`, runningSecurityGroup1.Name, runningSecurityGroup2.Name))
@@ -254,7 +254,7 @@ var _ = Describe("space command", func() {
 			It("displays a table of values", func() {
 				Expect(testUI.Out).To(Say(`name:\s+some-space`))
 				Expect(testUI.Out).To(Say(`org:\s+some-org`))
-				Expect(testUI.Out).To(Say(`apps:\s+app1, app2, app3`))
+				Expect(testUI.Out).To(Say(`agents:\s+app1, app2, app3`))
 				Expect(testUI.Out).To(Say(`services:\s+instance1, instance2`))
 				Expect(testUI.Out).To(Say(`isolation segment:\s+iso-seg-name`))
 				Expect(testUI.Out).To(Say(`running security groups:\s+%s, %s`, runningSecurityGroup1.Name, runningSecurityGroup2.Name))
@@ -289,7 +289,7 @@ var _ = Describe("space command", func() {
 			It("displays a table of values", func() {
 				Expect(testUI.Out).To(Say(`name:\s+some-space`))
 				Expect(testUI.Out).To(Say(`org:\s+some-org`))
-				Expect(testUI.Out).To(Say(`apps:\s+app1, app2, app3`))
+				Expect(testUI.Out).To(Say(`agents:\s+app1, app2, app3`))
 				Expect(testUI.Out).To(Say(`services:\s+instance1, instance2`))
 				Expect(testUI.Out).To(Say(`isolation segment:`))
 				Expect(testUI.Out).To(Say(`running security groups:\s+%s, %s`, runningSecurityGroup1.Name, runningSecurityGroup2.Name))

@@ -12,7 +12,7 @@ func (actor Actor) CreateDropletForApplication(pushPlan PushPlan, eventStream ch
 	var allWarnings Warnings
 
 	eventStream <- &PushEvent{Plan: pushPlan, Event: CreatingDroplet}
-	droplet, warnings, err := actor.V7Actor.CreateApplicationDroplet(pushPlan.Application.GUID)
+	droplet, warnings, err := actor.V7Actor.CreateApplicationDroplet(pushPlan.Agent.GUID)
 	allWarnings = append(allWarnings, warnings...)
 	if err != nil {
 		return pushPlan, allWarnings, err

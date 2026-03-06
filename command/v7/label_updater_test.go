@@ -21,7 +21,7 @@ import (
 
 func labelSubcommands(subcommandsToRemove ...string) []TableEntry {
 	all := []string{
-		"app",
+		"agent",
 		"buildpack",
 		"domain",
 		"org",
@@ -207,7 +207,7 @@ var _ = Describe("LabelUpdater", func() {
 				checkOrg, checkSpace := fakeSharedActor.CheckTargetArgsForCall(0)
 
 				switch resourceType {
-				case "app", "route", "service-instance":
+				case "agent", "route", "service-instance":
 					Expect(checkOrg).To(BeTrue())
 					Expect(checkSpace).To(BeTrue())
 				case "space":
@@ -222,7 +222,7 @@ var _ = Describe("LabelUpdater", func() {
 		)
 	})
 
-	When("updating labels on apps", func() {
+	When("updating labels on agents", func() {
 		var (
 			appName     string
 			executeErr  error
@@ -230,9 +230,9 @@ var _ = Describe("LabelUpdater", func() {
 		)
 
 		BeforeEach(func() {
-			appName = "some-app"
+			appName = "some-agent"
 			targetResource = TargetResource{
-				ResourceType: "app",
+				ResourceType: "agent",
 				ResourceName: appName,
 			}
 
@@ -251,7 +251,7 @@ var _ = Describe("LabelUpdater", func() {
 			executeErr = cmd.Execute(targetResource, labels)
 		})
 
-		When("updating the app labels succeeds", func() {
+		When("updating the agent labels succeeds", func() {
 			BeforeEach(func() {
 				fakeActor.UpdateApplicationLabelsByApplicationNameReturns(v7action.Warnings{"some-warning-1", "some-warning-2"}, nil)
 			})
@@ -282,12 +282,12 @@ var _ = Describe("LabelUpdater", func() {
 			})
 
 			It("displays a message in the right case", func() {
-				Expect(testUI.Out).To(Say("(.*) label\\(s\\) for app (.*)"))
+				Expect(testUI.Out).To(Say("(.*) label\\(s\\) for agent (.*)"))
 				Expect(testUI.Out).To(Say("OK"))
 			})
 		})
 
-		When("updating the app labels fails", func() {
+		When("updating the agent labels fails", func() {
 			BeforeEach(func() {
 				fakeActor.UpdateApplicationLabelsByApplicationNameReturns(v7action.Warnings{"some-warning-1", "some-warning-2"},
 					errors.New("api call failed"))
@@ -310,7 +310,7 @@ var _ = Describe("LabelUpdater", func() {
 					// FIXME do we want to change the labels to all have nil values?
 				})
 				It("shows 'Removing' as action", func() {
-					Expect(testUI.Out).To(Say(regexp.QuoteMeta(`Removing label(s) for app %s in org fake-org / space fake-space as some-user...`), appName))
+					Expect(testUI.Out).To(Say(regexp.QuoteMeta(`Removing label(s) for agent %s in org fake-org / space fake-space as some-user...`), appName))
 				})
 			})
 
@@ -321,7 +321,7 @@ var _ = Describe("LabelUpdater", func() {
 				})
 
 				It("shows 'Setting' as action", func() {
-					Expect(testUI.Out).To(Say(regexp.QuoteMeta(`Setting label(s) for app %s in org fake-org / space fake-space as some-user...`), appName))
+					Expect(testUI.Out).To(Say(regexp.QuoteMeta(`Setting label(s) for agent %s in org fake-org / space fake-space as some-user...`), appName))
 				})
 			})
 		})

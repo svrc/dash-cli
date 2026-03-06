@@ -282,7 +282,7 @@ var _ = Describe("ApplicationsRepository", func() {
 				createdApp, err := repo.Create(appParams)
 				Expect(err).NotTo(HaveOccurred())
 
-				app := models.Application{}
+				app := models.Agent{}
 				app.Name = "my-cool-app"
 				app.GUID = "my-cool-app-guid"
 				Expect(createdApp).To(Equal(app))
@@ -431,7 +431,7 @@ var _ = Describe("ApplicationsRepository", func() {
 			ts, handler, repo := createAppRepo([]testnet.TestRequest{updateApplicationRequest})
 			defer ts.Close()
 
-			app := models.Application{}
+			app := models.Agent{}
 			app.GUID = "my-app-guid"
 			app.Name = "my-cool-app"
 			app.BuildpackURL = "buildpack-url"

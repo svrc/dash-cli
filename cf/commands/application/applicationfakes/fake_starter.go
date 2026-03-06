@@ -12,19 +12,19 @@ import (
 )
 
 type FakeStarter struct {
-	ApplicationStartStub        func(models.Application, string, string) (models.Application, error)
+	ApplicationStartStub        func(models.Agent, string, string) (models.Agent, error)
 	applicationStartMutex       sync.RWMutex
 	applicationStartArgsForCall []struct {
-		arg1 models.Application
+		arg1 models.Agent
 		arg2 string
 		arg3 string
 	}
 	applicationStartReturns struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}
 	applicationStartReturnsOnCall map[int]struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}
 	ExecuteStub        func(flags.FlagContext) error
@@ -83,11 +83,11 @@ type FakeStarter struct {
 	invocationsMutex sync.RWMutex
 }
 
-func (fake *FakeStarter) ApplicationStart(arg1 models.Application, arg2 string, arg3 string) (models.Application, error) {
+func (fake *FakeStarter) ApplicationStart(arg1 models.Agent, arg2 string, arg3 string) (models.Agent, error) {
 	fake.applicationStartMutex.Lock()
 	ret, specificReturn := fake.applicationStartReturnsOnCall[len(fake.applicationStartArgsForCall)]
 	fake.applicationStartArgsForCall = append(fake.applicationStartArgsForCall, struct {
-		arg1 models.Application
+		arg1 models.Agent
 		arg2 string
 		arg3 string
 	}{arg1, arg2, arg3})
@@ -110,41 +110,41 @@ func (fake *FakeStarter) ApplicationStartCallCount() int {
 	return len(fake.applicationStartArgsForCall)
 }
 
-func (fake *FakeStarter) ApplicationStartCalls(stub func(models.Application, string, string) (models.Application, error)) {
+func (fake *FakeStarter) ApplicationStartCalls(stub func(models.Agent, string, string) (models.Agent, error)) {
 	fake.applicationStartMutex.Lock()
 	defer fake.applicationStartMutex.Unlock()
 	fake.ApplicationStartStub = stub
 }
 
-func (fake *FakeStarter) ApplicationStartArgsForCall(i int) (models.Application, string, string) {
+func (fake *FakeStarter) ApplicationStartArgsForCall(i int) (models.Agent, string, string) {
 	fake.applicationStartMutex.RLock()
 	defer fake.applicationStartMutex.RUnlock()
 	argsForCall := fake.applicationStartArgsForCall[i]
 	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3
 }
 
-func (fake *FakeStarter) ApplicationStartReturns(result1 models.Application, result2 error) {
+func (fake *FakeStarter) ApplicationStartReturns(result1 models.Agent, result2 error) {
 	fake.applicationStartMutex.Lock()
 	defer fake.applicationStartMutex.Unlock()
 	fake.ApplicationStartStub = nil
 	fake.applicationStartReturns = struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}{result1, result2}
 }
 
-func (fake *FakeStarter) ApplicationStartReturnsOnCall(i int, result1 models.Application, result2 error) {
+func (fake *FakeStarter) ApplicationStartReturnsOnCall(i int, result1 models.Agent, result2 error) {
 	fake.applicationStartMutex.Lock()
 	defer fake.applicationStartMutex.Unlock()
 	fake.ApplicationStartStub = nil
 	if fake.applicationStartReturnsOnCall == nil {
 		fake.applicationStartReturnsOnCall = make(map[int]struct {
-			result1 models.Application
+			result1 models.Agent
 			result2 error
 		})
 	}
 	fake.applicationStartReturnsOnCall[i] = struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}{result1, result2}
 }

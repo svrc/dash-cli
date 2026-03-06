@@ -26,7 +26,7 @@ var _ = Describe("restart command", func() {
 		starter             *applicationfakes.FakeStarter
 		stopper             *applicationfakes.FakeStopper
 		config              coreconfig.Repository
-		app                 models.Application
+		app                 models.Agent
 		originalStop        commandregistry.Command
 		originalStart       commandregistry.Command
 		deps                commandregistry.Dependency
@@ -56,7 +56,7 @@ var _ = Describe("restart command", func() {
 		stopper = new(applicationfakes.FakeStopper)
 		config = testconfig.NewRepositoryWithDefaults()
 
-		app = models.Application{}
+		app = models.Agent{}
 		app.Name = "my-app"
 		app.GUID = "my-app-guid"
 

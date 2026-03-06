@@ -83,7 +83,7 @@ type secureShell struct {
 	terminalHelper         terminal.TerminalHelper
 	listenerFactory        ListenerFactory
 	keepAliveInterval      time.Duration
-	app                    models.Application
+	app                    models.Agent
 	sshEndpointFingerprint string
 	sshEndpoint            string
 	token                  string
@@ -98,7 +98,7 @@ func NewSecureShell(
 	terminalHelper terminal.TerminalHelper,
 	listenerFactory ListenerFactory,
 	keepAliveInterval time.Duration,
-	app models.Application,
+	app models.Agent,
 	sshEndpointFingerprint string,
 	sshEndpoint string,
 	token string,
@@ -324,7 +324,7 @@ func (c *secureShell) Wait() error {
 
 func (c *secureShell) validateTarget(opts *options.SSHOptions) error {
 	if strings.ToUpper(c.app.State) != "STARTED" {
-		return fmt.Errorf("Application %q is not in the STARTED state", opts.AppName)
+		return fmt.Errorf("Agent %q is not in the STARTED state", opts.AgentName)
 	}
 
 	return nil

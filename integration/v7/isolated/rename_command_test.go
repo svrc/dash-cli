@@ -36,7 +36,7 @@ var _ = Describe("rename command", func() {
 				Eventually(session).Should(Say("NAME:"))
 				Eventually(session).Should(Say("rename - Rename an app"))
 				Eventually(session).Should(Say("USAGE:"))
-				Eventually(session).Should(Say(`cf rename APP_NAME NEW_APP_NAME`))
+				Eventually(session).Should(Say(`cf rename AGENT_NAME NEW_AGENT_NAME`))
 				Eventually(session).Should(Say("SEE ALSO:"))
 				Eventually(session).Should(Say("apps, delete"))
 				Eventually(session).Should(Exit(0))
@@ -63,7 +63,7 @@ var _ = Describe("rename command", func() {
 			It("tells the user that the app name is required, prints help text, and exits 1", func() {
 				session := helpers.CF("rename")
 
-				Eventually(session.Err).Should(Say("Incorrect Usage: the required arguments `APP_NAME` and `NEW_APP_NAME` were not provided"))
+				Eventually(session.Err).Should(Say("Incorrect Usage: the required arguments `APP_NAME` and `NEW_AGENT_NAME` were not provided"))
 				Eventually(session).Should(Say("NAME:"))
 				Eventually(session).Should(Exit(1))
 			})
@@ -73,7 +73,7 @@ var _ = Describe("rename command", func() {
 			It("tells the user that the app name is required, prints help text, and exits 1", func() {
 				session := helpers.CF("rename", "app")
 
-				Eventually(session.Err).Should(Say("Incorrect Usage: the required argument `NEW_APP_NAME` was not provided"))
+				Eventually(session.Err).Should(Say("Incorrect Usage: the required argument `NEW_AGENT_NAME` was not provided"))
 				Eventually(session).Should(Say("NAME:"))
 				Eventually(session).Should(Exit(1))
 			})

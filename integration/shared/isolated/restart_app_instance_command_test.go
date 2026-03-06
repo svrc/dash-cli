@@ -17,7 +17,7 @@ var _ = XDescribe("restart command", func() {
 				Eventually(session).Should(Say("NAME:"))
 				Eventually(session).Should(Say("restart-app-instance - Terminate, then restart an app instance"))
 				Eventually(session).Should(Say("USAGE:"))
-				Eventually(session).Should(Say("cf restart-app-instance APP_NAME INDEX"))
+				Eventually(session).Should(Say("cf restart-app-instance AGENT_NAME INDEX"))
 				Eventually(session).Should(Say("SEE ALSO:"))
 				Eventually(session).Should(Say("restart"))
 				Eventually(session).Should(Exit(0))

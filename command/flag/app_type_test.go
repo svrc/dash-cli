@@ -7,8 +7,8 @@ import (
 	. "github.com/onsi/gomega"
 )
 
-var _ = Describe("AppType", func() {
-	var appType AppType
+var _ = Describe("AgentType", func() {
+	var appType AgentType
 
 	Describe("Complete", func() {
 		DescribeTable("returns list of completions",

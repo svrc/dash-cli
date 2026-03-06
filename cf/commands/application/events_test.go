@@ -116,7 +116,7 @@ var _ = Describe("events command", func() {
 		var executeCmdErr error
 
 		BeforeEach(func() {
-			applicationRequirement.GetApplicationReturns(models.Application{
+			applicationRequirement.GetApplicationReturns(models.Agent{
 				ApplicationFields: models.ApplicationFields{
 					Name: "my-app",
 					GUID: "my-app-guid",

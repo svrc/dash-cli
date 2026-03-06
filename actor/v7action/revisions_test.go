@@ -59,7 +59,7 @@ var _ = Describe("Revisions Actions", func() {
 		When("finding the app succeeds", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{{Name: "some-app", GUID: "some-app-guid"}},
+					[]resources.Agent{{Name: "some-app", GUID: "some-app-guid"}},
 					ccv3.Warnings{"get-application-warning"},
 					nil,
 				)

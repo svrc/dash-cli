@@ -221,7 +221,7 @@ func (requester *RealRequester) MakeRequestUploadAsync(
 func NewRequester(config Config) *RealRequester {
 	userAgent := fmt.Sprintf(
 		"%s/%s (%s; %s %s)",
-		config.AppName,
+		config.AgentName,
 		config.AppVersion,
 		runtime.Version(),
 		runtime.GOARCH,

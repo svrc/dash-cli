@@ -68,7 +68,7 @@ var _ = Describe("Service Credential Bindings", func() {
 		var (
 			query        []Query
 			bindings     []resources.ServiceCredentialBinding
-			includedApps []resources.Application
+			includedApps []resources.Agent
 			warnings     Warnings
 			executeErr   error
 		)
@@ -140,7 +140,7 @@ var _ = Describe("Service Credential Bindings", func() {
 			BeforeEach(func() {
 				query = append(query, Query{Key: Include, Values: []string{"app"}})
 
-				includedApps = []resources.Application{
+				includedApps = []resources.Agent{
 					{GUID: "app-1-guid", Name: "app-1", SpaceGUID: "space-1-guid"},
 					{GUID: "app-3-guid", Name: "app-3", SpaceGUID: "space-2-guid"},
 				}
@@ -150,11 +150,11 @@ var _ = Describe("Service Credential Bindings", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(warnings).To(ConsistOf("warning-1", "warning-2"))
 
-				Expect(bindings[0].AppName).To(Equal("app-1"))
+				Expect(bindings[0].AgentName).To(Equal("app-1"))
 				Expect(bindings[0].AppSpaceGUID).To(Equal("space-1-guid"))
-				Expect(bindings[1].AppName).To(BeEmpty())
+				Expect(bindings[1].AgentName).To(BeEmpty())
 				Expect(bindings[1].AppSpaceGUID).To(BeEmpty())
-				Expect(bindings[2].AppName).To(Equal("app-3"))
+				Expect(bindings[2].AgentName).To(Equal("app-3"))
 				Expect(bindings[2].AppSpaceGUID).To(Equal("space-2-guid"))
 			})
 		})

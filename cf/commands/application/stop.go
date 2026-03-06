@@ -18,7 +18,7 @@ import (
 
 type Stopper interface {
 	commandregistry.Command
-	ApplicationStop(app models.Application, orgName string, spaceName string) (updatedApp models.Application, err error)
+	ApplicationStop(app models.Agent, orgName string, spaceName string) (updatedApp models.Agent, err error)
 }
 
 type Stop struct {
@@ -38,7 +38,7 @@ func (cmd *Stop) MetaData() commandregistry.CommandMetadata {
 		ShortName:   "sp",
 		Description: T("Stop an app"),
 		Usage: []string{
-			T("CF_NAME stop APP_NAME"),
+			T("CF_NAME stop AGENT_NAME"),
 		},
 	}
 }
@@ -67,17 +67,17 @@ func (cmd *Stop) SetDependency(deps commandregistry.Dependency, pluginCall bool)
 	return cmd
 }
 
-func (cmd *Stop) ApplicationStop(app models.Application, orgName, spaceName string) (models.Application, error) {
-	var updatedApp models.Application
+func (cmd *Stop) ApplicationStop(app models.Agent, orgName, spaceName string) (models.Agent, error) {
+	var updatedApp models.Agent
 
 	if app.State == models.ApplicationStateStopped {
 		updatedApp = app
 		return updatedApp, nil
 	}
 
-	cmd.ui.Say(T("Stopping app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
+	cmd.ui.Say(T("Stopping app {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
 		map[string]interface{}{
-			"AppName":     terminal.EntityNameColor(app.Name),
+			"AgentName":   terminal.EntityNameColor(app.Name),
 			"OrgName":     terminal.EntityNameColor(orgName),
 			"SpaceName":   terminal.EntityNameColor(spaceName),
 			"CurrentUser": terminal.EntityNameColor(cmd.config.Username())}))
@@ -85,7 +85,7 @@ func (cmd *Stop) ApplicationStop(app models.Application, orgName, spaceName stri
 	state := "STOPPED"
 	updatedApp, err := cmd.appRepo.Update(app.GUID, models.AppParams{State: &state})
 	if err != nil {
-		return models.Application{}, err
+		return models.Agent{}, err
 	}
 
 	cmd.ui.Ok()

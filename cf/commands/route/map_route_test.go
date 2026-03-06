@@ -74,7 +74,7 @@ var _ = Describe("MapRoute", func() {
 		applicationRequirement = new(requirementsfakes.FakeApplicationRequirement)
 		factory.NewApplicationRequirementReturns(applicationRequirement)
 
-		fakeApplication := models.Application{}
+		fakeApplication := models.Agent{}
 		fakeApplication.GUID = "fake-app-guid"
 		applicationRequirement.GetApplicationReturns(fakeApplication)
 
@@ -115,10 +115,10 @@ var _ = Describe("MapRoute", func() {
 
 		It("shows the usage", func() {
 			Expect(usage).To(ContainElement("   Map an HTTP route:"))
-			Expect(usage).To(ContainElement("      cf map-route APP_NAME DOMAIN [--hostname HOSTNAME] [--path PATH]"))
+			Expect(usage).To(ContainElement("      cf map-route AGENT_NAME DOMAIN [--hostname HOSTNAME] [--path PATH]"))
 
 			Expect(usage).To(ContainElement("   Map a TCP route:"))
-			Expect(usage).To(ContainElement("      cf map-route APP_NAME DOMAIN (--port PORT | --random-port)"))
+			Expect(usage).To(ContainElement("      cf map-route AGENT_NAME DOMAIN (--port PORT | --random-port)"))
 		})
 	})
 
@@ -132,7 +132,7 @@ var _ = Describe("MapRoute", func() {
 				_, err := cmd.Requirements(factory, flagContext)
 				Expect(err).To(HaveOccurred())
 				Expect(ui.Outputs()).To(ContainSubstrings(
-					[]string{"Incorrect Usage. Requires APP_NAME and DOMAIN as arguments"},
+					[]string{"Incorrect Usage. Requires AGENT_NAME and DOMAIN as arguments"},
 					[]string{"NAME"},
 					[]string{"USAGE"},
 				))

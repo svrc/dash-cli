@@ -134,7 +134,7 @@ var _ = Describe("services command", func() {
 		Expect(executeErr).NotTo(HaveOccurred())
 		Expect(testUI.Err).To(Say("something silly"))
 		Expect(testUI.Out).To(SatisfyAll(
-			Say(`name\s+offering\s+plan\s+bound apps\s+last operation\s+broker\s+upgrade available\n`),
+			Say(`name\s+offering\s+plan\s+bound agents\s+last operation\s+broker\s+upgrade available\n`),
 			Say(`msi1\s+fake-offering-1\s+fake-plan-1\s+foo, bar\s+create succeeded\s+fake-broker-1\s+yes\n`),
 			Say(`msi2\s+fake-offering-2\s+fake-plan-2\s+baz, quz\s+delete in progress\s+fake-broker-2\s+no\n`),
 			Say(`msi3\s+fake-offering-3\s+fake-plan-3\s+update failed\s+fake-broker-2\s*\n`),
@@ -144,11 +144,11 @@ var _ = Describe("services command", func() {
 		))
 	})
 
-	When("omit apps is set", func() {
+	When("omit agents is set", func() {
 		BeforeEach(func() {
 			cmd.OmitApps = true
 		})
-		It("doesn't print the bound apps table", func() {
+		It("doesn't print the bound agents table", func() {
 			Expect(executeErr).NotTo(HaveOccurred())
 			Expect(testUI.Err).To(Say("something silly"))
 			Expect(testUI.Out).To(SatisfyAll(

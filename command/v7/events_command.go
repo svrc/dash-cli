@@ -8,9 +8,9 @@ import (
 type EventsCommand struct {
 	BaseCommand
 
-	RequiredArgs    flag.AppName `positional-args:"yes"`
-	usage           interface{}  `usage:"CF_NAME events APP_NAME"`
-	relatedCommands interface{}  `related_commands:"app, logs, map-route, unmap-route"`
+	RequiredArgs    flag.AgentName `positional-args:"yes"`
+	usage           interface{}    `usage:"CF_NAME events AGENT_NAME"`
+	relatedCommands interface{}    `related_commands:"agent, logs, map-route, unmap-route"`
 }
 
 func (cmd EventsCommand) Execute(_ []string) error {
@@ -24,9 +24,9 @@ func (cmd EventsCommand) Execute(_ []string) error {
 		return err
 	}
 
-	appName := cmd.RequiredArgs.AppName
-	cmd.UI.DisplayTextWithFlavor("Getting events for app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
-		"AppName":   appName,
+	appName := cmd.RequiredArgs.AgentName
+	cmd.UI.DisplayTextWithFlavor("Getting events for agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
+		"AgentName": appName,
 		"OrgName":   cmd.Config.TargetedOrganization().Name,
 		"SpaceName": cmd.Config.TargetedSpace().Name,
 		"Username":  user.Name,

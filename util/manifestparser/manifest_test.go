@@ -17,7 +17,7 @@ var _ = Describe("Manifest", func() {
 	Describe("AppNames", func() {
 		When("given a valid manifest file", func() {
 			BeforeEach(func() {
-				manifest.Applications = []Application{
+				manifest.Applications = []Agent{
 					{Name: "app-1"},
 					{Name: "app-2"},
 				}
@@ -33,7 +33,7 @@ var _ = Describe("Manifest", func() {
 	Describe("ContainsMultipleApps", func() {
 		When("given a valid manifest file with multiple apps", func() {
 			BeforeEach(func() {
-				manifest.Applications = []Application{
+				manifest.Applications = []Agent{
 					{Name: "app-1"},
 					{Name: "app-2"}}
 			})
@@ -45,7 +45,7 @@ var _ = Describe("Manifest", func() {
 
 		When("given a valid manifest file with a single app", func() {
 			BeforeEach(func() {
-				manifest.Applications = []Application{{Name: "app-1"}}
+				manifest.Applications = []Agent{{Name: "app-1"}}
 			})
 
 			It("returns false", func() {
@@ -58,7 +58,7 @@ var _ = Describe("Manifest", func() {
 		When("the manifest contains a docker image", func() {
 			When("the image is public", func() {
 				BeforeEach(func() {
-					manifest.Applications = []Application{
+					manifest.Applications = []Agent{
 						{Name: "app-1", Docker: &Docker{Image: "image-1"}},
 						{Name: "app-2", Docker: &Docker{Image: "image-2"}}}
 				})
@@ -70,7 +70,7 @@ var _ = Describe("Manifest", func() {
 
 			When("the image is private", func() {
 				BeforeEach(func() {
-					manifest.Applications = []Application{
+					manifest.Applications = []Agent{
 						{Name: "app-1", Docker: &Docker{Image: "image-1"}},
 						{Name: "app-2", Docker: &Docker{Image: "image-2", Username: "user"}},
 					}
@@ -84,7 +84,7 @@ var _ = Describe("Manifest", func() {
 
 		When("the manifest does not contain a docker image", func() {
 			BeforeEach(func() {
-				manifest.Applications = []Application{
+				manifest.Applications = []Agent{
 					{Name: "app-1"},
 					{Name: "app-2"},
 				}
@@ -98,7 +98,7 @@ var _ = Describe("Manifest", func() {
 
 	Describe("HasAppWithNoName", func() {
 		It("returns true when there is an app with no name", func() {
-			manifest.Applications = []Application{
+			manifest.Applications = []Agent{
 				{Name: "some-app"},
 				{},
 			}
@@ -107,7 +107,7 @@ var _ = Describe("Manifest", func() {
 		})
 
 		It("returns false when all apps have names", func() {
-			manifest.Applications = []Application{
+			manifest.Applications = []Agent{
 				{Name: "some-app"},
 				{Name: "some-other-app"},
 			}
@@ -118,7 +118,7 @@ var _ = Describe("Manifest", func() {
 
 	Describe("GetFirstAppWebProcess", func() {
 		BeforeEach(func() {
-			manifest.Applications = []Application{
+			manifest.Applications = []Agent{
 				{
 					Processes: []Process{
 						{Type: "worker"},
@@ -141,7 +141,7 @@ var _ = Describe("Manifest", func() {
 		})
 
 		It("returns nil if there is no first-app-web-process", func() {
-			manifest.Applications = []Application{
+			manifest.Applications = []Agent{
 				{
 					Name: "app1",
 				},
@@ -153,7 +153,7 @@ var _ = Describe("Manifest", func() {
 
 	Describe("GetFirstApp", func() {
 		BeforeEach(func() {
-			manifest.Applications = []Application{
+			manifest.Applications = []Agent{
 				{
 					Name: "app1",
 				},
@@ -164,7 +164,7 @@ var _ = Describe("Manifest", func() {
 		})
 
 		It("returns the first app", func() {
-			Expect(manifest.GetFirstApp()).To(Equal(&Application{
+			Expect(manifest.GetFirstApp()).To(Equal(&Agent{
 				Name: "app1",
 			}))
 		})
@@ -184,7 +184,7 @@ version: 151
 
 		It("it marshals with the version", func() {
 			manifest = Manifest{
-				Applications: []Application{},
+				Applications: []Agent{},
 				Version:      151,
 			}
 			expectedManifestBytes := []byte(`applications: []

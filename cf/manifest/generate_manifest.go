@@ -27,12 +27,12 @@ type App interface {
 	HealthCheckHTTPEndpoint(string, string)
 	Instances(string, int)
 	Route(string, string, string, string, int)
-	GetContents() []models.Application
+	GetContents() []models.Agent
 	Stack(string, string)
 	Save(f io.Writer) error
 }
 
-type Application struct {
+type Agent struct {
 	Name                    string                 `yaml:"name"`
 	Instances               int                    `yaml:"instances,omitempty"`
 	Memory                  string                 `yaml:"memory,omitempty"`
@@ -50,11 +50,11 @@ type Application struct {
 }
 
 type Applications struct {
-	Applications []Application `yaml:"applications"`
+	Applications []Agent `yaml:"applications"`
 }
 
 type appManifest struct {
-	contents []models.Application
+	contents []models.Agent
 }
 
 func NewGenerator() App {
@@ -134,25 +134,25 @@ func (m *appManifest) EnvironmentVars(appName string, key, value string) {
 	m.contents[i].EnvironmentVars[key] = value
 }
 
-func (m *appManifest) GetContents() []models.Application {
+func (m *appManifest) GetContents() []models.Agent {
 	return m.contents
 }
 
-func generateAppMap(app models.Application) (Application, error) {
+func generateAppMap(app models.Agent) (Agent, error) {
 	if app.Stack == nil {
-		return Application{}, errors.New(T("required attribute 'stack' missing"))
+		return Agent{}, errors.New(T("required attribute 'stack' missing"))
 	}
 
 	if app.Memory == 0 {
-		return Application{}, errors.New(T("required attribute 'memory' missing"))
+		return Agent{}, errors.New(T("required attribute 'memory' missing"))
 	}
 
 	if app.DiskQuota == 0 {
-		return Application{}, errors.New(T("required attribute 'disk_quota' missing"))
+		return Agent{}, errors.New(T("required attribute 'disk_quota' missing"))
 	}
 
 	if app.InstanceCount == 0 {
-		return Application{}, errors.New(T("required attribute 'instances' missing"))
+		return Agent{}, errors.New(T("required attribute 'instances' missing"))
 	}
 
 	var services []string
@@ -164,7 +164,7 @@ func generateAppMap(app models.Application) (Application, error) {
 	for _, routeSummary := range app.Routes {
 		routes = append(routes, buildRoute(routeSummary))
 	}
-	m := Application{
+	m := Agent{
 		Name:                    app.Name,
 		Services:                services,
 		Buildpack:               app.BuildpackURL,
@@ -246,7 +246,7 @@ func (m *appManifest) findOrCreateApplication(name string) int {
 }
 
 func (m *appManifest) addApplication(name string) {
-	m.contents = append(m.contents, models.Application{
+	m.contents = append(m.contents, models.Agent{
 		ApplicationFields: models.ApplicationFields{
 			Name:            name,
 			EnvironmentVars: make(map[string]interface{}),

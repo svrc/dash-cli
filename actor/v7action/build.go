@@ -26,7 +26,7 @@ func (actor Actor) StagePackage(packageGUID, appName, spaceGUID string) (<-chan 
 		warningsStream <- warnings
 		if err != nil {
 			if _, ok := err.(actionerror.ApplicationsNotFoundError); ok {
-				err = actionerror.ApplicationNotFoundError{Name: appName}
+				err = actionerror.AgentNotFoundError{Name: appName}
 			}
 			errorStream <- err
 			return
@@ -46,7 +46,7 @@ func (actor Actor) StagePackage(packageGUID, appName, spaceGUID string) (<-chan 
 		}
 
 		if len(pkgs) == 0 {
-			err = actionerror.PackageNotFoundInAppError{GUID: packageGUID, AppName: appName}
+			err = actionerror.PackageNotFoundInAgentError{GUID: packageGUID, AgentName: appName}
 			errorStream <- err
 			return
 		}
@@ -67,7 +67,7 @@ func (actor Actor) StagePackage(packageGUID, appName, spaceGUID string) (<-chan 
 		for {
 			select {
 			case <-timeout:
-				errorStream <- actionerror.StagingTimeoutError{AppName: appName, Timeout: actor.Config.StagingTimeout()}
+				errorStream <- actionerror.StagingTimeoutError{AgentName: appName, Timeout: actor.Config.StagingTimeout()}
 				return
 			case <-timer.C():
 				var warnings ccv3.Warnings
@@ -81,7 +81,7 @@ func (actor Actor) StagePackage(packageGUID, appName, spaceGUID string) (<-chan 
 				switch build.State {
 				case constant.BuildFailed:
 					if strings.Contains(build.Error, "NoAppDetectedError") {
-						errorStream <- actionerror.StagingFailedNoAppDetectedError{Reason: build.Error}
+						errorStream <- actionerror.StagingFailedNoAgentDetectedError{Reason: build.Error}
 					} else {
 						errorStream <- actionerror.StagingFailedError{Reason: build.Error}
 					}
@@ -165,7 +165,7 @@ func (actor Actor) PollBuild(buildGUID string, appName string) (resources.Drople
 			interval.Reset(actor.Config.PollingInterval())
 
 		case <-timeout:
-			return resources.Droplet{}, allWarnings, actionerror.StagingTimeoutError{AppName: appName, Timeout: actor.Config.StagingTimeout()}
+			return resources.Droplet{}, allWarnings, actionerror.StagingTimeoutError{AgentName: appName, Timeout: actor.Config.StagingTimeout()}
 		}
 	}
 }

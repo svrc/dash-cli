@@ -48,7 +48,7 @@ func (cmd SetOrgDefaultIsolationSegmentCommand) Execute(args []string) error {
 	}
 
 	cmd.UI.DisplayOK()
-	cmd.UI.DisplayText("TIP: Restart applications in this organization to relocate them to this isolation segment.")
+	cmd.UI.DisplayText("TIP: Restart agents in this organization to relocate them to this isolation segment.")
 
 	return nil
 }

@@ -64,7 +64,7 @@ var _ = Describe("Files", func() {
 
 		deaApplicationRequirement = new(requirementsfakes.FakeDEAApplicationRequirement)
 		factory.NewDEAApplicationRequirementReturns(deaApplicationRequirement)
-		app := models.Application{}
+		app := models.Agent{}
 		app.InstanceCount = 1
 		app.GUID = "app-guid"
 		app.Name = "app-name"

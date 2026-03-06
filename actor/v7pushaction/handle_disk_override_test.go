@@ -1,7 +1,7 @@
 package v7pushaction_test
 
 import (
-    "code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
 	"code.dash.sh/cli/v9/command/translatableerror"
 	"code.dash.sh/cli/v9/util/manifestparser"
 
@@ -30,7 +30,7 @@ var _ = Describe("HandleDiskOverride", func() {
 
 	When("manifest web process does not specify disk", func() {
 		BeforeEach(func() {
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "web"},
@@ -43,7 +43,7 @@ var _ = Describe("HandleDiskOverride", func() {
 			It("does not change the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "web"},
 						},
@@ -61,7 +61,7 @@ var _ = Describe("HandleDiskOverride", func() {
 			It("does not change the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "web"},
 						},
@@ -79,7 +79,7 @@ var _ = Describe("HandleDiskOverride", func() {
 			It("does not change the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "web"},
 						},
@@ -96,7 +96,7 @@ var _ = Describe("HandleDiskOverride", func() {
 			It("changes the disk of the web process in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{
 								Type:      "web",
@@ -113,7 +113,7 @@ var _ = Describe("HandleDiskOverride", func() {
 		BeforeEach(func() {
 			overrides.Disk = "5MB"
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "worker"},
@@ -125,7 +125,7 @@ var _ = Describe("HandleDiskOverride", func() {
 		It("changes the disk of the app in the manifest", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					DiskQuota: "5MB",
 					Processes: []manifestparser.Process{
 						{
@@ -141,7 +141,7 @@ var _ = Describe("HandleDiskOverride", func() {
 		BeforeEach(func() {
 			overrides.Disk = "5MB"
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "worker", DiskQuota: "2MB"},
@@ -155,7 +155,7 @@ var _ = Describe("HandleDiskOverride", func() {
 		It("changes the disk of the web process in the manifest", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					Processes: []manifestparser.Process{
 						{Type: "worker", DiskQuota: "2MB"},
 						{Type: "web", DiskQuota: "5MB"},
@@ -170,14 +170,14 @@ var _ = Describe("HandleDiskOverride", func() {
 		BeforeEach(func() {
 			overrides.Disk = "5MB"
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{},
 				{},
 			}
 		})
 
 		It("returns an error", func() {
-			Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+			Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 		})
 	})
 })
@@ -201,7 +201,7 @@ var _ = Describe("HandleDiskOverrideForDeployment", func() {
 
 	When("manifest web process does not specify disk", func() {
 		BeforeEach(func() {
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "web"},
@@ -214,7 +214,7 @@ var _ = Describe("HandleDiskOverrideForDeployment", func() {
 			It("does not change the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "web"},
 						},
@@ -231,7 +231,7 @@ var _ = Describe("HandleDiskOverrideForDeployment", func() {
 			It("does not change the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "web"},
 						},
@@ -249,7 +249,7 @@ var _ = Describe("HandleDiskOverrideForDeployment", func() {
 			It("changes the disk of the web process in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{
 								Type:      "web",
@@ -269,7 +269,7 @@ var _ = Describe("HandleDiskOverrideForDeployment", func() {
 
 		When("manifest app has non-web processes", func() {
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
@@ -281,7 +281,7 @@ var _ = Describe("HandleDiskOverrideForDeployment", func() {
 			It("changes the disk of the app in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						DiskQuota: "5MB",
 						Processes: []manifestparser.Process{
 							{
@@ -295,7 +295,7 @@ var _ = Describe("HandleDiskOverrideForDeployment", func() {
 
 		When("manifest app has web and non-web processes", func() {
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Processes: []manifestparser.Process{
 							{Type: "worker", DiskQuota: "2MB"},
@@ -309,7 +309,7 @@ var _ = Describe("HandleDiskOverrideForDeployment", func() {
 			It("changes the disk of the web process in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "worker", DiskQuota: "2MB"},
 							{Type: "web", DiskQuota: "5MB"},
@@ -322,14 +322,14 @@ var _ = Describe("HandleDiskOverrideForDeployment", func() {
 
 		When("there are multiple apps in the manifest", func() {
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{},
 					{},
 				}
 			})
 
 			It("returns an error", func() {
-				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 			})
 		})
 	})
@@ -342,7 +342,7 @@ var _ = Describe("HandleDiskOverrideForDeployment", func() {
 
 		When("manifest app has non-web processes", func() {
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
@@ -354,7 +354,7 @@ var _ = Describe("HandleDiskOverrideForDeployment", func() {
 			It("changes the disk of the app in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						DiskQuota: "5MB",
 						Processes: []manifestparser.Process{
 							{
@@ -368,7 +368,7 @@ var _ = Describe("HandleDiskOverrideForDeployment", func() {
 
 		When("manifest app has web and non-web processes", func() {
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Processes: []manifestparser.Process{
 							{Type: "worker", DiskQuota: "2MB"},
@@ -382,7 +382,7 @@ var _ = Describe("HandleDiskOverrideForDeployment", func() {
 			It("changes the disk of the web process in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "worker", DiskQuota: "2MB"},
 							{Type: "web", DiskQuota: "5MB"},
@@ -395,14 +395,14 @@ var _ = Describe("HandleDiskOverrideForDeployment", func() {
 
 		When("there are multiple apps in the manifest", func() {
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{},
 					{},
 				}
 			})
 
 			It("returns an error", func() {
-				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 			})
 		})
 	})

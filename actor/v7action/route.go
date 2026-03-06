@@ -208,11 +208,11 @@ func (actor Actor) GetRoutesByOrg(orgGUID string, labelSelector string) ([]resou
 	return routes, allWarnings, nil
 }
 
-func (actor Actor) GetApplicationMapForRoute(route resources.Route) (map[string]resources.Application, Warnings, error) {
+func (actor Actor) GetApplicationMapForRoute(route resources.Route) (map[string]resources.Agent, Warnings, error) {
 	var v7Warning Warnings
 	apps, v7Warning, err := actor.GetApplicationsByGUIDs(extract.UniqueList("Destinations.App.GUID", route))
 
-	appMap := make(map[string]resources.Application)
+	appMap := make(map[string]resources.Agent)
 	for _, a := range apps {
 		appMap[a.GUID] = a
 	}
@@ -222,7 +222,7 @@ func (actor Actor) GetApplicationMapForRoute(route resources.Route) (map[string]
 func (actor Actor) GetRouteSummaries(routes []resources.Route) ([]RouteSummary, Warnings, error) {
 	var (
 		spaces           []resources.Space
-		apps             []resources.Application
+		apps             []resources.Agent
 		routeBindings    []resources.RouteBinding
 		serviceInstances []resources.ServiceInstance
 	)

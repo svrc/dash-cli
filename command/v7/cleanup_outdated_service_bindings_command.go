@@ -14,11 +14,11 @@ import (
 type CleanupOutdatedServiceBindingsCommand struct {
 	BaseCommand
 
-	RequiredArgs        flag.AppName `positional-args:"yes"`
-	Force               bool         `long:"force" short:"f" description:"Force deletion without confirmation"`
-	KeepLast            *int         `long:"keep-last" description:"Keep the last N service bindings (default: 1)"`
-	ServiceInstanceName string       `long:"service-instance" description:"Only delete service bindings for the specified service instance"`
-	Wait                bool         `long:"wait" short:"w" description:"Wait for the operation(s) to complete"`
+	RequiredArgs        flag.AgentName `positional-args:"yes"`
+	Force               bool           `long:"force" short:"f" description:"Force deletion without confirmation"`
+	KeepLast            *int           `long:"keep-last" description:"Keep the last N service bindings (default: 1)"`
+	ServiceInstanceName string         `long:"service-instance" description:"Only delete service bindings for the specified service instance"`
+	Wait                bool           `long:"wait" short:"w" description:"Wait for the operation(s) to complete"`
 
 	relatedCommands interface{} `related_commands:"bind-service, unbind-service"`
 }
@@ -46,14 +46,14 @@ func (cmd CleanupOutdatedServiceBindingsCommand) Execute(args []string) error {
 		bindings, warnings, err = cmd.Actor.ListAppBindings(
 			v7action.ListAppBindingParams{
 				SpaceGUID: cmd.Config.TargetedSpace().GUID,
-				AppName:   cmd.RequiredArgs.AppName,
+				AgentName: cmd.RequiredArgs.AgentName,
 			})
 	} else {
 		bindings, warnings, err = cmd.Actor.ListServiceAppBindings(
 			v7action.ListServiceAppBindingParams{
 				SpaceGUID:           cmd.Config.TargetedSpace().GUID,
 				ServiceInstanceName: cmd.ServiceInstanceName,
-				AppName:             cmd.RequiredArgs.AppName,
+				AgentName:           cmd.RequiredArgs.AgentName,
 			})
 	}
 	cmd.UI.DisplayWarnings(warnings)
@@ -127,7 +127,7 @@ func (cmd CleanupOutdatedServiceBindingsCommand) Execute(args []string) error {
 }
 
 func (cmd CleanupOutdatedServiceBindingsCommand) Usage() string {
-	return `CF_NAME cleanup-outdated-service-bindings APP_NAME [--keep-last N] [--service-instance SERVICE_INSTANCE_NAME] [--force] [--wait]`
+	return `CF_NAME cleanup-outdated-service-bindings AGENT_NAME [--keep-last N] [--service-instance SERVICE_INSTANCE_NAME] [--force] [--wait]`
 }
 
 func (cmd CleanupOutdatedServiceBindingsCommand) Examples() string {
@@ -181,12 +181,12 @@ func (cmd CleanupOutdatedServiceBindingsCommand) displayIntro() error {
 	}
 
 	cmd.UI.DisplayTextWithFlavor(
-		"Cleaning up outdated service bindings for app {{.AppName}} in org {{.Org}} / space {{.Space}} as {{.User}}...",
+		"Cleaning up outdated service bindings for agent {{.AgentName}} in org {{.Org}} / space {{.Space}} as {{.User}}...",
 		map[string]interface{}{
-			"AppName": cmd.RequiredArgs.AppName,
-			"User":    user.Name,
-			"Space":   cmd.Config.TargetedSpace().Name,
-			"Org":     cmd.Config.TargetedOrganization().Name,
+			"AgentName": cmd.RequiredArgs.AgentName,
+			"User":      user.Name,
+			"Space":     cmd.Config.TargetedSpace().Name,
+			"Org":       cmd.Config.TargetedOrganization().Name,
 		},
 	)
 

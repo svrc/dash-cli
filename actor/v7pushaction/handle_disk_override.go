@@ -1,7 +1,7 @@
 package v7pushaction
 
 import (
-    "code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
 	"code.dash.sh/cli/v9/command/translatableerror"
 	"code.dash.sh/cli/v9/util/manifestparser"
 )
@@ -13,7 +13,7 @@ func HandleDiskOverride(manifest manifestparser.Manifest, overrides FlagOverride
 
 	if overrides.Disk != "" {
 		if manifest.ContainsMultipleApps() {
-			return manifest, translatableerror.CommandLineArgsWithMultipleAppsError{}
+			return manifest, translatableerror.CommandLineArgsWithMultipleAgentsError{}
 		}
 
 		webProcess := manifest.GetFirstAppWebProcess()
@@ -35,7 +35,7 @@ func HandleDiskOverrideForDeployment(manifest manifestparser.Manifest, overrides
 
 	if overrides.Disk != "" {
 		if manifest.ContainsMultipleApps() {
-			return manifest, translatableerror.CommandLineArgsWithMultipleAppsError{}
+			return manifest, translatableerror.CommandLineArgsWithMultipleAgentsError{}
 		}
 
 		webProcess := manifest.GetFirstAppWebProcess()

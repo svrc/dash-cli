@@ -20,12 +20,12 @@ const tcp = "tcp"
 type RouteActor interface {
 	CreateRandomTCPRoute(domain models.DomainFields) (models.Route, error)
 	FindOrCreateRoute(hostname string, domain models.DomainFields, path string, port int, useRandomPort bool) (models.Route, error)
-	BindRoute(app models.Application, route models.Route) error
-	UnbindAll(app models.Application) error
+	BindRoute(app models.Agent, route models.Route) error
+	UnbindAll(app models.Agent) error
 	FindDomain(routeName string) (string, models.DomainFields, error)
 	FindPath(routeName string) (string, string)
 	FindPort(routeName string) (string, int, error)
-	FindAndBindRoute(routeName string, app models.Application, appParamsFromContext models.AppParams) error
+	FindAndBindRoute(routeName string, app models.Agent, appParamsFromContext models.AppParams) error
 }
 
 type routeActor struct {
@@ -94,13 +94,13 @@ func (routeActor routeActor) FindOrCreateRoute(hostname string, domain models.Do
 	return route, err
 }
 
-func (routeActor routeActor) BindRoute(app models.Application, route models.Route) error {
+func (routeActor routeActor) BindRoute(app models.Agent, route models.Route) error {
 	if !app.HasRoute(route) {
 		routeActor.ui.Say(T(
-			"Binding {{.URL}} to {{.AppName}}...",
+			"Binding {{.URL}} to {{.AgentName}}...",
 			map[string]interface{}{
-				"URL":     terminal.EntityNameColor(route.URL()),
-				"AppName": terminal.EntityNameColor(app.Name),
+				"URL":       terminal.EntityNameColor(route.URL()),
+				"AgentName": terminal.EntityNameColor(app.Name),
 			}),
 		)
 
@@ -125,7 +125,7 @@ func (routeActor routeActor) BindRoute(app models.Application, route models.Rout
 	return nil
 }
 
-func (routeActor routeActor) UnbindAll(app models.Application) error {
+func (routeActor routeActor) UnbindAll(app models.Agent) error {
 	for _, route := range app.Routes {
 		routeActor.ui.Say(T(
 			"Removing route {{.URL}}...",
@@ -188,7 +188,7 @@ func (routeActor routeActor) replaceDomain(routeWithoutPathAndPort string, domai
 	return routeWithoutPathAndPort, nil
 }
 
-func (routeActor routeActor) FindAndBindRoute(routeName string, app models.Application, appParamsFromContext models.AppParams) error {
+func (routeActor routeActor) FindAndBindRoute(routeName string, app models.Agent, appParamsFromContext models.AppParams) error {
 	routeWithoutPath, path := routeActor.FindPath(routeName)
 
 	routeWithoutPathAndPort, port, err := routeActor.FindPort(routeWithoutPath)

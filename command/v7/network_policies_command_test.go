@@ -131,9 +131,9 @@ var _ = Describe("network-policies Command", func() {
 				Expect(testUI.Err).To(Say("some-warning-2"))
 			})
 
-			When("a source app name is passed", func() {
+			When("a source agent name is passed", func() {
 				BeforeEach(func() {
-					cmd.SourceApp = "some-app"
+					cmd.SourceApp = "some-agent"
 					fakeNetworkPoliciesActor.NetworkPoliciesBySpaceAndAppNameReturns([]cfnetworkingaction.Policy{
 						{
 							SourceName:           "app1",
@@ -160,9 +160,9 @@ var _ = Describe("network-policies Command", func() {
 					Expect(fakeNetworkPoliciesActor.NetworkPoliciesBySpaceAndAppNameCallCount()).To(Equal(1))
 					passedSpaceGuid, passedSrcAppName := fakeNetworkPoliciesActor.NetworkPoliciesBySpaceAndAppNameArgsForCall(0)
 					Expect(passedSpaceGuid).To(Equal("some-space-guid"))
-					Expect(passedSrcAppName).To(Equal("some-app"))
+					Expect(passedSrcAppName).To(Equal("some-agent"))
 
-					Expect(testUI.Out).To(Say(`Listing network policies of app %s in org some-org / space some-space as some-user\.\.\.`, cmd.SourceApp))
+					Expect(testUI.Out).To(Say(`Listing network policies of agent %s in org some-org / space some-space as some-user\.\.\.`, cmd.SourceApp))
 					Expect(testUI.Out).To(Say("\n\n"))
 					Expect(testUI.Out).To(Say(`source\s+destination\s+protocol\s+ports\s+destination space\s+destination org`))
 					Expect(testUI.Out).To(Say(`app1\s+app2\s+tcp\s+8080\s+some-space\s+some-org`))
@@ -176,11 +176,11 @@ var _ = Describe("network-policies Command", func() {
 
 		When("listing the policies is not successful", func() {
 			BeforeEach(func() {
-				fakeNetworkPoliciesActor.NetworkPoliciesBySpaceReturns([]cfnetworkingaction.Policy{}, cfnetworkingaction.Warnings{"some-warning-1", "some-warning-2"}, actionerror.ApplicationNotFoundError{Name: srcApp})
+				fakeNetworkPoliciesActor.NetworkPoliciesBySpaceReturns([]cfnetworkingaction.Policy{}, cfnetworkingaction.Warnings{"some-warning-1", "some-warning-2"}, actionerror.AgentNotFoundError{Name: srcApp})
 			})
 
 			It("displays warnings and returns the error", func() {
-				Expect(executeErr).To(MatchError(actionerror.ApplicationNotFoundError{Name: srcApp}))
+				Expect(executeErr).To(MatchError(actionerror.AgentNotFoundError{Name: srcApp}))
 
 				Expect(testUI.Out).To(Say(`Listing network policies in org some-org / space some-space as some-user\.\.\.`))
 				Expect(testUI.Err).To(Say("some-warning-1"))

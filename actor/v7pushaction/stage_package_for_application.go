@@ -12,7 +12,7 @@ func (actor Actor) StagePackageForApplication(pushPlan PushPlan, eventStream cha
 
 	eventStream <- &PushEvent{Plan: pushPlan, Event: PollingBuild}
 
-	droplet, warnings, err := actor.V7Actor.PollBuild(build.GUID, pushPlan.Application.Name)
+	droplet, warnings, err := actor.V7Actor.PollBuild(build.GUID, pushPlan.Agent.Name)
 	allWarnings = append(allWarnings, warnings...)
 	if err != nil {
 		return pushPlan, allWarnings, err

@@ -69,8 +69,8 @@ func (resource ApplicationFromSummary) ToFields() (app models.ApplicationFields)
 	return
 }
 
-func (resource ApplicationFromSummary) ToModel() models.Application {
-	var app models.Application
+func (resource ApplicationFromSummary) ToModel() models.Agent {
+	var app models.Agent
 
 	app.ApplicationFields = resource.ToFields()
 
@@ -128,8 +128,8 @@ type DomainSummary struct {
 //go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 . AppSummaryRepository
 
 type AppSummaryRepository interface {
-	GetSummariesInCurrentSpace() (apps []models.Application, apiErr error)
-	GetSummary(appGUID string) (summary models.Application, apiErr error)
+	GetSummariesInCurrentSpace() (apps []models.Agent, apiErr error)
+	GetSummary(appGUID string) (summary models.Agent, apiErr error)
 }
 
 type CloudControllerAppSummaryRepository struct {
@@ -143,16 +143,16 @@ func NewCloudControllerAppSummaryRepository(config coreconfig.Reader, gateway ne
 	return
 }
 
-func (repo CloudControllerAppSummaryRepository) GetSummariesInCurrentSpace() ([]models.Application, error) {
+func (repo CloudControllerAppSummaryRepository) GetSummariesInCurrentSpace() ([]models.Agent, error) {
 	resources := new(ApplicationSummaries)
 
 	path := fmt.Sprintf("%s/v2/spaces/%s/summary", repo.config.APIEndpoint(), repo.config.SpaceFields().GUID)
 	err := repo.gateway.GetResource(path, resources)
 	if err != nil {
-		return []models.Application{}, err
+		return []models.Agent{}, err
 	}
 
-	apps := make([]models.Application, len(resources.Apps))
+	apps := make([]models.Agent, len(resources.Apps))
 	for i, resource := range resources.Apps {
 		apps[i] = resource.ToModel()
 	}
@@ -160,7 +160,7 @@ func (repo CloudControllerAppSummaryRepository) GetSummariesInCurrentSpace() ([]
 	return apps, nil
 }
 
-func (repo CloudControllerAppSummaryRepository) GetSummary(appGUID string) (summary models.Application, apiErr error) {
+func (repo CloudControllerAppSummaryRepository) GetSummary(appGUID string) (summary models.Agent, apiErr error) {
 	path := fmt.Sprintf("%s/v2/apps/%s/summary", repo.config.APIEndpoint(), appGUID)
 	summaryResponse := new(ApplicationFromSummary)
 	apiErr = repo.gateway.GetResource(path, summaryResponse)

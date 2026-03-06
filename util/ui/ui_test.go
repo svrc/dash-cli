@@ -307,9 +307,9 @@ var _ = Describe("UI", func() {
 
 			It("displays the translated template with map values bolded and substituted into ui.Out", func() {
 				ui.DisplayTextWithBold(
-					"App {{.AppName}} does not exist.",
+					"App {{.AgentName}} does not exist.",
 					map[string]interface{}{
-						"AppName": "some-app-name",
+						"AgentName": "some-app-name",
 					})
 				Expect(out).To(Say("L'application \u001B\\[1msome-app-name\u001B\\[22m n'existe pas.\n"))
 			})
@@ -360,9 +360,9 @@ var _ = Describe("UI", func() {
 
 			It("displays the translated template with map values colorized, bolded and substituted into ui.Out", func() {
 				ui.DisplayTextWithFlavor(
-					"App {{.AppName}} does not exist.",
+					"App {{.AgentName}} does not exist.",
 					map[string]interface{}{
-						"AppName": "some-app-name",
+						"AgentName": "some-app-name",
 					})
 				Expect(out).To(Say("L'application \u001B\\[36;1msome-app-name\u001B\\[0;22m n'existe pas.\n"))
 			})

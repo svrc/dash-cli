@@ -49,9 +49,9 @@ var _ = Describe("revisions Command", func() {
 		}
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
-		appName = "some-app"
+		appName = "some-agent"
 
-		cmd.RequiredArgs.AppName = appName
+		cmd.RequiredArgs.AgentName = appName
 	})
 
 	JustBeforeEach(func() {
@@ -121,7 +121,7 @@ var _ = Describe("revisions Command", func() {
 					}
 					fakeActor.GetRevisionsByApplicationNameAndSpaceReturns(revisions, v7action.Warnings{"get-warning-1", "get-warning-2"}, nil)
 
-					fakeApp := resources.Application{
+					fakeApp := resources.Agent{
 						GUID: "fake-guid",
 					}
 					fakeActor.GetApplicationByNameAndSpaceReturns(fakeApp, v7action.Warnings{"get-warning-1", "get-warning-2"}, nil)
@@ -145,7 +145,7 @@ var _ = Describe("revisions Command", func() {
 					appGUID := fakeActor.GetApplicationRevisionsDeployedArgsForCall(0)
 					Expect(appGUID).To(Equal("fake-guid"))
 
-					Expect(testUI.Out).To(Say(`Getting revisions for app some-app in org some-org / space some-space as banana\.\.\.`))
+					Expect(testUI.Out).To(Say(`Getting revisions for agent some-agent in org some-org / space some-space as banana\.\.\.`))
 					Expect(testUI.Out).To(Say("revision      description           deployable   revision guid                          created at"))
 					Expect(testUI.Out).To(Say("3\\(deployed\\)   On a different note   true         A68F13F7-7E5E-4411-88E8-1FAC54F73F50   2020-03-10T17:11:58Z"))
 					Expect(testUI.Out).To(Say("2             Something else        true         A89F8259-D32B-491A-ABD6-F100AC42D74C   2020-03-08T12:43:30Z"))
@@ -156,12 +156,12 @@ var _ = Describe("revisions Command", func() {
 
 					Expect(fakeActor.GetRevisionsByApplicationNameAndSpaceCallCount()).To(Equal(1))
 					appName, spaceGUID := fakeActor.GetRevisionsByApplicationNameAndSpaceArgsForCall(0)
-					Expect(appName).To(Equal("some-app"))
+					Expect(appName).To(Equal("some-agent"))
 					Expect(spaceGUID).To(Equal("some-space-guid"))
 				})
 
 				It("does not display an informative message", func() {
-					Expect(testUI.Out).NotTo(Say("Info: this app is in the middle of a deployment. More than one revision is deployed."))
+					Expect(testUI.Out).NotTo(Say("Info: this agent is in the middle of a deployment. More than one revision is deployed."))
 				})
 
 				When("there is more than one revision deployed", func() {
@@ -190,13 +190,13 @@ var _ = Describe("revisions Command", func() {
 						Expect(testUI.Out).To(Say("2\\(deployed\\)   Something else        true         A89F8259-D32B-491A-ABD6-F100AC42D74C   2020-03-08T12:43:30Z"))
 					})
 					It("displays an informative message", func() {
-						Expect(testUI.Out).To(Say("Info: this app is in the middle of a deployment. More than one revision is deployed."))
+						Expect(testUI.Out).To(Say("Info: this agent is in the middle of a deployment. More than one revision is deployed."))
 					})
 				})
 
-				When("the revisions feature is disabled on the app", func() {
+				When("the revisions feature is disabled on the agent", func() {
 					BeforeEach(func() {
-						revisionsFeature := resources.ApplicationFeature{
+						revisionsFeature := resources.AgentFeature{
 							Name:    "revisions",
 							Enabled: false,
 						}
@@ -206,8 +206,8 @@ var _ = Describe("revisions Command", func() {
 					It("displays the revisions with a warning", func() {
 						Expect(executeErr).ToNot(HaveOccurred())
 
-						Expect(testUI.Out).To(Say(`Getting revisions for app some-app in org some-org / space some-space as banana\.\.\.`))
-						Expect(testUI.Err).To(Say(`Warning: Revisions for app 'some-app' are disabled. Updates to the app will not create new revisions.`))
+						Expect(testUI.Out).To(Say(`Getting revisions for agent some-agent in org some-org / space some-space as banana\.\.\.`))
+						Expect(testUI.Err).To(Say(`Warning: Revisions for agent 'some-agent' are disabled. Updates to the agent will not create new revisions.`))
 
 						Expect(testUI.Out).To(Say("revision      description           deployable   revision guid                          created at"))
 						Expect(testUI.Out).To(Say("3\\(deployed\\)   On a different note   true         A68F13F7-7E5E-4411-88E8-1FAC54F73F50   2020-03-10T17:11:58Z"))
@@ -219,15 +219,15 @@ var _ = Describe("revisions Command", func() {
 
 						Expect(fakeActor.GetRevisionsByApplicationNameAndSpaceCallCount()).To(Equal(1))
 						appName, spaceGUID := fakeActor.GetRevisionsByApplicationNameAndSpaceArgsForCall(0)
-						Expect(appName).To(Equal("some-app"))
+						Expect(appName).To(Equal("some-agent"))
 						Expect(spaceGUID).To(Equal("some-space-guid"))
 					})
 
-					When("the app is in the STOPPED state", func() {
+					When("the agent is in the STOPPED state", func() {
 						BeforeEach(func() {
-							fakeApp := resources.Application{
+							fakeApp := resources.Agent{
 								GUID:  "fake-guid",
-								Name:  "app-name",
+								Name:  "agent-name",
 								State: constant.ApplicationStopped,
 							}
 							fakeActor.GetApplicationByNameAndSpaceReturns(fakeApp, v7action.Warnings{"get-warning-1", "get-warning-2"}, nil)
@@ -236,14 +236,14 @@ var _ = Describe("revisions Command", func() {
 						It("displays the revisions with an info message about being unable to determine the deployed revision", func() {
 							Expect(executeErr).ToNot(HaveOccurred())
 
-							Expect(testUI.Out).To(Say(`Getting revisions for app some-app in org some-org / space some-space as banana\.\.\.`))
-							Expect(testUI.Out).To(Say(`Info: this app is in a stopped state. It is not possible to determine which revision is currently deployed.`))
+							Expect(testUI.Out).To(Say(`Getting revisions for agent some-agent in org some-org / space some-space as banana\.\.\.`))
+							Expect(testUI.Out).To(Say(`Info: this agent is in a stopped state. It is not possible to determine which revision is currently deployed.`))
 						})
 
 					})
 				})
 
-				When("Application Revisions deployed call fails", func() {
+				When("Agent Revisions deployed call fails", func() {
 					var expectedErr error
 					BeforeEach(func() {
 						expectedErr = errors.New("some-error")
@@ -256,7 +256,7 @@ var _ = Describe("revisions Command", func() {
 
 					It("returns the error", func() {
 						Expect(executeErr).To(Equal(expectedErr))
-						Expect(testUI.Out).To(Say(`Getting revisions for app some-app in org some-org / space some-space as banana\.\.\.`))
+						Expect(testUI.Out).To(Say(`Getting revisions for agent some-agent in org some-org / space some-space as banana\.\.\.`))
 
 						Expect(testUI.Err).To(Say("get-warning-1"))
 						Expect(testUI.Err).To(Say("get-warning-2"))
@@ -278,7 +278,7 @@ var _ = Describe("revisions Command", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 
 					Expect(strings.TrimSpace(string(out.Contents()))).To(Equal(strings.TrimSpace(`
-Getting revisions for app some-app in org some-org / space some-space as banana...
+Getting revisions for agent some-agent in org some-org / space some-space as banana...
 
 No revisions found
 `)))
@@ -296,7 +296,7 @@ No revisions found
 
 				It("returns the error", func() {
 					Expect(executeErr).To(Equal(expectedErr))
-					Expect(testUI.Out).To(Say(`Getting revisions for app some-app in org some-org / space some-space as banana\.\.\.`))
+					Expect(testUI.Out).To(Say(`Getting revisions for agent some-agent in org some-org / space some-space as banana\.\.\.`))
 
 					Expect(testUI.Err).To(Say("get-warning-1"))
 					Expect(testUI.Err).To(Say("get-warning-2"))

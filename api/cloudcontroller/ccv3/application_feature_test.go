@@ -12,7 +12,7 @@ import (
 	. "github.com/onsi/gomega/ghttp"
 )
 
-var _ = Describe("Application", func() {
+var _ = Describe("Agent", func() {
 	var client *Client
 
 	BeforeEach(func() {
@@ -106,7 +106,7 @@ var _ = Describe("Application", func() {
 			warnings           Warnings
 			executeErr         error
 			appGUID            = "some-app-guid"
-			applicationFeature resources.ApplicationFeature
+			applicationFeature resources.AgentFeature
 		)
 
 		Context("Getting SSH", func() {

@@ -85,7 +85,7 @@ var _ = Describe("set-health-check command", func() {
 
 		Context("when application exists", func() {
 			BeforeEach(func() {
-				app := models.Application{}
+				app := models.Agent{}
 				app.Name = "my-app"
 				app.GUID = "my-app-guid"
 				app.HealthCheckType = "port"

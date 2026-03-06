@@ -246,7 +246,7 @@ var _ = Describe("Error Wrapper", func() {
 						})
 
 						It("returns an AppNotFoundError", func() {
-							Expect(makeError).To(MatchError(ccerror.ApplicationNotFoundError{}))
+							Expect(makeError).To(MatchError(ccerror.AgentNotFoundError{}))
 						})
 					})
 

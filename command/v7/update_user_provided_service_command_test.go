@@ -36,7 +36,7 @@ var _ = Describe("update-user-provided-service Command", func() {
 		Expect(testUI.Out).To(SatisfyAll(
 			Say("Updating user provided service %s in org %s / space %s as %s...", serviceName, orgName, spaceName, userName),
 			Say("OK"),
-			Say("TIP: Use 'cf restage' for any bound apps to ensure your env variable changes take effect"),
+			Say("TIP: Use 'cf restage' for any bound agents to ensure your env variable changes take effect"),
 		))
 	}
 

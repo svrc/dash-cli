@@ -44,9 +44,9 @@ var _ = Describe("env Command", func() {
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
-		appName = "some-app"
+		appName = "some-agent"
 
-		cmd.RequiredArgs.AppName = appName
+		cmd.RequiredArgs.AgentName = appName
 	})
 
 	JustBeforeEach(func() {
@@ -93,7 +93,7 @@ var _ = Describe("env Command", func() {
 				BeforeEach(func() {
 					envGroups := v7action.EnvironmentVariableGroups{
 						System:               map[string]interface{}{"system-name": map[string]interface{}{"mysql": []string{"system-value"}, "password": "test<3"}},
-						Application:          map[string]interface{}{"application-name": "application-value"},
+						Agent:                map[string]interface{}{"agent-name": "agent-value"},
 						EnvironmentVariables: map[string]interface{}{"user-name": "user-value"},
 						Running:              map[string]interface{}{"running-name": "running-value"},
 						Staging:              map[string]interface{}{"staging-name": "staging-value"},
@@ -104,7 +104,7 @@ var _ = Describe("env Command", func() {
 				It("displays the environment variable and value pair", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 
-					Expect(testUI.Out).To(Say(`Getting env variables for app some-app in org some-org / space some-space as banana\.\.\.`))
+					Expect(testUI.Out).To(Say(`Getting env variables for agent some-agent in org some-org / space some-space as banana\.\.\.`))
 					Expect(testUI.Out).To(Say("System-Provided:"))
 					Expect(testUI.Out).To(Say("system-name: {"))
 					Expect(testUI.Out).To(Say(`"mysql": \[`))
@@ -112,7 +112,7 @@ var _ = Describe("env Command", func() {
 					Expect(testUI.Out).To(Say(`\],`))
 					Expect(testUI.Out).To(Say(`"password": "test<3"`))
 					Expect(testUI.Out).To(Say("}"))
-					Expect(testUI.Out).To(Say(`application-name: "application-value"`))
+					Expect(testUI.Out).To(Say(`agent-name: "agent-value"`))
 
 					Expect(testUI.Out).To(Say("User-Provided:"))
 					Expect(testUI.Out).To(Say(`user-name: user-value`))
@@ -128,15 +128,15 @@ var _ = Describe("env Command", func() {
 
 					Expect(fakeActor.GetEnvironmentVariablesByApplicationNameAndSpaceCallCount()).To(Equal(1))
 					appName, spaceGUID := fakeActor.GetEnvironmentVariablesByApplicationNameAndSpaceArgsForCall(0)
-					Expect(appName).To(Equal("some-app"))
+					Expect(appName).To(Equal("some-agent"))
 					Expect(spaceGUID).To(Equal("some-space-guid"))
 				})
 
 				Describe("sorting of non-json environment variables", func() {
 					BeforeEach(func() {
 						envGroups := v7action.EnvironmentVariableGroups{
-							System:      map[string]interface{}{},
-							Application: map[string]interface{}{},
+							System: map[string]interface{}{},
+							Agent:  map[string]interface{}{},
 							EnvironmentVariables: map[string]interface{}{
 								"alpha":   "1",
 								"charlie": "1",
@@ -186,7 +186,7 @@ var _ = Describe("env Command", func() {
 				BeforeEach(func() {
 					envGroups := v7action.EnvironmentVariableGroups{
 						System:               map[string]interface{}{},
-						Application:          map[string]interface{}{},
+						Agent:                map[string]interface{}{},
 						EnvironmentVariables: map[string]interface{}{},
 						Running:              map[string]interface{}{},
 						Staging:              map[string]interface{}{},
@@ -197,7 +197,7 @@ var _ = Describe("env Command", func() {
 				It("displays helpful messages", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 
-					Expect(testUI.Out).To(Say(`Getting env variables for app some-app in org some-org / space some-space as banana\.\.\.`))
+					Expect(testUI.Out).To(Say(`Getting env variables for agent some-agent in org some-org / space some-space as banana\.\.\.`))
 
 					Expect(testUI.Out).To(Say("No system-provided env variables have been set"))
 
@@ -212,7 +212,7 @@ var _ = Describe("env Command", func() {
 
 					Expect(fakeActor.GetEnvironmentVariablesByApplicationNameAndSpaceCallCount()).To(Equal(1))
 					appName, spaceGUID := fakeActor.GetEnvironmentVariablesByApplicationNameAndSpaceArgsForCall(0)
-					Expect(appName).To(Equal("some-app"))
+					Expect(appName).To(Equal("some-agent"))
 					Expect(spaceGUID).To(Equal("some-space-guid"))
 				})
 			})
@@ -226,7 +226,7 @@ var _ = Describe("env Command", func() {
 
 				It("returns the error", func() {
 					Expect(executeErr).To(Equal(expectedErr))
-					Expect(testUI.Out).To(Say(`Getting env variables for app some-app in org some-org / space some-space as banana\.\.\.`))
+					Expect(testUI.Out).To(Say(`Getting env variables for agent some-agent in org some-org / space some-space as banana\.\.\.`))
 
 					Expect(testUI.Err).To(Say("get-warning-1"))
 					Expect(testUI.Err).To(Say("get-warning-2"))
@@ -237,7 +237,7 @@ var _ = Describe("env Command", func() {
 				BeforeEach(func() {
 					envGroups := v7action.EnvironmentVariableGroups{
 						System:               map[string]interface{}{"system-name": map[string]interface{}{"mysql": []string{"system-value"}, "password": "{{test<3"}},
-						Application:          map[string]interface{}{"application-name": "{{application-value"},
+						Agent:                map[string]interface{}{"agent-name": "{{agent-value"},
 						EnvironmentVariables: map[string]interface{}{"user-name": "{{user-value"},
 						Running:              map[string]interface{}{"running-name": "{{running-value"},
 						Staging:              map[string]interface{}{"staging-name": "{{staging-value"},
@@ -248,7 +248,7 @@ var _ = Describe("env Command", func() {
 				It("displays the environment variable and value pair", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 
-					Expect(testUI.Out).To(Say(`Getting env variables for app some-app in org some-org / space some-space as banana\.\.\.`))
+					Expect(testUI.Out).To(Say(`Getting env variables for agent some-agent in org some-org / space some-space as banana\.\.\.`))
 					Expect(testUI.Out).To(Say("System-Provided:"))
 					Expect(testUI.Out).To(Say("system-name: {"))
 					Expect(testUI.Out).To(Say(`"mysql": \[`))
@@ -256,7 +256,7 @@ var _ = Describe("env Command", func() {
 					Expect(testUI.Out).To(Say(`\],`))
 					Expect(testUI.Out).To(Say(`"password": "{{test<3"`))
 					Expect(testUI.Out).To(Say("}"))
-					Expect(testUI.Out).To(Say(`application-name: "{{application-value"`))
+					Expect(testUI.Out).To(Say(`agent-name: "{{agent-value"`))
 
 					Expect(testUI.Out).To(Say("User-Provided:"))
 					Expect(testUI.Out).To(Say(`user-name: {{user-value`))

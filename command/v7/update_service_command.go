@@ -99,7 +99,7 @@ Example of valid JSON object:
    }
 }
 
-Optionally provide a list of comma-delimited tags that will be written to the VCAP_SERVICES environment variable for any bound applications.
+Optionally provide a list of comma-delimited tags that will be written to the VCAP_SERVICES environment variable for any bound agents.
 `,
 	)
 }

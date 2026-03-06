@@ -28,7 +28,7 @@ var _ = Describe("Cancel Deployment", func() {
 			Eventually(session).Should(Say(`\n`))
 
 			Eventually(session).Should(Say(`USAGE:`))
-			Eventually(session).Should(Say(`cf cancel-deployment APP_NAME\n`))
+			Eventually(session).Should(Say(`cf cancel-deployment AGENT_NAME\n`))
 			Eventually(session).Should(Say(`\n`))
 
 			Eventually(session).Should(Say(`EXAMPLES:`))

@@ -27,15 +27,15 @@ var _ = Describe("create-app command", func() {
 			It("appears in cf help -a", func() {
 				session := helpers.CF("help", "-a")
 				Eventually(session).Should(Exit(0))
-				Expect(session).To(HaveCommandInCategoryWithDescription("create-app", "APPS", "Create an Application in the target space"))
+				Expect(session).To(HaveCommandInCategoryWithDescription("create-app", "APPS", "Create an Agent in the target space"))
 			})
 
 			It("Displays command usage to output", func() {
 				session := helpers.CF("create-app", "--help")
 				Eventually(session).Should(Say("NAME:"))
-				Eventually(session).Should(Say("create-app - Create an Application in the target space"))
+				Eventually(session).Should(Say("create-app - Create an Agent in the target space"))
 				Eventually(session).Should(Say("USAGE:"))
-				Eventually(session).Should(Say(`cf create-app APP_NAME \[--app-type \(buildpack | docker\)\]`))
+				Eventually(session).Should(Say(`cf create-app AGENT_NAME \[--app-type \(buildpack | docker\)\]`))
 				Eventually(session).Should(Say("OPTIONS:"))
 				Eventually(session).Should(Say(`--app-type\s+App lifecycle type to stage and run the app \(Default: buildpack\)`))
 				Eventually(session).Should(Say("SEE ALSO:"))

@@ -29,7 +29,7 @@ func (cmd *RenameApp) MetaData() commandregistry.CommandMetadata {
 		Name:        "rename",
 		Description: T("Rename an app"),
 		Usage: []string{
-			T("CF_NAME rename APP_NAME NEW_APP_NAME"),
+			T("CF_NAME rename AGENT_NAME NEW_AGENT_NAME"),
 		},
 	}
 }
@@ -62,9 +62,9 @@ func (cmd *RenameApp) Execute(c flags.FlagContext) error {
 	app := cmd.appReq.GetApplication()
 	newName := c.Args()[1]
 
-	cmd.ui.Say(T("Renaming app {{.AppName}} to {{.NewName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
+	cmd.ui.Say(T("Renaming app {{.AgentName}} to {{.NewName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
 		map[string]interface{}{
-			"AppName":   terminal.EntityNameColor(app.Name),
+			"AgentName": terminal.EntityNameColor(app.Name),
 			"NewName":   terminal.EntityNameColor(newName),
 			"OrgName":   terminal.EntityNameColor(cmd.config.OrganizationFields().Name),
 			"SpaceName": terminal.EntityNameColor(cmd.config.SpaceFields().Name),

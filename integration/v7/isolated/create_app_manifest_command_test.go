@@ -44,7 +44,7 @@ var _ = Describe("create-app-manifest command", func() {
 				Eventually(session).Should(Say("NAME:"))
 				Eventually(session).Should(Say("create-app-manifest - Create an app manifest for an app that has been pushed successfully"))
 				Eventually(session).Should(Say("USAGE:"))
-				Eventually(session).Should(Say(`cf create-app-manifest APP_NAME \[-p \/path\/to\/<app-name>_manifest\.yml\]`))
+				Eventually(session).Should(Say(`cf create-app-manifest AGENT_NAME \[-p \/path\/to\/<app-name>_manifest\.yml\]`))
 				Eventually(session).Should(Say(""))
 				Eventually(session).Should(Say("OPTIONS:"))
 				Eventually(session).Should(Say("-p      Specify a path for file creation. If path not specified, manifest file is created in current working directory."))

@@ -308,7 +308,7 @@ func (cmd *CliRpcCmd) GetApp(appName string, retVal *plugin_models.GetAppModel) 
 	// once all commands are converted, we can make fresh deps for each command run
 	deps.Config = cmd.cliConfig
 	deps.RepoLocator = cmd.repoLocator
-	deps.PluginModels.Application = retVal
+	deps.PluginModels.Agent = retVal
 	cmd.terminalOutputSwitch.DisableTerminalOutput(true)
 	deps.UI = terminal.NewUI(os.Stdin, cmd.stdout, cmd.terminalOutputSwitch.(*terminal.TeePrinter), cmd.logger)
 

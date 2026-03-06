@@ -7,9 +7,9 @@ import (
 type StopCommand struct {
 	BaseCommand
 
-	RequiredArgs    flag.AppName `positional-args:"yes"`
-	usage           interface{}  `usage:"CF_NAME stop APP_NAME"`
-	relatedCommands interface{}  `related_commands:"restart, scale, start"`
+	RequiredArgs    flag.AgentName `positional-args:"yes"`
+	usage           interface{}    `usage:"CF_NAME stop AGENT_NAME"`
+	relatedCommands interface{}    `related_commands:"restart, scale, start"`
 }
 
 func (cmd StopCommand) Execute(args []string) error {
@@ -23,23 +23,23 @@ func (cmd StopCommand) Execute(args []string) error {
 		return err
 	}
 
-	app, warnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AppName, cmd.Config.TargetedSpace().GUID)
+	app, warnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AgentName, cmd.Config.TargetedSpace().GUID)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		return err
 	}
 
 	if !app.Started() {
-		cmd.UI.DisplayTextWithFlavor("App {{.AppName}} is already stopped.",
+		cmd.UI.DisplayTextWithFlavor("Agent {{.AgentName}} is already stopped.",
 			map[string]interface{}{
-				"AppName": cmd.RequiredArgs.AppName,
+				"AgentName": cmd.RequiredArgs.AgentName,
 			})
 		cmd.UI.DisplayOK()
 		return nil
 	}
 
-	cmd.UI.DisplayTextWithFlavor("Stopping app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
-		"AppName":   cmd.RequiredArgs.AppName,
+	cmd.UI.DisplayTextWithFlavor("Stopping agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
+		"AgentName": cmd.RequiredArgs.AgentName,
 		"OrgName":   cmd.Config.TargetedOrganization().Name,
 		"SpaceName": cmd.Config.TargetedSpace().Name,
 		"Username":  user.Name,

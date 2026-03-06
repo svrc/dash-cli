@@ -16,7 +16,7 @@ import (
 
 type Restarter interface {
 	commandregistry.Command
-	ApplicationRestart(app models.Application, orgName string, spaceName string) error
+	ApplicationRestart(app models.Agent, orgName string, spaceName string) error
 }
 
 type Restart struct {
@@ -37,7 +37,7 @@ func (cmd *Restart) MetaData() commandregistry.CommandMetadata {
 		ShortName:   "rs",
 		Description: T("Restart an app"),
 		Usage: []string{
-			T("CF_NAME restart APP_NAME"),
+			T("CF_NAME restart AGENT_NAME"),
 		},
 	}
 }
@@ -81,7 +81,7 @@ func (cmd *Restart) Execute(c flags.FlagContext) error {
 	return cmd.ApplicationRestart(app, cmd.config.OrganizationFields().Name, cmd.config.SpaceFields().Name)
 }
 
-func (cmd *Restart) ApplicationRestart(app models.Application, orgName, spaceName string) error {
+func (cmd *Restart) ApplicationRestart(app models.Agent, orgName, spaceName string) error {
 	stoppedApp, err := cmd.stopper.ApplicationStop(app, orgName, spaceName)
 	if err != nil {
 		return err

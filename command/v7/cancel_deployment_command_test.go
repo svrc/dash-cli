@@ -43,7 +43,7 @@ var _ = Describe("Cancel deployment command", func() {
 		fakeConfig.BinaryNameReturns(binaryName)
 
 		cmd = CancelDeploymentCommand{
-			RequiredArgs: flag.AppName{AppName: appName},
+			RequiredArgs: flag.AgentName{AgentName: appName},
 			BaseCommand: BaseCommand{
 				UI:          testUI,
 				Config:      fakeConfig,
@@ -106,31 +106,31 @@ var _ = Describe("Cancel deployment command", func() {
 			Expect(actualSpaceGUID).To(Equal(spaceGUID))
 		})
 
-		When("getting the app fails", func() {
+		When("getting the agent fails", func() {
 			BeforeEach(func() {
 				fakeActor.GetApplicationByNameAndSpaceReturns(
-					resources.Application{},
-					v7action.Warnings{"get-app-warning"},
-					errors.New("get-app-error"),
+					resources.Agent{},
+					v7action.Warnings{"get-agent-warning"},
+					errors.New("get-agent-error"),
 				)
 			})
 
 			It("returns the errors and outputs warnings", func() {
-				Expect(executeErr).To(MatchError("get-app-error"))
-				Expect(testUI.Err).To(Say("get-app-warning"))
+				Expect(executeErr).To(MatchError("get-agent-error"))
+				Expect(testUI.Err).To(Say("get-agent-warning"))
 
 				Expect(fakeActor.GetLatestActiveDeploymentForAppCallCount()).To(Equal(0))
 				Expect(fakeActor.CancelDeploymentCallCount()).To(Equal(0))
 			})
 		})
 
-		When("getting the app succeeds", func() {
+		When("getting the agent succeeds", func() {
 			var appGUID string
 			BeforeEach(func() {
-				appGUID = "some-app-guid"
+				appGUID = "some-agent-guid"
 				fakeActor.GetApplicationByNameAndSpaceReturns(
-					resources.Application{Name: appName, GUID: appGUID},
-					v7action.Warnings{"get-app-warning"},
+					resources.Agent{Name: appName, GUID: appGUID},
+					v7action.Warnings{"get-agent-warning"},
 					nil,
 				)
 			})
@@ -151,7 +151,7 @@ var _ = Describe("Cancel deployment command", func() {
 
 				It("returns the error and all warnings", func() {
 					Expect(executeErr).To(MatchError("get-deployment-error"))
-					Expect(testUI.Err).To(Say("get-app-warning"))
+					Expect(testUI.Err).To(Say("get-agent-warning"))
 					Expect(testUI.Err).To(Say("get-deployment-warning"))
 
 					Expect(fakeActor.CancelDeploymentCallCount()).To(Equal(0))
@@ -184,7 +184,7 @@ var _ = Describe("Cancel deployment command", func() {
 
 					It("returns all warnings and errors", func() {
 						Expect(executeErr).To(MatchError("cancel-deployment-error"))
-						Expect(testUI.Err).To(Say("get-app-warning"))
+						Expect(testUI.Err).To(Say("get-agent-warning"))
 						Expect(testUI.Err).To(Say("get-deployment-warning"))
 						Expect(testUI.Err).To(Say("cancel-deployment-warning"))
 					})
@@ -200,7 +200,7 @@ var _ = Describe("Cancel deployment command", func() {
 
 					It("returns warnings and success", func() {
 						Expect(executeErr).ToNot(HaveOccurred())
-						Expect(testUI.Err).To(Say("get-app-warning"))
+						Expect(testUI.Err).To(Say("get-agent-warning"))
 						Expect(testUI.Err).To(Say("get-deployment-warning"))
 						Expect(testUI.Err).To(Say("cancel-deployment-warning"))
 					})

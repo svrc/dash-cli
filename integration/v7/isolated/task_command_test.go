@@ -25,7 +25,7 @@ var _ = Describe("task command", func() {
 			Eventually(session).Should(Say("NAME:"))
 			Eventually(session).Should(Say("   task - Display a task of an app"))
 			Eventually(session).Should(Say("USAGE:"))
-			Eventually(session).Should(Say("   cf task APP_NAME TASK_ID"))
+			Eventually(session).Should(Say("   cf task AGENT_NAME TASK_ID"))
 			Eventually(session).Should(Say("SEE ALSO:"))
 			Eventually(session).Should(Say("   apps, logs, run-task, tasks, terminate-task"))
 			Eventually(session).Should(Exit(0))

@@ -15,7 +15,7 @@ import (
 	. "github.com/onsi/gomega/gbytes"
 )
 
-var _ = Describe("app summary displayer", func() {
+var _ = Describe("agent summary displayer", func() {
 	const instanceStatsTitles = `state\s+since\s+cpu entitlement\s+memory\s+disk\s+logging\s+details\s+ready`
 
 	var (
@@ -30,7 +30,7 @@ var _ = Describe("app summary displayer", func() {
 
 	Describe("AppDisplay", func() {
 		var (
-			summary             v7action.DetailedApplicationSummary
+			summary             v7action.DetailedAgentSummary
 			displayStartCommand bool
 		)
 
@@ -39,7 +39,7 @@ var _ = Describe("app summary displayer", func() {
 			appSummaryDisplayer.AppDisplay(summary, displayStartCommand)
 		})
 
-		When("the app has instances", func() {
+		When("the agent has instances", func() {
 			When("the process instances are running", func() {
 				var uptime time.Duration
 
@@ -49,10 +49,10 @@ var _ = Describe("app summary displayer", func() {
 						bTrue  = true
 						bFalse = false
 					)
-					summary = v7action.DetailedApplicationSummary{
-						ApplicationSummary: v7action.ApplicationSummary{
-							Application: resources.Application{
-								GUID:  "some-app-guid",
+					summary = v7action.DetailedAgentSummary{
+						AgentSummary: v7action.AgentSummary{
+							Agent: resources.Agent{
+								GUID:  "some-agent-guid",
 								State: constant.ApplicationStarted,
 							},
 							ProcessSummaries: v7action.ProcessSummaries{
@@ -184,10 +184,10 @@ var _ = Describe("app summary displayer", func() {
 
 			When("CPU entitlement is not available", func() {
 				BeforeEach(func() {
-					summary = v7action.DetailedApplicationSummary{
-						ApplicationSummary: v7action.ApplicationSummary{
-							Application: resources.Application{
-								GUID:  "some-app-guid",
+					summary = v7action.DetailedAgentSummary{
+						AgentSummary: v7action.AgentSummary{
+							Agent: resources.Agent{
+								GUID:  "some-agent-guid",
 								State: constant.ApplicationStarted,
 							},
 							ProcessSummaries: v7action.ProcessSummaries{
@@ -226,10 +226,10 @@ var _ = Describe("app summary displayer", func() {
 			})
 			When("the log rate is unlimited", func() {
 				BeforeEach(func() {
-					summary = v7action.DetailedApplicationSummary{
-						ApplicationSummary: v7action.ApplicationSummary{
-							Application: resources.Application{
-								GUID:  "some-app-guid",
+					summary = v7action.DetailedAgentSummary{
+						AgentSummary: v7action.AgentSummary{
+							Agent: resources.Agent{
+								GUID:  "some-agent-guid",
 								State: constant.ApplicationStarted,
 							},
 							ProcessSummaries: v7action.ProcessSummaries{
@@ -264,10 +264,10 @@ var _ = Describe("app summary displayer", func() {
 
 			When("some processes have > 0 instances and others have 0 instances", func() {
 				BeforeEach(func() {
-					summary = v7action.DetailedApplicationSummary{
-						ApplicationSummary: v7action.ApplicationSummary{
-							Application: resources.Application{
-								GUID:  "some-app-guid",
+					summary = v7action.DetailedAgentSummary{
+						AgentSummary: v7action.AgentSummary{
+							Agent: resources.Agent{
+								GUID:  "some-agent-guid",
 								State: constant.ApplicationStarted,
 							},
 							ProcessSummaries: v7action.ProcessSummaries{
@@ -319,8 +319,8 @@ var _ = Describe("app summary displayer", func() {
 
 			When("all the instances for a process are down (but scaled to > 0 instances)", func() {
 				BeforeEach(func() {
-					summary = v7action.DetailedApplicationSummary{
-						ApplicationSummary: v7action.ApplicationSummary{
+					summary = v7action.DetailedAgentSummary{
+						AgentSummary: v7action.AgentSummary{
 							ProcessSummaries: []v7action.ProcessSummary{
 								{
 									Process: resources.Process{
@@ -343,10 +343,10 @@ var _ = Describe("app summary displayer", func() {
 
 			Describe("start command", func() {
 				BeforeEach(func() {
-					summary = v7action.DetailedApplicationSummary{
-						ApplicationSummary: v7action.ApplicationSummary{
-							Application: resources.Application{
-								GUID:  "some-app-guid",
+					summary = v7action.DetailedAgentSummary{
+						AgentSummary: v7action.AgentSummary{
+							Agent: resources.Agent{
+								GUID:  "some-agent-guid",
 								State: constant.ApplicationStarted,
 							},
 							ProcessSummaries: v7action.ProcessSummaries{
@@ -407,12 +407,12 @@ var _ = Describe("app summary displayer", func() {
 			})
 		})
 
-		When("the app has no instances", func() {
+		When("the agent has no instances", func() {
 			BeforeEach(func() {
-				summary = v7action.DetailedApplicationSummary{
-					ApplicationSummary: v7action.ApplicationSummary{
-						Application: resources.Application{
-							GUID:  "some-app-guid",
+				summary = v7action.DetailedAgentSummary{
+					AgentSummary: v7action.AgentSummary{
+						Agent: resources.Agent{
+							GUID:  "some-agent-guid",
 							State: constant.ApplicationStarted,
 						},
 						ProcessSummaries: v7action.ProcessSummaries{
@@ -456,12 +456,12 @@ var _ = Describe("app summary displayer", func() {
 			})
 		})
 
-		When("the app has sidecars", func() {
+		When("the agent has sidecars", func() {
 			BeforeEach(func() {
-				summary = v7action.DetailedApplicationSummary{
-					ApplicationSummary: v7action.ApplicationSummary{
-						Application: resources.Application{
-							GUID:  "some-app-guid",
+				summary = v7action.DetailedAgentSummary{
+					AgentSummary: v7action.AgentSummary{
+						Agent: resources.Agent{
+							GUID:  "some-agent-guid",
 							State: constant.ApplicationStarted,
 						},
 						ProcessSummaries: v7action.ProcessSummaries{
@@ -494,12 +494,12 @@ var _ = Describe("app summary displayer", func() {
 			})
 		})
 
-		When("the app is stopped", func() {
+		When("the agent is stopped", func() {
 			BeforeEach(func() {
-				summary = v7action.DetailedApplicationSummary{
-					ApplicationSummary: v7action.ApplicationSummary{
-						Application: resources.Application{
-							GUID:  "some-app-guid",
+				summary = v7action.DetailedAgentSummary{
+					AgentSummary: v7action.AgentSummary{
+						Agent: resources.Agent{
+							GUID:  "some-agent-guid",
 							State: constant.ApplicationStopped,
 						},
 						ProcessSummaries: v7action.ProcessSummaries{
@@ -554,12 +554,12 @@ var _ = Describe("app summary displayer", func() {
 				})
 			})
 
-			When("the application summary has no isolation segment information", func() {
+			When("the agent summary has no isolation segment information", func() {
 				BeforeEach(func() {
-					summary = v7action.DetailedApplicationSummary{
-						ApplicationSummary: v7action.ApplicationSummary{
-							Application: resources.Application{
-								GUID:  "some-app-guid",
+					summary = v7action.DetailedAgentSummary{
+						AgentSummary: v7action.AgentSummary{
+							Agent: resources.Agent{
+								GUID:  "some-agent-guid",
 								State: constant.ApplicationStopped,
 							},
 						},
@@ -573,7 +573,7 @@ var _ = Describe("app summary displayer", func() {
 		})
 
 		Describe("last upload time", func() {
-			When("the application has a last uploaded time", func() {
+			When("the agent has a last uploaded time", func() {
 				var createdTime string
 
 				BeforeEach(func() {
@@ -590,7 +590,7 @@ var _ = Describe("app summary displayer", func() {
 				})
 			})
 
-			When("the application does not have a last uploaded time", func() {
+			When("the agent does not have a last uploaded time", func() {
 				BeforeEach(func() {
 					summary.CurrentDroplet.CreatedAt = ""
 				})
@@ -601,7 +601,7 @@ var _ = Describe("app summary displayer", func() {
 			})
 		})
 
-		When("the application has routes", func() {
+		When("the agent has routes", func() {
 			BeforeEach(func() {
 				summary.Routes = []resources.Route{
 					{Host: "route1", URL: "route1.example.com"},
@@ -614,7 +614,7 @@ var _ = Describe("app summary displayer", func() {
 			})
 		})
 
-		When("the application has routes with options", func() {
+		When("the agent has routes with options", func() {
 			BeforeEach(func() {
 				lbLCVal := "least-connection"
 				options := map[string]*string{"loadbalancing": &lbLCVal}
@@ -630,7 +630,7 @@ var _ = Describe("app summary displayer", func() {
 			})
 		})
 
-		When("the application has a stack", func() {
+		When("the agent has a stack", func() {
 			BeforeEach(func() {
 				summary.CurrentDroplet.Stack = "some-stack"
 			})
@@ -640,13 +640,13 @@ var _ = Describe("app summary displayer", func() {
 			})
 		})
 
-		When("the application is a docker app", func() {
+		When("the agent is a docker agent", func() {
 			BeforeEach(func() {
-				summary = v7action.DetailedApplicationSummary{
-					ApplicationSummary: v7action.ApplicationSummary{
-						Application: resources.Application{
+				summary = v7action.DetailedAgentSummary{
+					AgentSummary: v7action.AgentSummary{
+						Agent: resources.Agent{
 							GUID:          "some-guid",
-							Name:          "some-app",
+							Name:          "some-agent",
 							State:         constant.ApplicationStarted,
 							LifecycleType: constant.AppLifecycleTypeDocker,
 						},
@@ -657,24 +657,24 @@ var _ = Describe("app summary displayer", func() {
 				}
 			})
 
-			It("displays the app information", func() {
-				Expect(testUI.Out).To(Say(`name:\s+some-app`))
+			It("displays the agent information", func() {
+				Expect(testUI.Out).To(Say(`name:\s+some-agent`))
 				Expect(testUI.Out).To(Say(`requested state:\s+started`))
 				Expect(testUI.Out).To(Say(`routes:\s+\n`))
 				Expect(testUI.Out).To(Say(`stack:\s+\n`))
 				Expect(testUI.Out).To(Say(`(?m)docker image:\s+docker/some-image$\n`))
 			})
 
-			It("does not display the buildpack info for docker apps", func() {
+			It("does not display the buildpack info for docker agents", func() {
 				Expect(testUI.Out).ToNot(Say("buildpacks:"))
 			})
 		})
 
-		When("the application is a buildpack app", func() {
+		When("the agent is a buildpack agent", func() {
 			BeforeEach(func() {
-				summary = v7action.DetailedApplicationSummary{
-					ApplicationSummary: v7action.ApplicationSummary{
-						Application: resources.Application{
+				summary = v7action.DetailedAgentSummary{
+					AgentSummary: v7action.AgentSummary{
+						Agent: resources.Agent{
 							LifecycleType: constant.AppLifecycleTypeBuildpack,
 						},
 					},
@@ -726,7 +726,7 @@ var _ = Describe("app summary displayer", func() {
 				When("the deployment is in progress", func() {
 					When("last status change has a timestamp and max-in-flight is non-default", func() {
 						BeforeEach(func() {
-							summary = v7action.DetailedApplicationSummary{
+							summary = v7action.DetailedAgentSummary{
 								Deployment: resources.Deployment{
 									Strategy:         constant.DeploymentStrategyRolling,
 									StatusValue:      constant.DeploymentStatusValueActive,
@@ -751,7 +751,7 @@ var _ = Describe("app summary displayer", func() {
 
 					When("last status change has a timestamp and max-in-flight is default", func() {
 						BeforeEach(func() {
-							summary = v7action.DetailedApplicationSummary{
+							summary = v7action.DetailedAgentSummary{
 								Deployment: resources.Deployment{
 									Strategy:         constant.DeploymentStrategyRolling,
 									StatusValue:      constant.DeploymentStatusValueActive,
@@ -773,7 +773,7 @@ var _ = Describe("app summary displayer", func() {
 
 					When("an older version of CAPI does not return max-in-flight", func() {
 						BeforeEach(func() {
-							summary = v7action.DetailedApplicationSummary{
+							summary = v7action.DetailedAgentSummary{
 								Deployment: resources.Deployment{
 									Strategy:         constant.DeploymentStrategyRolling,
 									StatusValue:      constant.DeploymentStatusValueActive,
@@ -792,7 +792,7 @@ var _ = Describe("app summary displayer", func() {
 
 					When("last status change is an empty string and max-in-flight is non-default", func() {
 						BeforeEach(func() {
-							summary = v7action.DetailedApplicationSummary{
+							summary = v7action.DetailedAgentSummary{
 								Deployment: resources.Deployment{
 									Strategy:         constant.DeploymentStrategyRolling,
 									StatusValue:      constant.DeploymentStatusValueActive,
@@ -818,7 +818,7 @@ var _ = Describe("app summary displayer", func() {
 
 					When("last status change is an empty string and max-in-flight is default", func() {
 						BeforeEach(func() {
-							summary = v7action.DetailedApplicationSummary{
+							summary = v7action.DetailedAgentSummary{
 								Deployment: resources.Deployment{
 									Strategy:         constant.DeploymentStrategyRolling,
 									StatusValue:      constant.DeploymentStatusValueActive,
@@ -843,7 +843,7 @@ var _ = Describe("app summary displayer", func() {
 				When("the deployment is cancelled", func() {
 					When("max-in-flight value is non-default", func() {
 						BeforeEach(func() {
-							summary = v7action.DetailedApplicationSummary{
+							summary = v7action.DetailedAgentSummary{
 								Deployment: resources.Deployment{
 									Strategy:         constant.DeploymentStrategyRolling,
 									StatusValue:      constant.DeploymentStatusValueActive,
@@ -868,7 +868,7 @@ var _ = Describe("app summary displayer", func() {
 
 					When("max-in-flight value is default", func() {
 						BeforeEach(func() {
-							summary = v7action.DetailedApplicationSummary{
+							summary = v7action.DetailedAgentSummary{
 								Deployment: resources.Deployment{
 									Strategy:         constant.DeploymentStrategyRolling,
 									StatusValue:      constant.DeploymentStatusValueActive,
@@ -894,7 +894,7 @@ var _ = Describe("app summary displayer", func() {
 				When("the deployment is in progress", func() {
 					When("max-in-flight value is non-default", func() {
 						BeforeEach(func() {
-							summary = v7action.DetailedApplicationSummary{
+							summary = v7action.DetailedAgentSummary{
 								Deployment: resources.Deployment{
 									Strategy:     constant.DeploymentStrategyCanary,
 									StatusValue:  constant.DeploymentStatusValueActive,
@@ -930,7 +930,7 @@ var _ = Describe("app summary displayer", func() {
 
 					When("max-in-flight value is default", func() {
 						BeforeEach(func() {
-							summary = v7action.DetailedApplicationSummary{
+							summary = v7action.DetailedAgentSummary{
 								Deployment: resources.Deployment{
 									Strategy:     constant.DeploymentStrategyCanary,
 									StatusValue:  constant.DeploymentStatusValueActive,
@@ -961,9 +961,9 @@ var _ = Describe("app summary displayer", func() {
 				When("the deployment is paused", func() {
 					When("max-in-flight value is non-default", func() {
 						BeforeEach(func() {
-							summary = v7action.DetailedApplicationSummary{
-								ApplicationSummary: v7action.ApplicationSummary{
-									Application: resources.Application{
+							summary = v7action.DetailedAgentSummary{
+								AgentSummary: v7action.AgentSummary{
+									Agent: resources.Agent{
 										Name: "foobar",
 									},
 								},
@@ -998,9 +998,9 @@ var _ = Describe("app summary displayer", func() {
 
 					When("max-in-flight value is default", func() {
 						BeforeEach(func() {
-							summary = v7action.DetailedApplicationSummary{
-								ApplicationSummary: v7action.ApplicationSummary{
-									Application: resources.Application{
+							summary = v7action.DetailedAgentSummary{
+								AgentSummary: v7action.AgentSummary{
+									Agent: resources.Agent{
 										Name: "foobar",
 									},
 								},
@@ -1034,7 +1034,7 @@ var _ = Describe("app summary displayer", func() {
 				When("the deployment is canceling", func() {
 					When("max-in-flight value is non-default", func() {
 						BeforeEach(func() {
-							summary = v7action.DetailedApplicationSummary{
+							summary = v7action.DetailedAgentSummary{
 								Deployment: resources.Deployment{
 									Strategy:     constant.DeploymentStrategyCanary,
 									StatusValue:  constant.DeploymentStatusValueActive,
@@ -1066,7 +1066,7 @@ var _ = Describe("app summary displayer", func() {
 
 					When("max-in-flight value is default", func() {
 						BeforeEach(func() {
-							summary = v7action.DetailedApplicationSummary{
+							summary = v7action.DetailedAgentSummary{
 								Deployment: resources.Deployment{
 									Strategy:         constant.DeploymentStrategyCanary,
 									StatusValue:      constant.DeploymentStatusValueActive,
@@ -1092,7 +1092,7 @@ var _ = Describe("app summary displayer", func() {
 
 		When("there is no active deployment", func() {
 			BeforeEach(func() {
-				summary = v7action.DetailedApplicationSummary{
+				summary = v7action.DetailedAgentSummary{
 					Deployment: resources.Deployment{
 						Strategy:     "",
 						StatusValue:  "",

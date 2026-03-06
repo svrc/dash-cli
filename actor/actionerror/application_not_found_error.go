@@ -2,17 +2,17 @@ package actionerror
 
 import "fmt"
 
-// ApplicationNotFoundError is returned when a requested application is not
+// AgentNotFoundError is returned when a requested application is not
 // found.
-type ApplicationNotFoundError struct {
+type AgentNotFoundError struct {
 	GUID string
 	Name string
 }
 
-func (e ApplicationNotFoundError) Error() string {
+func (e AgentNotFoundError) Error() string {
 	if e.GUID != "" {
-		return fmt.Sprintf("Application with GUID '%s' not found.", e.GUID)
+		return fmt.Sprintf("Agent with GUID '%s' not found.", e.GUID)
 	}
 
-	return fmt.Sprintf("Application '%s' not found.", e.Name)
+	return fmt.Sprintf("Agent '%s' not found.", e.Name)
 }

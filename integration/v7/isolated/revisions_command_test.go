@@ -41,7 +41,7 @@ var _ = Describe("revisions command", func() {
 				Eventually(session).Should(Say("NAME:"))
 				Eventually(session).Should(Say("revisions - List revisions of an app"))
 				Eventually(session).Should(Say("USAGE:"))
-				Eventually(session).Should(Say("cf revisions APP_NAME"))
+				Eventually(session).Should(Say("cf revisions AGENT_NAME"))
 				Eventually(session).Should(Say("SEE ALSO:"))
 				Eventually(session).Should(Say("revision, rollback"))
 				Eventually(session).Should(Exit(0))

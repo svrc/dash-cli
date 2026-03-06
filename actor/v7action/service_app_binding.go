@@ -12,7 +12,7 @@ import (
 type CreateServiceAppBindingParams struct {
 	SpaceGUID           string
 	ServiceInstanceName string
-	AppName             string
+	AgentName           string
 	BindingName         string
 	Parameters          types.OptionalObject
 	Strategy            resources.BindingStrategyType
@@ -20,13 +20,13 @@ type CreateServiceAppBindingParams struct {
 
 type ListAppBindingParams struct {
 	SpaceGUID string
-	AppName   string
+	AgentName string
 }
 
 type ListServiceAppBindingParams struct {
 	SpaceGUID           string
 	ServiceInstanceName string
-	AppName             string
+	AgentName           string
 }
 
 type DeleteServiceAppBindingParams struct {
@@ -36,7 +36,7 @@ type DeleteServiceAppBindingParams struct {
 func (actor Actor) CreateServiceAppBinding(params CreateServiceAppBindingParams) (chan PollJobEvent, Warnings, error) {
 	var (
 		serviceInstance resources.ServiceInstance
-		app             resources.Application
+		app             resources.Agent
 		jobURL          ccv3.JobURL
 		stream          chan PollJobEvent
 	)
@@ -47,7 +47,7 @@ func (actor Actor) CreateServiceAppBinding(params CreateServiceAppBindingParams)
 			return
 		},
 		func() (warnings ccv3.Warnings, err error) {
-			app, warnings, err = actor.CloudControllerClient.GetApplicationByNameAndSpace(params.AppName, params.SpaceGUID)
+			app, warnings, err = actor.CloudControllerClient.GetApplicationByNameAndSpace(params.AgentName, params.SpaceGUID)
 			return
 		},
 		func() (warnings ccv3.Warnings, err error) {
@@ -63,8 +63,8 @@ func (actor Actor) CreateServiceAppBinding(params CreateServiceAppBindingParams)
 	switch err.(type) {
 	case nil:
 		return stream, Warnings(warnings), nil
-	case ccerror.ApplicationNotFoundError:
-		return nil, Warnings(warnings), actionerror.ApplicationNotFoundError{Name: params.AppName}
+	case ccerror.AgentNotFoundError:
+		return nil, Warnings(warnings), actionerror.AgentNotFoundError{Name: params.AgentName}
 	default:
 		return nil, Warnings(warnings), err
 	}
@@ -72,13 +72,13 @@ func (actor Actor) CreateServiceAppBinding(params CreateServiceAppBindingParams)
 
 func (actor Actor) ListAppBindings(params ListAppBindingParams) ([]resources.ServiceCredentialBinding, Warnings, error) {
 	var (
-		app      resources.Application
+		app      resources.Agent
 		bindings []resources.ServiceCredentialBinding
 	)
 
 	warnings, err := railway.Sequentially(
 		func() (warnings ccv3.Warnings, err error) {
-			app, warnings, err = actor.CloudControllerClient.GetApplicationByNameAndSpace(params.AppName, params.SpaceGUID)
+			app, warnings, err = actor.CloudControllerClient.GetApplicationByNameAndSpace(params.AgentName, params.SpaceGUID)
 			return
 		},
 		func() (warnings ccv3.Warnings, err error) {
@@ -90,8 +90,8 @@ func (actor Actor) ListAppBindings(params ListAppBindingParams) ([]resources.Ser
 	switch err.(type) {
 	case nil:
 		return bindings, Warnings(warnings), nil
-	case ccerror.ApplicationNotFoundError:
-		return nil, Warnings(warnings), actionerror.ApplicationNotFoundError{Name: params.AppName}
+	case ccerror.AgentNotFoundError:
+		return nil, Warnings(warnings), actionerror.AgentNotFoundError{Name: params.AgentName}
 	default:
 		return nil, Warnings(warnings), err
 	}
@@ -100,7 +100,7 @@ func (actor Actor) ListAppBindings(params ListAppBindingParams) ([]resources.Ser
 func (actor Actor) ListServiceAppBindings(params ListServiceAppBindingParams) ([]resources.ServiceCredentialBinding, Warnings, error) {
 	var (
 		serviceInstance resources.ServiceInstance
-		app             resources.Application
+		app             resources.Agent
 		bindings        []resources.ServiceCredentialBinding
 	)
 
@@ -110,7 +110,7 @@ func (actor Actor) ListServiceAppBindings(params ListServiceAppBindingParams) ([
 			return
 		},
 		func() (warnings ccv3.Warnings, err error) {
-			app, warnings, err = actor.CloudControllerClient.GetApplicationByNameAndSpace(params.AppName, params.SpaceGUID)
+			app, warnings, err = actor.CloudControllerClient.GetApplicationByNameAndSpace(params.AgentName, params.SpaceGUID)
 			return
 		},
 		func() (warnings ccv3.Warnings, err error) {
@@ -122,8 +122,8 @@ func (actor Actor) ListServiceAppBindings(params ListServiceAppBindingParams) ([
 	switch err.(type) {
 	case nil:
 		return bindings, Warnings(warnings), nil
-	case ccerror.ApplicationNotFoundError:
-		return nil, Warnings(warnings), actionerror.ApplicationNotFoundError{Name: params.AppName}
+	case ccerror.AgentNotFoundError:
+		return nil, Warnings(warnings), actionerror.AgentNotFoundError{Name: params.AgentName}
 	default:
 		return nil, Warnings(warnings), err
 	}

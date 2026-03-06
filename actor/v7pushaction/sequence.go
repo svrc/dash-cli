@@ -25,7 +25,7 @@ func ShouldCreateDeployment(plan PushPlan) bool {
 }
 
 func ShouldStopApplication(plan PushPlan) bool {
-	return plan.NoStart && plan.Application.State == constant.ApplicationStarted
+	return plan.NoStart && plan.Agent.State == constant.ApplicationStarted
 }
 
 func ShouldSetDroplet(plan PushPlan) bool {

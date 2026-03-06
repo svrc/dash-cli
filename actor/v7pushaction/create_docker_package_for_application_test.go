@@ -34,7 +34,7 @@ var _ = Describe("CreateDockerPackageForApplication", func() {
 		fakeProgressBar = new(v7pushactionfakes.FakeProgressBar)
 
 		paramPlan = PushPlan{
-			Application: resources.Application{
+			Agent: resources.Agent{
 				GUID: "some-app-guid",
 			},
 			DockerImageCredentials: v7action.DockerImageCredentials{
@@ -54,9 +54,9 @@ var _ = Describe("CreateDockerPackageForApplication", func() {
 	Describe("package upload", func() {
 		BeforeEach(func() {
 			fakeV7Actor.CreateApplicationInSpaceReturns(
-				resources.Application{
+				resources.Agent{
 					GUID:          "some-app-guid",
-					Name:          paramPlan.Application.Name,
+					Name:          paramPlan.Agent.Name,
 					LifecycleType: constant.AppLifecycleTypeDocker,
 				},
 				v7action.Warnings{"some-app-warnings"},

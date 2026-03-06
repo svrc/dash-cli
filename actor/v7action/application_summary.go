@@ -10,35 +10,35 @@ import (
 	"code.dash.sh/cli/v9/util/batcher"
 )
 
-type ApplicationSummary struct {
-	resources.Application
+type AgentSummary struct {
+	resources.Agent
 	ProcessSummaries ProcessSummaries
 	Routes           []resources.Route
 }
 
-// v7action.DetailedApplicationSummary represents an application with its processes and droplet.
-type DetailedApplicationSummary struct {
-	ApplicationSummary
+// v7action.DetailedAgentSummary represents an application with its processes and droplet.
+type DetailedAgentSummary struct {
+	AgentSummary
 	CurrentDroplet resources.Droplet
 	Deployment     resources.Deployment
 }
 
-func (a ApplicationSummary) GetIsolationSegmentName() (string, bool) {
+func (a AgentSummary) GetIsolationSegmentName() (string, bool) {
 	if a.hasIsolationSegment() {
 		return a.ProcessSummaries[0].InstanceDetails[0].IsolationSegment, true
 	}
 	return "", false
 }
 
-func (a ApplicationSummary) hasIsolationSegment() bool {
+func (a AgentSummary) hasIsolationSegment() bool {
 	return len(a.ProcessSummaries) > 0 &&
 		len(a.ProcessSummaries[0].InstanceDetails) > 0 &&
 		len(a.ProcessSummaries[0].InstanceDetails[0].IsolationSegment) > 0
 }
 
-func (actor Actor) GetAppSummariesForSpace(spaceGUID string, labelSelector string, omitStats bool) ([]ApplicationSummary, Warnings, error) {
+func (actor Actor) GetAppSummariesForSpace(spaceGUID string, labelSelector string, omitStats bool) ([]AgentSummary, Warnings, error) {
 	var allWarnings Warnings
-	var allSummaries []ApplicationSummary
+	var allSummaries []AgentSummary
 
 	keys := []ccv3.Query{
 		{Key: ccv3.SpaceGUIDFilter, Values: []string{spaceGUID}},
@@ -90,8 +90,8 @@ func (actor Actor) GetAppSummariesForSpace(spaceGUID string, labelSelector strin
 	for _, app := range apps {
 		processSummariesByAppGUID[app.GUID].Sort()
 
-		summary := ApplicationSummary{
-			Application:      app,
+		summary := AgentSummary{
+			Agent:            app,
 			ProcessSummaries: processSummariesByAppGUID[app.GUID],
 			Routes:           routesByAppGUID[app.GUID],
 		}
@@ -102,37 +102,37 @@ func (actor Actor) GetAppSummariesForSpace(spaceGUID string, labelSelector strin
 	return allSummaries, allWarnings, nil
 }
 
-func (actor Actor) GetDetailedAppSummary(appName, spaceGUID string, withObfuscatedValues bool) (DetailedApplicationSummary, Warnings, error) {
+func (actor Actor) GetDetailedAppSummary(appName, spaceGUID string, withObfuscatedValues bool) (DetailedAgentSummary, Warnings, error) {
 	var allWarnings Warnings
 
 	app, actorWarnings, err := actor.GetApplicationByNameAndSpace(appName, spaceGUID)
 	allWarnings = append(allWarnings, actorWarnings...)
 	if err != nil {
-		return DetailedApplicationSummary{}, actorWarnings, err
+		return DetailedAgentSummary{}, actorWarnings, err
 	}
 
 	summary, warnings, err := actor.createSummary(app, withObfuscatedValues)
 	allWarnings = append(allWarnings, warnings...)
 	if err != nil {
-		return DetailedApplicationSummary{}, allWarnings, err
+		return DetailedAgentSummary{}, allWarnings, err
 	}
 
 	detailedSummary, warnings, err := actor.addDroplet(summary)
 	allWarnings = append(allWarnings, warnings...)
 	if err != nil {
-		return DetailedApplicationSummary{}, allWarnings, err
+		return DetailedAgentSummary{}, allWarnings, err
 	}
 
 	detailedSummary, warnings, err = actor.addDeployment(detailedSummary)
 	allWarnings = append(allWarnings, warnings...)
 	if err != nil {
-		return DetailedApplicationSummary{}, allWarnings, err
+		return DetailedAgentSummary{}, allWarnings, err
 	}
 
 	return detailedSummary, allWarnings, err
 }
 
-func (actor Actor) getProcessSummariesForApps(apps []resources.Application) (map[string]ProcessSummaries, Warnings, error) {
+func (actor Actor) getProcessSummariesForApps(apps []resources.Agent) (map[string]ProcessSummaries, Warnings, error) {
 	processSummariesByAppGUID := make(map[string]ProcessSummaries)
 	var allWarnings Warnings
 	var processes []resources.Process
@@ -177,58 +177,58 @@ func (actor Actor) getProcessSummariesForApps(apps []resources.Application) (map
 	return processSummariesByAppGUID, allWarnings, nil
 }
 
-func (actor Actor) createSummary(app resources.Application, withObfuscatedValues bool) (ApplicationSummary, Warnings, error) {
+func (actor Actor) createSummary(app resources.Agent, withObfuscatedValues bool) (AgentSummary, Warnings, error) {
 	var allWarnings Warnings
 
 	processSummaries, processWarnings, err := actor.getProcessSummariesForApp(app.GUID, withObfuscatedValues)
 	allWarnings = append(allWarnings, processWarnings...)
 	if err != nil {
-		return ApplicationSummary{}, allWarnings, err
+		return AgentSummary{}, allWarnings, err
 	}
 
 	routes, warnings, err := actor.GetApplicationRoutes(app.GUID)
 	allWarnings = append(allWarnings, warnings...)
 	if err != nil {
-		return ApplicationSummary{}, allWarnings, err
+		return AgentSummary{}, allWarnings, err
 	}
 
-	return ApplicationSummary{
-		Application:      app,
+	return AgentSummary{
+		Agent:            app,
 		ProcessSummaries: processSummaries,
 		Routes:           routes,
 	}, allWarnings, nil
 }
 
-func (actor Actor) addDroplet(summary ApplicationSummary) (DetailedApplicationSummary, Warnings, error) {
+func (actor Actor) addDroplet(summary AgentSummary) (DetailedAgentSummary, Warnings, error) {
 	var allWarnings Warnings
 
 	droplet, warnings, err := actor.GetCurrentDropletByApplication(summary.GUID)
 	allWarnings = append(allWarnings, warnings...)
 	if err != nil {
 		if _, ok := err.(actionerror.DropletNotFoundError); !ok {
-			return DetailedApplicationSummary{}, allWarnings, err
+			return DetailedAgentSummary{}, allWarnings, err
 		}
 	}
-	return DetailedApplicationSummary{
-		ApplicationSummary: summary,
-		CurrentDroplet:     droplet,
+	return DetailedAgentSummary{
+		AgentSummary:   summary,
+		CurrentDroplet: droplet,
 	}, allWarnings, nil
 }
 
-func (actor Actor) addDeployment(detailedSummary DetailedApplicationSummary) (DetailedApplicationSummary, Warnings, error) {
+func (actor Actor) addDeployment(detailedSummary DetailedAgentSummary) (DetailedAgentSummary, Warnings, error) {
 	var allWarnings Warnings
 
 	deployment, warnings, err := actor.GetLatestActiveDeploymentForApp(detailedSummary.GUID)
 	allWarnings = append(allWarnings, warnings...)
 	if err != nil && !errors.Is(err, actionerror.ActiveDeploymentNotFoundError{}) {
-		return DetailedApplicationSummary{}, allWarnings, err
+		return DetailedAgentSummary{}, allWarnings, err
 	}
 
 	detailedSummary.Deployment = deployment
 	return detailedSummary, allWarnings, nil
 }
 
-func toAppGUIDs(apps []resources.Application) []string {
+func toAppGUIDs(apps []resources.Agent) []string {
 	guids := make([]string, len(apps))
 
 	for i, app := range apps {

@@ -9,7 +9,7 @@ import (
 )
 
 type Manifest struct {
-	Applications []Application `yaml:"applications"`
+	Applications []Agent `yaml:"applications"`
 }
 
 func (manifest *Manifest) UnmarshalYAML(unmarshal func(interface{}) error) error {
@@ -34,7 +34,7 @@ func (manifest *Manifest) UnmarshalYAML(unmarshal func(interface{}) error) error
 // ReadAndInterpolateManifest reads the manifest at the provided paths,
 // interpolates variables if a vars file is provided, and returns a fully
 // merged set of applications.
-func ReadAndInterpolateManifest(pathToManifest string, pathsToVarsFiles []string, vars []template.VarKV) ([]Application, error) {
+func ReadAndInterpolateManifest(pathToManifest string, pathsToVarsFiles []string, vars []template.VarKV) ([]Agent, error) {
 	rawManifest, err := ReadAndInterpolateRawManifest(pathToManifest, pathsToVarsFiles, vars)
 	if err != nil {
 		return nil, err
@@ -98,8 +98,8 @@ func ReadAndInterpolateRawManifest(pathToManifest string, pathsToVarsFiles []str
 
 // WriteApplicationManifest writes the provided application to the given
 // filepath. If the filepath does not exist, it will create it.
-func WriteApplicationManifest(application Application, filePath string) error {
-	manifest := Manifest{Applications: []Application{application}}
+func WriteApplicationManifest(application Agent, filePath string) error {
+	manifest := Manifest{Applications: []Agent{application}}
 	manifestBytes, err := yaml.Marshal(manifest)
 	if err != nil {
 		return ManifestCreationError{Err: err}

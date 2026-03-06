@@ -160,7 +160,7 @@ var _ = Describe("Space Quota Actions", func() {
 				Expect(givenSpaceQuota).To(Equal(resources.SpaceQuota{
 					Quota: resources.Quota{
 						Name: spaceQuotaName,
-						Apps: resources.AppLimit{
+						Apps: resources.AgentLimit{
 							TotalMemory:       &types.NullInt{IsSet: true, Value: 2},
 							InstanceMemory:    &types.NullInt{IsSet: true, Value: 3},
 							TotalAppInstances: &types.NullInt{IsSet: true, Value: 4},
@@ -195,7 +195,7 @@ var _ = Describe("Space Quota Actions", func() {
 				ccv3Quota = resources.SpaceQuota{
 					Quota: resources.Quota{
 						Name: spaceQuotaName,
-						Apps: resources.AppLimit{
+						Apps: resources.AgentLimit{
 							TotalMemory:       &types.NullInt{Value: 0, IsSet: true},
 							InstanceMemory:    nil,
 							TotalAppInstances: nil,
@@ -248,7 +248,7 @@ var _ = Describe("Space Quota Actions", func() {
 				ccv3Quota = resources.SpaceQuota{
 					Quota: resources.Quota{
 						Name: spaceQuotaName,
-						Apps: resources.AppLimit{
+						Apps: resources.AgentLimit{
 							TotalMemory:       &types.NullInt{Value: 0, IsSet: false},
 							InstanceMemory:    &types.NullInt{Value: 0, IsSet: false},
 							TotalAppInstances: &types.NullInt{Value: 0, IsSet: false},
@@ -648,7 +648,7 @@ var _ = Describe("Space Quota Actions", func() {
 				ccv3Quota = resources.SpaceQuota{
 					Quota: resources.Quota{
 						Name: oldQuotaName,
-						Apps: resources.AppLimit{
+						Apps: resources.AgentLimit{
 							TotalMemory:       nil,
 							InstanceMemory:    nil,
 							TotalAppInstances: nil,
@@ -706,7 +706,7 @@ var _ = Describe("Space Quota Actions", func() {
 				ccv3Quota = resources.SpaceQuota{
 					Quota: resources.Quota{
 						Name: oldQuotaName,
-						Apps: resources.AppLimit{
+						Apps: resources.AgentLimit{
 							TotalMemory:       &types.NullInt{Value: 0, IsSet: false},
 							InstanceMemory:    &types.NullInt{Value: 0, IsSet: false},
 							TotalAppInstances: &types.NullInt{Value: 0, IsSet: false},
@@ -753,7 +753,7 @@ var _ = Describe("Space Quota Actions", func() {
 				ccv3Quota = resources.SpaceQuota{
 					Quota: resources.Quota{
 						Name: oldQuotaName,
-						Apps: resources.AppLimit{
+						Apps: resources.AgentLimit{
 							TotalMemory:       &types.NullInt{Value: 2048, IsSet: true},
 							InstanceMemory:    &types.NullInt{Value: 1024, IsSet: true},
 							TotalAppInstances: &types.NullInt{Value: 0, IsSet: false},
@@ -802,7 +802,7 @@ var _ = Describe("Space Quota Actions", func() {
 				ccv3Quota = resources.SpaceQuota{
 					Quota: resources.Quota{
 						Name: oldQuotaName,
-						Apps: resources.AppLimit{
+						Apps: resources.AgentLimit{
 							TotalMemory:       &types.NullInt{Value: 2048, IsSet: true},
 							InstanceMemory:    &types.NullInt{Value: 1024, IsSet: true},
 							TotalAppInstances: &types.NullInt{Value: 0, IsSet: false},

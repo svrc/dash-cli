@@ -48,7 +48,7 @@ var _ = Describe("CreateBitsPackageForApplication", func() {
 		fakeSharedActor.ReadArchiveReturns(new(v7pushactionfakes.FakeReadCloser), 0, nil)
 
 		paramPlan = PushPlan{
-			Application: resources.Application{
+			Agent: resources.Agent{
 				GUID: "some-app-guid",
 			},
 		}
@@ -94,7 +94,7 @@ var _ = Describe("CreateBitsPackageForApplication", func() {
 					}
 
 					paramPlan = PushPlan{
-						Application: resources.Application{
+						Agent: resources.Agent{
 							Name: "some-app",
 							GUID: "some-app-guid",
 						},
@@ -119,7 +119,7 @@ var _ = Describe("CreateBitsPackageForApplication", func() {
 					}
 
 					paramPlan = PushPlan{
-						Application: resources.Application{
+						Agent: resources.Agent{
 							Name: "some-app",
 							GUID: "some-app-guid",
 						},
@@ -165,9 +165,9 @@ var _ = Describe("CreateBitsPackageForApplication", func() {
 					BeforeEach(func() {
 						fakeSharedActor.ZipDirectoryResourcesReturns("/some/archive/path", nil)
 						fakeV7Actor.UpdateApplicationReturns(
-							resources.Application{
+							resources.Agent{
 								Name: "some-app",
-								GUID: paramPlan.Application.GUID,
+								GUID: paramPlan.Agent.GUID,
 							},
 							v7action.Warnings{"some-app-update-warnings"},
 							nil)
@@ -298,7 +298,7 @@ var _ = Describe("CreateBitsPackageForApplication", func() {
 					}
 
 					paramPlan = PushPlan{
-						Application: resources.Application{
+						Agent: resources.Agent{
 							Name: "some-app",
 							GUID: "some-app-guid",
 						},
@@ -379,7 +379,7 @@ var _ = Describe("CreateBitsPackageForApplication", func() {
 			}
 
 			paramPlan = PushPlan{
-				Application: resources.Application{
+				Agent: resources.Agent{
 					Name: "some-app",
 					GUID: "some-app-guid",
 				},

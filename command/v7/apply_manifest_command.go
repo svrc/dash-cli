@@ -17,12 +17,12 @@ import (
 type ApplyManifestCommand struct {
 	BaseCommand
 
-	PathToManifest   flag.ManifestPathWithExistenceCheck `short:"f" description:"Path to app manifest"`
+	PathToManifest   flag.ManifestPathWithExistenceCheck `short:"f" description:"Path to agent manifest"`
 	Vars             []template.VarKV                    `long:"var" description:"Variable key value pair for variable substitution, (e.g., name=app1); can specify multiple times"`
 	PathsToVarsFiles []flag.PathWithExistenceCheck       `long:"vars-file" description:"Path to a variable substitution file for manifest; can specify multiple times"`
-	RedactEnv        bool                                `long:"redact-env" description:"Do not print values for environment vars set in the application manifest"`
+	RedactEnv        bool                                `long:"redact-env" description:"Do not print values for environment vars set in the agent manifest"`
 	usage            interface{}                         `usage:"CF_NAME apply-manifest -f APP_MANIFEST_PATH"`
-	relatedCommands  interface{}                         `related_commands:"create-app, create-app-manifest, push"`
+	relatedCommands  interface{}                         `related_commands:"create-agent, create-agent-manifest, push"`
 
 	ManifestLocator ManifestLocator
 	ManifestParser  ManifestParser

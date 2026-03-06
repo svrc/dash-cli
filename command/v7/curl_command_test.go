@@ -40,7 +40,7 @@ var _ = Describe("curl Command", func() {
 		fakeSharedActor = new(commandfakes.FakeSharedActor)
 		fakeActor = new(v7fakes.FakeActor)
 
-		CustomHeaders = []string{"/v3/apps"}
+		CustomHeaders = []string{"/v3/agents"}
 		cmd = v7.CurlCommand{
 			BaseCommand: v7.BaseCommand{
 				UI:          testUI,
@@ -168,7 +168,7 @@ var _ = Describe("curl Command", func() {
 			binaryData = []byte{0x50, 0x4B, 0x03, 0x04, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00}
 			fakeActor.MakeCurlRequestReturns(binaryData, &http.Response{
 				Header: http.Header{
-					"Content-Type": []string{"application/octet-stream"},
+					"Content-Type": []string{"agent/octet-stream"},
 				},
 			}, nil)
 		})
@@ -203,7 +203,7 @@ var _ = Describe("curl Command", func() {
 				Expect(executeErr).NotTo(HaveOccurred())
 
 				// Check that headers are written as text (using DisplayTextLiteral)
-				Expect(testUI.Out).To(Say("Content-Type: application/octet-stream"))
+				Expect(testUI.Out).To(Say("Content-Type: agent/octet-stream"))
 
 				// Check that binary data is preserved
 				Expect(testUI.Out).To(Say(string(binaryData)))

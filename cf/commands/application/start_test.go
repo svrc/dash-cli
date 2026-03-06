@@ -38,7 +38,7 @@ var _ = Describe("start command", func() {
 	var (
 		ui                        *testterm.FakeUI
 		configRepo                coreconfig.Repository
-		defaultAppForStart        models.Application
+		defaultAppForStart        models.Agent
 		defaultInstanceResponses  [][]models.AppInstanceFields
 		defaultInstanceErrorCodes []string
 		requirementsFactory       *requirementsfakes.FakeFactory
@@ -109,7 +109,7 @@ var _ = Describe("start command", func() {
 
 		defaultInstanceErrorCodes = []string{"", ""}
 
-		defaultAppForStart = models.Application{
+		defaultAppForStart = models.Agent{
 			ApplicationFields: models.ApplicationFields{
 				Name:          "my-app",
 				GUID:          "my-app-guid",
@@ -198,7 +198,7 @@ var _ = Describe("start command", func() {
 		return testcmd.RunCLICommandWithoutDependency("start", args, requirementsFactory, ui)
 	}
 
-	startAppWithInstancesAndErrors := func(app models.Application, requirementsFactory *requirementsfakes.FakeFactory) (*testterm.FakeUI, *applicationsfakes.FakeRepository, *appinstancesfakes.FakeAppInstancesRepository) {
+	startAppWithInstancesAndErrors := func(app models.Agent, requirementsFactory *requirementsfakes.FakeFactory) (*testterm.FakeUI, *applicationsfakes.FakeRepository, *appinstancesfakes.FakeAppInstancesRepository) {
 		appRepo.UpdateReturns(app, nil)
 		appRepo.ReadReturns(app, nil)
 		appRepo.GetAppReturns(app, nil)
@@ -253,7 +253,7 @@ var _ = Describe("start command", func() {
 
 		Describe("when the staging timeout is zero seconds", func() {
 			var (
-				app models.Application
+				app models.Agent
 			)
 
 			BeforeEach(func() {
@@ -315,7 +315,7 @@ var _ = Describe("start command", func() {
 		})
 
 		Context("when the noaa library reconnects", func() {
-			var app models.Application
+			var app models.Agent
 			BeforeEach(func() {
 				app = defaultAppForStart
 				app.PackageState = "FAILED"
@@ -397,9 +397,9 @@ var _ = Describe("start command", func() {
 		})
 
 		Context("when app instance count is zero", func() {
-			var zeroInstanceApp models.Application
+			var zeroInstanceApp models.Agent
 			BeforeEach(func() {
-				zeroInstanceApp = models.Application{
+				zeroInstanceApp = models.Agent{
 					ApplicationFields: models.ApplicationFields{
 						Name:          "my-app",
 						GUID:          "my-app-guid",
@@ -615,7 +615,7 @@ var _ = Describe("start command", func() {
 			ui, _, _ := startAppWithInstancesAndErrors(defaultAppForStart, requirementsFactory)
 
 			Expect(ui.Outputs()).To(ContainSubstrings(
-				[]string{"TIP: Application must be listening on the right port."},
+				[]string{"TIP: Agent must be listening on the right port."},
 			))
 		})
 
@@ -755,10 +755,10 @@ var _ = Describe("start command", func() {
 		})
 
 		XIt("tells the user about the failure when starting the app fails", func() {
-			app := models.Application{}
+			app := models.Agent{}
 			app.Name = "my-app"
 			app.GUID = "my-app-guid"
-			appRepo.UpdateReturns(models.Application{}, errors.New("Error updating app."))
+			appRepo.UpdateReturns(models.Agent{}, errors.New("Error updating app."))
 			appRepo.ReadReturns(app, nil)
 			args := []string{"my-app"}
 			applicationReq := new(requirementsfakes.FakeApplicationRequirement)
@@ -776,7 +776,7 @@ var _ = Describe("start command", func() {
 		})
 
 		It("warns the user when the app is already running", func() {
-			app := models.Application{}
+			app := models.Agent{}
 			app.Name = "my-app"
 			app.GUID = "my-app-guid"
 			app.State = "started"

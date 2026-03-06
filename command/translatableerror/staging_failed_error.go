@@ -5,7 +5,7 @@ type StagingFailedError struct {
 }
 
 func (StagingFailedError) Error() string {
-	return "Error staging application: {{.Message}}"
+	return "Error staging agent: {{.Message}}"
 }
 
 func (e StagingFailedError) Translate(translate func(string, ...interface{}) string) string {

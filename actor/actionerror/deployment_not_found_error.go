@@ -7,5 +7,5 @@ type ActiveDeploymentNotFoundError struct {
 
 // Error method to display the error message.
 func (e ActiveDeploymentNotFoundError) Error() string {
-	return "No active deployment found for app."
+	return "No active deployment found for agent."
 }

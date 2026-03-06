@@ -30,7 +30,7 @@ var _ = Describe("HandleStackOverride", func() {
 	When("stack is not set", func() {
 		When("there is a single app in the manifest with the stack specified", func() {
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Stack: "og_cflinuxfs",
 					},
@@ -49,7 +49,7 @@ var _ = Describe("HandleStackOverride", func() {
 			BeforeEach(func() {
 				overrides.Stack = "cflinuxfs2"
 
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Stack: "cflinuxfs4",
 					},
@@ -59,7 +59,7 @@ var _ = Describe("HandleStackOverride", func() {
 			It("will override the stack in the manifest with the provided flag value", func() {
 				Expect(executeErr).To(Not(HaveOccurred()))
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Stack: "cflinuxfs2",
 					},
 				))
@@ -70,14 +70,14 @@ var _ = Describe("HandleStackOverride", func() {
 			BeforeEach(func() {
 				overrides.Stack = "cflinuxfs2"
 
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{},
 					{},
 				}
 			})
 
 			It("returns an error", func() {
-				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 			})
 		})
 	})

@@ -9,30 +9,30 @@ import (
 )
 
 var _ = Describe("quota limits", func() {
-	Describe("AppLimit", func() {
+	Describe("AgentLimit", func() {
 		DescribeTable("MarshalJSON",
-			func(appLimit AppLimit, expectedBytes []byte) {
+			func(appLimit AgentLimit, expectedBytes []byte) {
 				bytes, err := json.Marshal(appLimit)
 				Expect(err).ToNot(HaveOccurred())
 				Expect(bytes).To(Equal(expectedBytes))
 			},
-			Entry("total memory", AppLimit{TotalMemory: &types.NullInt{IsSet: true, Value: 1}}, []byte(`{"total_memory_in_mb":1}`)),
-			Entry("total memory", AppLimit{TotalMemory: nil}, []byte(`{}`)),
-			Entry("total memory", AppLimit{TotalMemory: &types.NullInt{IsSet: false}}, []byte(`{"total_memory_in_mb":null}`)),
-			Entry("total log volume", AppLimit{TotalLogVolume: &types.NullInt{IsSet: true, Value: 1}}, []byte(`{"log_rate_limit_in_bytes_per_second":1}`)),
-			Entry("total log volume", AppLimit{TotalLogVolume: nil}, []byte(`{}`)),
-			Entry("total log volume", AppLimit{TotalLogVolume: &types.NullInt{IsSet: false}}, []byte(`{"log_rate_limit_in_bytes_per_second":null}`)),
-			Entry("instance memory", AppLimit{InstanceMemory: &types.NullInt{IsSet: true, Value: 1}}, []byte(`{"per_process_memory_in_mb":1}`)),
-			Entry("instance memory", AppLimit{InstanceMemory: nil}, []byte(`{}`)),
-			Entry("instance memory", AppLimit{InstanceMemory: &types.NullInt{IsSet: false}}, []byte(`{"per_process_memory_in_mb":null}`)),
-			Entry("total app instances", AppLimit{TotalAppInstances: &types.NullInt{IsSet: true, Value: 1}}, []byte(`{"total_instances":1}`)),
-			Entry("total app instances", AppLimit{TotalAppInstances: nil}, []byte(`{}`)),
-			Entry("total app instances", AppLimit{TotalAppInstances: &types.NullInt{IsSet: false}}, []byte(`{"total_instances":null}`)),
+			Entry("total memory", AgentLimit{TotalMemory: &types.NullInt{IsSet: true, Value: 1}}, []byte(`{"total_memory_in_mb":1}`)),
+			Entry("total memory", AgentLimit{TotalMemory: nil}, []byte(`{}`)),
+			Entry("total memory", AgentLimit{TotalMemory: &types.NullInt{IsSet: false}}, []byte(`{"total_memory_in_mb":null}`)),
+			Entry("total log volume", AgentLimit{TotalLogVolume: &types.NullInt{IsSet: true, Value: 1}}, []byte(`{"log_rate_limit_in_bytes_per_second":1}`)),
+			Entry("total log volume", AgentLimit{TotalLogVolume: nil}, []byte(`{}`)),
+			Entry("total log volume", AgentLimit{TotalLogVolume: &types.NullInt{IsSet: false}}, []byte(`{"log_rate_limit_in_bytes_per_second":null}`)),
+			Entry("instance memory", AgentLimit{InstanceMemory: &types.NullInt{IsSet: true, Value: 1}}, []byte(`{"per_process_memory_in_mb":1}`)),
+			Entry("instance memory", AgentLimit{InstanceMemory: nil}, []byte(`{}`)),
+			Entry("instance memory", AgentLimit{InstanceMemory: &types.NullInt{IsSet: false}}, []byte(`{"per_process_memory_in_mb":null}`)),
+			Entry("total app instances", AgentLimit{TotalAppInstances: &types.NullInt{IsSet: true, Value: 1}}, []byte(`{"total_instances":1}`)),
+			Entry("total app instances", AgentLimit{TotalAppInstances: nil}, []byte(`{}`)),
+			Entry("total app instances", AgentLimit{TotalAppInstances: &types.NullInt{IsSet: false}}, []byte(`{"total_instances":null}`)),
 		)
 
 		DescribeTable("UnmarshalJSON",
-			func(givenBytes []byte, expectedStruct AppLimit) {
-				var actualStruct AppLimit
+			func(givenBytes []byte, expectedStruct AgentLimit) {
+				var actualStruct AgentLimit
 				err := json.Unmarshal(givenBytes, &actualStruct)
 				Expect(err).ToNot(HaveOccurred())
 				Expect(actualStruct).To(Equal(expectedStruct))
@@ -40,7 +40,7 @@ var _ = Describe("quota limits", func() {
 			Entry(
 				"no null values",
 				[]byte(`{"total_memory_in_mb":1,"per_process_memory_in_mb":2,"total_instances":3,"log_rate_limit_in_bytes_per_second":4}`),
-				AppLimit{
+				AgentLimit{
 					TotalMemory:       &types.NullInt{IsSet: true, Value: 1},
 					InstanceMemory:    &types.NullInt{IsSet: true, Value: 2},
 					TotalAppInstances: &types.NullInt{IsSet: true, Value: 3},
@@ -49,7 +49,7 @@ var _ = Describe("quota limits", func() {
 			Entry(
 				"total memory is null",
 				[]byte(`{"total_memory_in_mb":null,"per_process_memory_in_mb":2,"total_instances":3,"log_rate_limit_in_bytes_per_second":4}`),
-				AppLimit{
+				AgentLimit{
 					TotalMemory:       &types.NullInt{IsSet: false, Value: 0},
 					InstanceMemory:    &types.NullInt{IsSet: true, Value: 2},
 					TotalAppInstances: &types.NullInt{IsSet: true, Value: 3},
@@ -58,7 +58,7 @@ var _ = Describe("quota limits", func() {
 			Entry(
 				"per process memory is null",
 				[]byte(`{"total_memory_in_mb":1,"per_process_memory_in_mb":null,"total_instances":3,"log_rate_limit_in_bytes_per_second":4}`),
-				AppLimit{
+				AgentLimit{
 					TotalMemory:       &types.NullInt{IsSet: true, Value: 1},
 					InstanceMemory:    &types.NullInt{IsSet: false, Value: 0},
 					TotalAppInstances: &types.NullInt{IsSet: true, Value: 3},
@@ -67,7 +67,7 @@ var _ = Describe("quota limits", func() {
 			Entry(
 				"total instances is null",
 				[]byte(`{"total_memory_in_mb":1,"per_process_memory_in_mb":2,"total_instances":null,"log_rate_limit_in_bytes_per_second":4}`),
-				AppLimit{
+				AgentLimit{
 					TotalMemory:       &types.NullInt{IsSet: true, Value: 1},
 					InstanceMemory:    &types.NullInt{IsSet: true, Value: 2},
 					TotalAppInstances: &types.NullInt{IsSet: false, Value: 0},
@@ -76,7 +76,7 @@ var _ = Describe("quota limits", func() {
 			Entry(
 				"total log volume is null",
 				[]byte(`{"total_memory_in_mb":1,"per_process_memory_in_mb":2,"total_instances":3,"log_rate_limit_in_bytes_per_second":null}`),
-				AppLimit{
+				AgentLimit{
 					TotalMemory:       &types.NullInt{IsSet: true, Value: 1},
 					InstanceMemory:    &types.NullInt{IsSet: true, Value: 2},
 					TotalAppInstances: &types.NullInt{IsSet: true, Value: 3},

@@ -19,7 +19,7 @@ import (
 //go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 . Binder
 
 type Binder interface {
-	BindApplication(app models.Application, serviceInstance models.ServiceInstance, paramsMap map[string]interface{}) (apiErr error)
+	BindApplication(app models.Agent, serviceInstance models.ServiceInstance, paramsMap map[string]interface{}) (apiErr error)
 }
 
 type BindService struct {
@@ -35,14 +35,14 @@ func init() {
 }
 
 func (cmd *BindService) MetaData() commandregistry.CommandMetadata {
-	baseUsage := T("CF_NAME bind-service APP_NAME SERVICE_INSTANCE [-c PARAMETERS_AS_JSON]")
+	baseUsage := T("CF_NAME bind-service AGENT_NAME SERVICE_INSTANCE [-c PARAMETERS_AS_JSON]")
 	paramsUsage := T(`   Optionally provide service-specific configuration parameters in a valid JSON object in-line:
 
-   CF_NAME bind-service APP_NAME SERVICE_INSTANCE -c '{"name":"value","name":"value"}'
+   CF_NAME bind-service AGENT_NAME SERVICE_INSTANCE -c '{"name":"value","name":"value"}'
 
    Optionally provide a file containing service-specific configuration parameters in a valid JSON object. 
    The path to the parameters file can be an absolute or relative path to a file.
-   CF_NAME bind-service APP_NAME SERVICE_INSTANCE -c PATH_TO_FILE
+   CF_NAME bind-service AGENT_NAME SERVICE_INSTANCE -c PATH_TO_FILE
 
    Example of valid JSON object:
    {
@@ -79,7 +79,7 @@ func (cmd *BindService) MetaData() commandregistry.CommandMetadata {
 
 func (cmd *BindService) Requirements(requirementsFactory requirements.Factory, fc flags.FlagContext) ([]requirements.Requirement, error) {
 	if len(fc.Args()) != 2 {
-		cmd.ui.Failed(T("Incorrect Usage. Requires APP_NAME and SERVICE_INSTANCE as arguments\n\n") + commandregistry.Commands.CommandUsage("bind-service"))
+		cmd.ui.Failed(T("Incorrect Usage. Requires AGENT_NAME and SERVICE_INSTANCE as arguments\n\n") + commandregistry.Commands.CommandUsage("bind-service"))
 		return nil, fmt.Errorf("Incorrect usage: %d arguments of %d required", len(fc.Args()), 2)
 	}
 
@@ -114,10 +114,10 @@ func (cmd *BindService) Execute(c flags.FlagContext) error {
 		return errors.New(T("Invalid configuration provided for -c flag. Please provide a valid JSON object or path to a file containing a valid JSON object."))
 	}
 
-	cmd.ui.Say(T("Binding service {{.ServiceInstanceName}} to app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
+	cmd.ui.Say(T("Binding service {{.ServiceInstanceName}} to app {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
 		map[string]interface{}{
 			"ServiceInstanceName": terminal.EntityNameColor(serviceInstance.Name),
-			"AppName":             terminal.EntityNameColor(app.Name),
+			"AgentName":           terminal.EntityNameColor(app.Name),
 			"OrgName":             terminal.EntityNameColor(cmd.config.OrganizationFields().Name),
 			"SpaceName":           terminal.EntityNameColor(cmd.config.SpaceFields().Name),
 			"CurrentUser":         terminal.EntityNameColor(cmd.config.Username()),
@@ -127,9 +127,9 @@ func (cmd *BindService) Execute(c flags.FlagContext) error {
 	if err != nil {
 		if httperr, ok := err.(errors.HTTPError); ok && httperr.ErrorCode() == errors.ServiceBindingAppServiceTaken {
 			cmd.ui.Ok()
-			cmd.ui.Warn(T("App {{.AppName}} is already bound to {{.ServiceName}}.",
+			cmd.ui.Warn(T("App {{.AgentName}} is already bound to {{.ServiceName}}.",
 				map[string]interface{}{
-					"AppName":     app.Name,
+					"AgentName":   app.Name,
 					"ServiceName": serviceInstance.Name,
 				}))
 			return nil
@@ -139,11 +139,11 @@ func (cmd *BindService) Execute(c flags.FlagContext) error {
 	}
 
 	cmd.ui.Ok()
-	cmd.ui.Say(T("TIP: Use '{{.CFCommand}} {{.AppName}}' to ensure your env variable changes take effect",
-		map[string]interface{}{"CFCommand": terminal.CommandColor(cf.Name + " restage"), "AppName": app.Name}))
+	cmd.ui.Say(T("TIP: Use '{{.CFCommand}} {{.AgentName}}' to ensure your env variable changes take effect",
+		map[string]interface{}{"CFCommand": terminal.CommandColor(cf.Name + " restage"), "AgentName": app.Name}))
 	return nil
 }
 
-func (cmd *BindService) BindApplication(app models.Application, serviceInstance models.ServiceInstance, paramsMap map[string]interface{}) error {
+func (cmd *BindService) BindApplication(app models.Agent, serviceInstance models.ServiceInstance, paramsMap map[string]interface{}) error {
 	return cmd.serviceBindingRepo.Create(serviceInstance.GUID, app.GUID, paramsMap)
 }

@@ -18,8 +18,8 @@ func SpaceFromGUID(spaces []resources.Space) map[string]resources.Space {
 	return result
 }
 
-func AppFromGUID(apps []resources.Application) map[string]resources.Application {
-	result := make(map[string]resources.Application)
+func AppFromGUID(apps []resources.Agent) map[string]resources.Agent {
+	result := make(map[string]resources.Agent)
 	for _, app := range apps {
 		result[app.GUID] = app
 	}

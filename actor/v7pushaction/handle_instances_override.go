@@ -1,7 +1,7 @@
 package v7pushaction
 
 import (
-    "code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
 	"code.dash.sh/cli/v9/command/translatableerror"
 	"code.dash.sh/cli/v9/util/manifestparser"
 )
@@ -13,7 +13,7 @@ func HandleInstancesOverride(manifest manifestparser.Manifest, overrides FlagOve
 
 	if overrides.Instances.IsSet {
 		if manifest.ContainsMultipleApps() {
-			return manifest, translatableerror.CommandLineArgsWithMultipleAppsError{}
+			return manifest, translatableerror.CommandLineArgsWithMultipleAgentsError{}
 		}
 
 		webProcess := manifest.GetFirstAppWebProcess()
@@ -35,7 +35,7 @@ func HandleInstancesOverrideForDeployment(manifest manifestparser.Manifest, over
 
 	if overrides.Instances.IsSet {
 		if manifest.ContainsMultipleApps() {
-			return manifest, translatableerror.CommandLineArgsWithMultipleAppsError{}
+			return manifest, translatableerror.CommandLineArgsWithMultipleAgentsError{}
 		}
 
 		webProcess := manifest.GetFirstAppWebProcess()

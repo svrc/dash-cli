@@ -8,10 +8,10 @@ import (
 // StagingTimeoutError is returned when staging timeout is reached waiting for
 // an application to stage.
 type StagingTimeoutError struct {
-	AppName string
-	Timeout time.Duration
+	AgentName string
+	Timeout   time.Duration
 }
 
 func (e StagingTimeoutError) Error() string {
-	return fmt.Sprintf("Timed out waiting for application '%s' to stage", e.AppName)
+	return fmt.Sprintf("Timed out waiting for agent '%s' to stage", e.AgentName)
 }

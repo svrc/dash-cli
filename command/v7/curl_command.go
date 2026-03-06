@@ -86,8 +86,8 @@ func isBinary(response *http.Response, data []byte) bool {
 		responseContextType = response.Header.Get("Content-Type")
 	}
 	if strings.Contains(responseContextType, "image/") ||
-		strings.Contains(responseContextType, "application/octet-stream") ||
-		strings.Contains(responseContextType, "application/pdf") {
+		strings.Contains(responseContextType, "agent/octet-stream") ||
+		strings.Contains(responseContextType, "agent/pdf") {
 		return true
 	}
 	return bytes.ContainsRune(data, 0x00) // Check for null byte

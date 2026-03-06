@@ -35,17 +35,17 @@ var _ = Describe("ConvertToTranslatableError", func() {
 			actionerror.AddPluginRepositoryError{Name: "some-repo", URL: "some-URL", Message: "404"},
 			AddPluginRepositoryError{Name: "some-repo", URL: "some-URL", Message: "404"}),
 
-		Entry("actionerror.ApplicationNotFoundError -> ApplicationNotFoundError",
-			actionerror.ApplicationNotFoundError{Name: "some-app"},
-			ApplicationNotFoundError{Name: "some-app"}),
+		Entry("actionerror.AgentNotFoundError -> AgentNotFoundError",
+			actionerror.AgentNotFoundError{Name: "some-agent"},
+			AgentNotFoundError{Name: "some-agent"}),
 
-		Entry("actionerror.ApplicationNotStartedError -> ApplicationNotStartedError",
-			actionerror.ApplicationNotStartedError{Name: "some-app"},
-			ApplicationNotStartedError{Name: "some-app"}),
+		Entry("actionerror.AgentNotStartedError -> AgentNotStartedError",
+			actionerror.AgentNotStartedError{Name: "some-agent"},
+			AgentNotStartedError{Name: "some-agent"}),
 
-		Entry("actionerror.AppNotFoundInManifestError -> AppNotFoundInManifestError",
-			actionerror.AppNotFoundInManifestError{Name: "some-app"},
-			AppNotFoundInManifestError{Name: "some-app"}),
+		Entry("actionerror.AgentNotFoundInManifestError -> AgentNotFoundInManifestError",
+			actionerror.AgentNotFoundInManifestError{Name: "some-agent"},
+			AgentNotFoundInManifestError{Name: "some-agent"}),
 
 		Entry("actionerror.AssignDropletError -> AssignDropletError",
 			actionerror.AssignDropletError{Message: "some-message"},
@@ -63,9 +63,9 @@ var _ = Describe("ConvertToTranslatableError", func() {
 			actionerror.BuildpackStackChangeError{},
 			BuildpackStackChangeError{}),
 
-		Entry("actionerror.CommandLineOptionsWithMultipleAppsError -> CommandLineArgsWithMultipleAppsError",
+		Entry("actionerror.CommandLineOptionsWithMultipleAppsError -> CommandLineArgsWithMultipleAgentsError",
 			actionerror.CommandLineOptionsWithMultipleAppsError{},
-			CommandLineArgsWithMultipleAppsError{}),
+			CommandLineArgsWithMultipleAgentsError{}),
 
 		Entry("actionerror.DockerPasswordNotSetError -> DockerPasswordNotSetError",
 			actionerror.DockerPasswordNotSetError{},
@@ -124,9 +124,9 @@ var _ = Describe("ConvertToTranslatableError", func() {
 			actionerror.InvalidTCPRouteSettings{Domain: "some-domain"},
 			HostAndPathNotAllowedWithTCPDomainError{Domain: "some-domain"}),
 
-		Entry("actionerror.MissingNameError -> AppNameOrManifestRequiredError",
+		Entry("actionerror.MissingNameError -> AgentNameOrManifestRequiredError",
 			actionerror.MissingNameError{},
-			AppNameOrManifestRequiredError{}),
+			AgentNameOrManifestRequiredError{}),
 
 		Entry("actionerror.MultipleBuildpacksFoundError -> MultipleBuildpacksFoundError",
 			actionerror.MultipleBuildpacksFoundError{BuildpackName: "some-bp-name"},
@@ -292,8 +292,8 @@ var _ = Describe("ConvertToTranslatableError", func() {
 			UploadFailedError{Err: NoDomainsFoundError{}}),
 
 		Entry("v3action.StagingTimeoutError -> StagingTimeoutError",
-			actionerror.StagingTimeoutError{AppName: "some-app", Timeout: time.Nanosecond},
-			StagingTimeoutError{AppName: "some-app", Timeout: time.Nanosecond}),
+			actionerror.StagingTimeoutError{AgentName: "some-agent", Timeout: time.Nanosecond},
+			StagingTimeoutError{AgentName: "some-agent", Timeout: time.Nanosecond}),
 
 		Entry("actionerror.CommandLineOptionsAndManifestConflictError -> CommandLineOptionsAndManifestConflictError",
 			actionerror.CommandLineOptionsAndManifestConflictError{
@@ -363,13 +363,13 @@ var _ = Describe("ConvertToTranslatableError", func() {
 			InvalidSSLCertError{URL: "some-url", SuggestedCommand: "api"}),
 
 		Entry("ccerror.UnprocessableEntityError with droplet message -> RunTaskError",
-			ccerror.UnprocessableEntityError{Message: "The request is semantically invalid: Task must have a droplet. Specify droplet or assign current droplet to app."},
-			RunTaskError{Message: "App is not staged."}),
+			ccerror.UnprocessableEntityError{Message: "The request is semantically invalid: Task must have a droplet. Specify droplet or assign current droplet to agent."},
+			RunTaskError{Message: "Agent is not staged."}),
 
 		// This changed in CF254
 		Entry("ccerror.UnprocessableEntityError with droplet message -> RunTaskError",
-			ccerror.UnprocessableEntityError{Message: "Task must have a droplet. Specify droplet or assign current droplet to app."},
-			RunTaskError{Message: "App is not staged."}),
+			ccerror.UnprocessableEntityError{Message: "Task must have a droplet. Specify droplet or assign current droplet to agent."},
+			RunTaskError{Message: "Agent is not staged."}),
 
 		Entry("ccerror.UnprocessableEntityError without droplet message -> original error",
 			unprocessableEntityError,

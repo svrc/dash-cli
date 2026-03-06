@@ -1,6 +1,6 @@
 package resources
 
-type ApplicationFeature struct {
+type AgentFeature struct {
 	// Name of the application feature
 	Name    string
 	Enabled bool

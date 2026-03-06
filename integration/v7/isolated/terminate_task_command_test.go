@@ -57,7 +57,7 @@ var _ = Describe("terminate-task command", func() {
 					session := helpers.CF("terminate-task", appName, "not-an-integer")
 					Eventually(session.Err).Should(Say("Incorrect usage: Value for TASK_ID must be integer"))
 					Eventually(session).Should(Say("FAILED"))
-					Eventually(session).Should(Say("terminate-task APP_NAME TASK_ID")) // help
+					Eventually(session).Should(Say("terminate-task AGENT_NAME TASK_ID")) // help
 					Eventually(session).Should(Exit(1))
 				})
 			})

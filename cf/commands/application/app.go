@@ -24,7 +24,7 @@ import (
 //go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 . Displayer
 
 type Displayer interface {
-	ShowApp(app models.Application, orgName string, spaceName string) error
+	ShowApp(app models.Agent, orgName string, spaceName string) error
 }
 
 type ShowApp struct {
@@ -50,7 +50,7 @@ func (cmd *ShowApp) MetaData() commandregistry.CommandMetadata {
 		Name:        "app",
 		Description: T("Display health and status for an app"),
 		Usage: []string{
-			T("CF_NAME app APP_NAME"),
+			T("CF_NAME app AGENT_NAME"),
 		},
 		Flags: fs,
 	}
@@ -80,7 +80,7 @@ func (cmd *ShowApp) SetDependency(deps commandregistry.Dependency, pluginCall bo
 	cmd.appInstancesRepo = deps.RepoLocator.GetAppInstancesRepository()
 	cmd.stackRepo = deps.RepoLocator.GetStackRepository()
 
-	cmd.pluginAppModel = deps.PluginModels.Application
+	cmd.pluginAppModel = deps.PluginModels.Agent
 	cmd.pluginCall = pluginCall
 
 	return cmd
@@ -100,10 +100,10 @@ func (cmd *ShowApp) Execute(c flags.FlagContext) error {
 	return nil
 }
 
-func (cmd *ShowApp) ShowApp(app models.Application, orgName, spaceName string) error {
-	cmd.ui.Say(T("Showing health and status for app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
+func (cmd *ShowApp) ShowApp(app models.Agent, orgName, spaceName string) error {
+	cmd.ui.Say(T("Showing health and status for app {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
 		map[string]interface{}{
-			"AppName":   terminal.EntityNameColor(app.Name),
+			"AgentName": terminal.EntityNameColor(app.Name),
 			"OrgName":   terminal.EntityNameColor(orgName),
 			"SpaceName": terminal.EntityNameColor(spaceName),
 			"Username":  terminal.EntityNameColor(cmd.config.Username())}))
@@ -206,7 +206,7 @@ func (cmd *ShowApp) ShowApp(app models.Application, orgName, spaceName string) e
 }
 
 func (cmd *ShowApp) populatePluginModel(
-	getSummaryApp models.Application,
+	getSummaryApp models.Agent,
 	stack *models.Stack,
 	instances []models.AppInstanceFields,
 ) {

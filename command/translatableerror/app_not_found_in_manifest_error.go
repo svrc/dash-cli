@@ -1,15 +1,15 @@
 package translatableerror
 
-type AppNotFoundInManifestError struct {
+type AgentNotFoundInManifestError struct {
 	Name string
 }
 
-func (AppNotFoundInManifestError) Error() string {
-	return "Could not find app named '{{.AppName}}' in manifest"
+func (AgentNotFoundInManifestError) Error() string {
+	return "Could not find agent named '{{.AgentName}}' in manifest"
 }
 
-func (e AppNotFoundInManifestError) Translate(translate func(string, ...interface{}) string) string {
+func (e AgentNotFoundInManifestError) Translate(translate func(string, ...interface{}) string) string {
 	return translate(e.Error(), map[string]interface{}{
-		"AppName": e.Name,
+		"AgentName": e.Name,
 	})
 }

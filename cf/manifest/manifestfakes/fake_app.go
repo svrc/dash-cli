@@ -29,15 +29,15 @@ type FakeApp struct {
 		arg2 string
 		arg3 string
 	}
-	GetContentsStub        func() []models.Application
+	GetContentsStub        func() []models.Agent
 	getContentsMutex       sync.RWMutex
 	getContentsArgsForCall []struct {
 	}
 	getContentsReturns struct {
-		result1 []models.Application
+		result1 []models.Agent
 	}
 	getContentsReturnsOnCall map[int]struct {
-		result1 []models.Application
+		result1 []models.Agent
 	}
 	HealthCheckHTTPEndpointStub        func(string, string)
 	healthCheckHTTPEndpointMutex       sync.RWMutex
@@ -211,7 +211,7 @@ func (fake *FakeApp) EnvironmentVarsArgsForCall(i int) (string, string, string) 
 	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3
 }
 
-func (fake *FakeApp) GetContents() []models.Application {
+func (fake *FakeApp) GetContents() []models.Agent {
 	fake.getContentsMutex.Lock()
 	ret, specificReturn := fake.getContentsReturnsOnCall[len(fake.getContentsArgsForCall)]
 	fake.getContentsArgsForCall = append(fake.getContentsArgsForCall, struct {
@@ -235,32 +235,32 @@ func (fake *FakeApp) GetContentsCallCount() int {
 	return len(fake.getContentsArgsForCall)
 }
 
-func (fake *FakeApp) GetContentsCalls(stub func() []models.Application) {
+func (fake *FakeApp) GetContentsCalls(stub func() []models.Agent) {
 	fake.getContentsMutex.Lock()
 	defer fake.getContentsMutex.Unlock()
 	fake.GetContentsStub = stub
 }
 
-func (fake *FakeApp) GetContentsReturns(result1 []models.Application) {
+func (fake *FakeApp) GetContentsReturns(result1 []models.Agent) {
 	fake.getContentsMutex.Lock()
 	defer fake.getContentsMutex.Unlock()
 	fake.GetContentsStub = nil
 	fake.getContentsReturns = struct {
-		result1 []models.Application
+		result1 []models.Agent
 	}{result1}
 }
 
-func (fake *FakeApp) GetContentsReturnsOnCall(i int, result1 []models.Application) {
+func (fake *FakeApp) GetContentsReturnsOnCall(i int, result1 []models.Agent) {
 	fake.getContentsMutex.Lock()
 	defer fake.getContentsMutex.Unlock()
 	fake.GetContentsStub = nil
 	if fake.getContentsReturnsOnCall == nil {
 		fake.getContentsReturnsOnCall = make(map[int]struct {
-			result1 []models.Application
+			result1 []models.Agent
 		})
 	}
 	fake.getContentsReturnsOnCall[i] = struct {
-		result1 []models.Application
+		result1 []models.Agent
 	}{result1}
 }
 

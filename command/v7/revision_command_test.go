@@ -1,18 +1,18 @@
 package v7_test
 
 import (
-    "errors"
+	"errors"
 
-    "code.dash.sh/cli/v9/actor/actionerror"
-    "code.dash.sh/cli/v9/actor/v7action"
-    "code.dash.sh/cli/v9/command/commandfakes"
-    "code.dash.sh/cli/v9/command/flag"
+	"code.dash.sh/cli/v9/actor/actionerror"
+	"code.dash.sh/cli/v9/actor/v7action"
+	"code.dash.sh/cli/v9/command/commandfakes"
+	"code.dash.sh/cli/v9/command/flag"
 	v7 "code.dash.sh/cli/v9/command/v7"
 	"code.dash.sh/cli/v9/command/v7/v7fakes"
-	"code.dash.sh/cli/v9/util/ui"
 	"code.dash.sh/cli/v9/resources"
 	"code.dash.sh/cli/v9/types"
 	"code.dash.sh/cli/v9/util/configv3"
+	"code.dash.sh/cli/v9/util/ui"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	. "github.com/onsi/gomega/gbytes"
@@ -49,9 +49,9 @@ var _ = Describe("revision Command", func() {
 		}
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
-		appName = "some-app"
+		appName = "some-agent"
 
-		cmd.RequiredArgs.AppName = appName
+		cmd.RequiredArgs.AgentName = appName
 	})
 
 	JustBeforeEach(func() {
@@ -94,12 +94,12 @@ var _ = Describe("revision Command", func() {
 				fakeConfig.CurrentUserReturns(configv3.User{Name: "banana"}, nil)
 			})
 
-			When("when the requested app and revision exist", func() {
+			When("when the requested agent and revision exist", func() {
 				var revision resources.Revision
 				BeforeEach(func() {
-					fakeApp := resources.Application{
+					fakeApp := resources.Agent{
 						GUID: "fake-guid",
-						Name: "some-app",
+						Name: "some-agent",
 					}
 					fakeActor.GetApplicationByNameAndSpaceReturns(fakeApp, nil, nil)
 
@@ -127,7 +127,7 @@ var _ = Describe("revision Command", func() {
 						},
 					}
 					fakeActor.GetRevisionByApplicationAndVersionReturns(revision, nil, nil)
-					fakeActor.GetApplicationByNameAndSpaceReturns(resources.Application{GUID: "app-guid"}, nil, nil)
+					fakeActor.GetApplicationByNameAndSpaceReturns(resources.Agent{GUID: "agent-guid"}, nil, nil)
 					fakeActor.GetApplicationRevisionsDeployedReturns([]resources.Revision{revision}, nil, nil)
 
 					environmentVariableGroup := v7action.EnvironmentVariableGroup{
@@ -143,23 +143,23 @@ var _ = Describe("revision Command", func() {
 					cmd.Version = flag.Revision{NullInt: types.NullInt{Value: 3, IsSet: true}}
 				})
 
-				It("gets the app guid", func() {
+				It("gets the agent guid", func() {
 					Expect(fakeActor.GetApplicationByNameAndSpaceCallCount()).To(Equal(1))
 					appName, spaceGUID := fakeActor.GetApplicationByNameAndSpaceArgsForCall(0)
-					Expect(appName).To(Equal("some-app"))
+					Expect(appName).To(Equal("some-agent"))
 					Expect(spaceGUID).To(Equal("some-space-guid"))
 				})
 
-				It("retrieves the requested revision for the app", func() {
+				It("retrieves the requested revision for the agent", func() {
 					Expect(fakeActor.GetRevisionByApplicationAndVersionCallCount()).To(Equal(1))
 					appGUID, version := fakeActor.GetRevisionByApplicationAndVersionArgsForCall(0)
-					Expect(appGUID).To(Equal("app-guid"))
+					Expect(appGUID).To(Equal("agent-guid"))
 					Expect(version).To(Equal(3))
 				})
 
 				It("retrieves the deployed revisions", func() {
 					Expect(fakeActor.GetApplicationRevisionsDeployedCallCount()).To(Equal(1))
-					Expect(fakeActor.GetApplicationRevisionsDeployedArgsForCall(0)).To(Equal("app-guid"))
+					Expect(fakeActor.GetApplicationRevisionsDeployedArgsForCall(0)).To(Equal("agent-guid"))
 				})
 
 				It("retrieves the environment variables for the revision", func() {
@@ -172,7 +172,7 @@ var _ = Describe("revision Command", func() {
 				It("displays the revision", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 
-					Expect(testUI.Out).To(Say(`Showing revision 3 for app some-app in org some-org / space some-space as banana...`))
+					Expect(testUI.Out).To(Say(`Showing revision 3 for agent some-agent in org some-org / space some-space as banana...`))
 					Expect(testUI.Out).To(Say(`revision:        3`))
 					Expect(testUI.Out).To(Say(`deployed:        true`))
 					Expect(testUI.Out).To(Say(`description:     On a different note`))
@@ -187,7 +187,7 @@ var _ = Describe("revision Command", func() {
 					Expect(testUI.Out).To(Say(`annotations:`))
 					Expect(testUI.Out).To(Say(`annotation:   foo3`))
 
-					Expect(testUI.Out).To(Say(`application environment variables:`))
+					Expect(testUI.Out).To(Say(`agent environment variables:`))
 					Expect(testUI.Out).To(Say(`foo:   bar3`))
 
 				})
@@ -216,7 +216,7 @@ var _ = Describe("revision Command", func() {
 						Expect(testUI.Err).To(Say("warn-env-var"))
 						Expect(testUI.Out).To(Say("labels:"))
 						Expect(testUI.Out).To(Say("annotations:"))
-						Expect(testUI.Out).To(Say("application environment variables:"))
+						Expect(testUI.Out).To(Say("agent environment variables:"))
 					})
 				})
 
@@ -289,7 +289,7 @@ var _ = Describe("revision Command", func() {
 							Metadata: &resources.Metadata{},
 						},
 					}
-					fakeActor.GetApplicationByNameAndSpaceReturns(resources.Application{GUID: "app-guid"}, nil, nil)
+					fakeActor.GetApplicationByNameAndSpaceReturns(resources.Agent{GUID: "agent-guid"}, nil, nil)
 					fakeActor.GetApplicationRevisionsDeployedReturns(deployedRevisions, nil, nil)
 
 					environmentVariableGroup := v7action.EnvironmentVariableGroup{
@@ -307,7 +307,7 @@ var _ = Describe("revision Command", func() {
 				It("displays all deployed revisions", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 
-					Expect(testUI.Out).To(Say(`Showing revisions for app some-app in org some-org / space some-space as banana...`))
+					Expect(testUI.Out).To(Say(`Showing revisions for agent some-agent in org some-org / space some-space as banana...`))
 					Expect(testUI.Out).To(Say(`revision:        3`))
 					Expect(testUI.Out).To(Say(`deployed:        true`))
 					Expect(testUI.Out).To(Say(`description:     On a different note`))
@@ -322,7 +322,7 @@ var _ = Describe("revision Command", func() {
 					Expect(testUI.Out).To(Say(`annotations:`))
 					Expect(testUI.Out).To(Say(`annotation:   foo3`))
 
-					Expect(testUI.Out).To(Say(`application environment variables:`))
+					Expect(testUI.Out).To(Say(`agent environment variables:`))
 					Expect(testUI.Out).To(Say(`foo:   bar3`))
 
 					Expect(testUI.Out).To(Say(`revision:        2`))
@@ -335,7 +335,7 @@ var _ = Describe("revision Command", func() {
 
 					Expect(testUI.Out).To(Say(`labels:`))
 					Expect(testUI.Out).To(Say(`annotations:`))
-					Expect(testUI.Out).To(Say(`application environment variables:`))
+					Expect(testUI.Out).To(Say(`agent environment variables:`))
 					Expect(testUI.Out).To(Say(`foo:   bar3`))
 				})
 			})

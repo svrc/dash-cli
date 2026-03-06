@@ -2,10 +2,10 @@ package actionerror
 
 import "fmt"
 
-type AppNotFoundInManifestError struct {
+type AgentNotFoundInManifestError struct {
 	Name string
 }
 
-func (e AppNotFoundInManifestError) Error() string {
-	return fmt.Sprintf("specified app: %s not found in manifest", e.Name)
+func (e AgentNotFoundInManifestError) Error() string {
+	return fmt.Sprintf("specified agent: %s not found in manifest", e.Name)
 }

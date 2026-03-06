@@ -44,9 +44,9 @@ var _ = Describe("unset-env Command", func() {
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
-		appName = "some-app"
+		appName = "some-agent"
 
-		cmd.RequiredArgs.AppName = appName
+		cmd.RequiredArgs.AgentName = appName
 		cmd.RequiredArgs.EnvironmentVariableName = "some-key"
 	})
 
@@ -98,16 +98,16 @@ var _ = Describe("unset-env Command", func() {
 				It("sets the environment variable and value pair", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 
-					Expect(testUI.Out).To(Say(`Removing env variable some-key from app some-app in org some-org / space some-space as banana\.\.\.`))
+					Expect(testUI.Out).To(Say(`Removing env variable some-key from agent some-agent in org some-org / space some-space as banana\.\.\.`))
 
 					Expect(testUI.Err).To(Say("set-warning-1"))
 					Expect(testUI.Err).To(Say("set-warning-2"))
 					Expect(testUI.Out).To(Say("OK"))
-					Expect(testUI.Out).To(Say(`TIP: Use 'cf restage some-app' to ensure your env variable changes take effect\.`))
+					Expect(testUI.Out).To(Say(`TIP: Use 'cf restage some-agent' to ensure your env variable changes take effect\.`))
 
 					Expect(fakeActor.UnsetEnvironmentVariableByApplicationNameAndSpaceCallCount()).To(Equal(1))
 					appName, spaceGUID, envVarName := fakeActor.UnsetEnvironmentVariableByApplicationNameAndSpaceArgsForCall(0)
-					Expect(appName).To(Equal("some-app"))
+					Expect(appName).To(Equal("some-agent"))
 					Expect(spaceGUID).To(Equal("some-space-guid"))
 					Expect(envVarName).To(Equal("some-key"))
 				})
@@ -121,7 +121,7 @@ var _ = Describe("unset-env Command", func() {
 				It("displays okay and the error", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 
-					Expect(testUI.Out).To(Say(`Removing env variable some-key from app some-app in org some-org / space some-space as banana\.\.\.`))
+					Expect(testUI.Out).To(Say(`Removing env variable some-key from agent some-agent in org some-org / space some-space as banana\.\.\.`))
 					Expect(testUI.Out).To(Say("Env variable some-key was not set"))
 					Expect(testUI.Out).To(Say("OK"))
 				})
@@ -136,7 +136,7 @@ var _ = Describe("unset-env Command", func() {
 
 				It("returns the error", func() {
 					Expect(executeErr).To(Equal(expectedErr))
-					Expect(testUI.Out).To(Say(`Removing env variable some-key from app some-app in org some-org / space some-space as banana\.\.\.`))
+					Expect(testUI.Out).To(Say(`Removing env variable some-key from agent some-agent in org some-org / space some-space as banana\.\.\.`))
 
 					Expect(testUI.Err).To(Say("get-warning-1"))
 					Expect(testUI.Err).To(Say("get-warning-2"))

@@ -17,7 +17,7 @@ var _ = Describe("ApplicationRequirement", func() {
 	})
 
 	It("succeeds when an app with the given name exists", func() {
-		app := models.Application{}
+		app := models.Agent{}
 		app.Name = "my-app"
 		app.GUID = "my-app-guid"
 		appRepo.ReadReturns(app, nil)
@@ -33,7 +33,7 @@ var _ = Describe("ApplicationRequirement", func() {
 
 	It("fails when an app with the given name cannot be found", func() {
 		appError := errors.NewModelNotFoundError("app", "foo")
-		appRepo.ReadReturns(models.Application{}, appError)
+		appRepo.ReadReturns(models.Agent{}, appError)
 
 		err := NewApplicationRequirement("foo", appRepo).Execute()
 		Expect(err).To(HaveOccurred())

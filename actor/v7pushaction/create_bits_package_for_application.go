@@ -59,8 +59,8 @@ func (actor Actor) CreateAndUploadApplicationBits(pushPlan PushPlan, eventStream
 	}
 
 	eventStream <- &PushEvent{Plan: pushPlan, Event: CreatingPackage}
-	log.WithField("GUID", pushPlan.Application.GUID).Info("creating package")
-	pkg, createPackageWarnings, err := actor.V7Actor.CreateBitsPackageByApplication(pushPlan.Application.GUID)
+	log.WithField("GUID", pushPlan.Agent.GUID).Info("creating package")
+	pkg, createPackageWarnings, err := actor.V7Actor.CreateBitsPackageByApplication(pushPlan.Agent.GUID)
 	allWarnings = append(allWarnings, createPackageWarnings...)
 	if err != nil {
 		return resources.Package{}, allWarnings, err
@@ -77,7 +77,7 @@ func (actor Actor) CreateAndUploadApplicationBits(pushPlan PushPlan, eventStream
 		// Uploading package/app bits
 		for count := 0; count < PushRetries; count++ {
 			eventStream <- &PushEvent{Plan: pushPlan, Event: ReadingArchive}
-			log.WithField("GUID", pushPlan.Application.GUID).Info("reading archive")
+			log.WithField("GUID", pushPlan.Agent.GUID).Info("reading archive")
 			file, size, readErr := actor.SharedActor.ReadArchive(archivePath)
 			if readErr != nil {
 				return resources.Package{}, allWarnings, readErr

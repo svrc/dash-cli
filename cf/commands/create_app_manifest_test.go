@@ -79,7 +79,7 @@ var _ = Describe("CreateAppManifest", func() {
 		factory.NewTargetedSpaceRequirementReturns(targetedSpaceRequirement)
 
 		applicationRequirement = new(requirementsfakes.FakeApplicationRequirement)
-		application := models.Application{}
+		application := models.Agent{}
 		application.GUID = "app-guid"
 		applicationRequirement.GetApplicationReturns(application)
 		factory.NewApplicationRequirementReturns(applicationRequirement)
@@ -96,7 +96,7 @@ var _ = Describe("CreateAppManifest", func() {
 				Expect(err).To(HaveOccurred())
 				Expect(ui.Outputs()).To(ContainSubstrings(
 					[]string{"FAILED"},
-					[]string{"Incorrect Usage. Requires APP_NAME as argument"},
+					[]string{"Incorrect Usage. Requires AGENT_NAME as argument"},
 				))
 			})
 		})
@@ -128,7 +128,7 @@ var _ = Describe("CreateAppManifest", func() {
 
 	Describe("Execute", func() {
 		var (
-			application models.Application
+			application models.Agent
 			runCLIErr   error
 		)
 
@@ -137,7 +137,7 @@ var _ = Describe("CreateAppManifest", func() {
 			Expect(err).NotTo(HaveOccurred())
 			cmd.Requirements(factory, flagContext)
 
-			application = models.Application{}
+			application = models.Agent{}
 			application.Name = appName
 		})
 
@@ -162,7 +162,7 @@ var _ = Describe("CreateAppManifest", func() {
 
 		Context("when there is an error getting the app summary", func() {
 			BeforeEach(func() {
-				appSummaryRepo.GetSummaryReturns(models.Application{}, errors.New("get-summary-err"))
+				appSummaryRepo.GetSummaryReturns(models.Agent{}, errors.New("get-summary-err"))
 			})
 
 			It("prints an error", func() {

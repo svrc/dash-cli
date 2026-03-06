@@ -69,7 +69,7 @@ func (cmd *Push) MetaData() commandregistry.CommandMetadata {
 	fs["t"] = &flags.StringFlag{ShortName: "t", Usage: T("Time (in seconds) allowed to elapse between starting up an app and the first healthy response from the app")}
 	fs["docker-image"] = &flags.StringFlag{Name: "docker-image", ShortName: "o", Usage: T("Docker-image to be used (e.g. user/docker-image-name)")}
 	fs["docker-username"] = &flags.StringFlag{Name: "docker-username", Usage: T("Repository username; used with password from environment variable CF_DOCKER_PASSWORD")}
-	fs["health-check-type"] = &flags.StringFlag{Name: "health-check-type", ShortName: "u", Usage: T("Application health check type (Default: 'port', 'none' accepted for 'process', 'http' implies endpoint '/')")}
+	fs["health-check-type"] = &flags.StringFlag{Name: "health-check-type", ShortName: "u", Usage: T("Agent health check type (Default: 'port', 'none' accepted for 'process', 'http' implies endpoint '/')")}
 	fs["no-hostname"] = &flags.BoolFlag{Name: "no-hostname", Usage: T("Map the root domain to this app")}
 	fs["no-manifest"] = &flags.BoolFlag{Name: "no-manifest", Usage: T("Ignore manifest file")}
 	fs["no-route"] = &flags.BoolFlag{Name: "no-route", Usage: T("Do not map a route to this app and remove routes from previous pushes of this app")}
@@ -82,7 +82,7 @@ func (cmd *Push) MetaData() commandregistry.CommandMetadata {
 		ShortName:   "p",
 		Description: T("Push a new app or sync changes to an existing app"),
 		// strings.Replace \\n with newline so this string matches the new usage string but still gets displayed correctly
-		Usage: []string{strings.Replace(T("cf push APP_NAME [-b BUILDPACK_NAME] [-c COMMAND] [-f MANIFEST_PATH | --no-manifest] [--no-start]\\n   [-i NUM_INSTANCES] [-k DISK] [-m MEMORY] [-p PATH] [-s STACK] [-t HEALTH_TIMEOUT] [-u (process | port | http)]\\n   [--no-route | --random-route | --hostname HOST | --no-hostname] [-d DOMAIN] [--route-path ROUTE_PATH]\\n\\n   cf push APP_NAME --docker-image [REGISTRY_HOST:PORT/]IMAGE[:TAG] [--docker-username USERNAME]\\n   [-c COMMAND] [-f MANIFEST_PATH | --no-manifest] [--no-start]\\n   [-i NUM_INSTANCES] [-k DISK] [-m MEMORY] [-t HEALTH_TIMEOUT] [-u (process | port | http)]\\n   [--no-route | --random-route | --hostname HOST | --no-hostname] [-d DOMAIN] [--route-path ROUTE_PATH]\\n\\n   cf push -f MANIFEST_WITH_MULTIPLE_APPS_PATH [APP_NAME] [--no-start]"), "\\n", "\n", -1)},
+		Usage: []string{strings.Replace(T("cf push AGENT_NAME [-b BUILDPACK_NAME] [-c COMMAND] [-f MANIFEST_PATH | --no-manifest] [--no-start]\\n   [-i NUM_INSTANCES] [-k DISK] [-m MEMORY] [-p PATH] [-s STACK] [-t HEALTH_TIMEOUT] [-u (process | port | http)]\\n   [--no-route | --random-route | --hostname HOST | --no-hostname] [-d DOMAIN] [--route-path ROUTE_PATH]\\n\\n   cf push AGENT_NAME --docker-image [REGISTRY_HOST:PORT/]IMAGE[:TAG] [--docker-username USERNAME]\\n   [-c COMMAND] [-f MANIFEST_PATH | --no-manifest] [--no-start]\\n   [-i NUM_INSTANCES] [-k DISK] [-m MEMORY] [-t HEALTH_TIMEOUT] [-u (process | port | http)]\\n   [--no-route | --random-route | --hostname HOST | --no-hostname] [-d DOMAIN] [--route-path ROUTE_PATH]\\n\\n   cf push -f MANIFEST_WITH_MULTIPLE_APPS_PATH [APP_NAME] [--no-start]"), "\\n", "\n", -1)},
 		Flags: fs,
 	}
 }
@@ -199,13 +199,13 @@ func (cmd *Push) Execute(c flags.FlagContext) error {
 			return err
 		}
 
-		var app, existingApp models.Application
+		var app, existingApp models.Agent
 		existingApp, err = cmd.appRepo.Read(*appParams.Name)
 		switch err.(type) {
 		case nil:
-			cmd.ui.Say(T("Updating app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
+			cmd.ui.Say(T("Updating app {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
 				map[string]interface{}{
-					"AppName":   terminal.EntityNameColor(existingApp.Name),
+					"AgentName": terminal.EntityNameColor(existingApp.Name),
 					"OrgName":   terminal.EntityNameColor(cmd.config.OrganizationFields().Name),
 					"SpaceName": terminal.EntityNameColor(cmd.config.SpaceFields().Name),
 					"Username":  terminal.EntityNameColor(cmd.config.Username())}))
@@ -236,9 +236,9 @@ func (cmd *Push) Execute(c flags.FlagContext) error {
 			spaceGUID := cmd.config.SpaceFields().GUID
 			appParams.SpaceGUID = &spaceGUID
 
-			cmd.ui.Say(T("Creating app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
+			cmd.ui.Say(T("Creating app {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
 				map[string]interface{}{
-					"AppName":   terminal.EntityNameColor(*appParams.Name),
+					"AgentName": terminal.EntityNameColor(*appParams.Name),
 					"OrgName":   terminal.EntityNameColor(cmd.config.OrganizationFields().Name),
 					"SpaceName": terminal.EntityNameColor(cmd.config.SpaceFields().Name),
 					"Username":  terminal.EntityNameColor(cmd.config.Username())}))
@@ -299,7 +299,7 @@ func (cmd *Push) Execute(c flags.FlagContext) error {
 	return nil
 }
 
-func (cmd *Push) processPathCallback(path string, app models.Application) func(string) error {
+func (cmd *Push) processPathCallback(path string, app models.Agent) func(string) error {
 	return func(appDir string) error {
 		localFiles, err := cmd.appfiles.AppFilesInDir(appDir)
 		if err != nil {
@@ -319,8 +319,8 @@ func (cmd *Push) processPathCallback(path string, app models.Application) func(s
 					}))
 		}
 
-		cmd.ui.Say(T("Uploading {{.AppName}}...",
-			map[string]interface{}{"AppName": terminal.EntityNameColor(app.Name)}))
+		cmd.ui.Say(T("Uploading {{.AgentName}}...",
+			map[string]interface{}{"AgentName": terminal.EntityNameColor(app.Name)}))
 
 		err = cmd.uploadApp(app.GUID, appDir, path, localFiles)
 		if err != nil {
@@ -332,15 +332,15 @@ func (cmd *Push) processPathCallback(path string, app models.Application) func(s
 	}
 }
 
-func (cmd *Push) updateRoutes(app models.Application, appParams models.AppParams, appParamsFromContext models.AppParams) error {
+func (cmd *Push) updateRoutes(app models.Agent, appParams models.AppParams, appParamsFromContext models.AppParams) error {
 	defaultRouteAcceptable := len(app.Routes) == 0
 	routeDefined := appParams.Domains != nil || !appParams.IsHostEmpty() || appParams.IsNoHostnameTrue()
 
 	switch {
 	case appParams.NoRoute:
 		if len(app.Routes) == 0 {
-			cmd.ui.Say(T("App {{.AppName}} is a worker, skipping route creation",
-				map[string]interface{}{"AppName": terminal.EntityNameColor(app.Name)}))
+			cmd.ui.Say(T("App {{.AgentName}} is a worker, skipping route creation",
+				map[string]interface{}{"AgentName": terminal.EntityNameColor(app.Name)}))
 		} else {
 			err := cmd.routeActor.UnbindAll(app)
 			if err != nil {
@@ -388,7 +388,7 @@ func isTCP(domain models.DomainFields) bool {
 
 func (cmd *Push) processDomainsAndBindRoutes(
 	appParams models.AppParams,
-	app models.Application,
+	app models.Agent,
 	domain models.DomainFields,
 ) error {
 	if appParams.IsHostEmpty() {
@@ -427,7 +427,7 @@ func (cmd *Push) createAndBindRoute(
 	host *string,
 	UseRandomRoute bool,
 	UseRandomPort bool,
-	app models.Application,
+	app models.Agent,
 	noHostName bool,
 	domain models.DomainFields,
 	routePath *string,
@@ -478,19 +478,19 @@ func (cmd *Push) findDomain(domainName *string) (models.DomainFields, error) {
 	return domain, nil
 }
 
-func (cmd *Push) bindAppToServices(services []string, app models.Application) error {
+func (cmd *Push) bindAppToServices(services []string, app models.Agent) error {
 	for _, serviceName := range services {
 		serviceInstance, err := cmd.serviceRepo.FindInstanceByName(serviceName)
 
 		if err != nil {
-			return errors.New(T("Could not find service {{.OfferingName}} to bind to {{.AppName}}",
-				map[string]interface{}{"OfferingName": serviceName, "AppName": app.Name}))
+			return errors.New(T("Could not find service {{.OfferingName}} to bind to {{.AgentName}}",
+				map[string]interface{}{"OfferingName": serviceName, "AgentName": app.Name}))
 		}
 
-		cmd.ui.Say(T("Binding service {{.OfferingName}} to app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
+		cmd.ui.Say(T("Binding service {{.OfferingName}} to app {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
 			map[string]interface{}{
 				"OfferingName": terminal.EntityNameColor(serviceInstance.Name),
-				"AppName":      terminal.EntityNameColor(app.Name),
+				"AgentName":    terminal.EntityNameColor(app.Name),
 				"OrgName":      terminal.EntityNameColor(cmd.config.OrganizationFields().Name),
 				"SpaceName":    terminal.EntityNameColor(cmd.config.SpaceFields().Name),
 				"Username":     terminal.EntityNameColor(cmd.config.Username())}))
@@ -533,7 +533,7 @@ func (cmd *Push) fetchStackGUID(appParams *models.AppParams) error {
 	return nil
 }
 
-func (cmd *Push) restart(app models.Application, params models.AppParams, c flags.FlagContext) error {
+func (cmd *Push) restart(app models.Agent, params models.AppParams, c flags.FlagContext) error {
 	if app.State != T("stopped") {
 		cmd.ui.Say("")
 		app, _ = cmd.appStopper.ApplicationStop(app, cmd.config.OrganizationFields().Name, cmd.config.SpaceFields().Name)
@@ -632,7 +632,7 @@ func (cmd *Push) createAppSetFromContextAndManifest(contextApp models.AppParams,
 			}
 
 			if !foundApp {
-				err = errors.New(T("Could not find app named '{{.AppName}}' in manifest", map[string]interface{}{"AppName": *selectedAppName}))
+				err = errors.New(T("Could not find app named '{{.AgentName}}' in manifest", map[string]interface{}{"AgentName": *selectedAppName}))
 			}
 		} else {
 			for _, manifestApp := range manifestApps {

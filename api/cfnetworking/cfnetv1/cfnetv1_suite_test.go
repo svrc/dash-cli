@@ -43,7 +43,7 @@ func NewTestClient(passed ...Config) *Client {
 	} else {
 		config = Config{}
 	}
-	config.AppName = "CF Networking V1 Test"
+	config.AgentName = "CF Networking V1 Test"
 	config.AppVersion = "Unknown"
 	config.SkipSSLValidation = true
 

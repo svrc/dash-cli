@@ -66,7 +66,7 @@ var _ = Describe("UnmapRoute", func() {
 		applicationRequirement = new(requirementsfakes.FakeApplicationRequirement)
 		factory.NewApplicationRequirementReturns(applicationRequirement)
 
-		fakeApplication := models.Application{}
+		fakeApplication := models.Agent{}
 		fakeApplication.GUID = "fake-app-guid"
 		applicationRequirement.GetApplicationReturns(fakeApplication)
 
@@ -102,10 +102,10 @@ var _ = Describe("UnmapRoute", func() {
 
 		It("shows the usage", func() {
 			Expect(usage).To(ContainElement("   Unmap an HTTP route:"))
-			Expect(usage).To(ContainElement("      cf unmap-route APP_NAME DOMAIN [--hostname HOSTNAME] [--path PATH]"))
+			Expect(usage).To(ContainElement("      cf unmap-route AGENT_NAME DOMAIN [--hostname HOSTNAME] [--path PATH]"))
 
 			Expect(usage).To(ContainElement("   Unmap a TCP route:"))
-			Expect(usage).To(ContainElement("      cf unmap-route APP_NAME DOMAIN --port PORT"))
+			Expect(usage).To(ContainElement("      cf unmap-route AGENT_NAME DOMAIN --port PORT"))
 		})
 	})
 

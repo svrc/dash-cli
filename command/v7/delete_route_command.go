@@ -46,8 +46,8 @@ func (cmd DeleteRouteCommand) Execute(args []string) error {
 
 	url := desiredURL(cmd.RequiredArgs.Domain, cmd.Hostname, cmd.Path.Path, cmd.Port)
 
-	cmd.UI.DisplayText("This action impacts all apps using this route.")
-	cmd.UI.DisplayText("Deleting this route will make apps unreachable via this route.")
+	cmd.UI.DisplayText("This action impacts all agents using this route.")
+	cmd.UI.DisplayText("Deleting this route will make agents unreachable via this route.")
 
 	if !cmd.Force {
 		response, promptErr := cmd.UI.DisplayBoolPrompt(false, "Really delete the route {{.URL}}?", map[string]interface{}{

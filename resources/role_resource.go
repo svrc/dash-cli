@@ -29,7 +29,7 @@ type Role struct {
 	SpaceGUID string
 }
 
-// MarshalJSON converts a Role into a Cloud Controller Application.
+// MarshalJSON converts a Role into a Cloud Controller Agent.
 func (r Role) MarshalJSON() ([]byte, error) {
 	type data struct {
 		GUID string `json:"guid"`

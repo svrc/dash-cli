@@ -34,7 +34,7 @@ func (cmd *DeleteApp) MetaData() commandregistry.CommandMetadata {
 		ShortName:   "d",
 		Description: T("Delete an app"),
 		Usage: []string{
-			T("CF_NAME delete APP_NAME [-f -r]"),
+			T("CF_NAME delete AGENT_NAME [-f -r]"),
 		},
 		Flags: fs,
 	}
@@ -75,9 +75,9 @@ func (cmd *DeleteApp) Execute(c flags.FlagContext) error {
 		}
 	}
 
-	cmd.ui.Say(T("Deleting app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
+	cmd.ui.Say(T("Deleting app {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
 		map[string]interface{}{
-			"AppName":   terminal.EntityNameColor(appName),
+			"AgentName": terminal.EntityNameColor(appName),
 			"OrgName":   terminal.EntityNameColor(cmd.config.OrganizationFields().Name),
 			"SpaceName": terminal.EntityNameColor(cmd.config.SpaceFields().Name),
 			"Username":  terminal.EntityNameColor(cmd.config.Username())}))
@@ -88,7 +88,7 @@ func (cmd *DeleteApp) Execute(c flags.FlagContext) error {
 	case nil: // no error
 	case *errors.ModelNotFoundError:
 		cmd.ui.Ok()
-		cmd.ui.Warn(T("App {{.AppName}} does not exist.", map[string]interface{}{"AppName": appName}))
+		cmd.ui.Warn(T("App {{.AgentName}} does not exist.", map[string]interface{}{"AgentName": appName}))
 		return nil
 	default:
 		return err

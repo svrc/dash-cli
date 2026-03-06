@@ -28,7 +28,7 @@ var _ = Describe("SetDropletForApplication", func() {
 		actor, fakeV7Actor, _ = getTestPushActor()
 
 		paramPlan = PushPlan{
-			Application: resources.Application{
+			Agent: resources.Agent{
 				GUID: "some-app-guid",
 			},
 			DropletGUID: "some-droplet-guid",

@@ -30,7 +30,7 @@ var _ = Describe("HandleStartCommandOverride", func() {
 
 	When("manifest web process does not specify start command", func() {
 		BeforeEach(func() {
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "web"},
@@ -43,7 +43,7 @@ var _ = Describe("HandleStartCommandOverride", func() {
 			It("does not change the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "web"},
 						},
@@ -60,7 +60,7 @@ var _ = Describe("HandleStartCommandOverride", func() {
 			It("changes the start command of the web process in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "web", RemainingManifestFields: map[string]interface{}{"command": "./start.sh"}},
 						},
@@ -74,7 +74,7 @@ var _ = Describe("HandleStartCommandOverride", func() {
 		BeforeEach(func() {
 			overrides.StartCommand = types.FilteredString{Value: "./start.sh", IsSet: true}
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "worker"},
@@ -86,7 +86,7 @@ var _ = Describe("HandleStartCommandOverride", func() {
 		It("changes the start command in the app level only", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					RemainingManifestFields: map[string]interface{}{"command": "./start.sh"},
 					Processes: []manifestparser.Process{
 						{Type: "worker"},
@@ -100,7 +100,7 @@ var _ = Describe("HandleStartCommandOverride", func() {
 		BeforeEach(func() {
 			overrides.StartCommand = types.FilteredString{Value: "./start.sh", IsSet: true}
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "worker"},
@@ -113,7 +113,7 @@ var _ = Describe("HandleStartCommandOverride", func() {
 		It("changes the start command of the web process in the manifest", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					Processes: []manifestparser.Process{
 						{Type: "worker"},
 						{Type: "web", RemainingManifestFields: map[string]interface{}{"command": "./start.sh"}},
@@ -127,21 +127,21 @@ var _ = Describe("HandleStartCommandOverride", func() {
 		BeforeEach(func() {
 			overrides.StartCommand = types.FilteredString{Value: "./start.sh", IsSet: true}
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{},
 				{},
 			}
 		})
 
 		It("returns an error", func() {
-			Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+			Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 		})
 	})
 
 	When("start command set on the flag overrides but is default", func() {
 		BeforeEach(func() {
 			overrides.StartCommand = types.FilteredString{Value: "", IsSet: true}
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{},
 			}
 		})

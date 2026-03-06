@@ -21,7 +21,7 @@ var _ = Describe("unbind-service command", func() {
 			Say(`\s+unbind-service - Unbind a service instance from an app\n`),
 			Say(`\n`),
 			Say(`USAGE:\n`),
-			Say(`\s+cf unbind-service APP_NAME SERVICE_INSTANCE\n`),
+			Say(`\s+cf unbind-service AGENT_NAME SERVICE_INSTANCE\n`),
 			Say(`\n`),
 			Say(`ALIAS:\n`),
 			Say(`\s+us\n`),

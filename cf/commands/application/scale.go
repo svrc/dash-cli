@@ -38,7 +38,7 @@ func (cmd *Scale) MetaData() commandregistry.CommandMetadata {
 		Name:        "scale",
 		Description: T("Change or view the instance count, disk space limit, and memory limit for an app"),
 		Usage: []string{
-			T("CF_NAME scale APP_NAME [-i INSTANCES] [-k DISK] [-m MEMORY] [-f]"),
+			T("CF_NAME scale AGENT_NAME [-i INSTANCES] [-k DISK] [-m MEMORY] [-f]"),
 		},
 		Flags: fs,
 	}
@@ -79,9 +79,9 @@ var bytesInAMegabyte int64 = 1024 * 1024
 func (cmd *Scale) Execute(c flags.FlagContext) error {
 	currentApp := cmd.appReq.GetApplication()
 	if !anyFlagsSet(c) {
-		cmd.ui.Say(T("Showing current scale of app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
+		cmd.ui.Say(T("Showing current scale of app {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
 			map[string]interface{}{
-				"AppName":     terminal.EntityNameColor(currentApp.Name),
+				"AgentName":   terminal.EntityNameColor(currentApp.Name),
 				"OrgName":     terminal.EntityNameColor(cmd.config.OrganizationFields().Name),
 				"SpaceName":   terminal.EntityNameColor(cmd.config.SpaceFields().Name),
 				"CurrentUser": terminal.EntityNameColor(cmd.config.Username()),
@@ -134,9 +134,9 @@ func (cmd *Scale) Execute(c flags.FlagContext) error {
 		return nil
 	}
 
-	cmd.ui.Say(T("Scaling app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
+	cmd.ui.Say(T("Scaling app {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
 		map[string]interface{}{
-			"AppName":     terminal.EntityNameColor(currentApp.Name),
+			"AgentName":   terminal.EntityNameColor(currentApp.Name),
 			"OrgName":     terminal.EntityNameColor(cmd.config.OrganizationFields().Name),
 			"SpaceName":   terminal.EntityNameColor(cmd.config.SpaceFields().Name),
 			"CurrentUser": terminal.EntityNameColor(cmd.config.Username()),
@@ -163,8 +163,8 @@ func (cmd *Scale) confirmRestart(context flags.FlagContext, appName string) bool
 		return true
 	}
 
-	result := cmd.ui.Confirm(T("This will cause the app to restart. Are you sure you want to scale {{.AppName}}?",
-		map[string]interface{}{"AppName": terminal.EntityNameColor(appName)}))
+	result := cmd.ui.Confirm(T("This will cause the app to restart. Are you sure you want to scale {{.AgentName}}?",
+		map[string]interface{}{"AgentName": terminal.EntityNameColor(appName)}))
 	cmd.ui.Say("")
 	return result
 }

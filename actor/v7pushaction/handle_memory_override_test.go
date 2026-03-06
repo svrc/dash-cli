@@ -1,7 +1,7 @@
 package v7pushaction_test
 
 import (
-    "code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
 	"code.dash.sh/cli/v9/command/translatableerror"
 	"code.dash.sh/cli/v9/util/manifestparser"
 
@@ -30,7 +30,7 @@ var _ = Describe("HandleMemoryOverride", func() {
 
 	When("manifest web process does not specify memory", func() {
 		BeforeEach(func() {
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "web"},
@@ -43,7 +43,7 @@ var _ = Describe("HandleMemoryOverride", func() {
 			It("does not change the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "web"},
 						},
@@ -61,7 +61,7 @@ var _ = Describe("HandleMemoryOverride", func() {
 			It("does not change the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "web"},
 						},
@@ -78,7 +78,7 @@ var _ = Describe("HandleMemoryOverride", func() {
 			It("changes the memory of the web process in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "web", Memory: "64M"},
 						},
@@ -92,7 +92,7 @@ var _ = Describe("HandleMemoryOverride", func() {
 		BeforeEach(func() {
 			overrides.Memory = "64M"
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "worker"},
@@ -104,7 +104,7 @@ var _ = Describe("HandleMemoryOverride", func() {
 		It("changes the memory of the app in the manifest", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					Memory: "64M",
 					Processes: []manifestparser.Process{
 						{Type: "worker"},
@@ -118,7 +118,7 @@ var _ = Describe("HandleMemoryOverride", func() {
 		BeforeEach(func() {
 			overrides.Memory = "64M"
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "worker"},
@@ -132,7 +132,7 @@ var _ = Describe("HandleMemoryOverride", func() {
 		It("changes the memory of the web process in the manifest", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					Processes: []manifestparser.Process{
 						{Type: "worker"},
 						{Type: "web", Memory: "64M"},
@@ -147,14 +147,14 @@ var _ = Describe("HandleMemoryOverride", func() {
 		BeforeEach(func() {
 			overrides.Memory = "64M"
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{},
 				{},
 			}
 		})
 
 		It("returns an error", func() {
-			Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+			Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 		})
 	})
 })
@@ -178,7 +178,7 @@ var _ = Describe("HandleMemoryOverrideForDeployment", func() {
 
 	When("manifest web process does not specify memory", func() {
 		BeforeEach(func() {
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "web"},
@@ -191,7 +191,7 @@ var _ = Describe("HandleMemoryOverrideForDeployment", func() {
 			It("does not change the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "web"},
 						},
@@ -208,7 +208,7 @@ var _ = Describe("HandleMemoryOverrideForDeployment", func() {
 			It("does not change the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "web"},
 						},
@@ -226,7 +226,7 @@ var _ = Describe("HandleMemoryOverrideForDeployment", func() {
 			It("changes the memory of the web process in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "web", Memory: "64M"},
 						},
@@ -244,7 +244,7 @@ var _ = Describe("HandleMemoryOverrideForDeployment", func() {
 
 		When("manifest app has non-web processes", func() {
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
@@ -256,7 +256,7 @@ var _ = Describe("HandleMemoryOverrideForDeployment", func() {
 			It("changes the memory of the app in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Memory: "64M",
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
@@ -270,7 +270,7 @@ var _ = Describe("HandleMemoryOverrideForDeployment", func() {
 			BeforeEach(func() {
 				overrides.Memory = "64M"
 
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
@@ -284,7 +284,7 @@ var _ = Describe("HandleMemoryOverrideForDeployment", func() {
 			It("changes the memory of the web process in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
 							{Type: "web", Memory: "64M"},
@@ -299,14 +299,14 @@ var _ = Describe("HandleMemoryOverrideForDeployment", func() {
 			BeforeEach(func() {
 				overrides.Memory = "64M"
 
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{},
 					{},
 				}
 			})
 
 			It("returns an error", func() {
-				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 			})
 		})
 	})
@@ -319,7 +319,7 @@ var _ = Describe("HandleMemoryOverrideForDeployment", func() {
 
 		When("manifest app has non-web processes", func() {
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
@@ -331,7 +331,7 @@ var _ = Describe("HandleMemoryOverrideForDeployment", func() {
 			It("changes the memory of the app in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Memory: "64M",
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
@@ -345,7 +345,7 @@ var _ = Describe("HandleMemoryOverrideForDeployment", func() {
 			BeforeEach(func() {
 				overrides.Memory = "64M"
 
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
@@ -359,7 +359,7 @@ var _ = Describe("HandleMemoryOverrideForDeployment", func() {
 			It("changes the memory of the web process in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
 							{Type: "web", Memory: "64M"},
@@ -374,14 +374,14 @@ var _ = Describe("HandleMemoryOverrideForDeployment", func() {
 			BeforeEach(func() {
 				overrides.Memory = "64M"
 
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{},
 					{},
 				}
 			})
 
 			It("returns an error", func() {
-				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 			})
 		})
 	})

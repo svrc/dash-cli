@@ -39,7 +39,7 @@ var _ = Describe("set-health-check command", func() {
 				Eventually(session).Should(Say("NAME:"))
 				Eventually(session).Should(Say("set-health-check - Change type of health check performed on an app's process"))
 				Eventually(session).Should(Say("USAGE:"))
-				Eventually(session).Should(Say(`cf set-health-check APP_NAME \(process \| port \| http \[--endpoint PATH\]\) \[--process PROCESS\] \[--invocation-timeout INVOCATION_TIMEOUT\]`))
+				Eventually(session).Should(Say(`cf set-health-check AGENT_NAME \(process \| port \| http \[--endpoint PATH\]\) \[--process PROCESS\] \[--invocation-timeout INVOCATION_TIMEOUT\]`))
 
 				Eventually(session).Should(Say("EXAMPLES:"))
 				Eventually(session).Should(Say("cf set-health-check worker-app process --process worker"))

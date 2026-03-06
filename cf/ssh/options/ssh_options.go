@@ -22,7 +22,7 @@ type ForwardSpec struct {
 }
 
 type SSHOptions struct {
-	AppName             string
+	AgentName           string
 	Command             []string
 	Index               uint
 	SkipHostValidation  bool
@@ -34,7 +34,7 @@ type SSHOptions struct {
 func NewSSHOptions(fc flags.FlagContext) (*SSHOptions, error) {
 	sshOptions := &SSHOptions{}
 
-	sshOptions.AppName = fc.Args()[0]
+	sshOptions.AgentName = fc.Args()[0]
 	sshOptions.Index = uint(fc.Int("i"))
 	sshOptions.SkipHostValidation = fc.Bool("k")
 	sshOptions.SkipRemoteExecution = fc.Bool("N")

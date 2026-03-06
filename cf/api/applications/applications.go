@@ -19,12 +19,12 @@ import (
 //go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 . Repository
 
 type Repository interface {
-	Create(params models.AppParams) (createdApp models.Application, apiErr error)
+	Create(params models.AppParams) (createdApp models.Agent, apiErr error)
 	GetAppRoutes(appGUID string) ([]models.Route, error)
-	GetApp(appGUID string) (models.Application, error)
-	Read(name string) (app models.Application, apiErr error)
-	ReadFromSpace(name string, spaceGUID string) (app models.Application, apiErr error)
-	Update(appGUID string, params models.AppParams) (updatedApp models.Application, apiErr error)
+	GetApp(appGUID string) (models.Agent, error)
+	Read(name string) (app models.Agent, apiErr error)
+	ReadFromSpace(name string, spaceGUID string) (app models.Agent, apiErr error)
+	Update(appGUID string, params models.AppParams) (updatedApp models.Agent, apiErr error)
 	Delete(appGUID string) (apiErr error)
 	ReadEnv(guid string) (*models.Environment, error)
 	CreateRestageRequest(guid string) (apiErr error)
@@ -41,23 +41,23 @@ func NewCloudControllerRepository(config coreconfig.Reader, gateway net.Gateway)
 	return
 }
 
-func (repo CloudControllerRepository) Create(params models.AppParams) (models.Application, error) {
+func (repo CloudControllerRepository) Create(params models.AppParams) (models.Agent, error) {
 	appResource := resources.NewApplicationEntityFromAppParams(params)
 	data, err := json.Marshal(appResource)
 	if err != nil {
-		return models.Application{}, fmt.Errorf("%s: %s", T("Failed to marshal JSON"), err.Error())
+		return models.Agent{}, fmt.Errorf("%s: %s", T("Failed to marshal JSON"), err.Error())
 	}
 
 	resource := new(resources.ApplicationResource)
 	err = repo.gateway.CreateResource(repo.config.APIEndpoint(), "/v2/apps", bytes.NewReader(data), resource)
 	if err != nil {
-		return models.Application{}, err
+		return models.Agent{}, err
 	}
 
 	return resource.ToModel(), nil
 }
 
-func (repo CloudControllerRepository) GetApp(appGUID string) (app models.Application, apiErr error) {
+func (repo CloudControllerRepository) GetApp(appGUID string) (app models.Agent, apiErr error) {
 	path := fmt.Sprintf("%s/v2/apps/%s", repo.config.APIEndpoint(), appGUID)
 	appResources := new(resources.ApplicationResource)
 
@@ -70,11 +70,11 @@ func (repo CloudControllerRepository) GetApp(appGUID string) (app models.Applica
 	return
 }
 
-func (repo CloudControllerRepository) Read(name string) (app models.Application, apiErr error) {
+func (repo CloudControllerRepository) Read(name string) (app models.Agent, apiErr error) {
 	return repo.ReadFromSpace(name, repo.config.SpaceFields().GUID)
 }
 
-func (repo CloudControllerRepository) ReadFromSpace(name string, spaceGUID string) (app models.Application, apiErr error) {
+func (repo CloudControllerRepository) ReadFromSpace(name string, spaceGUID string) (app models.Agent, apiErr error) {
 	path := fmt.Sprintf("%s/v2/spaces/%s/apps?q=%s&inline-relations-depth=1", repo.config.APIEndpoint(), spaceGUID, url.QueryEscape("name:"+name))
 	appResources := new(resources.PaginatedApplicationResources)
 	apiErr = repo.gateway.GetResource(path, appResources)
@@ -92,11 +92,11 @@ func (repo CloudControllerRepository) ReadFromSpace(name string, spaceGUID strin
 	return
 }
 
-func (repo CloudControllerRepository) Update(appGUID string, params models.AppParams) (updatedApp models.Application, apiErr error) {
+func (repo CloudControllerRepository) Update(appGUID string, params models.AppParams) (updatedApp models.Agent, apiErr error) {
 	appResource := resources.NewApplicationEntityFromAppParams(params)
 	data, err := json.Marshal(appResource)
 	if err != nil {
-		return models.Application{}, fmt.Errorf("%s: %s", T("Failed to marshal JSON"), err.Error())
+		return models.Agent{}, fmt.Errorf("%s: %s", T("Failed to marshal JSON"), err.Error())
 	}
 
 	path := fmt.Sprintf("/v2/apps/%s?inline-relations-depth=1", appGUID)

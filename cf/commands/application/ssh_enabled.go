@@ -26,14 +26,14 @@ func (cmd *SSHEnabled) MetaData() commandregistry.CommandMetadata {
 		Name:        "ssh-enabled",
 		Description: T("Reports whether SSH is enabled on an application container instance"),
 		Usage: []string{
-			T("CF_NAME ssh-enabled APP_NAME"),
+			T("CF_NAME ssh-enabled AGENT_NAME"),
 		},
 	}
 }
 
 func (cmd *SSHEnabled) Requirements(requirementsFactory requirements.Factory, fc flags.FlagContext) ([]requirements.Requirement, error) {
 	if len(fc.Args()) != 1 {
-		cmd.ui.Failed(T("Incorrect Usage. Requires APP_NAME as argument\n\n") + commandregistry.Commands.CommandUsage("ssh-enabled"))
+		cmd.ui.Failed(T("Incorrect Usage. Requires AGENT_NAME as argument\n\n") + commandregistry.Commands.CommandUsage("ssh-enabled"))
 		return nil, fmt.Errorf("Incorrect usage: %d arguments of %d required", len(fc.Args()), 1)
 	}
 

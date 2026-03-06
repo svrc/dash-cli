@@ -16,10 +16,10 @@ import (
 type LogsCommand struct {
 	BaseCommand
 
-	RequiredArgs    flag.AppName `positional-args:"yes"`
-	Recent          bool         `long:"recent" description:"Dump recent logs instead of tailing"`
-	usage           interface{}  `usage:"CF_NAME logs APP_NAME"`
-	relatedCommands interface{}  `related_commands:"app, apps, ssh"`
+	RequiredArgs    flag.AgentName `positional-args:"yes"`
+	Recent          bool           `long:"recent" description:"Dump recent logs instead of tailing"`
+	usage           interface{}    `usage:"CF_NAME logs AGENT_NAME"`
+	relatedCommands interface{}    `related_commands:"agent, agents, ssh"`
 
 	LogCacheClient sharedaction.LogCacheClient
 }
@@ -45,9 +45,9 @@ func (cmd LogsCommand) Execute(args []string) error {
 		return err
 	}
 
-	cmd.UI.DisplayTextWithFlavor("Retrieving logs for app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
+	cmd.UI.DisplayTextWithFlavor("Retrieving logs for agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
 		map[string]interface{}{
-			"AppName":   cmd.RequiredArgs.AppName,
+			"AgentName": cmd.RequiredArgs.AgentName,
 			"OrgName":   cmd.Config.TargetedOrganization().Name,
 			"SpaceName": cmd.Config.TargetedSpace().Name,
 			"Username":  user.Name,
@@ -77,7 +77,7 @@ func (cmd LogsCommand) Execute(args []string) error {
 
 func (cmd LogsCommand) displayRecentLogs() error {
 	messages, warnings, err := cmd.Actor.GetRecentLogsForApplicationByNameAndSpace(
-		cmd.RequiredArgs.AppName,
+		cmd.RequiredArgs.AgentName,
 		cmd.Config.TargetedSpace().GUID,
 		cmd.LogCacheClient,
 	)
@@ -129,7 +129,7 @@ func (cmd LogsCommand) handleLogErr(logErr error) {
 
 func (cmd LogsCommand) streamLogs() error {
 	messages, logErrs, stopStreaming, warnings, err := cmd.Actor.GetStreamingLogsForApplicationByNameAndSpace(
-		cmd.RequiredArgs.AppName,
+		cmd.RequiredArgs.AgentName,
 		cmd.Config.TargetedSpace().GUID,
 		cmd.LogCacheClient,
 	)

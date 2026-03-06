@@ -34,7 +34,7 @@ const LogMessageTypeStaging = "STG"
 //go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 . StagingWatcher
 
 type StagingWatcher interface {
-	WatchStaging(app models.Application, orgName string, spaceName string, startCommand func(app models.Application) (models.Application, error)) (updatedApp models.Application, err error)
+	WatchStaging(app models.Agent, orgName string, spaceName string, startCommand func(app models.Agent) (models.Agent, error)) (updatedApp models.Agent, err error)
 }
 
 //go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 . Starter
@@ -42,7 +42,7 @@ type StagingWatcher interface {
 type Starter interface {
 	commandregistry.Command
 	SetStartTimeoutInSeconds(timeout int)
-	ApplicationStart(app models.Application, orgName string, spaceName string) (updatedApp models.Application, err error)
+	ApplicationStart(app models.Agent, orgName string, spaceName string) (updatedApp models.Agent, err error)
 }
 
 type Start struct {
@@ -70,7 +70,7 @@ func (cmd *Start) MetaData() commandregistry.CommandMetadata {
 		ShortName:   "st",
 		Description: T("Start an app"),
 		Usage: []string{
-			T("CF_NAME start APP_NAME"),
+			T("CF_NAME start AGENT_NAME"),
 		},
 	}
 }
@@ -135,16 +135,16 @@ func (cmd *Start) Execute(c flags.FlagContext) error {
 	return err
 }
 
-func (cmd *Start) ApplicationStart(app models.Application, orgName, spaceName string) (models.Application, error) {
+func (cmd *Start) ApplicationStart(app models.Agent, orgName, spaceName string) (models.Agent, error) {
 	if app.State == "started" {
 		cmd.ui.Say(terminal.WarningColor(T("App ") + app.Name + T(" is already started")))
-		return models.Application{}, nil
+		return models.Agent{}, nil
 	}
 
-	return cmd.WatchStaging(app, orgName, spaceName, func(app models.Application) (models.Application, error) {
-		cmd.ui.Say(T("Starting app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
+	return cmd.WatchStaging(app, orgName, spaceName, func(app models.Agent) (models.Agent, error) {
+		cmd.ui.Say(T("Starting app {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
 			map[string]interface{}{
-				"AppName":     terminal.EntityNameColor(app.Name),
+				"AgentName":   terminal.EntityNameColor(app.Name),
 				"OrgName":     terminal.EntityNameColor(orgName),
 				"SpaceName":   terminal.EntityNameColor(spaceName),
 				"CurrentUser": terminal.EntityNameColor(cmd.config.Username())}))
@@ -154,7 +154,7 @@ func (cmd *Start) ApplicationStart(app models.Application, orgName, spaceName st
 	})
 }
 
-func (cmd *Start) WatchStaging(app models.Application, orgName, spaceName string, start func(app models.Application) (models.Application, error)) (models.Application, error) {
+func (cmd *Start) WatchStaging(app models.Agent, orgName, spaceName string, start func(app models.Agent) (models.Agent, error)) (models.Agent, error) {
 	stopChan := make(chan bool, 1)
 
 	loggingDoneWait := new(sync.WaitGroup)
@@ -164,12 +164,12 @@ func (cmd *Start) WatchStaging(app models.Application, orgName, spaceName string
 
 	updatedApp, err := start(app)
 	if err != nil {
-		return models.Application{}, err
+		return models.Agent{}, err
 	}
 
 	isStaged, err := cmd.waitForInstancesToStage(updatedApp)
 	if err != nil {
-		return models.Application{}, err
+		return models.Agent{}, err
 	}
 
 	stopChan <- true
@@ -179,13 +179,13 @@ func (cmd *Start) WatchStaging(app models.Application, orgName, spaceName string
 	cmd.ui.Say("")
 
 	if !isStaged {
-		return models.Application{}, fmt.Errorf("%s failed to stage within %f minutes", app.Name, cmd.StagingTimeout.Minutes())
+		return models.Agent{}, fmt.Errorf("%s failed to stage within %f minutes", app.Name, cmd.StagingTimeout.Minutes())
 	}
 
 	if app.InstanceCount > 0 {
 		err = cmd.waitForOneRunningInstance(updatedApp)
 		if err != nil {
-			return models.Application{}, err
+			return models.Agent{}, err
 		}
 		cmd.ui.Say(terminal.HeaderColor(T("\nApp started\n")))
 		cmd.ui.Say("")
@@ -198,7 +198,7 @@ func (cmd *Start) WatchStaging(app models.Application, orgName, spaceName string
 	// detectedstartcommand on first push is not present until starting completes
 	startedApp, err := cmd.appRepo.GetApp(updatedApp.GUID)
 	if err != nil {
-		return models.Application{}, err
+		return models.Agent{}, err
 	}
 
 	var appStartCommand string
@@ -208,15 +208,15 @@ func (cmd *Start) WatchStaging(app models.Application, orgName, spaceName string
 		appStartCommand = startedApp.Command
 	}
 
-	cmd.ui.Say(T("\nApp {{.AppName}} was started using this command `{{.Command}}`\n",
+	cmd.ui.Say(T("\nApp {{.AgentName}} was started using this command `{{.Command}}`\n",
 		map[string]interface{}{
-			"AppName": terminal.EntityNameColor(startedApp.Name),
-			"Command": appStartCommand,
+			"AgentName": terminal.EntityNameColor(startedApp.Name),
+			"Command":   appStartCommand,
 		}))
 
 	err = cmd.appDisplayer.ShowApp(startedApp, orgName, spaceName)
 	if err != nil {
-		return models.Application{}, err
+		return models.Agent{}, err
 	}
 
 	return updatedApp, nil
@@ -235,7 +235,7 @@ const (
 	StoppedTrying
 )
 
-func (cmd *Start) TailStagingLogs(app models.Application, stopChan chan bool, doneWait *sync.WaitGroup) {
+func (cmd *Start) TailStagingLogs(app models.Agent, stopChan chan bool, doneWait *sync.WaitGroup) {
 	c := make(chan logs.Loggable)
 	e := make(chan error)
 	defer doneWait.Done()
@@ -264,7 +264,7 @@ func (cmd *Start) TailStagingLogs(app models.Application, stopChan chan bool, do
 	}
 }
 
-func (cmd *Start) waitForInstancesToStage(app models.Application) (bool, error) {
+func (cmd *Start) waitForInstancesToStage(app models.Agent) (bool, error) {
 	stagingStartTime := time.Now()
 
 	var err error
@@ -314,13 +314,13 @@ Use '{{.Command}}' for more in depth log information.`,
 	return true, nil
 }
 
-func (cmd *Start) waitForOneRunningInstance(app models.Application) error {
+func (cmd *Start) waitForOneRunningInstance(app models.Agent) error {
 	timer := time.NewTimer(cmd.StartupTimeout)
 
 	for {
 		select {
 		case <-timer.C:
-			tipMsg := T("Start app timeout\n\nTIP: Application must be listening on the right port. Instead of hard coding the port, use the $PORT environment variable.") + "\n\n"
+			tipMsg := T("Start app timeout\n\nTIP: Agent must be listening on the right port. Instead of hard coding the port, use the $PORT environment variable.") + "\n\n"
 			tipMsg += T("Use '{{.Command}}' for more information", map[string]interface{}{"Command": terminal.CommandColor(fmt.Sprintf("%s logs %s --recent", cf.Name, app.Name))})
 
 			return errors.New(tipMsg)

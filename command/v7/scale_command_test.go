@@ -30,7 +30,7 @@ var _ = Describe("scale Command", func() {
 		fakeConfig      *commandfakes.FakeConfig
 		fakeSharedActor *commandfakes.FakeSharedActor
 		fakeActor       *v7fakes.FakeActor
-		app             resources.Application
+		app             resources.Agent
 		binaryName      string
 		executeErr      error
 	)
@@ -42,7 +42,7 @@ var _ = Describe("scale Command", func() {
 		fakeConfig = new(commandfakes.FakeConfig)
 		fakeSharedActor = new(commandfakes.FakeSharedActor)
 		fakeActor = new(v7fakes.FakeActor)
-		app = resources.Application{Name: "some-app", GUID: "some-app-guid"}
+		app = resources.Agent{Name: "some-agent", GUID: "some-agent-guid"}
 
 		cmd = ScaleCommand{
 			BaseCommand: BaseCommand{
@@ -56,7 +56,7 @@ var _ = Describe("scale Command", func() {
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
 
-		cmd.RequiredArgs.AppName = app.Name
+		cmd.RequiredArgs.AgentName = app.Name
 		cmd.ProcessType = constant.ProcessTypeWeb
 	})
 
@@ -107,19 +107,19 @@ var _ = Describe("scale Command", func() {
 			})
 		})
 
-		When("the application does not exist", func() {
+		When("the agent does not exist", func() {
 			BeforeEach(func() {
 				fakeActor.GetApplicationByNameAndSpaceReturns(
-					resources.Application{},
-					v7action.Warnings{"get-app-warning"},
-					actionerror.ApplicationNotFoundError{Name: app.Name})
+					resources.Agent{},
+					v7action.Warnings{"get-agent-warning"},
+					actionerror.AgentNotFoundError{Name: app.Name})
 			})
 
-			It("returns an ApplicationNotFoundError and all warnings", func() {
-				Expect(executeErr).To(Equal(actionerror.ApplicationNotFoundError{Name: app.Name}))
+			It("returns an AgentNotFoundError and all warnings", func() {
+				Expect(executeErr).To(Equal(actionerror.AgentNotFoundError{Name: app.Name}))
 
 				Expect(testUI.Out).ToNot(Say("Showing | Scaling"))
-				Expect(testUI.Err).To(Say("get-app-warning"))
+				Expect(testUI.Err).To(Say("get-agent-warning"))
 
 				Expect(fakeActor.GetApplicationByNameAndSpaceCallCount()).To(Equal(1))
 				appNameArg, spaceGUIDArg := fakeActor.GetApplicationByNameAndSpaceArgsForCall(0)
@@ -128,29 +128,29 @@ var _ = Describe("scale Command", func() {
 			})
 		})
 
-		When("an error occurs getting the application", func() {
+		When("an error occurs getting the agent", func() {
 			var expectedErr error
 
 			BeforeEach(func() {
-				expectedErr = errors.New("get app error")
+				expectedErr = errors.New("get agent error")
 				fakeActor.GetApplicationByNameAndSpaceReturns(
-					resources.Application{},
-					v7action.Warnings{"get-app-warning"},
+					resources.Agent{},
+					v7action.Warnings{"get-agent-warning"},
 					expectedErr)
 			})
 
 			It("returns the error and displays all warnings", func() {
 				Expect(executeErr).To(Equal(expectedErr))
-				Expect(testUI.Err).To(Say("get-app-warning"))
+				Expect(testUI.Err).To(Say("get-agent-warning"))
 			})
 		})
 
-		When("the application exists", func() {
-			var appSummary v7action.DetailedApplicationSummary
+		When("the agent exists", func() {
+			var appSummary v7action.DetailedAgentSummary
 
 			BeforeEach(func() {
-				appSummary = v7action.DetailedApplicationSummary{
-					ApplicationSummary: v7action.ApplicationSummary{
+				appSummary = v7action.DetailedAgentSummary{
+					AgentSummary: v7action.AgentSummary{
 						ProcessSummaries: v7action.ProcessSummaries{
 							{
 								Process: resources.Process{
@@ -226,7 +226,7 @@ var _ = Describe("scale Command", func() {
 
 				fakeActor.GetApplicationByNameAndSpaceReturns(
 					app,
-					v7action.Warnings{"get-app-warning"},
+					v7action.Warnings{"get-agent-warning"},
 					nil)
 			})
 
@@ -234,15 +234,15 @@ var _ = Describe("scale Command", func() {
 				BeforeEach(func() {
 					fakeActor.GetDetailedAppSummaryReturns(
 						appSummary,
-						v7action.Warnings{"get-app-summary-warning"},
+						v7action.Warnings{"get-agent-summary-warning"},
 						nil)
 				})
 
 				It("displays current scale properties and all warnings", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 
-					Expect(testUI.Out).To(Say(`Showing current scale of app some-app in org some-org / space some-space as some-user\.\.\.`))
-					Expect(testUI.Out).ToNot(Say("Scaling | This will cause the app to restart | Stopping | Starting | Waiting"))
+					Expect(testUI.Out).To(Say(`Showing current scale of agent some-agent in org some-org / space some-space as some-user\.\.\.`))
+					Expect(testUI.Out).ToNot(Say("Scaling | This will cause the agent to restart | Stopping | Starting | Waiting"))
 
 					firstAppTable := helpers.ParseV3AppProcessTable(output.Contents())
 					Expect(len(firstAppTable.Processes)).To(Equal(2))
@@ -277,8 +277,8 @@ var _ = Describe("scale Command", func() {
 					Expect(consoleProcessSummary.Instances[0].CPUEntitlement).To(Equal("0.0%"))
 					Expect(consoleProcessSummary.Instances[0].LogRate).To(Equal("1K/s of 5K/s"))
 
-					Expect(testUI.Err).To(Say("get-app-warning"))
-					Expect(testUI.Err).To(Say("get-app-summary-warning"))
+					Expect(testUI.Err).To(Say("get-agent-warning"))
+					Expect(testUI.Err).To(Say("get-agent-summary-warning"))
 
 					Expect(fakeActor.ScaleProcessByApplicationCallCount()).To(Equal(0))
 				})
@@ -289,7 +289,7 @@ var _ = Describe("scale Command", func() {
 					BeforeEach(func() {
 						expectedErr = errors.New("get process error")
 						fakeActor.GetDetailedAppSummaryReturns(
-							v7action.DetailedApplicationSummary{},
+							v7action.DetailedAgentSummary{},
 							v7action.Warnings{"get-process-warning"},
 							expectedErr,
 						)
@@ -328,11 +328,11 @@ var _ = Describe("scale Command", func() {
 							Expect(err).ToNot(HaveOccurred())
 						})
 
-						It("does not scale the app", func() {
+						It("does not scale the agent", func() {
 							Expect(executeErr).ToNot(HaveOccurred())
 
-							Expect(testUI.Out).To(Say(`Scaling app some-app in org some-org / space some-space as some-user\.\.\.`))
-							Expect(testUI.Out).To(Say(`This will cause the app to restart\. Are you sure you want to scale some-app\? \[yN\]:`))
+							Expect(testUI.Out).To(Say(`Scaling agent some-agent in org some-org / space some-space as some-user\.\.\.`))
+							Expect(testUI.Out).To(Say(`This will cause the agent to restart\. Are you sure you want to scale some-agent\? \[yN\]:`))
 							Expect(testUI.Out).To(Say("Scaling cancelled"))
 							Expect(testUI.Out).ToNot(Say("Showing | Stopping | Starting | Waiting"))
 
@@ -346,11 +346,11 @@ var _ = Describe("scale Command", func() {
 							Expect(err).ToNot(HaveOccurred())
 						})
 
-						It("does not scale the app", func() {
+						It("does not scale the agent", func() {
 							Expect(executeErr).ToNot(HaveOccurred())
 
-							Expect(testUI.Out).To(Say(`Scaling app some-app in org some-org / space some-space as some-user\.\.\.`))
-							Expect(testUI.Out).To(Say(`This will cause the app to restart\. Are you sure you want to scale some-app\? \[yN\]:`))
+							Expect(testUI.Out).To(Say(`Scaling agent some-agent in org some-org / space some-space as some-user\.\.\.`))
+							Expect(testUI.Out).To(Say(`This will cause the agent to restart\. Are you sure you want to scale some-agent\? \[yN\]:`))
 							Expect(testUI.Out).To(Say("Scaling cancelled"))
 							Expect(testUI.Out).ToNot(Say("Showing | Stopping | Starting | Waiting"))
 
@@ -364,7 +364,7 @@ var _ = Describe("scale Command", func() {
 							Expect(err).ToNot(HaveOccurred())
 						})
 
-						When("polling succeeds and the app has running instances", func() {
+						When("polling succeeds and the agent has running instances", func() {
 							BeforeEach(func() {
 								fakeActor.PollStartReturns(v7action.Warnings{"some-poll-warning-1", "some-poll-warning-2"}, nil)
 							})
@@ -376,7 +376,7 @@ var _ = Describe("scale Command", func() {
 								Expect(testUI.Out).To(Say("instance details"))
 							})
 
-							When("Restarting the app fails to stop the app", func() {
+							When("Restarting the agent fails to stop the agent", func() {
 								BeforeEach(func() {
 									fakeActor.StopApplicationReturns(v7action.Warnings{"some-restart-warning"}, errors.New("stop-error"))
 								})
@@ -388,14 +388,14 @@ var _ = Describe("scale Command", func() {
 								})
 							})
 
-							When("Restarting the app fails to start the app", func() {
+							When("Restarting the agent fails to start the agent", func() {
 								BeforeEach(func() {
 									fakeActor.StartApplicationReturns(v7action.Warnings{"some-start-warning"}, errors.New("start-error"))
 								})
 
 								It("Delegates the correct appGUID", func() {
 									actualAppGUID := fakeActor.StartApplicationArgsForCall(0)
-									Expect(actualAppGUID).To(Equal("some-app-guid"))
+									Expect(actualAppGUID).To(Equal("some-agent-guid"))
 								})
 
 								It("Prints warnings and returns an error", func() {
@@ -408,10 +408,10 @@ var _ = Describe("scale Command", func() {
 							It("scales, restarts, and displays scale properties", func() {
 								Expect(executeErr).ToNot(HaveOccurred())
 
-								Expect(testUI.Out).To(Say(`Scaling app some-app in org some-org / space some-space as some-user\.\.\.`))
-								Expect(testUI.Out).To(Say(`This will cause the app to restart\. Are you sure you want to scale some-app\? \[yN\]:`))
-								Expect(testUI.Out).To(Say(`Stopping app some-app in org some-org / space some-space as some-user\.\.\.`))
-								Expect(testUI.Out).To(Say(`Starting app some-app in org some-org / space some-space as some-user\.\.\.`))
+								Expect(testUI.Out).To(Say(`Scaling agent some-agent in org some-org / space some-space as some-user\.\.\.`))
+								Expect(testUI.Out).To(Say(`This will cause the agent to restart\. Are you sure you want to scale some-agent\? \[yN\]:`))
+								Expect(testUI.Out).To(Say(`Stopping agent some-agent in org some-org / space some-space as some-user\.\.\.`))
+								Expect(testUI.Out).To(Say(`Starting agent some-agent in org some-org / space some-space as some-user\.\.\.`))
 
 								// Note that this does test that the disk quota was scaled to 96M,
 								// it is tested below when we check the arguments
@@ -449,7 +449,7 @@ var _ = Describe("scale Command", func() {
 								Expect(consoleProcessSummary.Instances[0].CPUEntitlement).To(Equal("0.0%"))
 								Expect(consoleProcessSummary.Instances[0].LogRate).To(Equal("1K/s of 5K/s"))
 
-								Expect(testUI.Err).To(Say("get-app-warning"))
+								Expect(testUI.Err).To(Say("get-agent-warning"))
 								Expect(testUI.Err).To(Say("scale-warning"))
 								Expect(testUI.Err).To(Say("some-poll-warning-1"))
 								Expect(testUI.Err).To(Say("some-poll-warning-2"))
@@ -462,7 +462,7 @@ var _ = Describe("scale Command", func() {
 
 								Expect(fakeActor.ScaleProcessByApplicationCallCount()).To(Equal(1))
 								appGUIDArg, scaleProcess := fakeActor.ScaleProcessByApplicationArgsForCall(0)
-								Expect(appGUIDArg).To(Equal("some-app-guid"))
+								Expect(appGUIDArg).To(Equal("some-agent-guid"))
 								Expect(scaleProcess).To(Equal(resources.Process{
 									Type:              constant.ProcessTypeWeb,
 									Instances:         types.NullInt{Value: 2, IsSet: true},
@@ -472,14 +472,14 @@ var _ = Describe("scale Command", func() {
 								}))
 
 								Expect(fakeActor.StopApplicationCallCount()).To(Equal(1))
-								Expect(fakeActor.StopApplicationArgsForCall(0)).To(Equal("some-app-guid"))
+								Expect(fakeActor.StopApplicationArgsForCall(0)).To(Equal("some-agent-guid"))
 
 								Expect(fakeActor.StartApplicationCallCount()).To(Equal(1))
-								Expect(fakeActor.StartApplicationArgsForCall(0)).To(Equal("some-app-guid"))
+								Expect(fakeActor.StartApplicationArgsForCall(0)).To(Equal("some-agent-guid"))
 							})
 						})
 
-						When("polling succeeds but all the app's instances have crashed", func() {
+						When("polling succeeds but all the agent's instances have crashed", func() {
 							BeforeEach(func() {
 								fakeActor.PollStartReturns(v7action.Warnings{"some-poll-warning-1", "some-poll-warning-2"}, actionerror.AllInstancesCrashedError{})
 							})
@@ -492,15 +492,15 @@ var _ = Describe("scale Command", func() {
 							})
 
 							It("displays the process table", func() {
-								Expect(testUI.Out).To(Say("Showing current scale of app " + app.Name))
+								Expect(testUI.Out).To(Say("Showing current scale of agent " + app.Name))
 							})
 
 							It("displays all warnings and fails", func() {
 								Expect(testUI.Err).To(Say("some-poll-warning-1"))
 								Expect(testUI.Err).To(Say("some-poll-warning-2"))
 
-								Expect(executeErr).To(MatchError(translatableerror.ApplicationUnableToStartError{
-									AppName:    app.Name,
+								Expect(executeErr).To(MatchError(translatableerror.AgentUnableToStartError{
+									AgentName:  app.Name,
 									BinaryName: binaryName,
 								}))
 							})
@@ -540,7 +540,7 @@ var _ = Describe("scale Command", func() {
 
 							It("returns the StartupTimeoutError", func() {
 								Expect(executeErr).To(MatchError(translatableerror.StartupTimeoutError{
-									AppName:    "some-app",
+									AgentName:  "some-agent",
 									BinaryName: binaryName,
 								}))
 							})
@@ -553,13 +553,13 @@ var _ = Describe("scale Command", func() {
 						cmd.Force = true
 					})
 
-					It("does not prompt user to confirm app restart", func() {
+					It("does not prompt user to confirm agent restart", func() {
 						Expect(executeErr).ToNot(HaveOccurred())
 
-						Expect(testUI.Out).To(Say(`Scaling app some-app in org some-org / space some-space as some-user\.\.\.`))
-						Expect(testUI.Out).To(Say(`Stopping app some-app in org some-org / space some-space as some-user\.\.\.`))
-						Expect(testUI.Out).To(Say(`Starting app some-app in org some-org / space some-space as some-user\.\.\.`))
-						Expect(testUI.Out).NotTo(Say(`This will cause the app to restart\. Are you sure you want to scale some-app\? \[yN\]:`))
+						Expect(testUI.Out).To(Say(`Scaling agent some-agent in org some-org / space some-space as some-user\.\.\.`))
+						Expect(testUI.Out).To(Say(`Stopping agent some-agent in org some-org / space some-space as some-user\.\.\.`))
+						Expect(testUI.Out).To(Say(`Starting agent some-agent in org some-org / space some-space as some-user\.\.\.`))
+						Expect(testUI.Out).NotTo(Say(`This will cause the agent to restart\. Are you sure you want to scale some-agent\? \[yN\]:`))
 
 						Expect(fakeActor.GetApplicationByNameAndSpaceCallCount()).To(Equal(1))
 						Expect(fakeActor.ScaleProcessByApplicationCallCount()).To(Equal(1))
@@ -583,13 +583,13 @@ var _ = Describe("scale Command", func() {
 						nil)
 				})
 
-				It("scales the number of instances, displays scale properties, and does not restart the application", func() {
+				It("scales the number of instances, displays scale properties, and does not restart the agent", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 
 					Expect(testUI.Out).To(Say("Scaling"))
-					Expect(testUI.Out).NotTo(Say("This will cause the app to restart | Stopping | Starting"))
+					Expect(testUI.Out).NotTo(Say("This will cause the agent to restart | Stopping | Starting"))
 
-					Expect(testUI.Err).To(Say("get-app-warning"))
+					Expect(testUI.Err).To(Say("get-agent-warning"))
 					Expect(testUI.Err).To(Say("scale-warning"))
 					Expect(testUI.Err).To(Say("get-instances-warning"))
 
@@ -600,7 +600,7 @@ var _ = Describe("scale Command", func() {
 
 					Expect(fakeActor.ScaleProcessByApplicationCallCount()).To(Equal(1))
 					appGUIDArg, scaleProcess := fakeActor.ScaleProcessByApplicationArgsForCall(0)
-					Expect(appGUIDArg).To(Equal("some-app-guid"))
+					Expect(appGUIDArg).To(Equal("some-agent-guid"))
 					Expect(scaleProcess).To(Equal(resources.Process{
 						Type:      constant.ProcessTypeWeb,
 						Instances: types.NullInt{Value: 3, IsSet: true},
@@ -610,25 +610,25 @@ var _ = Describe("scale Command", func() {
 					Expect(fakeActor.StartApplicationCallCount()).To(Equal(0))
 				})
 
-				When("the app is started", func() {
+				When("the agent is started", func() {
 					BeforeEach(func() {
 						app.State = constant.ApplicationStarted
 						fakeActor.GetApplicationByNameAndSpaceReturns(
 							app, nil, nil)
 					})
 
-					It("polls for the app being started", func() {
+					It("polls for the agent being started", func() {
 						Expect(fakeActor.PollStartCallCount()).To(Equal(1))
 					})
 				})
 
-				When("the app is stopped", func() {
+				When("the agent is stopped", func() {
 					BeforeEach(func() {
 						app.State = constant.ApplicationStopped
 						fakeActor.GetApplicationByNameAndSpaceReturns(
 							app, nil, nil)
 					})
-					It("does not poll for the app being started", func() {
+					It("does not poll for the agent being started", func() {
 						Expect(fakeActor.PollStartCallCount()).To(Equal(0))
 					})
 				})
@@ -654,11 +654,11 @@ var _ = Describe("scale Command", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 
 					Expect(testUI.Out).To(Say("Scaling"))
-					Expect(testUI.Out).To(Say("This will cause the app to restart"))
+					Expect(testUI.Out).To(Say("This will cause the agent to restart"))
 					Expect(testUI.Out).To(Say("Stopping"))
 					Expect(testUI.Out).To(Say("Starting"))
 
-					Expect(testUI.Err).To(Say("get-app-warning"))
+					Expect(testUI.Err).To(Say("get-agent-warning"))
 					Expect(testUI.Err).To(Say("scale-warning"))
 					Expect(testUI.Err).To(Say("get-instances-warning"))
 
@@ -669,7 +669,7 @@ var _ = Describe("scale Command", func() {
 
 					Expect(fakeActor.ScaleProcessByApplicationCallCount()).To(Equal(1))
 					appGUIDArg, scaleProcess := fakeActor.ScaleProcessByApplicationArgsForCall(0)
-					Expect(appGUIDArg).To(Equal("some-app-guid"))
+					Expect(appGUIDArg).To(Equal("some-agent-guid"))
 					Expect(scaleProcess).To(Equal(resources.Process{
 						Type:       constant.ProcessTypeWeb,
 						MemoryInMB: types.NullUint64{Value: 256, IsSet: true},
@@ -677,11 +677,11 @@ var _ = Describe("scale Command", func() {
 
 					Expect(fakeActor.StopApplicationCallCount()).To(Equal(1))
 					appGUID := fakeActor.StopApplicationArgsForCall(0)
-					Expect(appGUID).To(Equal("some-app-guid"))
+					Expect(appGUID).To(Equal("some-agent-guid"))
 
 					Expect(fakeActor.StartApplicationCallCount()).To(Equal(1))
 					appGUID = fakeActor.StartApplicationArgsForCall(0)
-					Expect(appGUID).To(Equal("some-app-guid"))
+					Expect(appGUID).To(Equal("some-agent-guid"))
 
 					Expect(fakeActor.GetDetailedAppSummaryCallCount()).To(Equal(1))
 				})
@@ -702,15 +702,15 @@ var _ = Describe("scale Command", func() {
 					Expect(err).ToNot(HaveOccurred())
 				})
 
-				It("scales the number of instances, displays scale properties, and restarts the application", func() {
+				It("scales the number of instances, displays scale properties, and restarts the agent", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 
 					Expect(testUI.Out).To(Say("Scaling"))
-					Expect(testUI.Out).To(Say("This will cause the app to restart"))
+					Expect(testUI.Out).To(Say("This will cause the agent to restart"))
 					Expect(testUI.Out).To(Say("Stopping"))
 					Expect(testUI.Out).To(Say("Starting"))
 
-					Expect(testUI.Err).To(Say("get-app-warning"))
+					Expect(testUI.Err).To(Say("get-agent-warning"))
 					Expect(testUI.Err).To(Say("scale-warning"))
 					Expect(testUI.Err).To(Say("get-instances-warning"))
 
@@ -721,7 +721,7 @@ var _ = Describe("scale Command", func() {
 
 					Expect(fakeActor.ScaleProcessByApplicationCallCount()).To(Equal(1))
 					appGUIDArg, scaleProcess := fakeActor.ScaleProcessByApplicationArgsForCall(0)
-					Expect(appGUIDArg).To(Equal("some-app-guid"))
+					Expect(appGUIDArg).To(Equal("some-agent-guid"))
 					Expect(scaleProcess).To(Equal(resources.Process{
 						Type:     constant.ProcessTypeWeb,
 						DiskInMB: types.NullUint64{Value: 1025, IsSet: true},
@@ -729,11 +729,11 @@ var _ = Describe("scale Command", func() {
 
 					Expect(fakeActor.StopApplicationCallCount()).To(Equal(1))
 					appGUID := fakeActor.StopApplicationArgsForCall(0)
-					Expect(appGUID).To(Equal("some-app-guid"))
+					Expect(appGUID).To(Equal("some-agent-guid"))
 
 					Expect(fakeActor.StartApplicationCallCount()).To(Equal(1))
 					appGUID = fakeActor.StartApplicationArgsForCall(0)
-					Expect(appGUID).To(Equal("some-app-guid"))
+					Expect(appGUID).To(Equal("some-agent-guid"))
 				})
 			})
 
@@ -758,7 +758,7 @@ var _ = Describe("scale Command", func() {
 
 					Expect(testUI.Out).To(Say("Scaling"))
 
-					Expect(testUI.Err).To(Say("get-app-warning"))
+					Expect(testUI.Err).To(Say("get-agent-warning"))
 					Expect(testUI.Err).To(Say("scale-warning"))
 					Expect(testUI.Err).To(Say("get-instances-warning"))
 
@@ -769,7 +769,7 @@ var _ = Describe("scale Command", func() {
 
 					Expect(fakeActor.ScaleProcessByApplicationCallCount()).To(Equal(1))
 					appGUIDArg, scaleProcess := fakeActor.ScaleProcessByApplicationArgsForCall(0)
-					Expect(appGUIDArg).To(Equal("some-app-guid"))
+					Expect(appGUIDArg).To(Equal("some-agent-guid"))
 					Expect(scaleProcess).To(Equal(resources.Process{
 						Type:      "some-process-type",
 						Instances: types.NullInt{Value: 2, IsSet: true},
@@ -797,11 +797,11 @@ var _ = Describe("scale Command", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 
 					Expect(testUI.Out).To(Say("Scaling"))
-					Expect(testUI.Out).To(Say("This will cause the app to restart"))
+					Expect(testUI.Out).To(Say("This will cause the agent to restart"))
 					Expect(testUI.Out).To(Say("Stopping"))
 					Expect(testUI.Out).To(Say("Starting"))
 
-					Expect(testUI.Err).To(Say("get-app-warning"))
+					Expect(testUI.Err).To(Say("get-agent-warning"))
 					Expect(testUI.Err).To(Say("scale-warning"))
 					Expect(testUI.Err).To(Say("get-instances-warning"))
 
@@ -812,7 +812,7 @@ var _ = Describe("scale Command", func() {
 
 					Expect(fakeActor.ScaleProcessByApplicationCallCount()).To(Equal(1))
 					appGUIDArg, scaleProcess := fakeActor.ScaleProcessByApplicationArgsForCall(0)
-					Expect(appGUIDArg).To(Equal("some-app-guid"))
+					Expect(appGUIDArg).To(Equal("some-agent-guid"))
 					Expect(scaleProcess).To(Equal(resources.Process{
 						Type:              constant.ProcessTypeWeb,
 						LogRateLimitInBPS: types.NullInt{Value: 2048, IsSet: true},
@@ -820,17 +820,17 @@ var _ = Describe("scale Command", func() {
 
 					Expect(fakeActor.StopApplicationCallCount()).To(Equal(1))
 					appGUID := fakeActor.StopApplicationArgsForCall(0)
-					Expect(appGUID).To(Equal("some-app-guid"))
+					Expect(appGUID).To(Equal("some-agent-guid"))
 
 					Expect(fakeActor.StartApplicationCallCount()).To(Equal(1))
 					appGUID = fakeActor.StartApplicationArgsForCall(0)
-					Expect(appGUID).To(Equal("some-app-guid"))
+					Expect(appGUID).To(Equal("some-agent-guid"))
 
 					Expect(fakeActor.GetDetailedAppSummaryCallCount()).To(Equal(1))
 				})
 			})
 
-			When("an error is encountered scaling the application", func() {
+			When("an error is encountered scaling the agent", func() {
 				var expectedErr error
 
 				BeforeEach(func() {

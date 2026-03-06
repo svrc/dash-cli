@@ -34,7 +34,7 @@ func (client *Client) GetServiceCredentialBindings(query ...Query) ([]resources.
 		appLookup := lookuptable.AppFromGUID(included.Apps)
 
 		for i := range result {
-			result[i].AppName = appLookup[result[i].AppGUID].Name
+			result[i].AgentName = appLookup[result[i].AppGUID].Name
 			result[i].AppSpaceGUID = appLookup[result[i].AppGUID].SpaceGUID
 		}
 	}

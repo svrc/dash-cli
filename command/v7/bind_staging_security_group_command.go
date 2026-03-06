@@ -9,8 +9,8 @@ type BindStagingSecurityGroupCommand struct {
 	BaseCommand
 
 	SecurityGroup   flag.SecurityGroup `positional-args:"yes"`
-	usage           interface{}        `usage:"CF_NAME bind-staging-security-group SECURITY_GROUP\n\nTIP: If Dynamic ASG's are enabled, changes will automatically apply for running and staging applications. Otherwise, changes will require an app restart (for running) or restage (for staging) to apply to existing applications."`
-	relatedCommands interface{}        `related_commands:"apps, bind-running-security-group, bind-security-group, restart, security-groups, staging-security-groups"`
+	usage           interface{}        `usage:"CF_NAME bind-staging-security-group SECURITY_GROUP\n\nTIP: If Dynamic ASG's are enabled, changes will automatically apply for running and staging agents. Otherwise, changes will require an agent restart (for running) or restage (for staging) to apply to existing agents."`
+	relatedCommands interface{}        `related_commands:"agents, bind-running-security-group, bind-security-group, restart, security-groups, staging-security-groups"`
 }
 
 func (cmd BindStagingSecurityGroupCommand) Execute(args []string) error {
@@ -38,7 +38,7 @@ func (cmd BindStagingSecurityGroupCommand) Execute(args []string) error {
 	}
 	cmd.UI.DisplayOK()
 
-	cmd.UI.DisplayText("TIP: If Dynamic ASG's are enabled, changes will automatically apply for running and staging applications. Otherwise, changes will require an app restart (for running) or restage (for staging) to apply to existing applications.")
+	cmd.UI.DisplayText("TIP: If Dynamic ASG's are enabled, changes will automatically apply for running and staging agents. Otherwise, changes will require an agent restart (for running) or restage (for staging) to apply to existing agents.")
 
 	return nil
 }

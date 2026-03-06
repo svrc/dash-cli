@@ -9,13 +9,13 @@ import (
 
 type ApplicationRequirement interface {
 	Requirement
-	GetApplication() models.Application
+	GetApplication() models.Agent
 }
 
 type applicationAPIRequirement struct {
 	name        string
 	appRepo     applications.Repository
-	application models.Application
+	application models.Agent
 }
 
 func NewApplicationRequirement(name string, aR applications.Repository) *applicationAPIRequirement {
@@ -36,6 +36,6 @@ func (req *applicationAPIRequirement) Execute() error {
 	return nil
 }
 
-func (req *applicationAPIRequirement) GetApplication() models.Application {
+func (req *applicationAPIRequirement) GetApplication() models.Agent {
 	return req.application
 }

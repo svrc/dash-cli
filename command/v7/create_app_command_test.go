@@ -20,9 +20,9 @@ import (
 	. "github.com/onsi/gomega/gbytes"
 )
 
-var _ = Describe("create-app Command", func() {
+var _ = Describe("create-agent Command", func() {
 	var (
-		cmd             v7.CreateAppCommand
+		cmd             v7.CreateAgentCommand
 		testUI          *ui.UI
 		fakeConfig      *commandfakes.FakeConfig
 		fakeSharedActor *commandfakes.FakeSharedActor
@@ -40,16 +40,16 @@ var _ = Describe("create-app Command", func() {
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
-		app = "some-app"
+		app = "some-agent"
 
-		cmd = v7.CreateAppCommand{
+		cmd = v7.CreateAgentCommand{
 			BaseCommand: v7.BaseCommand{
 				UI:          testUI,
 				Config:      fakeConfig,
 				SharedActor: fakeSharedActor,
 				Actor:       fakeActor,
 			},
-			RequiredArgs: flag.AppName{AppName: app},
+			RequiredArgs: flag.AgentName{AgentName: app},
 		}
 	})
 
@@ -85,13 +85,13 @@ var _ = Describe("create-app Command", func() {
 
 		When("the create is successful", func() {
 			BeforeEach(func() {
-				fakeActor.CreateApplicationInSpaceReturns(resources.Application{}, v7action.Warnings{"I am a warning", "I am also a warning"}, nil)
+				fakeActor.CreateApplicationInSpaceReturns(resources.Agent{}, v7action.Warnings{"I am a warning", "I am also a warning"}, nil)
 			})
 
 			It("displays the header and ok", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 
-				Expect(testUI.Out).To(Say("Creating app some-app in org some-org / space some-space as banana..."))
+				Expect(testUI.Out).To(Say("Creating agent some-agent in org some-org / space some-space as banana..."))
 				Expect(testUI.Out).To(Say("OK"))
 
 				Expect(testUI.Err).To(Say("I am a warning"))
@@ -100,24 +100,24 @@ var _ = Describe("create-app Command", func() {
 				Expect(fakeActor.CreateApplicationInSpaceCallCount()).To(Equal(1))
 
 				createApp, createSpaceGUID := fakeActor.CreateApplicationInSpaceArgsForCall(0)
-				Expect(createApp).To(Equal(resources.Application{
+				Expect(createApp).To(Equal(resources.Agent{
 					Name: app,
 				}))
 				Expect(createSpaceGUID).To(Equal("some-space-guid"))
 			})
 
-			When("app type is specified", func() {
+			When("agent type is specified", func() {
 				BeforeEach(func() {
-					cmd.AppType = "docker"
+					cmd.AgentType = "docker"
 				})
 
-				It("creates an app with specified app type", func() {
+				It("creates an agent with specified agent type", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 
 					Expect(fakeActor.CreateApplicationInSpaceCallCount()).To(Equal(1))
 
 					createApp, createSpaceGUID := fakeActor.CreateApplicationInSpaceArgsForCall(0)
-					Expect(createApp).To(Equal(resources.Application{
+					Expect(createApp).To(Equal(resources.Agent{
 						Name:          app,
 						LifecycleType: constant.AppLifecycleTypeDocker,
 					}))
@@ -125,21 +125,21 @@ var _ = Describe("create-app Command", func() {
 				})
 			})
 
-			When("app type is cnb", func() {
+			When("agent type is cnb", func() {
 				BeforeEach(func() {
-					cmd.AppType = "cnb"
+					cmd.AgentType = "cnb"
 					cmd.Buildpacks = []string{"foo"}
 					fakeConfig.CNBCredentialsReturns(map[string]interface{}{
 						"foo": "bar",
 					}, nil)
 				})
 
-				It("creates an app with app type: cnb", func() {
+				It("creates an agent with agent type: cnb", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 
 					Expect(fakeActor.CreateApplicationInSpaceCallCount()).To(Equal(1))
 					createApp, createSpaceGUID := fakeActor.CreateApplicationInSpaceArgsForCall(0)
-					Expect(createApp).To(Equal(resources.Application{
+					Expect(createApp).To(Equal(resources.Agent{
 						Name:                app,
 						LifecycleType:       constant.AppLifecycleTypeCNB,
 						LifecycleBuildpacks: []string{"foo"},
@@ -158,13 +158,13 @@ var _ = Describe("create-app Command", func() {
 
 				BeforeEach(func() {
 					expectedErr = errors.New("I am an error")
-					fakeActor.CreateApplicationInSpaceReturns(resources.Application{}, v7action.Warnings{"I am a warning", "I am also a warning"}, expectedErr)
+					fakeActor.CreateApplicationInSpaceReturns(resources.Agent{}, v7action.Warnings{"I am a warning", "I am also a warning"}, expectedErr)
 				})
 
 				It("displays the header and error", func() {
 					Expect(executeErr).To(MatchError(expectedErr))
 
-					Expect(testUI.Out).To(Say("Creating app some-app in org some-org / space some-space as banana..."))
+					Expect(testUI.Out).To(Say("Creating agent some-agent in org some-org / space some-space as banana..."))
 
 					Expect(testUI.Err).To(Say("I am a warning"))
 					Expect(testUI.Err).To(Say("I am also a warning"))
@@ -174,11 +174,11 @@ var _ = Describe("create-app Command", func() {
 			Context("due to NameNotUniqueInSpaceError{}", func() {
 				BeforeEach(func() {
 					fakeActor.CreateApplicationInSpaceReturns(
-						resources.Application{},
+						resources.Agent{},
 						v7action.Warnings{"I am a warning", "I am also a warning"},
 						ccerror.NameNotUniqueInSpaceError{
 							UnprocessableEntityError: ccerror.UnprocessableEntityError{
-								Message: fmt.Sprintf("Application '%s' already exists.", app),
+								Message: fmt.Sprintf("Agent '%s' already exists.", app),
 							},
 						})
 				})
@@ -186,8 +186,8 @@ var _ = Describe("create-app Command", func() {
 				It("displays the header and ok", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 
-					Expect(testUI.Out).To(Say("Creating app some-app in org some-org / space some-space as banana..."))
-					Expect(testUI.Out).To(Say("Application '%s' already exists.", app))
+					Expect(testUI.Out).To(Say("Creating agent some-agent in org some-org / space some-space as banana..."))
+					Expect(testUI.Out).To(Say("Agent '%s' already exists.", app))
 					Expect(testUI.Out).To(Say("OK"))
 
 					Expect(testUI.Err).To(Say("I am a warning"))
@@ -195,15 +195,15 @@ var _ = Describe("create-app Command", func() {
 				})
 			})
 
-			Context("due to missing buildpacks when AppType is cnb", func() {
+			Context("due to missing buildpacks when AgentType is cnb", func() {
 				BeforeEach(func() {
-					cmd.AppType = "cnb"
+					cmd.AgentType = "cnb"
 				})
 
 				It("displays the header and error", func() {
-					Expect(executeErr).To(MatchError("buildpack(s) must be provided when using --app-type cnb"))
+					Expect(executeErr).To(MatchError("buildpack(s) must be provided when using --agent-type cnb"))
 
-					Expect(testUI.Out).To(Say("Creating app some-app in org some-org / space some-space as banana..."))
+					Expect(testUI.Out).To(Say("Creating agent some-agent in org some-org / space some-space as banana..."))
 				})
 			})
 		})

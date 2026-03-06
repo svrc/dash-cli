@@ -1,10 +1,10 @@
 package actionerror
 
-// StagingFailedNoAppDetectedError is returned when staging an application fails.
-type StagingFailedNoAppDetectedError struct {
+// StagingFailedNoAgentDetectedError is returned when staging an application fails.
+type StagingFailedNoAgentDetectedError struct {
 	Reason string
 }
 
-func (e StagingFailedNoAppDetectedError) Error() string {
+func (e StagingFailedNoAgentDetectedError) Error() string {
 	return e.Reason
 }

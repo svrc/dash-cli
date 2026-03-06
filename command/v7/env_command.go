@@ -12,8 +12,8 @@ type EnvCommand struct {
 	BaseCommand
 
 	RequiredArgs    flag.EnvironmentArgs `positional-args:"yes"`
-	usage           interface{}          `usage:"CF_NAME env APP_NAME"`
-	relatedCommands interface{}          `related_commands:"app, apps, set-env, unset-env, running-environment-variable-group, staging-environment-variable-group"`
+	usage           interface{}          `usage:"CF_NAME env AGENT_NAME"`
+	relatedCommands interface{}          `related_commands:"agent, agents, set-env, unset-env, running-environment-variable-group, staging-environment-variable-group"`
 }
 
 func (cmd EnvCommand) Execute(_ []string) error {
@@ -27,9 +27,9 @@ func (cmd EnvCommand) Execute(_ []string) error {
 		return err
 	}
 
-	appName := cmd.RequiredArgs.AppName
-	cmd.UI.DisplayTextWithFlavor("Getting env variables for app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
-		"AppName":   appName,
+	appName := cmd.RequiredArgs.AgentName
+	cmd.UI.DisplayTextWithFlavor("Getting env variables for agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
+		"AgentName": appName,
 		"OrgName":   cmd.Config.TargetedOrganization().Name,
 		"SpaceName": cmd.Config.TargetedSpace().Name,
 		"Username":  user.Name,
@@ -44,17 +44,17 @@ func (cmd EnvCommand) Execute(_ []string) error {
 		return err
 	}
 
-	if len(envGroups.System) > 0 || len(envGroups.Application) > 0 {
+	if len(envGroups.System) > 0 || len(envGroups.Agent) > 0 {
 		cmd.UI.DisplayHeader("System-Provided:")
 		err = cmd.displaySystem(envGroups.System)
 		if err != nil {
 			log.Errorln("error formatting system provided:", err)
 		}
-		if len(envGroups.Application) > 0 {
+		if len(envGroups.Agent) > 0 {
 			cmd.UI.DisplayNewline()
-			err = cmd.displaySystem(envGroups.Application)
+			err = cmd.displaySystem(envGroups.Agent)
 			if err != nil {
-				log.Errorln("error formatting application:", err)
+				log.Errorln("error formatting agent:", err)
 			}
 		}
 	} else {

@@ -277,7 +277,7 @@ var _ = Describe("Environment Variable Actions", func() {
 
 		When("finding the app succeeds", func() {
 			BeforeEach(func() {
-				fakeCloudControllerClient.GetApplicationsReturns([]resources.Application{{Name: "some-app", GUID: "some-app-guid"}}, ccv3.Warnings{"get-application-warning"}, nil)
+				fakeCloudControllerClient.GetApplicationsReturns([]resources.Agent{{Name: "some-app", GUID: "some-app-guid"}}, ccv3.Warnings{"get-application-warning"}, nil)
 			})
 
 			When("getting the app environment variables fails", func() {
@@ -295,7 +295,7 @@ var _ = Describe("Environment Variable Actions", func() {
 					fakeCloudControllerClient.GetApplicationEnvironmentReturns(
 						ccv3.Environment{
 							System:               map[string]interface{}{"system-var": "system-val"},
-							Application:          map[string]interface{}{"app-var": "app-val"},
+							Agent:                map[string]interface{}{"app-var": "app-val"},
 							EnvironmentVariables: map[string]interface{}{"user-var": "user-val"},
 							Running:              map[string]interface{}{"running-var": "running-val"},
 							Staging:              map[string]interface{}{"staging-var": "staging-val"},
@@ -316,7 +316,7 @@ var _ = Describe("Environment Variable Actions", func() {
 					Expect(fakeCloudControllerClient.GetApplicationEnvironmentArgsForCall(0)).To(Equal("some-app-guid"))
 					Expect(fetchedEnvVariables).To(Equal(EnvironmentVariableGroups{
 						System:               map[string]interface{}{"system-var": "system-val"},
-						Application:          map[string]interface{}{"app-var": "app-val"},
+						Agent:                map[string]interface{}{"app-var": "app-val"},
 						EnvironmentVariables: map[string]interface{}{"user-var": "user-val"},
 						Running:              map[string]interface{}{"running-var": "running-val"},
 						Staging:              map[string]interface{}{"staging-var": "staging-val"},
@@ -364,7 +364,7 @@ var _ = Describe("Environment Variable Actions", func() {
 
 		When("finding the app succeeds", func() {
 			BeforeEach(func() {
-				fakeCloudControllerClient.GetApplicationsReturns([]resources.Application{{Name: "some-app", GUID: "some-app-guid"}}, ccv3.Warnings{"get-application-warning"}, nil)
+				fakeCloudControllerClient.GetApplicationsReturns([]resources.Agent{{Name: "some-app", GUID: "some-app-guid"}}, ccv3.Warnings{"get-application-warning"}, nil)
 			})
 
 			When("updating the app environment variables fails", func() {
@@ -444,7 +444,7 @@ var _ = Describe("Environment Variable Actions", func() {
 
 		When("finding the app succeeds", func() {
 			BeforeEach(func() {
-				fakeCloudControllerClient.GetApplicationsReturns([]resources.Application{{Name: "some-app", GUID: "some-app-guid"}}, ccv3.Warnings{"get-application-warning"}, nil)
+				fakeCloudControllerClient.GetApplicationsReturns([]resources.Agent{{Name: "some-app", GUID: "some-app-guid"}}, ccv3.Warnings{"get-application-warning"}, nil)
 			})
 
 			When("getting the app environment variables fails", func() {

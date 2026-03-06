@@ -31,7 +31,7 @@ func (cmd *Restage) MetaData() commandregistry.CommandMetadata {
 		ShortName:   "rg",
 		Description: T("Restage an app"),
 		Usage: []string{
-			T("CF_NAME restage APP_NAME"),
+			T("CF_NAME restage AGENT_NAME"),
 		},
 	}
 }
@@ -69,9 +69,9 @@ func (cmd *Restage) Execute(c flags.FlagContext) error {
 		return notFound
 	}
 
-	cmd.ui.Say(T("Restaging app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
+	cmd.ui.Say(T("Restaging app {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
 		map[string]interface{}{
-			"AppName":     terminal.EntityNameColor(app.Name),
+			"AgentName":   terminal.EntityNameColor(app.Name),
 			"OrgName":     terminal.EntityNameColor(cmd.config.OrganizationFields().Name),
 			"SpaceName":   terminal.EntityNameColor(cmd.config.SpaceFields().Name),
 			"CurrentUser": terminal.EntityNameColor(cmd.config.Username()),
@@ -79,13 +79,13 @@ func (cmd *Restage) Execute(c flags.FlagContext) error {
 
 	app.PackageState = ""
 
-	_, err = cmd.appStagingWatcher.WatchStaging(app, cmd.config.OrganizationFields().Name, cmd.config.SpaceFields().Name, func(app models.Application) (models.Application, error) {
+	_, err = cmd.appStagingWatcher.WatchStaging(app, cmd.config.OrganizationFields().Name, cmd.config.SpaceFields().Name, func(app models.Agent) (models.Agent, error) {
 		return app, cmd.appRepo.CreateRestageRequest(app.GUID)
 	})
 	if err != nil {
-		cmd.ui.Say(T("Failed to watch staging of app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
+		cmd.ui.Say(T("Failed to watch staging of app {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
 			map[string]interface{}{
-				"AppName":     terminal.EntityNameColor(app.Name),
+				"AgentName":   terminal.EntityNameColor(app.Name),
 				"OrgName":     terminal.EntityNameColor(cmd.config.OrganizationFields().Name),
 				"SpaceName":   terminal.EntityNameColor(cmd.config.SpaceFields().Name),
 				"CurrentUser": terminal.EntityNameColor(cmd.config.Username()),

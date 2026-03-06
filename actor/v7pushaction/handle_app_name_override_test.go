@@ -19,7 +19,7 @@ var _ = Describe("HandleAppNameOverride", func() {
 	)
 
 	BeforeEach(func() {
-		originalManifest.Applications = []manifestparser.Application{
+		originalManifest.Applications = []manifestparser.Agent{
 			{
 				Name: "app-1",
 			},
@@ -38,10 +38,10 @@ var _ = Describe("HandleAppNameOverride", func() {
 		It("does not change the manifest", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					Name: "app-1",
 				},
-				manifestparser.Application{
+				manifestparser.Agent{
 					Name: "app-2",
 				},
 			))
@@ -50,7 +50,7 @@ var _ = Describe("HandleAppNameOverride", func() {
 
 	When("a valid app name is set as a manifest override", func() {
 		BeforeEach(func() {
-			overrides.AppName = "app-2"
+			overrides.AgentName = "app-2"
 		})
 
 		It("removes non-specified apps from manifest", func() {
@@ -58,7 +58,7 @@ var _ = Describe("HandleAppNameOverride", func() {
 			numApps := len(transformedManifest.Applications)
 			Expect(numApps).To(Equal(1))
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					Name: "app-2",
 				},
 			))
@@ -67,11 +67,11 @@ var _ = Describe("HandleAppNameOverride", func() {
 
 	When("there is only one app, with no name, and a name is given as a manifest override", func() {
 		BeforeEach(func() {
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{},
 			}
 
-			overrides.AppName = "app-2"
+			overrides.AgentName = "app-2"
 		})
 
 		It("gives the app a name in the manifest", func() {
@@ -79,7 +79,7 @@ var _ = Describe("HandleAppNameOverride", func() {
 			numApps := len(transformedManifest.Applications)
 			Expect(numApps).To(Equal(1))
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					Name: "app-2",
 				},
 			))
@@ -88,7 +88,7 @@ var _ = Describe("HandleAppNameOverride", func() {
 
 	When("there are multiple apps and one does not have a name", func() {
 		BeforeEach(func() {
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Name: "app-1",
 				},
@@ -105,7 +105,7 @@ var _ = Describe("HandleAppNameOverride", func() {
 
 	When("an invalid app name is set as a manifest override", func() {
 		BeforeEach(func() {
-			overrides.AppName = "unknown-app"
+			overrides.AgentName = "unknown-app"
 		})
 
 		It("returns an error", func() {
@@ -115,13 +115,13 @@ var _ = Describe("HandleAppNameOverride", func() {
 
 	When("the manifest has no name and no appName arg is given", func() {
 		BeforeEach(func() {
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{},
 			}
 		})
 
-		It("returns a AppNameOrManifestRequiredError", func() {
-			Expect(executeErr).To(MatchError(translatableerror.AppNameOrManifestRequiredError{}))
+		It("returns a AgentNameOrManifestRequiredError", func() {
+			Expect(executeErr).To(MatchError(translatableerror.AgentNameOrManifestRequiredError{}))
 		})
 	})
 })

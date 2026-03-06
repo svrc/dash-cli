@@ -35,7 +35,7 @@ var _ = Describe("Manifest with paths", func() {
 
 	Describe("ReadAndInterpolateManifest", func() {
 		var (
-			apps       []Application
+			apps       []Agent
 			executeErr error
 		)
 
@@ -61,9 +61,9 @@ applications:
 
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(apps).To(ConsistOf(
-				Application{Name: "app-1", Path: "/foo"},
-				Application{Name: "app-2", Path: filepath.Join(tempDir, "bar")},
-				Application{Name: "app-3", Path: filepath.Join(parentTempDir, "baz")},
+				Agent{Name: "app-1", Path: "/foo"},
+				Agent{Name: "app-2", Path: filepath.Join(tempDir, "bar")},
+				Agent{Name: "app-3", Path: filepath.Join(parentTempDir, "baz")},
 			))
 		})
 	})

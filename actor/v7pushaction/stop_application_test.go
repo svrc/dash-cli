@@ -29,7 +29,7 @@ var _ = Describe("StopApplication", func() {
 		actor, fakeV7Actor, _ = getTestPushActor()
 
 		paramPlan = PushPlan{
-			Application: resources.Application{
+			Agent: resources.Agent{
 				GUID: "some-app-guid",
 			},
 		}
@@ -44,7 +44,7 @@ var _ = Describe("StopApplication", func() {
 	When("The app is running", func() {
 		BeforeEach(func() {
 			fakeV7Actor.StopApplicationReturns(v7action.Warnings{"some-stopping-warning"}, nil)
-			paramPlan.Application.State = constant.ApplicationStarted
+			paramPlan.Agent.State = constant.ApplicationStarted
 		})
 
 		When("Stopping the app succeeds", func() {

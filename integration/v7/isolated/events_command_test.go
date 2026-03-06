@@ -36,7 +36,7 @@ var _ = Describe("events command", func() {
 				Eventually(session).Should(Say("NAME:"))
 				Eventually(session).Should(Say("events - Show recent app events"))
 				Eventually(session).Should(Say("USAGE:"))
-				Eventually(session).Should(Say("cf events APP_NAME"))
+				Eventually(session).Should(Say("cf events AGENT_NAME"))
 				Eventually(session).Should(Say("SEE ALSO:"))
 				Eventually(session).Should(Say("app, logs, map-route, unmap-route"))
 

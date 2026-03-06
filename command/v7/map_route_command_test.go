@@ -54,7 +54,7 @@ var _ = Describe("map-route Command", func() {
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
-		appName = "my-app"
+		appName = "my-agent"
 		domain = "some-domain.com"
 		hostname = "host"
 		path = `path`
@@ -63,7 +63,7 @@ var _ = Describe("map-route Command", func() {
 		options = []string{}
 
 		cmd = MapRouteCommand{
-			RequiredArgs: flag.AppDomain{App: appName, Domain: domain},
+			RequiredArgs: flag.AgentDomain{App: appName, Domain: domain},
 			Hostname:     hostname,
 			Path:         flag.V7RoutePath{Path: path},
 			AppProtocol:  "http2",
@@ -153,19 +153,19 @@ var _ = Describe("map-route Command", func() {
 				)
 			})
 
-			When("getting the app errors", func() {
+			When("getting the agent errors", func() {
 				BeforeEach(func() {
 					fakeActor.GetApplicationByNameAndSpaceReturns(
-						resources.Application{},
-						v7action.Warnings{"get-app-warnings"},
-						errors.New("get-app-error"),
+						resources.Agent{},
+						v7action.Warnings{"get-agent-warnings"},
+						errors.New("get-agent-error"),
 					)
 				})
 
 				It("returns the error and displays warnings", func() {
 					Expect(testUI.Err).To(Say("get-domain-warnings"))
-					Expect(testUI.Err).To(Say("get-app-warnings"))
-					Expect(executeErr).To(MatchError(errors.New("get-app-error")))
+					Expect(testUI.Err).To(Say("get-agent-warnings"))
+					Expect(executeErr).To(MatchError(errors.New("get-agent-error")))
 
 					Expect(fakeActor.GetDomainByNameCallCount()).To(Equal(1))
 					Expect(fakeActor.GetDomainByNameArgsForCall(0)).To(Equal(domain))
@@ -183,11 +183,11 @@ var _ = Describe("map-route Command", func() {
 				})
 			})
 
-			When("getting the app succeeds", func() {
+			When("getting the agent succeeds", func() {
 				BeforeEach(func() {
 					fakeActor.GetApplicationByNameAndSpaceReturns(
-						resources.Application{Name: "app", GUID: "app-guid"},
-						v7action.Warnings{"get-app-warnings"},
+						resources.Agent{Name: "agent", GUID: "agent-guid"},
+						v7action.Warnings{"get-agent-warnings"},
 						nil,
 					)
 				})
@@ -203,7 +203,7 @@ var _ = Describe("map-route Command", func() {
 
 					It("returns the error and displays warnings", func() {
 						Expect(testUI.Err).To(Say("get-domain-warnings"))
-						Expect(testUI.Err).To(Say("get-app-warnings"))
+						Expect(testUI.Err).To(Say("get-agent-warnings"))
 						Expect(testUI.Err).To(Say("get-route-warnings"))
 						Expect(executeErr).To(MatchError(errors.New("get-route-error")))
 
@@ -244,7 +244,7 @@ var _ = Describe("map-route Command", func() {
 
 					It("creates the route", func() {
 						Expect(testUI.Err).To(Say("get-domain-warnings"))
-						Expect(testUI.Err).To(Say("get-app-warnings"))
+						Expect(testUI.Err).To(Say("get-agent-warnings"))
 						Expect(testUI.Err).To(Say("get-route-warnings"))
 						Expect(executeErr).ToNot(HaveOccurred())
 
@@ -287,7 +287,7 @@ var _ = Describe("map-route Command", func() {
 
 					It("gives an error message", func() {
 						Expect(testUI.Err).To(Say("get-domain-warnings"))
-						Expect(testUI.Err).To(Say("get-app-warnings"))
+						Expect(testUI.Err).To(Say("get-agent-warnings"))
 						Expect(executeErr).To(MatchError(actionerror.RouteOptionError{Name: "loadbalancing", DomainName: domain, Path: path, Host: hostname}))
 						Expect(fakeActor.CreateRouteCallCount()).To(Equal(0))
 					})
@@ -307,7 +307,7 @@ var _ = Describe("map-route Command", func() {
 
 					It("gives an error message", func() {
 						Expect(testUI.Err).To(Say("get-domain-warnings"))
-						Expect(testUI.Err).To(Say("get-app-warnings"))
+						Expect(testUI.Err).To(Say("get-agent-warnings"))
 						Expect(testUI.Err).To(Say("CC API version"))
 						Expect(testUI.Err).To(Say("does not support per-route options"))
 						Expect(executeErr).NotTo(HaveOccurred())
@@ -329,7 +329,7 @@ var _ = Describe("map-route Command", func() {
 
 					It("succeeds because the options were not specified", func() {
 						Expect(testUI.Err).To(Say("get-domain-warnings"))
-						Expect(testUI.Err).To(Say("get-app-warnings"))
+						Expect(testUI.Err).To(Say("get-agent-warnings"))
 						Expect(executeErr).ToNot(HaveOccurred())
 						Expect(fakeActor.CreateRouteCallCount()).To(Equal(1))
 					})
@@ -373,7 +373,7 @@ var _ = Describe("map-route Command", func() {
 							Expect(fakeActor.GetRouteDestinationByAppGUIDCallCount()).To(Equal(1))
 							actualRoute, actualAppGUID := fakeActor.GetRouteDestinationByAppGUIDArgsForCall(0)
 							Expect(actualRoute.GUID).To(Equal("route-guid"))
-							Expect(actualAppGUID).To(Equal("app-guid"))
+							Expect(actualAppGUID).To(Equal("agent-guid"))
 
 							Expect(fakeActor.MapRouteCallCount()).To(Equal(0))
 						})
@@ -385,13 +385,13 @@ var _ = Describe("map-route Command", func() {
 								resources.RouteDestination{
 									GUID: "route-dst-guid",
 									App: resources.RouteDestinationApp{
-										GUID: "existing-app-guid",
+										GUID: "existing-agent-guid",
 									},
 								},
 								nil,
 							)
 						})
-						It("exits 0 with a helpful message that the route is already mapped to the app", func() {
+						It("exits 0 with a helpful message that the route is already mapped to the agent", func() {
 							Expect(executeErr).ShouldNot(HaveOccurred())
 
 							Expect(fakeActor.GetDomainByNameCallCount()).To(Equal(1))
@@ -413,7 +413,7 @@ var _ = Describe("map-route Command", func() {
 							Expect(fakeActor.GetRouteDestinationByAppGUIDCallCount()).To(Equal(1))
 							actualRoute, actualAppGUID := fakeActor.GetRouteDestinationByAppGUIDArgsForCall(0)
 							Expect(actualRoute.GUID).To(Equal("route-guid"))
-							Expect(actualAppGUID).To(Equal("app-guid"))
+							Expect(actualAppGUID).To(Equal("agent-guid"))
 							Expect(fakeActor.MapRouteCallCount()).To(Equal(0))
 						})
 
@@ -426,7 +426,7 @@ var _ = Describe("map-route Command", func() {
 
 							It("returns the error and displays warnings", func() {
 								Expect(testUI.Err).To(Say("get-domain-warnings"))
-								Expect(testUI.Err).To(Say("get-app-warnings"))
+								Expect(testUI.Err).To(Say("get-agent-warnings"))
 								Expect(testUI.Err).To(Say("get-route-warnings"))
 								Expect(testUI.Err).To(Say("map-route-warnings"))
 								Expect(executeErr).To(MatchError(errors.New("map-route-error")))
@@ -450,7 +450,7 @@ var _ = Describe("map-route Command", func() {
 								Expect(fakeActor.MapRouteCallCount()).To(Equal(1))
 								actualRouteGUID, actualAppGUID, actualAppProtocol, actualAppPort := fakeActor.MapRouteArgsForCall(0)
 								Expect(actualRouteGUID).To(Equal("route-guid"))
-								Expect(actualAppGUID).To(Equal("app-guid"))
+								Expect(actualAppGUID).To(Equal("agent-guid"))
 								Expect(actualAppProtocol).To(Equal("http2"))
 								Expect(actualAppPort).To(Equal(0))
 							})
@@ -464,7 +464,7 @@ var _ = Describe("map-route Command", func() {
 							It("returns the proper information and passing the proper arguments", func() {
 								By("displaying warnings", func() {
 									Expect(testUI.Err).To(Say("get-domain-warnings"))
-									Expect(testUI.Err).To(Say("get-app-warnings"))
+									Expect(testUI.Err).To(Say("get-agent-warnings"))
 									Expect(testUI.Err).To(Say("get-route-warnings"))
 									Expect(testUI.Err).To(Say("map-route-warnings"))
 									Expect(executeErr).ToNot(HaveOccurred())
@@ -490,7 +490,7 @@ var _ = Describe("map-route Command", func() {
 									Expect(fakeActor.MapRouteCallCount()).To(Equal(1))
 									actualRouteGUID, actualAppGUID, actualAppProtocol, actualAppPort := fakeActor.MapRouteArgsForCall(0)
 									Expect(actualRouteGUID).To(Equal("route-guid"))
-									Expect(actualAppGUID).To(Equal("app-guid"))
+									Expect(actualAppGUID).To(Equal("agent-guid"))
 									Expect(actualAppProtocol).To(Equal("http2"))
 									Expect(actualAppPort).To(Equal(0))
 								})
@@ -558,7 +558,7 @@ var _ = Describe("map-route Command", func() {
 							Expect(fakeActor.GetRouteDestinationByAppGUIDCallCount()).To(Equal(1))
 							actualRoute, actualAppGUID := fakeActor.GetRouteDestinationByAppGUIDArgsForCall(0)
 							Expect(actualRoute.GUID).To(Equal("route-guid"))
-							Expect(actualAppGUID).To(Equal("app-guid"))
+							Expect(actualAppGUID).To(Equal("agent-guid"))
 
 							Expect(fakeActor.MapRouteCallCount()).To(Equal(0))
 						})
@@ -570,13 +570,13 @@ var _ = Describe("map-route Command", func() {
 								resources.RouteDestination{
 									GUID: "route-dst-guid",
 									App: resources.RouteDestinationApp{
-										GUID: "existing-app-guid",
+										GUID: "existing-agent-guid",
 									},
 								},
 								nil,
 							)
 						})
-						It("exits 0 with a helpful message that the route is already mapped to the app", func() {
+						It("exits 0 with a helpful message that the route is already mapped to the agent", func() {
 							Expect(executeErr).ShouldNot(HaveOccurred())
 
 							Expect(fakeActor.GetDomainByNameCallCount()).To(Equal(1))
@@ -598,7 +598,7 @@ var _ = Describe("map-route Command", func() {
 							Expect(fakeActor.GetRouteDestinationByAppGUIDCallCount()).To(Equal(1))
 							actualRoute, actualAppGUID := fakeActor.GetRouteDestinationByAppGUIDArgsForCall(0)
 							Expect(actualRoute.GUID).To(Equal("route-guid"))
-							Expect(actualAppGUID).To(Equal("app-guid"))
+							Expect(actualAppGUID).To(Equal("agent-guid"))
 							Expect(fakeActor.MapRouteCallCount()).To(Equal(0))
 						})
 
@@ -611,7 +611,7 @@ var _ = Describe("map-route Command", func() {
 
 							It("returns the error and displays warnings", func() {
 								Expect(testUI.Err).To(Say("get-domain-warnings"))
-								Expect(testUI.Err).To(Say("get-app-warnings"))
+								Expect(testUI.Err).To(Say("get-agent-warnings"))
 								Expect(testUI.Err).To(Say("get-route-warnings"))
 								Expect(testUI.Err).To(Say("map-route-warnings"))
 								Expect(executeErr).To(MatchError(errors.New("map-route-error")))
@@ -635,7 +635,7 @@ var _ = Describe("map-route Command", func() {
 								Expect(fakeActor.MapRouteCallCount()).To(Equal(1))
 								actualRouteGUID, actualAppGUID, actualAppProtocol, actualAppPort := fakeActor.MapRouteArgsForCall(0)
 								Expect(actualRouteGUID).To(Equal("route-guid"))
-								Expect(actualAppGUID).To(Equal("app-guid"))
+								Expect(actualAppGUID).To(Equal("agent-guid"))
 								Expect(actualAppProtocol).To(Equal("http2"))
 								Expect(actualAppPort).To(Equal(0))
 							})
@@ -649,7 +649,7 @@ var _ = Describe("map-route Command", func() {
 							It("returns the proper information and passing the proper arguments", func() {
 								By("displaying warnings", func() {
 									Expect(testUI.Err).To(Say("get-domain-warnings"))
-									Expect(testUI.Err).To(Say("get-app-warnings"))
+									Expect(testUI.Err).To(Say("get-agent-warnings"))
 									Expect(testUI.Err).To(Say("get-route-warnings"))
 									Expect(testUI.Err).To(Say("map-route-warnings"))
 									Expect(executeErr).ToNot(HaveOccurred())
@@ -675,13 +675,13 @@ var _ = Describe("map-route Command", func() {
 									Expect(fakeActor.MapRouteCallCount()).To(Equal(1))
 									actualRouteGUID, actualAppGUID, actualAppProtocol, actualAppPort := fakeActor.MapRouteArgsForCall(0)
 									Expect(actualRouteGUID).To(Equal("route-guid"))
-									Expect(actualAppGUID).To(Equal("app-guid"))
+									Expect(actualAppGUID).To(Equal("agent-guid"))
 									Expect(actualAppProtocol).To(Equal("http2"))
 									Expect(actualAppPort).To(Equal(0))
 								})
 							})
 
-							Context("when an app port is provided", func() {
+							Context("when an agent port is provided", func() {
 								BeforeEach(func() {
 									cmd.AppPort = 9292
 								})
@@ -690,7 +690,7 @@ var _ = Describe("map-route Command", func() {
 									Expect(fakeActor.MapRouteCallCount()).To(Equal(1))
 									actualRouteGUID, actualAppGUID, actualAppProtocol, actualAppPort := fakeActor.MapRouteArgsForCall(0)
 									Expect(actualRouteGUID).To(Equal("route-guid"))
-									Expect(actualAppGUID).To(Equal("app-guid"))
+									Expect(actualAppGUID).To(Equal("agent-guid"))
 									Expect(actualAppProtocol).To(Equal("http2"))
 									Expect(actualAppPort).To(Equal(9292))
 								})

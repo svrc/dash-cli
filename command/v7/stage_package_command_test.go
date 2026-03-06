@@ -38,7 +38,7 @@ var _ = Describe("stage-package Command", func() {
 		appName     string
 		packageGUID string
 		spaceGUID   string
-		app         resources.Application
+		app         resources.Agent
 
 		allLogsWritten   chan bool
 		closedTheStreams bool
@@ -55,12 +55,12 @@ var _ = Describe("stage-package Command", func() {
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
-		appName = "some-app"
+		appName = "some-agent"
 		packageGUID = "some-package-guid"
 		spaceGUID = "some-space-guid"
 
 		cmd = v7.StagePackageCommand{
-			RequiredArgs: flag.AppName{AppName: appName},
+			RequiredArgs: flag.AgentName{AgentName: appName},
 			PackageGUID:  packageGUID,
 			BaseCommand: v7.BaseCommand{
 				UI:          testUI,
@@ -160,12 +160,12 @@ var _ = Describe("stage-package Command", func() {
 
 		BeforeEach(func() {
 			cmd.PackageGUID = ""
-			app = resources.Application{GUID: "some-app-guid", Name: "some-name"}
+			app = resources.Agent{GUID: "some-agent-guid", Name: "some-name"}
 			newestPackageGUID = "newest-package-guid"
 
 			fakeActor.GetApplicationByNameAndSpaceReturns(
 				app,
-				v7action.Warnings{"app-by-name-warning"},
+				v7action.Warnings{"agent-by-name-warning"},
 				nil)
 
 			fakeActor.GetNewestReadyPackageForApplicationReturns(
@@ -177,9 +177,9 @@ var _ = Describe("stage-package Command", func() {
 		It("grabs the most recent version", func() {
 			Expect(fakeActor.GetApplicationByNameAndSpaceCallCount()).To(Equal(1))
 			appNameArg, spaceGUIDArg := fakeActor.GetApplicationByNameAndSpaceArgsForCall(0)
-			Expect(appNameArg).To(Equal(cmd.RequiredArgs.AppName))
+			Expect(appNameArg).To(Equal(cmd.RequiredArgs.AgentName))
 			Expect(spaceGUIDArg).To(Equal(spaceGUID))
-			Expect(testUI.Err).To(Say("app-by-name-warning"))
+			Expect(testUI.Err).To(Say("agent-by-name-warning"))
 
 			Expect(fakeActor.GetNewestReadyPackageForApplicationCallCount()).To(Equal(1))
 			appArg := fakeActor.GetNewestReadyPackageForApplicationArgsForCall(0)
@@ -192,18 +192,18 @@ var _ = Describe("stage-package Command", func() {
 			Expect(appNameArg).To(Equal(appName))
 			Expect(spaceGUIDArg).To(Equal(spaceGUID))
 		})
-		When("It can't get the application's information", func() {
+		When("It can't get the agent's information", func() {
 			BeforeEach(func() {
 				fakeActor.GetApplicationByNameAndSpaceReturns(
-					resources.Application{},
-					v7action.Warnings{"app-warning"},
-					errors.New("cant-get-app-error"))
+					resources.Agent{},
+					v7action.Warnings{"agent-warning"},
+					errors.New("cant-get-agent-error"))
 			})
 
 			It("returns an error", func() {
 				Expect(executeErr).To(HaveOccurred())
-				Expect(testUI.Err).To(Say("app-warning"))
-				Expect(executeErr).To(MatchError("cant-get-app-error"))
+				Expect(testUI.Err).To(Say("agent-warning"))
+				Expect(executeErr).To(MatchError("cant-get-agent-error"))
 			})
 		})
 	})

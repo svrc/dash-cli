@@ -31,7 +31,7 @@ func (cmd *SetEnv) MetaData() commandregistry.CommandMetadata {
 		ShortName:   "se",
 		Description: T("Set an env variable for an app"),
 		Usage: []string{
-			T("CF_NAME set-env APP_NAME ENV_VAR_NAME ENV_VAR_VALUE"),
+			T("CF_NAME set-env AGENT_NAME ENV_VAR_NAME ENV_VAR_VALUE"),
 		},
 		SkipFlagParsing: true,
 	}
@@ -66,10 +66,10 @@ func (cmd *SetEnv) Execute(c flags.FlagContext) error {
 	varValue := c.Args()[2]
 	app := cmd.appReq.GetApplication()
 
-	cmd.ui.Say(T("Setting env variable '{{.VarName}}' for app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
+	cmd.ui.Say(T("Setting env variable '{{.VarName}}' for app {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
 		map[string]interface{}{
 			"VarName":     terminal.EntityNameColor(varName),
-			"AppName":     terminal.EntityNameColor(app.Name),
+			"AgentName":   terminal.EntityNameColor(app.Name),
 			"OrgName":     terminal.EntityNameColor(cmd.config.OrganizationFields().Name),
 			"SpaceName":   terminal.EntityNameColor(cmd.config.SpaceFields().Name),
 			"CurrentUser": terminal.EntityNameColor(cmd.config.Username())}))

@@ -12,10 +12,10 @@ type Docker struct {
 	Username string `yaml:"username,omitempty"`
 }
 
-// ApplicationModel can be accessed through the top level Application struct To
+// ApplicationModel can be accessed through the top level Agent struct To
 // add a field for the CLI to extract from the manifest, just add it to this
 // struct.
-type Application struct {
+type Agent struct {
 	Name                    string                    `yaml:"name"`
 	DiskQuota               string                    `yaml:"disk-quota,omitempty"`
 	Docker                  *Docker                   `yaml:"docker,omitempty"`
@@ -35,12 +35,12 @@ type Application struct {
 	RemainingManifestFields map[string]interface{}    `yaml:"-,inline"`
 }
 
-func (application Application) HasBuildpacks() bool {
+func (application Agent) HasBuildpacks() bool {
 	_, ok := application.RemainingManifestFields["buildpacks"]
 	return ok
 }
 
-func (application *Application) SetBuildpacks(buildpacks []string) {
+func (application *Agent) SetBuildpacks(buildpacks []string) {
 	if application.RemainingManifestFields == nil {
 		application.RemainingManifestFields = map[string]interface{}{}
 	}
@@ -48,7 +48,7 @@ func (application *Application) SetBuildpacks(buildpacks []string) {
 	application.RemainingManifestFields["buildpacks"] = buildpacks
 }
 
-func (application *Application) SetStartCommand(command string) {
+func (application *Agent) SetStartCommand(command string) {
 	if application.RemainingManifestFields == nil {
 		application.RemainingManifestFields = map[string]interface{}{}
 	}
@@ -60,11 +60,11 @@ func (application *Application) SetStartCommand(command string) {
 	}
 }
 
-func (application *Application) UnmarshalYAML(unmarshal func(v interface{}) error) error {
+func (application *Agent) UnmarshalYAML(unmarshal func(v interface{}) error) error {
 	// This prevents infinite recursion. The alias type does not implement the unmarshaller interface
 	// so by casting application to a alias pointer, it will unmarshal into the same memory without calling
 	// UnmarshalYAML on itself infinite times
-	type Alias Application
+	type Alias Agent
 	aliasPntr := (*Alias)(application)
 
 	err := unmarshal(aliasPntr)

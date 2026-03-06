@@ -109,15 +109,15 @@ func (cmd RouteCommand) Execute(args []string) error {
 	return nil
 }
 
-func (cmd RouteCommand) displayDestinations(route resources.Route, appMap map[string]resources.Application) {
+func (cmd RouteCommand) displayDestinations(route resources.Route, appMap map[string]resources.Agent) {
 	destinations := route.Destinations
 	if len(destinations) > 0 {
 		var keyValueTable = [][]string{
 			{
-				cmd.UI.TranslateText("app"),
+				cmd.UI.TranslateText("agent"),
 				cmd.UI.TranslateText("process"),
 				cmd.UI.TranslateText("port"),
-				cmd.UI.TranslateText("app-protocol"),
+				cmd.UI.TranslateText("agent-protocol"),
 			},
 		}
 

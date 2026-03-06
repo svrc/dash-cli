@@ -9,17 +9,17 @@ import (
 )
 
 type FakeRepository struct {
-	CreateStub        func(models.AppParams) (models.Application, error)
+	CreateStub        func(models.AppParams) (models.Agent, error)
 	createMutex       sync.RWMutex
 	createArgsForCall []struct {
 		arg1 models.AppParams
 	}
 	createReturns struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}
 	createReturnsOnCall map[int]struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}
 	CreateRestageRequestStub        func(string) error
@@ -44,17 +44,17 @@ type FakeRepository struct {
 	deleteReturnsOnCall map[int]struct {
 		result1 error
 	}
-	GetAppStub        func(string) (models.Application, error)
+	GetAppStub        func(string) (models.Agent, error)
 	getAppMutex       sync.RWMutex
 	getAppArgsForCall []struct {
 		arg1 string
 	}
 	getAppReturns struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}
 	getAppReturnsOnCall map[int]struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}
 	GetAppRoutesStub        func(string) ([]models.Route, error)
@@ -70,17 +70,17 @@ type FakeRepository struct {
 		result1 []models.Route
 		result2 error
 	}
-	ReadStub        func(string) (models.Application, error)
+	ReadStub        func(string) (models.Agent, error)
 	readMutex       sync.RWMutex
 	readArgsForCall []struct {
 		arg1 string
 	}
 	readReturns struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}
 	readReturnsOnCall map[int]struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}
 	ReadEnvStub        func(string) (*models.Environment, error)
@@ -96,39 +96,39 @@ type FakeRepository struct {
 		result1 *models.Environment
 		result2 error
 	}
-	ReadFromSpaceStub        func(string, string) (models.Application, error)
+	ReadFromSpaceStub        func(string, string) (models.Agent, error)
 	readFromSpaceMutex       sync.RWMutex
 	readFromSpaceArgsForCall []struct {
 		arg1 string
 		arg2 string
 	}
 	readFromSpaceReturns struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}
 	readFromSpaceReturnsOnCall map[int]struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}
-	UpdateStub        func(string, models.AppParams) (models.Application, error)
+	UpdateStub        func(string, models.AppParams) (models.Agent, error)
 	updateMutex       sync.RWMutex
 	updateArgsForCall []struct {
 		arg1 string
 		arg2 models.AppParams
 	}
 	updateReturns struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}
 	updateReturnsOnCall map[int]struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}
 	invocations      map[string][][]interface{}
 	invocationsMutex sync.RWMutex
 }
 
-func (fake *FakeRepository) Create(arg1 models.AppParams) (models.Application, error) {
+func (fake *FakeRepository) Create(arg1 models.AppParams) (models.Agent, error) {
 	fake.createMutex.Lock()
 	ret, specificReturn := fake.createReturnsOnCall[len(fake.createArgsForCall)]
 	fake.createArgsForCall = append(fake.createArgsForCall, struct {
@@ -153,7 +153,7 @@ func (fake *FakeRepository) CreateCallCount() int {
 	return len(fake.createArgsForCall)
 }
 
-func (fake *FakeRepository) CreateCalls(stub func(models.AppParams) (models.Application, error)) {
+func (fake *FakeRepository) CreateCalls(stub func(models.AppParams) (models.Agent, error)) {
 	fake.createMutex.Lock()
 	defer fake.createMutex.Unlock()
 	fake.CreateStub = stub
@@ -166,28 +166,28 @@ func (fake *FakeRepository) CreateArgsForCall(i int) models.AppParams {
 	return argsForCall.arg1
 }
 
-func (fake *FakeRepository) CreateReturns(result1 models.Application, result2 error) {
+func (fake *FakeRepository) CreateReturns(result1 models.Agent, result2 error) {
 	fake.createMutex.Lock()
 	defer fake.createMutex.Unlock()
 	fake.CreateStub = nil
 	fake.createReturns = struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}{result1, result2}
 }
 
-func (fake *FakeRepository) CreateReturnsOnCall(i int, result1 models.Application, result2 error) {
+func (fake *FakeRepository) CreateReturnsOnCall(i int, result1 models.Agent, result2 error) {
 	fake.createMutex.Lock()
 	defer fake.createMutex.Unlock()
 	fake.CreateStub = nil
 	if fake.createReturnsOnCall == nil {
 		fake.createReturnsOnCall = make(map[int]struct {
-			result1 models.Application
+			result1 models.Agent
 			result2 error
 		})
 	}
 	fake.createReturnsOnCall[i] = struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}{result1, result2}
 }
@@ -314,7 +314,7 @@ func (fake *FakeRepository) DeleteReturnsOnCall(i int, result1 error) {
 	}{result1}
 }
 
-func (fake *FakeRepository) GetApp(arg1 string) (models.Application, error) {
+func (fake *FakeRepository) GetApp(arg1 string) (models.Agent, error) {
 	fake.getAppMutex.Lock()
 	ret, specificReturn := fake.getAppReturnsOnCall[len(fake.getAppArgsForCall)]
 	fake.getAppArgsForCall = append(fake.getAppArgsForCall, struct {
@@ -339,7 +339,7 @@ func (fake *FakeRepository) GetAppCallCount() int {
 	return len(fake.getAppArgsForCall)
 }
 
-func (fake *FakeRepository) GetAppCalls(stub func(string) (models.Application, error)) {
+func (fake *FakeRepository) GetAppCalls(stub func(string) (models.Agent, error)) {
 	fake.getAppMutex.Lock()
 	defer fake.getAppMutex.Unlock()
 	fake.GetAppStub = stub
@@ -352,28 +352,28 @@ func (fake *FakeRepository) GetAppArgsForCall(i int) string {
 	return argsForCall.arg1
 }
 
-func (fake *FakeRepository) GetAppReturns(result1 models.Application, result2 error) {
+func (fake *FakeRepository) GetAppReturns(result1 models.Agent, result2 error) {
 	fake.getAppMutex.Lock()
 	defer fake.getAppMutex.Unlock()
 	fake.GetAppStub = nil
 	fake.getAppReturns = struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}{result1, result2}
 }
 
-func (fake *FakeRepository) GetAppReturnsOnCall(i int, result1 models.Application, result2 error) {
+func (fake *FakeRepository) GetAppReturnsOnCall(i int, result1 models.Agent, result2 error) {
 	fake.getAppMutex.Lock()
 	defer fake.getAppMutex.Unlock()
 	fake.GetAppStub = nil
 	if fake.getAppReturnsOnCall == nil {
 		fake.getAppReturnsOnCall = make(map[int]struct {
-			result1 models.Application
+			result1 models.Agent
 			result2 error
 		})
 	}
 	fake.getAppReturnsOnCall[i] = struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}{result1, result2}
 }
@@ -442,7 +442,7 @@ func (fake *FakeRepository) GetAppRoutesReturnsOnCall(i int, result1 []models.Ro
 	}{result1, result2}
 }
 
-func (fake *FakeRepository) Read(arg1 string) (models.Application, error) {
+func (fake *FakeRepository) Read(arg1 string) (models.Agent, error) {
 	fake.readMutex.Lock()
 	ret, specificReturn := fake.readReturnsOnCall[len(fake.readArgsForCall)]
 	fake.readArgsForCall = append(fake.readArgsForCall, struct {
@@ -467,7 +467,7 @@ func (fake *FakeRepository) ReadCallCount() int {
 	return len(fake.readArgsForCall)
 }
 
-func (fake *FakeRepository) ReadCalls(stub func(string) (models.Application, error)) {
+func (fake *FakeRepository) ReadCalls(stub func(string) (models.Agent, error)) {
 	fake.readMutex.Lock()
 	defer fake.readMutex.Unlock()
 	fake.ReadStub = stub
@@ -480,28 +480,28 @@ func (fake *FakeRepository) ReadArgsForCall(i int) string {
 	return argsForCall.arg1
 }
 
-func (fake *FakeRepository) ReadReturns(result1 models.Application, result2 error) {
+func (fake *FakeRepository) ReadReturns(result1 models.Agent, result2 error) {
 	fake.readMutex.Lock()
 	defer fake.readMutex.Unlock()
 	fake.ReadStub = nil
 	fake.readReturns = struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}{result1, result2}
 }
 
-func (fake *FakeRepository) ReadReturnsOnCall(i int, result1 models.Application, result2 error) {
+func (fake *FakeRepository) ReadReturnsOnCall(i int, result1 models.Agent, result2 error) {
 	fake.readMutex.Lock()
 	defer fake.readMutex.Unlock()
 	fake.ReadStub = nil
 	if fake.readReturnsOnCall == nil {
 		fake.readReturnsOnCall = make(map[int]struct {
-			result1 models.Application
+			result1 models.Agent
 			result2 error
 		})
 	}
 	fake.readReturnsOnCall[i] = struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}{result1, result2}
 }
@@ -570,7 +570,7 @@ func (fake *FakeRepository) ReadEnvReturnsOnCall(i int, result1 *models.Environm
 	}{result1, result2}
 }
 
-func (fake *FakeRepository) ReadFromSpace(arg1 string, arg2 string) (models.Application, error) {
+func (fake *FakeRepository) ReadFromSpace(arg1 string, arg2 string) (models.Agent, error) {
 	fake.readFromSpaceMutex.Lock()
 	ret, specificReturn := fake.readFromSpaceReturnsOnCall[len(fake.readFromSpaceArgsForCall)]
 	fake.readFromSpaceArgsForCall = append(fake.readFromSpaceArgsForCall, struct {
@@ -596,7 +596,7 @@ func (fake *FakeRepository) ReadFromSpaceCallCount() int {
 	return len(fake.readFromSpaceArgsForCall)
 }
 
-func (fake *FakeRepository) ReadFromSpaceCalls(stub func(string, string) (models.Application, error)) {
+func (fake *FakeRepository) ReadFromSpaceCalls(stub func(string, string) (models.Agent, error)) {
 	fake.readFromSpaceMutex.Lock()
 	defer fake.readFromSpaceMutex.Unlock()
 	fake.ReadFromSpaceStub = stub
@@ -609,33 +609,33 @@ func (fake *FakeRepository) ReadFromSpaceArgsForCall(i int) (string, string) {
 	return argsForCall.arg1, argsForCall.arg2
 }
 
-func (fake *FakeRepository) ReadFromSpaceReturns(result1 models.Application, result2 error) {
+func (fake *FakeRepository) ReadFromSpaceReturns(result1 models.Agent, result2 error) {
 	fake.readFromSpaceMutex.Lock()
 	defer fake.readFromSpaceMutex.Unlock()
 	fake.ReadFromSpaceStub = nil
 	fake.readFromSpaceReturns = struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}{result1, result2}
 }
 
-func (fake *FakeRepository) ReadFromSpaceReturnsOnCall(i int, result1 models.Application, result2 error) {
+func (fake *FakeRepository) ReadFromSpaceReturnsOnCall(i int, result1 models.Agent, result2 error) {
 	fake.readFromSpaceMutex.Lock()
 	defer fake.readFromSpaceMutex.Unlock()
 	fake.ReadFromSpaceStub = nil
 	if fake.readFromSpaceReturnsOnCall == nil {
 		fake.readFromSpaceReturnsOnCall = make(map[int]struct {
-			result1 models.Application
+			result1 models.Agent
 			result2 error
 		})
 	}
 	fake.readFromSpaceReturnsOnCall[i] = struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}{result1, result2}
 }
 
-func (fake *FakeRepository) Update(arg1 string, arg2 models.AppParams) (models.Application, error) {
+func (fake *FakeRepository) Update(arg1 string, arg2 models.AppParams) (models.Agent, error) {
 	fake.updateMutex.Lock()
 	ret, specificReturn := fake.updateReturnsOnCall[len(fake.updateArgsForCall)]
 	fake.updateArgsForCall = append(fake.updateArgsForCall, struct {
@@ -661,7 +661,7 @@ func (fake *FakeRepository) UpdateCallCount() int {
 	return len(fake.updateArgsForCall)
 }
 
-func (fake *FakeRepository) UpdateCalls(stub func(string, models.AppParams) (models.Application, error)) {
+func (fake *FakeRepository) UpdateCalls(stub func(string, models.AppParams) (models.Agent, error)) {
 	fake.updateMutex.Lock()
 	defer fake.updateMutex.Unlock()
 	fake.UpdateStub = stub
@@ -674,28 +674,28 @@ func (fake *FakeRepository) UpdateArgsForCall(i int) (string, models.AppParams) 
 	return argsForCall.arg1, argsForCall.arg2
 }
 
-func (fake *FakeRepository) UpdateReturns(result1 models.Application, result2 error) {
+func (fake *FakeRepository) UpdateReturns(result1 models.Agent, result2 error) {
 	fake.updateMutex.Lock()
 	defer fake.updateMutex.Unlock()
 	fake.UpdateStub = nil
 	fake.updateReturns = struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}{result1, result2}
 }
 
-func (fake *FakeRepository) UpdateReturnsOnCall(i int, result1 models.Application, result2 error) {
+func (fake *FakeRepository) UpdateReturnsOnCall(i int, result1 models.Agent, result2 error) {
 	fake.updateMutex.Lock()
 	defer fake.updateMutex.Unlock()
 	fake.UpdateStub = nil
 	if fake.updateReturnsOnCall == nil {
 		fake.updateReturnsOnCall = make(map[int]struct {
-			result1 models.Application
+			result1 models.Agent
 			result2 error
 		})
 	}
 	fake.updateReturnsOnCall[i] = struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}{result1, result2}
 }

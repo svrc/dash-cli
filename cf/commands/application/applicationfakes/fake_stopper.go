@@ -12,19 +12,19 @@ import (
 )
 
 type FakeStopper struct {
-	ApplicationStopStub        func(models.Application, string, string) (models.Application, error)
+	ApplicationStopStub        func(models.Agent, string, string) (models.Agent, error)
 	applicationStopMutex       sync.RWMutex
 	applicationStopArgsForCall []struct {
-		arg1 models.Application
+		arg1 models.Agent
 		arg2 string
 		arg3 string
 	}
 	applicationStopReturns struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}
 	applicationStopReturnsOnCall map[int]struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}
 	ExecuteStub        func(flags.FlagContext) error
@@ -78,11 +78,11 @@ type FakeStopper struct {
 	invocationsMutex sync.RWMutex
 }
 
-func (fake *FakeStopper) ApplicationStop(arg1 models.Application, arg2 string, arg3 string) (models.Application, error) {
+func (fake *FakeStopper) ApplicationStop(arg1 models.Agent, arg2 string, arg3 string) (models.Agent, error) {
 	fake.applicationStopMutex.Lock()
 	ret, specificReturn := fake.applicationStopReturnsOnCall[len(fake.applicationStopArgsForCall)]
 	fake.applicationStopArgsForCall = append(fake.applicationStopArgsForCall, struct {
-		arg1 models.Application
+		arg1 models.Agent
 		arg2 string
 		arg3 string
 	}{arg1, arg2, arg3})
@@ -105,41 +105,41 @@ func (fake *FakeStopper) ApplicationStopCallCount() int {
 	return len(fake.applicationStopArgsForCall)
 }
 
-func (fake *FakeStopper) ApplicationStopCalls(stub func(models.Application, string, string) (models.Application, error)) {
+func (fake *FakeStopper) ApplicationStopCalls(stub func(models.Agent, string, string) (models.Agent, error)) {
 	fake.applicationStopMutex.Lock()
 	defer fake.applicationStopMutex.Unlock()
 	fake.ApplicationStopStub = stub
 }
 
-func (fake *FakeStopper) ApplicationStopArgsForCall(i int) (models.Application, string, string) {
+func (fake *FakeStopper) ApplicationStopArgsForCall(i int) (models.Agent, string, string) {
 	fake.applicationStopMutex.RLock()
 	defer fake.applicationStopMutex.RUnlock()
 	argsForCall := fake.applicationStopArgsForCall[i]
 	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3
 }
 
-func (fake *FakeStopper) ApplicationStopReturns(result1 models.Application, result2 error) {
+func (fake *FakeStopper) ApplicationStopReturns(result1 models.Agent, result2 error) {
 	fake.applicationStopMutex.Lock()
 	defer fake.applicationStopMutex.Unlock()
 	fake.ApplicationStopStub = nil
 	fake.applicationStopReturns = struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}{result1, result2}
 }
 
-func (fake *FakeStopper) ApplicationStopReturnsOnCall(i int, result1 models.Application, result2 error) {
+func (fake *FakeStopper) ApplicationStopReturnsOnCall(i int, result1 models.Agent, result2 error) {
 	fake.applicationStopMutex.Lock()
 	defer fake.applicationStopMutex.Unlock()
 	fake.ApplicationStopStub = nil
 	if fake.applicationStopReturnsOnCall == nil {
 		fake.applicationStopReturnsOnCall = make(map[int]struct {
-			result1 models.Application
+			result1 models.Agent
 			result2 error
 		})
 	}
 	fake.applicationStopReturnsOnCall[i] = struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}{result1, result2}
 }

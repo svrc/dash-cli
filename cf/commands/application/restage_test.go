@@ -20,7 +20,7 @@ import (
 var _ = Describe("restage command", func() {
 	var (
 		ui                  *testterm.FakeUI
-		app                 models.Application
+		app                 models.Agent
 		appRepo             *applicationsfakes.FakeRepository
 		configRepo          coreconfig.Repository
 		requirementsFactory *requirementsfakes.FakeFactory
@@ -43,7 +43,7 @@ var _ = Describe("restage command", func() {
 	BeforeEach(func() {
 		ui = &testterm.FakeUI{}
 
-		app = models.Application{}
+		app = models.Agent{}
 		app.Name = "my-app"
 		app.PackageState = "STAGED"
 		appRepo = new(applicationsfakes.FakeRepository)
@@ -89,7 +89,7 @@ var _ = Describe("restage command", func() {
 	})
 
 	It("fails with usage when the app cannot be found", func() {
-		appRepo.ReadReturns(models.Application{}, errors.NewModelNotFoundError("app", "hocus-pocus"))
+		appRepo.ReadReturns(models.Agent{}, errors.NewModelNotFoundError("app", "hocus-pocus"))
 		runCommand("hocus-pocus")
 
 		Expect(ui.Outputs()).To(ContainSubstrings(
@@ -100,7 +100,7 @@ var _ = Describe("restage command", func() {
 
 	Context("when the app is found", func() {
 		BeforeEach(func() {
-			app = models.Application{}
+			app = models.Agent{}
 			app.Name = "my-app"
 			app.GUID = "the-app-guid"
 
@@ -130,12 +130,12 @@ var _ = Describe("restage command", func() {
 })
 
 type fakeStagingWatcher struct {
-	watched   models.Application
+	watched   models.Agent
 	orgName   string
 	spaceName string
 }
 
-func (f *fakeStagingWatcher) WatchStaging(app models.Application, orgName, spaceName string, start func(models.Application) (models.Application, error)) (updatedApp models.Application, err error) {
+func (f *fakeStagingWatcher) WatchStaging(app models.Agent, orgName, spaceName string, start func(models.Agent) (models.Agent, error)) (updatedApp models.Agent, err error) {
 	f.watched = app
 	f.orgName = orgName
 	f.spaceName = spaceName

@@ -1,17 +1,17 @@
 package translatableerror
 
 type NoEligiblePackagesError struct {
-	AppName    string
+	AgentName  string
 	BinaryName string
 }
 
 func (NoEligiblePackagesError) Error() string {
-	return "App '{{.AppName}}' has no eligible packages.\n\nTIP: Use '{{.BinaryName}} packages {{.AppName}}' to list packages in your app. Use '{{.BinaryName}} create-package' to create one."
+	return "Agent '{{.AgentName}}' has no eligible packages.\n\nTIP: Use '{{.BinaryName}} packages {{.AgentName}}' to list packages in your agent. Use '{{.BinaryName}} create-package' to create one."
 }
 
 func (e NoEligiblePackagesError) Translate(translate func(string, ...interface{}) string) string {
 	return translate(e.Error(), map[string]interface{}{
-		"AppName":    e.AppName,
+		"AgentName":  e.AgentName,
 		"BinaryName": e.BinaryName,
 	})
 }

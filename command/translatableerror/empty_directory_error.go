@@ -5,7 +5,7 @@ type EmptyDirectoryError struct {
 }
 
 func (e EmptyDirectoryError) Error() string {
-	return "No app files found in '{{.Path}}'"
+	return "No agent files found in '{{.Path}}'"
 }
 
 func (e EmptyDirectoryError) Translate(translate func(string, ...interface{}) string) string {

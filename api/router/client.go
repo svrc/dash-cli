@@ -20,8 +20,8 @@ type Client struct {
 
 // Config allows the Client to be configured
 type Config struct {
-	// AppName is the name of the application/process using the client.
-	AppName string
+	// AgentName is the name of the application/process using the client.
+	AgentName string
 
 	// AppVersion is the version of the application/process using the client.
 	AppVersion string
@@ -39,7 +39,7 @@ type Config struct {
 // NewClient returns a new Router Client.
 func NewClient(config Config) *Client {
 	userAgent := fmt.Sprintf("%s/%s (%s; %s %s)",
-		config.AppName,
+		config.AgentName,
 		config.AppVersion,
 		runtime.Version(),
 		runtime.GOARCH,

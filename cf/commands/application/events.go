@@ -62,9 +62,9 @@ func (cmd *Events) SetDependency(deps commandregistry.Dependency, pluginCall boo
 func (cmd *Events) Execute(c flags.FlagContext) error {
 	app := cmd.appReq.GetApplication()
 
-	cmd.ui.Say(T("Getting events for app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...\n",
+	cmd.ui.Say(T("Getting events for app {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...\n",
 		map[string]interface{}{
-			"AppName":   terminal.EntityNameColor(app.Name),
+			"AgentName": terminal.EntityNameColor(app.Name),
 			"OrgName":   terminal.EntityNameColor(cmd.config.OrganizationFields().Name),
 			"SpaceName": terminal.EntityNameColor(cmd.config.SpaceFields().Name),
 			"Username":  terminal.EntityNameColor(cmd.config.Username())}))
@@ -97,8 +97,8 @@ func (cmd *Events) Execute(c flags.FlagContext) error {
 	}
 
 	if len(events) == 0 {
-		cmd.ui.Say(T("No events for app {{.AppName}}",
-			map[string]interface{}{"AppName": terminal.EntityNameColor(app.Name)}))
+		cmd.ui.Say(T("No events for app {{.AgentName}}",
+			map[string]interface{}{"AgentName": terminal.EntityNameColor(app.Name)}))
 		return nil
 	}
 	return nil

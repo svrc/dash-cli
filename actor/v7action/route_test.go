@@ -183,20 +183,20 @@ var _ = Describe("Route Actions", func() {
 
 	Describe("GetApplicationMapForRoute", func() {
 		var (
-			appsByAppGuid map[string]resources.Application
-			app1          resources.Application
-			app2          resources.Application
+			appsByAppGuid map[string]resources.Agent
+			app1          resources.Agent
+			app2          resources.Agent
 			route         resources.Route
 			warnings      Warnings
 			err           error
 		)
 
 		BeforeEach(func() {
-			app1 = resources.Application{
+			app1 = resources.Agent{
 				GUID: "app-guid-1",
 				Name: "app-name-1",
 			}
-			app2 = resources.Application{
+			app2 = resources.Agent{
 				GUID: "app-guid-2",
 				Name: "app-name-2",
 			}
@@ -228,13 +228,13 @@ var _ = Describe("Route Actions", func() {
 		When("CC successfully returns the response", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{app1, app2},
+					[]resources.Agent{app1, app2},
 					ccv3.Warnings{"get-apps-warning"},
 					nil,
 				)
 			})
 			It("returns a mapping from apps guids to apps", func() {
-				Expect(appsByAppGuid).To(Equal(map[string]resources.Application{"app-guid-1": app1, "app-guid-2": app2}))
+				Expect(appsByAppGuid).To(Equal(map[string]resources.Agent{"app-guid-1": app1, "app-guid-2": app2}))
 				Expect(warnings).To(ConsistOf("get-apps-warning"))
 				Expect(err).ToNot(HaveOccurred())
 			})
@@ -244,7 +244,7 @@ var _ = Describe("Route Actions", func() {
 			var cc_err = errors.New("failed to get route")
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{},
+					[]resources.Agent{},
 					ccv3.Warnings{"get-apps-warning"},
 					cc_err,
 				)
@@ -761,7 +761,7 @@ var _ = Describe("Route Actions", func() {
 			)
 
 			fakeCloudControllerClient.GetApplicationsReturns(
-				[]resources.Application{
+				[]resources.Agent{
 					{
 						GUID: "app-guid-1",
 						Name: "app-name-1",
@@ -950,7 +950,7 @@ var _ = Describe("Route Actions", func() {
 			BeforeEach(func() {
 				var (
 					manySpaces           []resources.Space
-					manyApps             []resources.Application
+					manyApps             []resources.Agent
 					manyRouteBindings    []resources.RouteBinding
 					manyServiceInstances []resources.ServiceInstance
 				)
@@ -988,7 +988,7 @@ var _ = Describe("Route Actions", func() {
 						Name: fmt.Sprintf("fake-space-name-%d", i),
 					})
 
-					manyApps = append(manyApps, resources.Application{
+					manyApps = append(manyApps, resources.Agent{
 						GUID: fmt.Sprintf("fake-app-guid-%d", i),
 						Name: fmt.Sprintf("fake-app-name-%d", i),
 					})

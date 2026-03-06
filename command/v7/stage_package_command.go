@@ -16,10 +16,10 @@ import (
 type StagePackageCommand struct {
 	BaseCommand
 
-	RequiredArgs    flag.AppName `positional-args:"yes"`
-	PackageGUID     string       `long:"package-guid" description:"The guid of the package to stage (default: latest ready package)"`
-	usage           interface{}  `usage:"CF_NAME stage-package APP_NAME [--package-guid PACKAGE_GUID]"`
-	relatedCommands interface{}  `related_commands:"app, create-package, droplets, packages, push, set-droplet"`
+	RequiredArgs    flag.AgentName `positional-args:"yes"`
+	PackageGUID     string         `long:"package-guid" description:"The guid of the package to stage (default: latest ready package)"`
+	usage           interface{}    `usage:"CF_NAME stage-package AGENT_NAME [--package-guid PACKAGE_GUID]"`
+	relatedCommands interface{}    `related_commands:"agent, create-package, droplets, packages, push, set-droplet"`
 
 	envCFStagingTimeout interface{} `environmentName:"DASH_STAGING_TIMEOUT" environmentDescription:"Max wait time for staging, in minutes" environmentDefault:"15"`
 
@@ -51,8 +51,8 @@ func (cmd StagePackageCommand) Execute(args []string) error {
 		return err
 	}
 
-	cmd.UI.DisplayTextWithFlavor("Staging package for {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
-		"AppName":   cmd.RequiredArgs.AppName,
+	cmd.UI.DisplayTextWithFlavor("Staging package for {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
+		"AgentName": cmd.RequiredArgs.AgentName,
 		"OrgName":   cmd.Config.TargetedOrganization().Name,
 		"SpaceName": cmd.Config.TargetedSpace().Name,
 		"Username":  user.Name,
@@ -61,7 +61,7 @@ func (cmd StagePackageCommand) Execute(args []string) error {
 	packageGUID := cmd.PackageGUID
 
 	if packageGUID == "" {
-		app, warnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AppName, cmd.Config.TargetedSpace().GUID)
+		app, warnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AgentName, cmd.Config.TargetedSpace().GUID)
 		cmd.UI.DisplayWarnings(warnings)
 		if err != nil {
 			return err
@@ -76,7 +76,7 @@ func (cmd StagePackageCommand) Execute(args []string) error {
 		packageGUID = pkg.GUID
 	}
 
-	logStream, logErrStream, stopLogStreamFunc, logWarnings, logErr := cmd.Actor.GetStreamingLogsForApplicationByNameAndSpace(cmd.RequiredArgs.AppName, cmd.Config.TargetedSpace().GUID, cmd.LogCacheClient)
+	logStream, logErrStream, stopLogStreamFunc, logWarnings, logErr := cmd.Actor.GetStreamingLogsForApplicationByNameAndSpace(cmd.RequiredArgs.AgentName, cmd.Config.TargetedSpace().GUID, cmd.LogCacheClient)
 	cmd.UI.DisplayWarnings(logWarnings)
 	if logErr != nil {
 		return logErr
@@ -85,7 +85,7 @@ func (cmd StagePackageCommand) Execute(args []string) error {
 
 	dropletStream, warningsStream, errStream := cmd.Actor.StagePackage(
 		packageGUID,
-		cmd.RequiredArgs.AppName,
+		cmd.RequiredArgs.AgentName,
 		cmd.Config.TargetedSpace().GUID,
 	)
 

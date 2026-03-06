@@ -8,11 +8,11 @@ import (
 type DeleteCommand struct {
 	BaseCommand
 
-	RequiredArgs       flag.AppName `positional-args:"yes"`
-	Force              bool         `short:"f" description:"Force deletion without confirmation"`
-	DeleteMappedRoutes bool         `short:"r" description:"Also delete any mapped routes"`
-	usage              interface{}  `usage:"CF_NAME delete APP_NAME [-r] [-f]"`
-	relatedCommands    interface{}  `related_commands:"apps, scale, stop"`
+	RequiredArgs       flag.AgentName `positional-args:"yes"`
+	Force              bool           `short:"f" description:"Force deletion without confirmation"`
+	DeleteMappedRoutes bool           `short:"r" description:"Also delete any mapped routes"`
+	usage              interface{}    `usage:"CF_NAME delete AGENT_NAME [-r] [-f]"`
+	relatedCommands    interface{}    `related_commands:"agents, scale, stop"`
 }
 
 func (cmd DeleteCommand) Execute(args []string) error {
@@ -27,14 +27,14 @@ func (cmd DeleteCommand) Execute(args []string) error {
 	}
 
 	if !cmd.Force {
-		prompt := "Really delete the app {{.AppName}}?"
+		prompt := "Really delete the agent {{.AgentName}}?"
 		if cmd.DeleteMappedRoutes {
-			prompt = "Really delete the app {{.AppName}} and associated routes?"
-			cmd.UI.DisplayText("Deleting the app and associated routes will make apps with this route, in any org, unreachable.")
+			prompt = "Really delete the agent {{.AgentName}} and associated routes?"
+			cmd.UI.DisplayText("Deleting the agent and associated routes will make agents with this route, in any org, unreachable.")
 		}
 
 		response, promptErr := cmd.UI.DisplayBoolPrompt(false, prompt, map[string]interface{}{
-			"AppName": cmd.RequiredArgs.AppName,
+			"AgentName": cmd.RequiredArgs.AgentName,
 		})
 
 		if promptErr != nil {
@@ -42,37 +42,37 @@ func (cmd DeleteCommand) Execute(args []string) error {
 		}
 
 		if !response {
-			cmd.UI.DisplayText("App '{{.AppName}}' has not been deleted.", map[string]interface{}{
-				"AppName": cmd.RequiredArgs.AppName,
+			cmd.UI.DisplayText("Agent '{{.AgentName}}' has not been deleted.", map[string]interface{}{
+				"AgentName": cmd.RequiredArgs.AgentName,
 			})
 			return nil
 		}
 	}
 
-	cmd.UI.DisplayTextWithFlavor("Deleting app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
-		"AppName":   cmd.RequiredArgs.AppName,
+	cmd.UI.DisplayTextWithFlavor("Deleting agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
+		"AgentName": cmd.RequiredArgs.AgentName,
 		"OrgName":   cmd.Config.TargetedOrganization().Name,
 		"SpaceName": cmd.Config.TargetedSpace().Name,
 		"Username":  currentUser.Name,
 	})
 
 	warnings, err := cmd.Actor.DeleteApplicationByNameAndSpace(
-		cmd.RequiredArgs.AppName,
+		cmd.RequiredArgs.AgentName,
 		cmd.Config.TargetedSpace().GUID,
 		cmd.DeleteMappedRoutes,
 	)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		switch err.(type) {
-		case actionerror.ApplicationNotFoundError:
-			cmd.UI.DisplayWarning("App '{{.AppName}}' does not exist.", map[string]interface{}{
-				"AppName": cmd.RequiredArgs.AppName,
+		case actionerror.AgentNotFoundError:
+			cmd.UI.DisplayWarning("Agent '{{.AgentName}}' does not exist.", map[string]interface{}{
+				"AgentName": cmd.RequiredArgs.AgentName,
 			})
 		case actionerror.RouteBoundToMultipleAppsError:
 			cmd.UI.DeferText(
-				"\nTIP: Run 'cf delete {{.AppName}}' to delete the app and 'cf delete-route' to delete the route.",
+				"\nTIP: Run 'cf delete {{.AgentName}}' to delete the agent and 'cf delete-route' to delete the route.",
 				map[string]interface{}{
-					"AppName": cmd.RequiredArgs.AppName,
+					"AgentName": cmd.RequiredArgs.AgentName,
 				},
 			)
 			return err

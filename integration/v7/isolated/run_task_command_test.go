@@ -20,7 +20,7 @@ var _ = Describe("run-task command", func() {
 			Expect(session).To(Say("NAME:"))
 			Expect(session).To(Say("   run-task - Run a one-off task on an app"))
 			Expect(session).To(Say("USAGE:"))
-			Expect(session).To(Say(`   cf run-task APP_NAME \[--command COMMAND\] \[-k DISK] \[-m MEMORY\] \[-l LOG_RATE_LIMIT\] \[--name TASK_NAME\] \[--process PROCESS_TYPE\]`))
+			Expect(session).To(Say(`   cf run-task AGENT_NAME \[--command COMMAND\] \[-k DISK] \[-m MEMORY\] \[-l LOG_RATE_LIMIT\] \[--name TASK_NAME\] \[--process PROCESS_TYPE\]`))
 			Expect(session).To(Say("TIP:"))
 			Expect(session).To(Say("   Use 'cf logs' to display the logs of the app and all its tasks. If your task name is unique, grep this command's output for the task name to view task-specific logs."))
 			Expect(session).To(Say("EXAMPLES:"))

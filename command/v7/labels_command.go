@@ -15,7 +15,7 @@ import (
 type ResourceType string
 
 const (
-	App             ResourceType = "app"
+	App             ResourceType = "agent"
 	Buildpack       ResourceType = "buildpack"
 	Domain          ResourceType = "domain"
 	Org             ResourceType = "org"
@@ -115,14 +115,14 @@ func (cmd LabelsCommand) Usage() string {
 
 func (cmd LabelsCommand) Examples() string {
 	return `
-cf labels app dora
+cf labels agent dora
 cf labels org business
 cf labels buildpack go_buildpack --stack cflinuxfs4`
 }
 
 func (cmd LabelsCommand) Resources() string {
 	return `
-app
+agent
 buildpack
 domain
 org

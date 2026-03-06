@@ -43,7 +43,7 @@ func (cmd SetSpaceIsolationSegmentCommand) Execute(args []string) error {
 	}
 
 	cmd.UI.DisplayOK()
-	cmd.UI.DisplayText("TIP: Restart applications in this space to relocate them to this isolation segment.")
+	cmd.UI.DisplayText("TIP: Restart agents in this space to relocate them to this isolation segment.")
 
 	return nil
 }

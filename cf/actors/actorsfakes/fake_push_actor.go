@@ -29,11 +29,11 @@ type FakePushActor struct {
 		result2 bool
 		result3 error
 	}
-	MapManifestRouteStub        func(string, models.Application, models.AppParams) error
+	MapManifestRouteStub        func(string, models.Agent, models.AppParams) error
 	mapManifestRouteMutex       sync.RWMutex
 	mapManifestRouteArgsForCall []struct {
 		arg1 string
-		arg2 models.Application
+		arg2 models.Agent
 		arg3 models.AppParams
 	}
 	mapManifestRouteReturns struct {
@@ -157,12 +157,12 @@ func (fake *FakePushActor) GatherFilesReturnsOnCall(i int, result1 []resources.A
 	}{result1, result2, result3}
 }
 
-func (fake *FakePushActor) MapManifestRoute(arg1 string, arg2 models.Application, arg3 models.AppParams) error {
+func (fake *FakePushActor) MapManifestRoute(arg1 string, arg2 models.Agent, arg3 models.AppParams) error {
 	fake.mapManifestRouteMutex.Lock()
 	ret, specificReturn := fake.mapManifestRouteReturnsOnCall[len(fake.mapManifestRouteArgsForCall)]
 	fake.mapManifestRouteArgsForCall = append(fake.mapManifestRouteArgsForCall, struct {
 		arg1 string
-		arg2 models.Application
+		arg2 models.Agent
 		arg3 models.AppParams
 	}{arg1, arg2, arg3})
 	stub := fake.MapManifestRouteStub
@@ -184,13 +184,13 @@ func (fake *FakePushActor) MapManifestRouteCallCount() int {
 	return len(fake.mapManifestRouteArgsForCall)
 }
 
-func (fake *FakePushActor) MapManifestRouteCalls(stub func(string, models.Application, models.AppParams) error) {
+func (fake *FakePushActor) MapManifestRouteCalls(stub func(string, models.Agent, models.AppParams) error) {
 	fake.mapManifestRouteMutex.Lock()
 	defer fake.mapManifestRouteMutex.Unlock()
 	fake.MapManifestRouteStub = stub
 }
 
-func (fake *FakePushActor) MapManifestRouteArgsForCall(i int) (string, models.Application, models.AppParams) {
+func (fake *FakePushActor) MapManifestRouteArgsForCall(i int) (string, models.Agent, models.AppParams) {
 	fake.mapManifestRouteMutex.RLock()
 	defer fake.mapManifestRouteMutex.RUnlock()
 	argsForCall := fake.mapManifestRouteArgsForCall[i]

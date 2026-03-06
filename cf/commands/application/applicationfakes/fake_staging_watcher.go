@@ -9,34 +9,34 @@ import (
 )
 
 type FakeStagingWatcher struct {
-	WatchStagingStub        func(models.Application, string, string, func(app models.Application) (models.Application, error)) (models.Application, error)
+	WatchStagingStub        func(models.Agent, string, string, func(app models.Agent) (models.Agent, error)) (models.Agent, error)
 	watchStagingMutex       sync.RWMutex
 	watchStagingArgsForCall []struct {
-		arg1 models.Application
+		arg1 models.Agent
 		arg2 string
 		arg3 string
-		arg4 func(app models.Application) (models.Application, error)
+		arg4 func(app models.Agent) (models.Agent, error)
 	}
 	watchStagingReturns struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}
 	watchStagingReturnsOnCall map[int]struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}
 	invocations      map[string][][]interface{}
 	invocationsMutex sync.RWMutex
 }
 
-func (fake *FakeStagingWatcher) WatchStaging(arg1 models.Application, arg2 string, arg3 string, arg4 func(app models.Application) (models.Application, error)) (models.Application, error) {
+func (fake *FakeStagingWatcher) WatchStaging(arg1 models.Agent, arg2 string, arg3 string, arg4 func(app models.Agent) (models.Agent, error)) (models.Agent, error) {
 	fake.watchStagingMutex.Lock()
 	ret, specificReturn := fake.watchStagingReturnsOnCall[len(fake.watchStagingArgsForCall)]
 	fake.watchStagingArgsForCall = append(fake.watchStagingArgsForCall, struct {
-		arg1 models.Application
+		arg1 models.Agent
 		arg2 string
 		arg3 string
-		arg4 func(app models.Application) (models.Application, error)
+		arg4 func(app models.Agent) (models.Agent, error)
 	}{arg1, arg2, arg3, arg4})
 	stub := fake.WatchStagingStub
 	fakeReturns := fake.watchStagingReturns
@@ -57,41 +57,41 @@ func (fake *FakeStagingWatcher) WatchStagingCallCount() int {
 	return len(fake.watchStagingArgsForCall)
 }
 
-func (fake *FakeStagingWatcher) WatchStagingCalls(stub func(models.Application, string, string, func(app models.Application) (models.Application, error)) (models.Application, error)) {
+func (fake *FakeStagingWatcher) WatchStagingCalls(stub func(models.Agent, string, string, func(app models.Agent) (models.Agent, error)) (models.Agent, error)) {
 	fake.watchStagingMutex.Lock()
 	defer fake.watchStagingMutex.Unlock()
 	fake.WatchStagingStub = stub
 }
 
-func (fake *FakeStagingWatcher) WatchStagingArgsForCall(i int) (models.Application, string, string, func(app models.Application) (models.Application, error)) {
+func (fake *FakeStagingWatcher) WatchStagingArgsForCall(i int) (models.Agent, string, string, func(app models.Agent) (models.Agent, error)) {
 	fake.watchStagingMutex.RLock()
 	defer fake.watchStagingMutex.RUnlock()
 	argsForCall := fake.watchStagingArgsForCall[i]
 	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3, argsForCall.arg4
 }
 
-func (fake *FakeStagingWatcher) WatchStagingReturns(result1 models.Application, result2 error) {
+func (fake *FakeStagingWatcher) WatchStagingReturns(result1 models.Agent, result2 error) {
 	fake.watchStagingMutex.Lock()
 	defer fake.watchStagingMutex.Unlock()
 	fake.WatchStagingStub = nil
 	fake.watchStagingReturns = struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}{result1, result2}
 }
 
-func (fake *FakeStagingWatcher) WatchStagingReturnsOnCall(i int, result1 models.Application, result2 error) {
+func (fake *FakeStagingWatcher) WatchStagingReturnsOnCall(i int, result1 models.Agent, result2 error) {
 	fake.watchStagingMutex.Lock()
 	defer fake.watchStagingMutex.Unlock()
 	fake.WatchStagingStub = nil
 	if fake.watchStagingReturnsOnCall == nil {
 		fake.watchStagingReturnsOnCall = make(map[int]struct {
-			result1 models.Application
+			result1 models.Agent
 			result2 error
 		})
 	}
 	fake.watchStagingReturnsOnCall[i] = struct {
-		result1 models.Application
+		result1 models.Agent
 		result2 error
 	}{result1, result2}
 }

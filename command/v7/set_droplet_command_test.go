@@ -37,11 +37,11 @@ var _ = Describe("set-droplet Command", func() {
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
-		app = "some-app"
+		app = "some-agent"
 		dropletGUID = "some-droplet-guid"
 
 		cmd = v7.SetDropletCommand{
-			RequiredArgs: flag.AppDroplet{AppName: app, DropletGUID: dropletGUID},
+			RequiredArgs: flag.AgentDroplet{AgentName: app, DropletGUID: dropletGUID},
 
 			BaseCommand: v7.BaseCommand{
 				UI:          testUI,
@@ -88,7 +88,7 @@ var _ = Describe("set-droplet Command", func() {
 		})
 	})
 
-	When("the droplet has been set to the app", func() {
+	When("the droplet has been set to the agent", func() {
 		BeforeEach(func() {
 			fakeConfig.TargetedOrganizationReturns(configv3.Organization{
 				Name: "some-org",
@@ -104,7 +104,7 @@ var _ = Describe("set-droplet Command", func() {
 		It("displays that the droplet was assigned", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 
-			Expect(testUI.Out).To(Say("Setting app some-app to droplet some-droplet-guid in org some-org / space some-space as steve..."))
+			Expect(testUI.Out).To(Say("Setting agent some-agent to droplet some-droplet-guid in org some-org / space some-space as steve..."))
 
 			Expect(testUI.Err).To(Say("warning-1"))
 			Expect(testUI.Err).To(Say("warning-2"))
@@ -112,7 +112,7 @@ var _ = Describe("set-droplet Command", func() {
 
 			Expect(fakeActor.SetApplicationDropletByApplicationNameAndSpaceCallCount()).To(Equal(1))
 			appName, spaceGUID, dropletGUID := fakeActor.SetApplicationDropletByApplicationNameAndSpaceArgsForCall(0)
-			Expect(appName).To(Equal("some-app"))
+			Expect(appName).To(Equal("some-agent"))
 			Expect(spaceGUID).To(Equal("some-space-guid"))
 			Expect(dropletGUID).To(Equal("some-droplet-guid"))
 		})
@@ -128,14 +128,14 @@ var _ = Describe("set-droplet Command", func() {
 				Name: "some-space",
 			})
 			fakeActor.GetCurrentUserReturns(configv3.User{Name: "steve"}, nil)
-			expectedErr = actionerror.ApplicationNotFoundError{Name: app}
+			expectedErr = actionerror.AgentNotFoundError{Name: app}
 			fakeActor.SetApplicationDropletByApplicationNameAndSpaceReturns(v7action.Warnings{"warning-1", "warning-2"}, expectedErr)
 		})
 
 		It("displays that the droplet was assigned", func() {
-			Expect(executeErr).To(Equal(actionerror.ApplicationNotFoundError{Name: app}))
+			Expect(executeErr).To(Equal(actionerror.AgentNotFoundError{Name: app}))
 
-			Expect(testUI.Out).To(Say("Setting app some-app to droplet some-droplet-guid in org some-org / space some-space as steve..."))
+			Expect(testUI.Out).To(Say("Setting agent some-agent to droplet some-droplet-guid in org some-org / space some-space as steve..."))
 
 			Expect(testUI.Err).To(Say("warning-1"))
 			Expect(testUI.Err).To(Say("warning-2"))

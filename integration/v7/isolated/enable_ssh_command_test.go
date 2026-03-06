@@ -39,7 +39,7 @@ var _ = Describe("enable-ssh command", func() {
 				Eventually(session).Should(Say("NAME:"))
 				Eventually(session).Should(Say("enable-ssh - Enable ssh for the application"))
 				Eventually(session).Should(Say("USAGE:"))
-				Eventually(session).Should(Say("cf enable-ssh APP_NAME"))
+				Eventually(session).Should(Say("cf enable-ssh AGENT_NAME"))
 				Eventually(session).Should(Say("SEE ALSO:"))
 				Eventually(session).Should(Say("allow-space-ssh, space-ssh-allowed, ssh, ssh-enabled"))
 				Eventually(session).Should(Exit(0))

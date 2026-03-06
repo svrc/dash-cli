@@ -23,7 +23,7 @@ var _ = Describe("cleanup-outdated-service-bindings command", func() {
 			Say(`\s+cleanup-outdated-service-bindings - Cleans up old service bindings for an app, keeping only the most recent binding for each service instance\n`),
 			Say(`\n`),
 			Say(`USAGE:\n`),
-			Say(`\s+cf cleanup-outdated-service-bindings APP_NAME \[--keep-last N\] \[--service-instance SERVICE_INSTANCE_NAME\] \[--force\] \[--wait\]\n`),
+			Say(`\s+cf cleanup-outdated-service-bindings AGENT_NAME \[--keep-last N\] \[--service-instance SERVICE_INSTANCE_NAME\] \[--force\] \[--wait\]\n`),
 			Say(`\n`),
 			Say(`EXAMPLES:\n`),
 			Say(`\s+cf cleanup-outdated-service-bindings myapp\n`),

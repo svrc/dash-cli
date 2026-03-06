@@ -3,19 +3,19 @@ package v7action_test
 import (
 	"errors"
 
+	"code.cloudfoundry.org/clock"
 	"code.dash.sh/cli/v9/actor/actionerror"
 	. "code.dash.sh/cli/v9/actor/v7action"
 	"code.dash.sh/cli/v9/actor/v7action/v7actionfakes"
 	"code.dash.sh/cli/v9/api/cloudcontroller/ccerror"
 	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3"
 	"code.dash.sh/cli/v9/resources"
-	"code.cloudfoundry.org/clock"
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )
 
-var _ = Describe("Application Manifest Actions", func() {
+var _ = Describe("Agent Manifest Actions", func() {
 	var (
 		actor                     *Actor
 		fakeCloudControllerClient *v7actionfakes.FakeCloudControllerClient
@@ -60,7 +60,7 @@ var _ = Describe("Application Manifest Actions", func() {
 				When("the app exists", func() {
 					BeforeEach(func() {
 						fakeCloudControllerClient.GetApplicationsReturns(
-							[]resources.Application{{GUID: "app-1-guid"}},
+							[]resources.Agent{{GUID: "app-1-guid"}},
 							ccv3.Warnings{"app-1-warning"},
 							nil,
 						)
@@ -226,7 +226,7 @@ var _ = Describe("Application Manifest Actions", func() {
 		When("getting the application is successful", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{Name: appName, GUID: "some-app-guid"},
 					},
 					ccv3.Warnings{"get-application-warning"},

@@ -38,10 +38,10 @@ var _ = Describe("delete Command", func() {
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
-		app = "some-app"
+		app = "some-agent"
 
 		cmd = DeleteCommand{
-			RequiredArgs: flag.AppName{AppName: app},
+			RequiredArgs: flag.AgentName{AgentName: app},
 
 			BaseCommand: BaseCommand{
 				UI:          testUI,
@@ -82,20 +82,20 @@ var _ = Describe("delete Command", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 
 			Expect(testUI.Err).To(Say("some-warning"))
-			Expect(testUI.Out).To(Say(`Deleting the app and associated routes will make apps with this route, in any org, unreachable\.`))
-			Expect(testUI.Out).To(Say(`Deleting app some-app in org some-org / space some-space as steve\.\.\.`))
+			Expect(testUI.Out).To(Say(`Deleting the agent and associated routes will make agents with this route, in any org, unreachable\.`))
+			Expect(testUI.Out).To(Say(`Deleting agent some-agent in org some-org / space some-space as steve\.\.\.`))
 			Expect(testUI.Out).To(Say("OK"))
-			Expect(testUI.Out).NotTo(Say(`App 'some-app' does not exist\.`))
+			Expect(testUI.Out).NotTo(Say(`Agent 'some-agent' does not exist\.`))
 		})
 
-		It("deletes application and mapped routes", func() {
+		It("deletes agent and mapped routes", func() {
 			actualName, actualSpace, deleteMappedRoutes := fakeActor.DeleteApplicationByNameAndSpaceArgsForCall(0)
 			Expect(actualName).To(Equal(app))
 			Expect(actualSpace).To(Equal(fakeConfig.TargetedSpace().GUID))
 			Expect(deleteMappedRoutes).To(BeTrue())
 		})
 
-		When("the route is mapped to a different app", func() {
+		When("the route is mapped to a different agent", func() {
 			BeforeEach(func() {
 				fakeActor.DeleteApplicationByNameAndSpaceReturns(v7action.Warnings{"some-warning"}, actionerror.RouteBoundToMultipleAppsError{})
 			})
@@ -107,7 +107,7 @@ var _ = Describe("delete Command", func() {
 			It("defers showing a tip", func() {
 				Expect(testUI.Out).NotTo(Say("TIP"))
 				testUI.FlushDeferred()
-				Expect(testUI.Out).To(Say(`\n\nTIP: Run 'cf delete some-app' to delete the app and 'cf delete-route' to delete the route\.`))
+				Expect(testUI.Out).To(Say(`\n\nTIP: Run 'cf delete some-agent' to delete the agent and 'cf delete-route' to delete the route\.`))
 			})
 		})
 	})
@@ -160,13 +160,13 @@ var _ = Describe("delete Command", func() {
 				Expect(deleteMappedRoutes).To(BeFalse())
 			})
 
-			It("deletes the app", func() {
+			It("deletes the agent", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 
 				Expect(testUI.Err).To(Say("some-warning"))
-				Expect(testUI.Out).To(Say(`Deleting app some-app in org some-org / space some-space as steve\.\.\.`))
+				Expect(testUI.Out).To(Say(`Deleting agent some-agent in org some-org / space some-space as steve\.\.\.`))
 				Expect(testUI.Out).To(Say("OK"))
-				Expect(testUI.Out).NotTo(Say(`App 'some-app' does not exist\.`))
+				Expect(testUI.Out).NotTo(Say(`Agent 'some-agent' does not exist\.`))
 			})
 		})
 
@@ -179,7 +179,7 @@ var _ = Describe("delete Command", func() {
 			It("cancels the delete", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 
-				Expect(testUI.Out).To(Say(`App 'some-app' has not been deleted\.`))
+				Expect(testUI.Out).To(Say(`Agent 'some-agent' has not been deleted\.`))
 				Expect(fakeActor.DeleteApplicationByNameAndSpaceCallCount()).To(Equal(0))
 			})
 		})
@@ -193,7 +193,7 @@ var _ = Describe("delete Command", func() {
 			It("cancels the delete", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 
-				Expect(testUI.Out).To(Say(`App 'some-app' has not been deleted\.`))
+				Expect(testUI.Out).To(Say(`Agent 'some-agent' has not been deleted\.`))
 				Expect(fakeActor.DeleteApplicationByNameAndSpaceCallCount()).To(Equal(0))
 			})
 		})
@@ -207,9 +207,9 @@ var _ = Describe("delete Command", func() {
 			It("asks the user again", func() {
 				Expect(executeErr).NotTo(HaveOccurred())
 
-				Expect(testUI.Out).To(Say(`Really delete the app some-app\? \[yN\]`))
+				Expect(testUI.Out).To(Say(`Really delete the agent some-agent\? \[yN\]`))
 				Expect(testUI.Out).To(Say(`invalid input \(not y, n, yes, or no\)`))
-				Expect(testUI.Out).To(Say(`Really delete the app some-app\? \[yN\]`))
+				Expect(testUI.Out).To(Say(`Really delete the agent some-agent\? \[yN\]`))
 
 				Expect(fakeActor.DeleteApplicationByNameAndSpaceCallCount()).To(Equal(0))
 			})
@@ -221,7 +221,7 @@ var _ = Describe("delete Command", func() {
 			cmd.Force = true
 		})
 
-		When("deleting the app errors", func() {
+		When("deleting the agent errors", func() {
 			Context("generic error", func() {
 				BeforeEach(func() {
 					fakeActor.DeleteApplicationByNameAndSpaceReturns(v7action.Warnings{"some-warning"}, errors.New("some-error"))
@@ -229,29 +229,29 @@ var _ = Describe("delete Command", func() {
 
 				It("displays all warnings, and returns the error", func() {
 					Expect(testUI.Err).To(Say("some-warning"))
-					Expect(testUI.Out).To(Say(`Deleting app some-app in org some-org / space some-space as steve\.\.\.`))
+					Expect(testUI.Out).To(Say(`Deleting agent some-agent in org some-org / space some-space as steve\.\.\.`))
 					Expect(testUI.Out).ToNot(Say("OK"))
 					Expect(executeErr).To(MatchError("some-error"))
 				})
 			})
 		})
 
-		When("the app doesn't exist", func() {
+		When("the agent doesn't exist", func() {
 			BeforeEach(func() {
-				fakeActor.DeleteApplicationByNameAndSpaceReturns(v7action.Warnings{"some-warning"}, actionerror.ApplicationNotFoundError{Name: "some-app"})
+				fakeActor.DeleteApplicationByNameAndSpaceReturns(v7action.Warnings{"some-warning"}, actionerror.AgentNotFoundError{Name: "some-agent"})
 			})
 
-			It("displays all warnings, that the app wasn't found, and does not error", func() {
+			It("displays all warnings, that the agent wasn't found, and does not error", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 
 				Expect(testUI.Err).To(Say("some-warning"))
-				Expect(testUI.Out).To(Say(`Deleting app some-app in org some-org / space some-space as steve\.\.\.`))
-				Expect(testUI.Err).To(Say(`App 'some-app' does not exist\.`))
+				Expect(testUI.Out).To(Say(`Deleting agent some-agent in org some-org / space some-space as steve\.\.\.`))
+				Expect(testUI.Err).To(Say(`Agent 'some-agent' does not exist\.`))
 				Expect(testUI.Out).To(Say("OK"))
 			})
 		})
 
-		When("the app exists", func() {
+		When("the agent exists", func() {
 			BeforeEach(func() {
 				fakeActor.DeleteApplicationByNameAndSpaceReturns(v7action.Warnings{"some-warning"}, nil)
 			})
@@ -260,9 +260,9 @@ var _ = Describe("delete Command", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 
 				Expect(testUI.Err).To(Say("some-warning"))
-				Expect(testUI.Out).To(Say(`Deleting app some-app in org some-org / space some-space as steve\.\.\.`))
+				Expect(testUI.Out).To(Say(`Deleting agent some-agent in org some-org / space some-space as steve\.\.\.`))
 				Expect(testUI.Out).To(Say("OK"))
-				Expect(testUI.Err).NotTo(Say(`App 'some-app' does not exist\.`))
+				Expect(testUI.Err).NotTo(Say(`Agent 'some-agent' does not exist\.`))
 			})
 		})
 	})

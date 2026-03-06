@@ -10,10 +10,10 @@ import (
 	. "github.com/onsi/gomega"
 )
 
-var _ = Describe("Application resources", func() {
+var _ = Describe("Agent resources", func() {
 	var resource *resources.ApplicationResource
 
-	Describe("New Application", func() {
+	Describe("New Agent", func() {
 		BeforeEach(func() {
 			resource = new(resources.ApplicationResource)
 		})

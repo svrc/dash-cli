@@ -15,7 +15,7 @@ import (
 	. "github.com/onsi/gomega"
 )
 
-var _ = Describe("Application", func() {
+var _ = Describe("Agent", func() {
 	var (
 		client    *Client
 		requester *ccv3fakes.FakeRequester
@@ -26,16 +26,16 @@ var _ = Describe("Application", func() {
 		client, _ = NewFakeRequesterTestClient(requester)
 	})
 
-	Describe("Application", func() {
+	Describe("Agent", func() {
 		Describe("MarshalJSON", func() {
 			var (
-				app      resources.Application
+				app      resources.Agent
 				appBytes []byte
 				err      error
 			)
 
 			BeforeEach(func() {
-				app = resources.Application{}
+				app = resources.Agent{}
 			})
 
 			JustBeforeEach(func() {
@@ -45,7 +45,7 @@ var _ = Describe("Application", func() {
 
 			When("no lifecycle is provided", func() {
 				BeforeEach(func() {
-					app = resources.Application{}
+					app = resources.Agent{}
 				})
 
 				It("omits the lifecycle from the JSON", func() {
@@ -55,7 +55,7 @@ var _ = Describe("Application", func() {
 
 			When("lifecycle type docker is provided", func() {
 				BeforeEach(func() {
-					app = resources.Application{
+					app = resources.Agent{
 						LifecycleType: constant.AppLifecycleTypeDocker,
 					}
 				})
@@ -130,7 +130,7 @@ var _ = Describe("Application", func() {
 
 			When("metadata is provided", func() {
 				BeforeEach(func() {
-					app = resources.Application{
+					app = resources.Agent{
 						Metadata: &resources.Metadata{
 							Labels: map[string]types.NullString{
 								"some-key":  types.NewNullString("some-value"),
@@ -152,7 +152,7 @@ var _ = Describe("Application", func() {
 
 				When("labels need to be removed", func() {
 					BeforeEach(func() {
-						app = resources.Application{
+						app = resources.Agent{
 							Metadata: &resources.Metadata{
 								Labels: map[string]types.NullString{
 									"some-key":      types.NewNullString("some-value"),
@@ -180,14 +180,14 @@ var _ = Describe("Application", func() {
 
 		Describe("UnmarshalJSON", func() {
 			var (
-				app      resources.Application
+				app      resources.Agent
 				appBytes []byte
 				err      error
 			)
 
 			BeforeEach(func() {
 				appBytes = []byte("{}")
-				app = resources.Application{}
+				app = resources.Agent{}
 			})
 
 			JustBeforeEach(func() {
@@ -201,7 +201,7 @@ var _ = Describe("Application", func() {
 				})
 
 				It("omits the lifecycle from the JSON", func() {
-					Expect(app).To(Equal(resources.Application{}))
+					Expect(app).To(Equal(resources.Agent{}))
 				})
 			})
 
@@ -210,7 +210,7 @@ var _ = Describe("Application", func() {
 					appBytes = []byte(`{"lifecycle":{"type":"docker","data":{}}}`)
 				})
 				It("sets the lifecycle type to docker with empty data", func() {
-					Expect(app).To(Equal(resources.Application{
+					Expect(app).To(Equal(resources.Agent{
 						LifecycleType: constant.AppLifecycleTypeDocker,
 					}))
 				})
@@ -223,7 +223,7 @@ var _ = Describe("Application", func() {
 					})
 
 					It("sets them in the JSON", func() {
-						Expect(app).To(Equal(resources.Application{
+						Expect(app).To(Equal(resources.Agent{
 							LifecycleType:       constant.AppLifecycleTypeBuildpack,
 							LifecycleBuildpacks: []string{"some-buildpack"},
 						}))
@@ -237,7 +237,7 @@ var _ = Describe("Application", func() {
 				})
 
 				It("sets the labels", func() {
-					Expect(app).To(Equal(resources.Application{
+					Expect(app).To(Equal(resources.Agent{
 						Metadata: &resources.Metadata{
 							Labels: map[string]types.NullString{
 								"some-key": types.NewNullString("some-value"),
@@ -251,9 +251,9 @@ var _ = Describe("Application", func() {
 
 	Describe("CreateApplication", func() {
 		var (
-			appToCreate resources.Application
+			appToCreate resources.Agent
 
-			createdApp resources.Application
+			createdApp resources.Agent
 			warnings   Warnings
 			executeErr error
 		)
@@ -265,11 +265,11 @@ var _ = Describe("Application", func() {
 		When("the application successfully is created", func() {
 			BeforeEach(func() {
 				requester.MakeRequestCalls(func(requestParams RequestParams) (JobURL, Warnings, error) {
-					requestParams.ResponseBody.(*resources.Application).GUID = "some-app-guid"
-					requestParams.ResponseBody.(*resources.Application).Name = requestParams.RequestBody.(resources.Application).Name
+					requestParams.ResponseBody.(*resources.Agent).GUID = "some-app-guid"
+					requestParams.ResponseBody.(*resources.Agent).Name = requestParams.RequestBody.(resources.Agent).Name
 					return "", Warnings{"this is a warning"}, nil
 				})
-				appToCreate = resources.Application{
+				appToCreate = resources.Agent{
 					Name:      "some-app-name",
 					SpaceGUID: "some-space-guid",
 				}
@@ -280,7 +280,7 @@ var _ = Describe("Application", func() {
 				actualParams := requester.MakeRequestArgsForCall(0)
 				Expect(actualParams.RequestName).To(Equal(internal.PostApplicationRequest))
 				Expect(actualParams.RequestBody).To(Equal(appToCreate))
-				_, ok := actualParams.ResponseBody.(*resources.Application)
+				_, ok := actualParams.ResponseBody.(*resources.Agent)
 				Expect(ok).To(BeTrue())
 			})
 
@@ -288,7 +288,7 @@ var _ = Describe("Application", func() {
 				Expect(executeErr).NotTo(HaveOccurred())
 				Expect(warnings).To(ConsistOf("this is a warning"))
 
-				Expect(createdApp).To(Equal(resources.Application{
+				Expect(createdApp).To(Equal(resources.Agent{
 					Name: "some-app-name",
 					GUID: "some-app-guid",
 				}))
@@ -343,7 +343,7 @@ var _ = Describe("Application", func() {
 			appName   = "some-app-name"
 			spaceGUID = "some-space-guid"
 
-			app        resources.Application
+			app        resources.Agent
 			warnings   Warnings
 			executeErr error
 		)
@@ -355,7 +355,7 @@ var _ = Describe("Application", func() {
 		When("the application exists", func() {
 			BeforeEach(func() {
 				requester.MakeListRequestCalls(func(requestParams RequestParams) (IncludedResources, Warnings, error) {
-					err := requestParams.AppendToList(resources.Application{GUID: "app-guid-2"})
+					err := requestParams.AppendToList(resources.Agent{GUID: "app-guid-2"})
 					Expect(err).NotTo(HaveOccurred())
 					return IncludedResources{}, Warnings{"this is a warning"}, nil
 				})
@@ -371,14 +371,14 @@ var _ = Describe("Application", func() {
 					{Key: PerPage, Values: []string{"1"}},
 					{Key: Page, Values: []string{"1"}},
 				}))
-				_, ok := actualParams.ResponseBody.(resources.Application)
+				_, ok := actualParams.ResponseBody.(resources.Agent)
 				Expect(ok).To(BeTrue())
 			})
 
 			It("returns the queried application and all warnings", func() {
 				Expect(executeErr).NotTo(HaveOccurred())
 				Expect(warnings).To(ConsistOf("this is a warning"))
-				Expect(app).To(Equal(resources.Application{GUID: "app-guid-2"}))
+				Expect(app).To(Equal(resources.Agent{GUID: "app-guid-2"}))
 			})
 		})
 
@@ -388,7 +388,7 @@ var _ = Describe("Application", func() {
 			})
 
 			It("returns an error and warnings", func() {
-				Expect(executeErr).To(MatchError(ccerror.ApplicationNotFoundError{Name: appName}))
+				Expect(executeErr).To(MatchError(ccerror.AgentNotFoundError{Name: appName}))
 				Expect(warnings).To(ConsistOf("this is a warning"))
 			})
 		})
@@ -440,7 +440,7 @@ var _ = Describe("Application", func() {
 		var (
 			filters []Query
 
-			apps       []resources.Application
+			apps       []resources.Agent
 			warnings   Warnings
 			executeErr error
 		)
@@ -452,7 +452,7 @@ var _ = Describe("Application", func() {
 		When("applications exist", func() {
 			BeforeEach(func() {
 				requester.MakeListRequestCalls(func(requestParams RequestParams) (IncludedResources, Warnings, error) {
-					err := requestParams.AppendToList(resources.Application{GUID: "app-guid-1"})
+					err := requestParams.AppendToList(resources.Agent{GUID: "app-guid-1"})
 					Expect(err).NotTo(HaveOccurred())
 					return IncludedResources{}, Warnings{"this is a warning", "this is another warning"}, nil
 				})
@@ -468,7 +468,7 @@ var _ = Describe("Application", func() {
 				actualParams := requester.MakeListRequestArgsForCall(0)
 				Expect(actualParams.RequestName).To(Equal(internal.GetApplicationsRequest))
 				Expect(actualParams.Query).To(Equal(filters))
-				_, ok := actualParams.ResponseBody.(resources.Application)
+				_, ok := actualParams.ResponseBody.(resources.Agent)
 				Expect(ok).To(BeTrue())
 			})
 
@@ -476,7 +476,7 @@ var _ = Describe("Application", func() {
 				Expect(executeErr).NotTo(HaveOccurred())
 				Expect(warnings).To(ConsistOf("this is a warning", "this is another warning"))
 
-				Expect(apps).To(ConsistOf(resources.Application{GUID: "app-guid-1"}))
+				Expect(apps).To(ConsistOf(resources.Agent{GUID: "app-guid-1"}))
 			})
 		})
 
@@ -525,9 +525,9 @@ var _ = Describe("Application", func() {
 
 	Describe("UpdateApplication", func() {
 		var (
-			appToUpdate resources.Application
+			appToUpdate resources.Agent
 
-			updatedApp resources.Application
+			updatedApp resources.Agent
 			warnings   Warnings
 			executeErr error
 		)
@@ -539,16 +539,16 @@ var _ = Describe("Application", func() {
 		When("the application successfully is updated", func() {
 			BeforeEach(func() {
 				requester.MakeRequestCalls(func(requestParams RequestParams) (JobURL, Warnings, error) {
-					requestParams.ResponseBody.(*resources.Application).GUID = "some-app-guid"
-					requestParams.ResponseBody.(*resources.Application).Name = requestParams.RequestBody.(resources.Application).Name
-					requestParams.ResponseBody.(*resources.Application).StackName = requestParams.RequestBody.(resources.Application).StackName
-					requestParams.ResponseBody.(*resources.Application).LifecycleType = requestParams.RequestBody.(resources.Application).LifecycleType
-					requestParams.ResponseBody.(*resources.Application).LifecycleBuildpacks = requestParams.RequestBody.(resources.Application).LifecycleBuildpacks
-					requestParams.ResponseBody.(*resources.Application).SpaceGUID = requestParams.RequestBody.(resources.Application).SpaceGUID
+					requestParams.ResponseBody.(*resources.Agent).GUID = "some-app-guid"
+					requestParams.ResponseBody.(*resources.Agent).Name = requestParams.RequestBody.(resources.Agent).Name
+					requestParams.ResponseBody.(*resources.Agent).StackName = requestParams.RequestBody.(resources.Agent).StackName
+					requestParams.ResponseBody.(*resources.Agent).LifecycleType = requestParams.RequestBody.(resources.Agent).LifecycleType
+					requestParams.ResponseBody.(*resources.Agent).LifecycleBuildpacks = requestParams.RequestBody.(resources.Agent).LifecycleBuildpacks
+					requestParams.ResponseBody.(*resources.Agent).SpaceGUID = requestParams.RequestBody.(resources.Agent).SpaceGUID
 					return "", Warnings{"this is a warning"}, nil
 				})
 
-				appToUpdate = resources.Application{
+				appToUpdate = resources.Agent{
 					GUID:                "some-app-guid",
 					Name:                "some-app-name",
 					StackName:           "some-stack-name",
@@ -564,7 +564,7 @@ var _ = Describe("Application", func() {
 				Expect(actualParams.RequestName).To(Equal(internal.PatchApplicationRequest))
 				Expect(actualParams.URIParams).To(Equal(internal.Params{"app_guid": "some-app-guid"}))
 				Expect(actualParams.RequestBody).To(Equal(appToUpdate))
-				_, ok := actualParams.ResponseBody.(*resources.Application)
+				_, ok := actualParams.ResponseBody.(*resources.Agent)
 				Expect(ok).To(BeTrue())
 			})
 
@@ -572,7 +572,7 @@ var _ = Describe("Application", func() {
 				Expect(executeErr).NotTo(HaveOccurred())
 				Expect(warnings).To(ConsistOf("this is a warning"))
 
-				Expect(updatedApp).To(Equal(resources.Application{
+				Expect(updatedApp).To(Equal(resources.Agent{
 					GUID:                "some-app-guid",
 					StackName:           "some-stack-name",
 					LifecycleBuildpacks: []string{"some-buildpack"},
@@ -631,7 +631,7 @@ var _ = Describe("Application", func() {
 			newAppName string
 			appGUID    string
 
-			updatedApp resources.Application
+			updatedApp resources.Agent
 			warnings   Warnings
 			executeErr error
 		)
@@ -646,12 +646,12 @@ var _ = Describe("Application", func() {
 		When("the application successfully is updated", func() {
 			BeforeEach(func() {
 				requester.MakeRequestCalls(func(requestParams RequestParams) (JobURL, Warnings, error) {
-					requestParams.ResponseBody.(*resources.Application).GUID = appGUID
-					requestParams.ResponseBody.(*resources.Application).Name = requestParams.RequestBody.(resources.ApplicationNameOnly).Name
-					requestParams.ResponseBody.(*resources.Application).StackName = "some-stack-name"
-					requestParams.ResponseBody.(*resources.Application).LifecycleType = constant.AppLifecycleTypeBuildpack
-					requestParams.ResponseBody.(*resources.Application).LifecycleBuildpacks = []string{"some-buildpack"}
-					requestParams.ResponseBody.(*resources.Application).SpaceGUID = "some-space-guid"
+					requestParams.ResponseBody.(*resources.Agent).GUID = appGUID
+					requestParams.ResponseBody.(*resources.Agent).Name = requestParams.RequestBody.(resources.AgentNameOnly).Name
+					requestParams.ResponseBody.(*resources.Agent).StackName = "some-stack-name"
+					requestParams.ResponseBody.(*resources.Agent).LifecycleType = constant.AppLifecycleTypeBuildpack
+					requestParams.ResponseBody.(*resources.Agent).LifecycleBuildpacks = []string{"some-buildpack"}
+					requestParams.ResponseBody.(*resources.Agent).SpaceGUID = "some-space-guid"
 					return "", Warnings{"this is a warning"}, nil
 				})
 			})
@@ -661,8 +661,8 @@ var _ = Describe("Application", func() {
 				actualParams := requester.MakeRequestArgsForCall(0)
 				Expect(actualParams.RequestName).To(Equal(internal.PatchApplicationRequest))
 				Expect(actualParams.URIParams).To(Equal(internal.Params{"app_guid": "some-app-guid"}))
-				Expect(actualParams.RequestBody).To(Equal(resources.ApplicationNameOnly{Name: newAppName}))
-				_, ok := actualParams.ResponseBody.(*resources.Application)
+				Expect(actualParams.RequestBody).To(Equal(resources.AgentNameOnly{Name: newAppName}))
+				_, ok := actualParams.ResponseBody.(*resources.Agent)
 				Expect(ok).To(BeTrue())
 			})
 
@@ -670,7 +670,7 @@ var _ = Describe("Application", func() {
 				Expect(executeErr).NotTo(HaveOccurred())
 				Expect(warnings).To(ConsistOf("this is a warning"))
 
-				Expect(updatedApp).To(Equal(resources.Application{
+				Expect(updatedApp).To(Equal(resources.Agent{
 					GUID:                "some-app-guid",
 					StackName:           "some-stack-name",
 					LifecycleBuildpacks: []string{"some-buildpack"},
@@ -726,7 +726,7 @@ var _ = Describe("Application", func() {
 
 	Describe("UpdateApplicationStop", func() {
 		var (
-			responseApp resources.Application
+			responseApp resources.Agent
 			warnings    Warnings
 			executeErr  error
 		)
@@ -738,9 +738,9 @@ var _ = Describe("Application", func() {
 		When("the response succeeds", func() {
 			BeforeEach(func() {
 				requester.MakeRequestCalls(func(requestParams RequestParams) (JobURL, Warnings, error) {
-					requestParams.ResponseBody.(*resources.Application).GUID = "some-app-guid"
-					requestParams.ResponseBody.(*resources.Application).Name = "some-app"
-					requestParams.ResponseBody.(*resources.Application).State = constant.ApplicationStopped
+					requestParams.ResponseBody.(*resources.Agent).GUID = "some-app-guid"
+					requestParams.ResponseBody.(*resources.Agent).Name = "some-app"
+					requestParams.ResponseBody.(*resources.Agent).State = constant.ApplicationStopped
 					return "", Warnings{"this is a warning"}, nil
 				})
 			})
@@ -750,12 +750,12 @@ var _ = Describe("Application", func() {
 				actualParams := requester.MakeRequestArgsForCall(0)
 				Expect(actualParams.RequestName).To(Equal(internal.PostApplicationActionStopRequest))
 				Expect(actualParams.URIParams).To(Equal(internal.Params{"app_guid": "some-app-guid"}))
-				_, ok := actualParams.ResponseBody.(*resources.Application)
+				_, ok := actualParams.ResponseBody.(*resources.Agent)
 				Expect(ok).To(BeTrue())
 			})
 
 			It("returns the application, warnings, and no error", func() {
-				Expect(responseApp).To(Equal(resources.Application{
+				Expect(responseApp).To(Equal(resources.Agent{
 					GUID:  "some-app-guid",
 					Name:  "some-app",
 					State: constant.ApplicationStopped,
@@ -810,7 +810,7 @@ var _ = Describe("Application", func() {
 
 	Describe("UpdateApplicationStart", func() {
 		var (
-			responseApp resources.Application
+			responseApp resources.Agent
 			warnings    Warnings
 			executeErr  error
 		)
@@ -822,8 +822,8 @@ var _ = Describe("Application", func() {
 		When("the response succeeds", func() {
 			BeforeEach(func() {
 				requester.MakeRequestCalls(func(requestParams RequestParams) (JobURL, Warnings, error) {
-					requestParams.ResponseBody.(*resources.Application).GUID = "some-app-guid"
-					requestParams.ResponseBody.(*resources.Application).Name = "some-app"
+					requestParams.ResponseBody.(*resources.Agent).GUID = "some-app-guid"
+					requestParams.ResponseBody.(*resources.Agent).Name = "some-app"
 					return "", Warnings{"this is a warning"}, nil
 				})
 			})
@@ -833,14 +833,14 @@ var _ = Describe("Application", func() {
 				actualParams := requester.MakeRequestArgsForCall(0)
 				Expect(actualParams.RequestName).To(Equal(internal.PostApplicationActionStartRequest))
 				Expect(actualParams.URIParams).To(Equal(internal.Params{"app_guid": "some-app-guid"}))
-				_, ok := actualParams.ResponseBody.(*resources.Application)
+				_, ok := actualParams.ResponseBody.(*resources.Agent)
 				Expect(ok).To(BeTrue())
 			})
 
 			It("returns warnings and no error", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(warnings).To(ConsistOf("this is a warning"))
-				Expect(responseApp).To(Equal(resources.Application{
+				Expect(responseApp).To(Equal(resources.Agent{
 					GUID: "some-app-guid",
 					Name: "some-app",
 				}))
@@ -892,7 +892,7 @@ var _ = Describe("Application", func() {
 
 	Describe("UpdateApplicationRestart", func() {
 		var (
-			responseApp resources.Application
+			responseApp resources.Agent
 			warnings    Warnings
 			executeErr  error
 		)
@@ -904,9 +904,9 @@ var _ = Describe("Application", func() {
 		When("the response succeeds", func() {
 			BeforeEach(func() {
 				requester.MakeRequestCalls(func(requestParams RequestParams) (JobURL, Warnings, error) {
-					requestParams.ResponseBody.(*resources.Application).GUID = "some-app-guid"
-					requestParams.ResponseBody.(*resources.Application).Name = "some-app"
-					requestParams.ResponseBody.(*resources.Application).State = constant.ApplicationStarted
+					requestParams.ResponseBody.(*resources.Agent).GUID = "some-app-guid"
+					requestParams.ResponseBody.(*resources.Agent).Name = "some-app"
+					requestParams.ResponseBody.(*resources.Agent).State = constant.ApplicationStarted
 					return "", Warnings{"this is a warning"}, nil
 				})
 			})
@@ -916,12 +916,12 @@ var _ = Describe("Application", func() {
 				actualParams := requester.MakeRequestArgsForCall(0)
 				Expect(actualParams.RequestName).To(Equal(internal.PostApplicationActionRestartRequest))
 				Expect(actualParams.URIParams).To(Equal(internal.Params{"app_guid": "some-app-guid"}))
-				_, ok := actualParams.ResponseBody.(*resources.Application)
+				_, ok := actualParams.ResponseBody.(*resources.Agent)
 				Expect(ok).To(BeTrue())
 			})
 
 			It("returns the application, warnings, and no error", func() {
-				Expect(responseApp).To(Equal(resources.Application{
+				Expect(responseApp).To(Equal(resources.Agent{
 					GUID:  "some-app-guid",
 					Name:  "some-app",
 					State: constant.ApplicationStarted,

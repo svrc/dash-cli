@@ -38,9 +38,9 @@ var _ = Describe("ssh Command", func() {
 		fakeActor = new(v7fakes.FakeActor)
 		fakeSSHActor = new(v7fakes.FakeSharedSSHActor)
 
-		appName = "some-app"
+		appName = "some-agent"
 		cmd = SSHCommand{
-			RequiredArgs: flag.AppName{AppName: appName},
+			RequiredArgs: flag.AgentName{AgentName: appName},
 
 			ProcessType:         "some-process-type",
 			ProcessIndex:        1,

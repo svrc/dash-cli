@@ -41,7 +41,7 @@ var _ = Describe("Event Actions", func() {
 
 		When("getting the app succeeds", func() {
 			BeforeEach(func() {
-				apps := []resources.Application{
+				apps := []resources.Agent{
 					{GUID: "some-app-guid"},
 				}
 

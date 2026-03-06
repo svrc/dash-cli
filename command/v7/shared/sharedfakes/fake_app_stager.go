@@ -10,14 +10,14 @@ import (
 )
 
 type FakeAppStager struct {
-	StageAndStartStub        func(resources.Application, configv3.Space, configv3.Organization, string, shared.AppStartOpts) error
+	StageAndStartStub        func(resources.Agent, configv3.Space, configv3.Organization, string, shared.AgentStartOpts) error
 	stageAndStartMutex       sync.RWMutex
 	stageAndStartArgsForCall []struct {
-		arg1 resources.Application
+		arg1 resources.Agent
 		arg2 configv3.Space
 		arg3 configv3.Organization
 		arg4 string
-		arg5 shared.AppStartOpts
+		arg5 shared.AgentStartOpts
 	}
 	stageAndStartReturns struct {
 		result1 error
@@ -25,10 +25,10 @@ type FakeAppStager struct {
 	stageAndStartReturnsOnCall map[int]struct {
 		result1 error
 	}
-	StageAppStub        func(resources.Application, string, configv3.Space) (resources.Droplet, error)
+	StageAppStub        func(resources.Agent, string, configv3.Space) (resources.Droplet, error)
 	stageAppMutex       sync.RWMutex
 	stageAppArgsForCall []struct {
-		arg1 resources.Application
+		arg1 resources.Agent
 		arg2 string
 		arg3 configv3.Space
 	}
@@ -40,14 +40,14 @@ type FakeAppStager struct {
 		result1 resources.Droplet
 		result2 error
 	}
-	StartAppStub        func(resources.Application, configv3.Space, configv3.Organization, string, shared.AppStartOpts) error
+	StartAppStub        func(resources.Agent, configv3.Space, configv3.Organization, string, shared.AgentStartOpts) error
 	startAppMutex       sync.RWMutex
 	startAppArgsForCall []struct {
-		arg1 resources.Application
+		arg1 resources.Agent
 		arg2 configv3.Space
 		arg3 configv3.Organization
 		arg4 string
-		arg5 shared.AppStartOpts
+		arg5 shared.AgentStartOpts
 	}
 	startAppReturns struct {
 		result1 error
@@ -59,15 +59,15 @@ type FakeAppStager struct {
 	invocationsMutex sync.RWMutex
 }
 
-func (fake *FakeAppStager) StageAndStart(arg1 resources.Application, arg2 configv3.Space, arg3 configv3.Organization, arg4 string, arg5 shared.AppStartOpts) error {
+func (fake *FakeAppStager) StageAndStart(arg1 resources.Agent, arg2 configv3.Space, arg3 configv3.Organization, arg4 string, arg5 shared.AgentStartOpts) error {
 	fake.stageAndStartMutex.Lock()
 	ret, specificReturn := fake.stageAndStartReturnsOnCall[len(fake.stageAndStartArgsForCall)]
 	fake.stageAndStartArgsForCall = append(fake.stageAndStartArgsForCall, struct {
-		arg1 resources.Application
+		arg1 resources.Agent
 		arg2 configv3.Space
 		arg3 configv3.Organization
 		arg4 string
-		arg5 shared.AppStartOpts
+		arg5 shared.AgentStartOpts
 	}{arg1, arg2, arg3, arg4, arg5})
 	stub := fake.StageAndStartStub
 	fakeReturns := fake.stageAndStartReturns
@@ -88,13 +88,13 @@ func (fake *FakeAppStager) StageAndStartCallCount() int {
 	return len(fake.stageAndStartArgsForCall)
 }
 
-func (fake *FakeAppStager) StageAndStartCalls(stub func(resources.Application, configv3.Space, configv3.Organization, string, shared.AppStartOpts) error) {
+func (fake *FakeAppStager) StageAndStartCalls(stub func(resources.Agent, configv3.Space, configv3.Organization, string, shared.AgentStartOpts) error) {
 	fake.stageAndStartMutex.Lock()
 	defer fake.stageAndStartMutex.Unlock()
 	fake.StageAndStartStub = stub
 }
 
-func (fake *FakeAppStager) StageAndStartArgsForCall(i int) (resources.Application, configv3.Space, configv3.Organization, string, shared.AppStartOpts) {
+func (fake *FakeAppStager) StageAndStartArgsForCall(i int) (resources.Agent, configv3.Space, configv3.Organization, string, shared.AgentStartOpts) {
 	fake.stageAndStartMutex.RLock()
 	defer fake.stageAndStartMutex.RUnlock()
 	argsForCall := fake.stageAndStartArgsForCall[i]
@@ -124,11 +124,11 @@ func (fake *FakeAppStager) StageAndStartReturnsOnCall(i int, result1 error) {
 	}{result1}
 }
 
-func (fake *FakeAppStager) StageApp(arg1 resources.Application, arg2 string, arg3 configv3.Space) (resources.Droplet, error) {
+func (fake *FakeAppStager) StageApp(arg1 resources.Agent, arg2 string, arg3 configv3.Space) (resources.Droplet, error) {
 	fake.stageAppMutex.Lock()
 	ret, specificReturn := fake.stageAppReturnsOnCall[len(fake.stageAppArgsForCall)]
 	fake.stageAppArgsForCall = append(fake.stageAppArgsForCall, struct {
-		arg1 resources.Application
+		arg1 resources.Agent
 		arg2 string
 		arg3 configv3.Space
 	}{arg1, arg2, arg3})
@@ -151,13 +151,13 @@ func (fake *FakeAppStager) StageAppCallCount() int {
 	return len(fake.stageAppArgsForCall)
 }
 
-func (fake *FakeAppStager) StageAppCalls(stub func(resources.Application, string, configv3.Space) (resources.Droplet, error)) {
+func (fake *FakeAppStager) StageAppCalls(stub func(resources.Agent, string, configv3.Space) (resources.Droplet, error)) {
 	fake.stageAppMutex.Lock()
 	defer fake.stageAppMutex.Unlock()
 	fake.StageAppStub = stub
 }
 
-func (fake *FakeAppStager) StageAppArgsForCall(i int) (resources.Application, string, configv3.Space) {
+func (fake *FakeAppStager) StageAppArgsForCall(i int) (resources.Agent, string, configv3.Space) {
 	fake.stageAppMutex.RLock()
 	defer fake.stageAppMutex.RUnlock()
 	argsForCall := fake.stageAppArgsForCall[i]
@@ -190,15 +190,15 @@ func (fake *FakeAppStager) StageAppReturnsOnCall(i int, result1 resources.Drople
 	}{result1, result2}
 }
 
-func (fake *FakeAppStager) StartApp(arg1 resources.Application, arg2 configv3.Space, arg3 configv3.Organization, arg4 string, arg5 shared.AppStartOpts) error {
+func (fake *FakeAppStager) StartApp(arg1 resources.Agent, arg2 configv3.Space, arg3 configv3.Organization, arg4 string, arg5 shared.AgentStartOpts) error {
 	fake.startAppMutex.Lock()
 	ret, specificReturn := fake.startAppReturnsOnCall[len(fake.startAppArgsForCall)]
 	fake.startAppArgsForCall = append(fake.startAppArgsForCall, struct {
-		arg1 resources.Application
+		arg1 resources.Agent
 		arg2 configv3.Space
 		arg3 configv3.Organization
 		arg4 string
-		arg5 shared.AppStartOpts
+		arg5 shared.AgentStartOpts
 	}{arg1, arg2, arg3, arg4, arg5})
 	stub := fake.StartAppStub
 	fakeReturns := fake.startAppReturns
@@ -219,13 +219,13 @@ func (fake *FakeAppStager) StartAppCallCount() int {
 	return len(fake.startAppArgsForCall)
 }
 
-func (fake *FakeAppStager) StartAppCalls(stub func(resources.Application, configv3.Space, configv3.Organization, string, shared.AppStartOpts) error) {
+func (fake *FakeAppStager) StartAppCalls(stub func(resources.Agent, configv3.Space, configv3.Organization, string, shared.AgentStartOpts) error) {
 	fake.startAppMutex.Lock()
 	defer fake.startAppMutex.Unlock()
 	fake.StartAppStub = stub
 }
 
-func (fake *FakeAppStager) StartAppArgsForCall(i int) (resources.Application, configv3.Space, configv3.Organization, string, shared.AppStartOpts) {
+func (fake *FakeAppStager) StartAppArgsForCall(i int) (resources.Agent, configv3.Space, configv3.Organization, string, shared.AgentStartOpts) {
 	fake.startAppMutex.RLock()
 	defer fake.startAppMutex.RUnlock()
 	argsForCall := fake.startAppArgsForCall[i]
@@ -283,4 +283,4 @@ func (fake *FakeAppStager) recordInvocation(key string, args []interface{}) {
 	fake.invocations[key] = append(fake.invocations[key], args)
 }
 
-var _ shared.AppStager = new(FakeAppStager)
+var _ shared.AgentStager = new(FakeAppStager)

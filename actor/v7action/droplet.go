@@ -90,8 +90,8 @@ func (actor Actor) GetApplicationDroplets(appName string, spaceGUID string) ([]r
 func (actor Actor) GetCurrentDropletByApplication(appGUID string) (resources.Droplet, Warnings, error) {
 	droplet, warnings, err := actor.CloudControllerClient.GetApplicationDropletCurrent(appGUID)
 	switch err.(type) {
-	case ccerror.ApplicationNotFoundError:
-		return resources.Droplet{}, Warnings(warnings), actionerror.ApplicationNotFoundError{GUID: appGUID}
+	case ccerror.AgentNotFoundError:
+		return resources.Droplet{}, Warnings(warnings), actionerror.AgentNotFoundError{GUID: appGUID}
 	case ccerror.DropletNotFoundError:
 		return resources.Droplet{}, Warnings(warnings), actionerror.DropletNotFoundError{AppGUID: appGUID}
 	}

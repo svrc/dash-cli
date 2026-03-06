@@ -1,7 +1,7 @@
 package manifest
 
 type rawManifest struct {
-	Applications []Application `yaml:"applications"`
+	Applications []Agent `yaml:"applications"`
 
 	GlobalBuildpack               interface{} `yaml:"buildpack"`
 	GlobalCommand                 interface{} `yaml:"command"`

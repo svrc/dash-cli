@@ -36,7 +36,7 @@ var _ = Describe("packages command", func() {
 				Eventually(session).Should(Say("NAME:"))
 				Eventually(session).Should(Say("packages - List packages of an app"))
 				Eventually(session).Should(Say("USAGE:"))
-				Eventually(session).Should(Say("cf packages APP_NAME"))
+				Eventually(session).Should(Say("cf packages AGENT_NAME"))
 				Eventually(session).Should(Say("SEE ALSO:"))
 				Eventually(session).Should(Say("app, create-package, droplets, push"))
 

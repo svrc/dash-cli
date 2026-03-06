@@ -119,16 +119,16 @@ var _ = Describe("Prompts", func() {
 		})
 
 		It("displays the passed in string", func() {
-			_, err := ui.DisplayPasswordPrompt("App {{.AppName}} does not exist.", map[string]interface{}{
-				"AppName": "some-app",
+			_, err := ui.DisplayPasswordPrompt("App {{.AgentName}} does not exist.", map[string]interface{}{
+				"AgentName": "some-app",
 			})
 			Expect(err).NotTo(HaveOccurred())
 			Expect(out).To(Say("App some-app does not exist."))
 		})
 
 		It("returns the user input", func() {
-			userInput, err := ui.DisplayPasswordPrompt("App {{.AppName}} does not exist.", map[string]interface{}{
-				"AppName": "some-app",
+			userInput, err := ui.DisplayPasswordPrompt("App {{.AgentName}} does not exist.", map[string]interface{}{
+				"AgentName": "some-app",
 			})
 
 			Expect(err).ToNot(HaveOccurred())
@@ -155,8 +155,8 @@ var _ = Describe("Prompts", func() {
 			})
 
 			It("translates and displays the prompt", func() {
-				_, err := ui.DisplayPasswordPrompt("App {{.AppName}} does not exist.", map[string]interface{}{
-					"AppName": "some-app",
+				_, err := ui.DisplayPasswordPrompt("App {{.AgentName}} does not exist.", map[string]interface{}{
+					"AgentName": "some-app",
 				})
 				Expect(err).NotTo(HaveOccurred())
 				Expect(out).To(Say("L'application some-app n'existe pas.\n"))
@@ -171,8 +171,8 @@ var _ = Describe("Prompts", func() {
 		})
 
 		It("displays the passed in string and returns the user input string", func() {
-			userInput, err := ui.DisplayTextPrompt("App {{.AppName}} does not exist.", map[string]interface{}{
-				"AppName": "some-app",
+			userInput, err := ui.DisplayTextPrompt("App {{.AgentName}} does not exist.", map[string]interface{}{
+				"AgentName": "some-app",
 			})
 
 			Expect(err).ToNot(HaveOccurred())
@@ -200,8 +200,8 @@ var _ = Describe("Prompts", func() {
 			})
 
 			It("translates and displays the prompt", func() {
-				_, err := ui.DisplayTextPrompt("App {{.AppName}} does not exist.", map[string]interface{}{
-					"AppName": "some-app",
+				_, err := ui.DisplayTextPrompt("App {{.AgentName}} does not exist.", map[string]interface{}{
+					"AgentName": "some-app",
 				})
 				Expect(err).NotTo(HaveOccurred())
 				Expect(out).To(Say("L'application some-app n'existe pas.\n"))
@@ -217,8 +217,8 @@ var _ = Describe("Prompts", func() {
 			})
 
 			It("displays the passed in string and returns the user input string", func() {
-				userInput, err := ui.DisplayOptionalTextPrompt("default", "App {{.AppName}} does not exist.", map[string]interface{}{
-					"AppName": "some-app",
+				userInput, err := ui.DisplayOptionalTextPrompt("default", "App {{.AgentName}} does not exist.", map[string]interface{}{
+					"AgentName": "some-app",
 				})
 
 				Expect(err).ToNot(HaveOccurred())
@@ -235,8 +235,8 @@ var _ = Describe("Prompts", func() {
 			})
 
 			It("displays the passed in string and returns the default value", func() {
-				userInput, err := ui.DisplayOptionalTextPrompt("default", "App {{.AppName}} does not exist.", map[string]interface{}{
-					"AppName": "some-app",
+				userInput, err := ui.DisplayOptionalTextPrompt("default", "App {{.AgentName}} does not exist.", map[string]interface{}{
+					"AgentName": "some-app",
 				})
 
 				Expect(err).ToNot(HaveOccurred())
@@ -388,8 +388,8 @@ var _ = Describe("Prompts", func() {
 			})
 
 			It("exits immediately from password prompt", func() {
-				_, err := ui.DisplayPasswordPrompt("App {{.AppName}} does not exist.", map[string]interface{}{
-					"AppName": "some-app",
+				_, err := ui.DisplayPasswordPrompt("App {{.AgentName}} does not exist.", map[string]interface{}{
+					"AgentName": "some-app",
 				})
 				Expect(err).To(MatchError("keyboard interrupt"))
 				Expect(fakeExiter.ExitCallCount()).To(Equal(1))
@@ -397,8 +397,8 @@ var _ = Describe("Prompts", func() {
 			})
 
 			It("exits immediately from text prompt", func() {
-				_, err := ui.DisplayTextPrompt("App {{.AppName}} does not exist.", map[string]interface{}{
-					"AppName": "some-app",
+				_, err := ui.DisplayTextPrompt("App {{.AgentName}} does not exist.", map[string]interface{}{
+					"AgentName": "some-app",
 				})
 				Expect(err).To(MatchError("keyboard interrupt"))
 				Expect(fakeExiter.ExitCallCount()).To(Equal(1))
@@ -406,8 +406,8 @@ var _ = Describe("Prompts", func() {
 			})
 
 			It("exits immediately from optional text prompt", func() {
-				_, err := ui.DisplayOptionalTextPrompt("some-default-value", "App {{.AppName}} does not exist.", map[string]interface{}{
-					"AppName": "some-app",
+				_, err := ui.DisplayOptionalTextPrompt("some-default-value", "App {{.AgentName}} does not exist.", map[string]interface{}{
+					"AgentName": "some-app",
 				})
 				Expect(err).To(MatchError("keyboard interrupt"))
 				Expect(fakeExiter.ExitCallCount()).To(Equal(1))

@@ -38,7 +38,7 @@ var _ = Describe("Package Actions", func() {
 		When("there are no client errors", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{GUID: "some-app-guid"},
 					},
 					ccv3.Warnings{"get-applications-warning"},
@@ -102,7 +102,7 @@ var _ = Describe("Package Actions", func() {
 				expectedErr = errors.New("some get application error")
 
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{},
+					[]resources.Agent{},
 					ccv3.Warnings{"get-applications-warning"},
 					expectedErr,
 				)
@@ -123,7 +123,7 @@ var _ = Describe("Package Actions", func() {
 				expectedErr = errors.New("some get application error")
 
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{GUID: "some-app-guid"},
 					},
 					ccv3.Warnings{"get-applications-warning"},
@@ -148,14 +148,14 @@ var _ = Describe("Package Actions", func() {
 
 	Describe("GetNewestReadyPackageForApplication", func() {
 		var (
-			app        resources.Application
+			app        resources.Agent
 			executeErr error
 
 			warnings Warnings
 		)
 
 		BeforeEach(func() {
-			app = resources.Application{
+			app = resources.Agent{
 				GUID: "some-app-guid",
 				Name: "some-app",
 			}
@@ -218,7 +218,7 @@ var _ = Describe("Package Actions", func() {
 				})
 
 				It("returns an error and warnings", func() {
-					Expect(executeErr).To(MatchError(actionerror.NoEligiblePackagesError{AppName: "some-app"}))
+					Expect(executeErr).To(MatchError(actionerror.NoEligiblePackagesError{AgentName: "some-app"}))
 					Expect(warnings).To(ConsistOf("get-application-packages-warning"))
 				})
 			})
@@ -260,7 +260,7 @@ var _ = Describe("Package Actions", func() {
 		When("the application can't be retrieved", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{},
+					[]resources.Agent{},
 					ccv3.Warnings{"some-app-warning"},
 					errors.New("some-app-error"),
 				)
@@ -275,7 +275,7 @@ var _ = Describe("Package Actions", func() {
 		When("the application can be retrieved", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							Name: "some-app-name",
 							GUID: "some-app-guid",
@@ -390,7 +390,7 @@ var _ = Describe("Package Actions", func() {
 		When("retrieving the application errors", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{},
+					[]resources.Agent{},
 					ccv3.Warnings{"some-app-warning"},
 					errors.New("some-get-error"),
 				)
@@ -405,7 +405,7 @@ var _ = Describe("Package Actions", func() {
 		When("the application can be retrieved", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							Name: "some-app-name",
 							GUID: "some-app-guid",
@@ -1034,15 +1034,15 @@ var _ = Describe("Package Actions", func() {
 
 	Describe("CopyPackage", func() {
 		var (
-			sourceApp  resources.Application
-			targetApp  resources.Application
+			sourceApp  resources.Agent
+			targetApp  resources.Agent
 			pkg        resources.Package
 			warnings   Warnings
 			executeErr error
 		)
 
 		BeforeEach(func() {
-			targetApp = resources.Application{
+			targetApp = resources.Agent{
 				GUID: "target-app-guid",
 				Name: "target-app",
 			}

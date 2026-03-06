@@ -19,13 +19,13 @@ type RemoveNetworkPolicyCommand struct {
 	BaseCommand
 
 	RequiredArgs     flag.RemoveNetworkPolicyArgsV7 `positional-args:"yes"`
-	Port             flag.NetworkPort               `long:"port" required:"true" description:"Port or range of ports that destination app is connected with"`
-	Protocol         flag.NetworkProtocol           `long:"protocol" required:"true" description:"Protocol that apps are connected with"`
-	DestinationOrg   string                         `short:"o" description:"The org of the destination app (Default: targeted org)"`
-	DestinationSpace string                         `short:"s" description:"The space of the destination app (Default: targeted space)"`
+	Port             flag.NetworkPort               `long:"port" required:"true" description:"Port or range of ports that destination agent is connected with"`
+	Protocol         flag.NetworkProtocol           `long:"protocol" required:"true" description:"Protocol that agents are connected with"`
+	DestinationOrg   string                         `short:"o" description:"The org of the destination agent (Default: targeted org)"`
+	DestinationSpace string                         `short:"s" description:"The space of the destination agent (Default: targeted space)"`
 
 	usage           interface{} `usage:"CF_NAME remove-network-policy SOURCE_APP DESTINATION_APP [-s DESTINATION_SPACE_NAME [-o DESTINATION_ORG_NAME]] --protocol (tcp | udp) --port RANGE\n\nEXAMPLES:\n   CF_NAME remove-network-policy frontend backend --protocol tcp --port 8081\n   CF_NAME remove-network-policy frontend backend -s backend-space -o backend-org --protocol tcp --port 8080-8090"`
-	relatedCommands interface{} `related_commands:"apps, network-policies, add-network-policy"`
+	relatedCommands interface{} `related_commands:"agents, network-policies, add-network-policy"`
 
 	NetworkingActor RemoveNetworkPolicyActor
 }
@@ -87,7 +87,7 @@ func (cmd RemoveNetworkPolicyCommand) Execute(args []string) error {
 	}
 
 	if cmd.DestinationSpace != "" {
-		cmd.UI.DisplayTextWithFlavor("Removing network policy from app {{.SrcAppName}} in org {{.Org}} / space {{.Space}} to app {{.DstAppName}} in org {{.DstOrg}} / space {{.DstSpace}} as {{.User}}...", map[string]interface{}{
+		cmd.UI.DisplayTextWithFlavor("Removing network policy from agent {{.SrcAppName}} in org {{.Org}} / space {{.Space}} to agent {{.DstAppName}} in org {{.DstOrg}} / space {{.DstSpace}} as {{.User}}...", map[string]interface{}{
 			"SrcAppName": cmd.RequiredArgs.SourceApp,
 			"Org":        cmd.Config.TargetedOrganization().Name,
 			"Space":      cmd.Config.TargetedSpace().Name,
@@ -97,7 +97,7 @@ func (cmd RemoveNetworkPolicyCommand) Execute(args []string) error {
 			"User":       user.Name,
 		})
 	} else {
-		cmd.UI.DisplayTextWithFlavor("Removing network policy from app {{.SrcAppName}} to app {{.DstAppName}} in org {{.Org}} / space {{.Space}} as {{.User}}...", map[string]interface{}{
+		cmd.UI.DisplayTextWithFlavor("Removing network policy from agent {{.SrcAppName}} to agent {{.DstAppName}} in org {{.Org}} / space {{.Space}} as {{.User}}...", map[string]interface{}{
 			"SrcAppName": cmd.RequiredArgs.SourceApp,
 			"Org":        cmd.Config.TargetedOrganization().Name,
 			"Space":      cmd.Config.TargetedSpace().Name,

@@ -32,7 +32,7 @@ func (cmd *Env) MetaData() commandregistry.CommandMetadata {
 		ShortName:   "e",
 		Description: T("Show all env variables for an app"),
 		Usage: []string{
-			T("CF_NAME env APP_NAME"),
+			T("CF_NAME env AGENT_NAME"),
 		},
 	}
 }
@@ -64,9 +64,9 @@ func (cmd *Env) Execute(c flags.FlagContext) error {
 		return notFound
 	}
 
-	cmd.ui.Say(T("Getting env variables for app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
+	cmd.ui.Say(T("Getting env variables for app {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
 		map[string]interface{}{
-			"AppName":   terminal.EntityNameColor(app.Name),
+			"AgentName": terminal.EntityNameColor(app.Name),
 			"OrgName":   terminal.EntityNameColor(cmd.config.OrganizationFields().Name),
 			"SpaceName": terminal.EntityNameColor(cmd.config.SpaceFields().Name),
 			"Username":  terminal.EntityNameColor(cmd.config.Username())}))
@@ -79,7 +79,7 @@ func (cmd *Env) Execute(c flags.FlagContext) error {
 	cmd.ui.Ok()
 	cmd.ui.Say("")
 
-	err = cmd.displaySystemiAndAppProvidedEnvironment(env.System, env.Application)
+	err = cmd.displaySystemiAndAppProvidedEnvironment(env.System, env.Agent)
 	if err != nil {
 		return err
 	}

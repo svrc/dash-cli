@@ -8,7 +8,7 @@ import (
 )
 
 type OldFakeAppBinder struct {
-	AppsToBind        []models.Application
+	AppsToBind        []models.Agent
 	InstancesToBindTo []models.ServiceInstance
 	Params            map[string]interface{}
 
@@ -17,7 +17,7 @@ type OldFakeAppBinder struct {
 	}
 }
 
-func (binder *OldFakeAppBinder) BindApplication(app models.Application, service models.ServiceInstance, paramsMap map[string]interface{}) error {
+func (binder *OldFakeAppBinder) BindApplication(app models.Agent, service models.ServiceInstance, paramsMap map[string]interface{}) error {
 	binder.AppsToBind = append(binder.AppsToBind, app)
 	binder.InstancesToBindTo = append(binder.InstancesToBindTo, service)
 	binder.Params = paramsMap

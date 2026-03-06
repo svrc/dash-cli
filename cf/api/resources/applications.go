@@ -195,7 +195,7 @@ func (resource ApplicationResource) ToFields() (app models.ApplicationFields) {
 	return
 }
 
-func (resource ApplicationResource) ToModel() (app models.Application) {
+func (resource ApplicationResource) ToModel() (app models.Agent) {
 	app.ApplicationFields = resource.ToFields()
 
 	entity := resource.Entity

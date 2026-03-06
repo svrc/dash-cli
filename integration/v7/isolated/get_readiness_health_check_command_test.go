@@ -36,7 +36,7 @@ var _ = Describe("get-readiness-health-check command", func() {
 				Eventually(session).Should(Say("NAME:"))
 				Eventually(session).Should(Say("get-readiness-health-check - Show the type of readiness health check performed on an app"))
 				Eventually(session).Should(Say("USAGE:"))
-				Eventually(session).Should(Say("cf get-readiness-health-check APP_NAME"))
+				Eventually(session).Should(Say("cf get-readiness-health-check AGENT_NAME"))
 
 				Eventually(session).Should(Exit(0))
 			})

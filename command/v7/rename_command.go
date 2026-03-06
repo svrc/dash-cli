@@ -8,8 +8,8 @@ type RenameCommand struct {
 	BaseCommand
 
 	RequiredArgs    flag.Rename `positional-args:"yes"`
-	usage           interface{} `usage:"CF_NAME rename APP_NAME NEW_APP_NAME"`
-	relatedCommands interface{} `related_commands:"apps, delete"`
+	usage           interface{} `usage:"CF_NAME rename AGENT_NAME NEW_AGENT_NAME"`
+	relatedCommands interface{} `related_commands:"agents, delete"`
 }
 
 func (cmd RenameCommand) Execute(args []string) error {
@@ -23,7 +23,7 @@ func (cmd RenameCommand) Execute(args []string) error {
 	}
 	oldName, newName := cmd.RequiredArgs.OldAppName, cmd.RequiredArgs.NewAppName
 	cmd.UI.DisplayTextWithFlavor(
-		"Renaming app {{.OldAppName}} to {{.NewAppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
+		"Renaming agent {{.OldAppName}} to {{.NewAppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...",
 		map[string]interface{}{
 			"OldAppName": oldName,
 			"NewAppName": newName,

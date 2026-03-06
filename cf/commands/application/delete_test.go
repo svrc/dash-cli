@@ -21,7 +21,7 @@ import (
 var _ = Describe("delete app command", func() {
 	var (
 		ui                  *testterm.FakeUI
-		app                 models.Application
+		app                 models.Agent
 		configRepo          coreconfig.Repository
 		appRepo             *applicationsfakes.FakeRepository
 		routeRepo           *apifakes.FakeRouteRepository
@@ -38,7 +38,7 @@ var _ = Describe("delete app command", func() {
 	}
 
 	BeforeEach(func() {
-		app = models.Application{}
+		app = models.Agent{}
 		app.Name = "app-to-delete"
 		app.GUID = "app-to-delete-guid"
 
@@ -189,7 +189,7 @@ var _ = Describe("delete app command", func() {
 
 		Context("when the app provided is not found", func() {
 			BeforeEach(func() {
-				appRepo.ReadReturns(models.Application{}, errors.NewModelNotFoundError("App", "the-app"))
+				appRepo.ReadReturns(models.Agent{}, errors.NewModelNotFoundError("App", "the-app"))
 			})
 
 			It("warns the user when the provided app does not exist", func() {

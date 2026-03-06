@@ -29,7 +29,7 @@ var _ = Describe("HandleHealthCheckTimeoutOverride", func() {
 
 	When("manifest web process does not specify health check timeout", func() {
 		BeforeEach(func() {
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "web"},
@@ -42,7 +42,7 @@ var _ = Describe("HandleHealthCheckTimeoutOverride", func() {
 			It("does not change the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "web"},
 						},
@@ -59,7 +59,7 @@ var _ = Describe("HandleHealthCheckTimeoutOverride", func() {
 			It("changes the health check timeout of the web process in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "web", HealthCheckTimeout: 50},
 						},
@@ -73,7 +73,7 @@ var _ = Describe("HandleHealthCheckTimeoutOverride", func() {
 		BeforeEach(func() {
 			overrides.HealthCheckTimeout = 50
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "worker", HealthCheckTimeout: 10},
@@ -85,7 +85,7 @@ var _ = Describe("HandleHealthCheckTimeoutOverride", func() {
 		It("changes the health check timeout in the app level only", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					HealthCheckTimeout: 50,
 					Processes: []manifestparser.Process{
 						{Type: "worker", HealthCheckTimeout: 10},
@@ -99,7 +99,7 @@ var _ = Describe("HandleHealthCheckTimeoutOverride", func() {
 		BeforeEach(func() {
 			overrides.HealthCheckTimeout = 50
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "worker", HealthCheckTimeout: 10},
@@ -113,7 +113,7 @@ var _ = Describe("HandleHealthCheckTimeoutOverride", func() {
 		It("changes the health check timeout of the web process in the manifest", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					Processes: []manifestparser.Process{
 						{Type: "worker", HealthCheckTimeout: 10},
 						{Type: "web", HealthCheckTimeout: 50},
@@ -128,14 +128,14 @@ var _ = Describe("HandleHealthCheckTimeoutOverride", func() {
 		BeforeEach(func() {
 			overrides.HealthCheckTimeout = 50
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{},
 				{},
 			}
 		})
 
 		It("returns an error", func() {
-			Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+			Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 		})
 	})
 })

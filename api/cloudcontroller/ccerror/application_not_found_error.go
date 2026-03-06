@@ -2,16 +2,16 @@ package ccerror
 
 import "fmt"
 
-// ApplicationNotFoundError is returned when an endpoint cannot find the
+// AgentNotFoundError is returned when an endpoint cannot find the
 // specified application
-type ApplicationNotFoundError struct {
+type AgentNotFoundError struct {
 	Name string
 }
 
-func (e ApplicationNotFoundError) Error() string {
+func (e AgentNotFoundError) Error() string {
 	if e.Name != "" {
-		return fmt.Sprintf("App '%s' not found.", e.Name)
+		return fmt.Sprintf("Agent '%s' not found.", e.Name)
 	}
 
-	return "Application not found"
+	return "Agent not found"
 }

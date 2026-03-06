@@ -1,13 +1,13 @@
 package isolated
 
 import (
-    "bytes"
-    "encoding/json"
-    "fmt"
-    "os/exec"
-    "strings"
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"os/exec"
+	"strings"
 
-    . "code.dash.sh/cli/v9/cf/util/testhelpers/matchers"
+	. "code.dash.sh/cli/v9/cf/util/testhelpers/matchers"
 	"code.dash.sh/cli/v9/integration/helpers"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
@@ -46,7 +46,7 @@ var _ = Describe("revision command", func() {
 				Expect(session).To(Say("NAME:"))
 				Expect(session).To(Say("revision - Show details for a specific app revision"))
 				Expect(session).To(Say("USAGE:"))
-				Expect(session).To(Say(`cf revision APP_NAME [--version VERSION]`))
+				Expect(session).To(Say(`cf revision AGENT_NAME [--version VERSION]`))
 				Expect(session).To(Say("OPTIONS:"))
 				Expect(session).To(Say("--version      The integer representing the specific revision to show"))
 				Expect(session).To(Say("SEE ALSO:"))

@@ -31,14 +31,14 @@ func (cmd *SetHealthCheck) MetaData() commandregistry.CommandMetadata {
 		Name:        "set-health-check",
 		Description: T("Set health_check_type flag to either 'port' or 'none'"),
 		Usage: []string{
-			T("CF_NAME set-health-check APP_NAME 'port'|'none'"),
+			T("CF_NAME set-health-check AGENT_NAME 'port'|'none'"),
 		},
 	}
 }
 
 func (cmd *SetHealthCheck) Requirements(requirementsFactory requirements.Factory, fc flags.FlagContext) ([]requirements.Requirement, error) {
 	if len(fc.Args()) != 2 {
-		cmd.ui.Failed(T("Incorrect Usage. Requires APP_NAME and HEALTH_CHECK_TYPE as arguments\n\n") + commandregistry.Commands.CommandUsage("set-health-check"))
+		cmd.ui.Failed(T("Incorrect Usage. Requires AGENT_NAME and HEALTH_CHECK_TYPE as arguments\n\n") + commandregistry.Commands.CommandUsage("set-health-check"))
 		return nil, fmt.Errorf("Incorrect usage: %d arguments of %d required", len(fc.Args()), 2)
 	}
 
@@ -76,9 +76,9 @@ func (cmd *SetHealthCheck) Execute(fc flags.FlagContext) error {
 	}
 
 	cmd.ui.Say(fmt.Sprintf(T(""), app.Name, healthCheckType))
-	cmd.ui.Say(T("Updating {{.AppName}} health_check_type to '{{.HealthCheckType}}'",
+	cmd.ui.Say(T("Updating {{.AgentName}} health_check_type to '{{.HealthCheckType}}'",
 		map[string]interface{}{
-			"AppName":         app.Name,
+			"AgentName":       app.Name,
 			"HealthCheckType": healthCheckType,
 		},
 	))

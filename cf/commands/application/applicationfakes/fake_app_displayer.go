@@ -8,12 +8,12 @@ import (
 )
 
 type FakeAppDisplayer struct {
-	AppToDisplay models.Application
+	AppToDisplay models.Agent
 	OrgName      string
 	SpaceName    string
 }
 
-func (displayer *FakeAppDisplayer) ShowApp(app models.Application, orgName, spaceName string) error {
+func (displayer *FakeAppDisplayer) ShowApp(app models.Agent, orgName, spaceName string) error {
 	displayer.AppToDisplay = app
 	return nil
 }

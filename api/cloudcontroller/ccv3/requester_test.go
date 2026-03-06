@@ -320,11 +320,11 @@ var _ = Describe("shared request helpers", func() {
 
 		Context("PATCH resource", func() {
 			var (
-				responseBody Application
+				responseBody Agent
 			)
 
 			BeforeEach(func() {
-				requestBody := Application{
+				requestBody := Agent{
 					GUID:                "some-app-guid",
 					Name:                "some-app-name",
 					StackName:           "some-stack-name",
@@ -387,7 +387,7 @@ var _ = Describe("shared request helpers", func() {
 					Expect(executeErr).NotTo(HaveOccurred())
 					Expect(warnings).To(ConsistOf("this is a warning"))
 
-					Expect(responseBody).To(Equal(Application{
+					Expect(responseBody).To(Equal(Agent{
 						GUID:                "some-app-guid",
 						StackName:           "some-stack-name",
 						LifecycleBuildpacks: []string{"some-buildpack"},
@@ -465,7 +465,7 @@ var _ = Describe("shared request helpers", func() {
 				headers.Set("Banana", "Plantain")
 
 				var err error
-				requestBody, err = json.Marshal(Application{
+				requestBody, err = json.Marshal(Agent{
 					GUID:                "some-app-guid",
 					Name:                "some-app-name",
 					StackName:           "some-stack-name",
@@ -794,7 +794,7 @@ var _ = Describe("shared request helpers", func() {
 					}}))
 
 					Expect(includedResources).To(Equal(IncludedResources{
-						Apps: []Application{
+						Apps: []Agent{
 							{Name: "app-name-1", GUID: "app-guid-1"},
 						},
 						Users: []User{

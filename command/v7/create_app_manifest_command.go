@@ -10,18 +10,18 @@ import (
 	"code.dash.sh/cli/v9/command/translatableerror"
 )
 
-type CreateAppManifestCommand struct {
+type CreateAgentManifestCommand struct {
 	BaseCommand
 
-	RequiredArgs    flag.AppName `positional-args:"yes"`
-	FilePath        flag.Path    `short:"p" description:"Specify a path for file creation. If path not specified, manifest file is created in current working directory."`
-	usage           interface{}  `usage:"CF_NAME create-app-manifest APP_NAME [-p /path/to/<app-name>_manifest.yml]"`
-	relatedCommands interface{}  `related_commands:"apps, push"`
+	RequiredArgs    flag.AgentName `positional-args:"yes"`
+	FilePath        flag.Path      `short:"p" description:"Specify a path for file creation. If path not specified, manifest file is created in current working directory."`
+	usage           interface{}    `usage:"CF_NAME create-agent-manifest AGENT_NAME [-p /path/to/<agent-name>_manifest.yml]"`
+	relatedCommands interface{}    `related_commands:"agents, push"`
 
 	PWD string
 }
 
-func (cmd *CreateAppManifestCommand) Setup(config command.Config, ui command.UI) error {
+func (cmd *CreateAgentManifestCommand) Setup(config command.Config, ui command.UI) error {
 	err := cmd.BaseCommand.Setup(config, ui)
 	if err != nil {
 		return err
@@ -32,7 +32,7 @@ func (cmd *CreateAppManifestCommand) Setup(config command.Config, ui command.UI)
 	return err
 }
 
-func (cmd CreateAppManifestCommand) Execute(args []string) error {
+func (cmd CreateAgentManifestCommand) Execute(args []string) error {
 	err := cmd.SharedActor.CheckTarget(true, true)
 	if err != nil {
 		return err
@@ -43,9 +43,9 @@ func (cmd CreateAppManifestCommand) Execute(args []string) error {
 		return err
 	}
 
-	appName := cmd.RequiredArgs.AppName
-	cmd.UI.DisplayTextWithFlavor("Creating an app manifest from current settings of app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
-		"AppName":   appName,
+	appName := cmd.RequiredArgs.AgentName
+	cmd.UI.DisplayTextWithFlavor("Creating an agent manifest from current settings of agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
+		"AgentName": appName,
 		"OrgName":   cmd.Config.TargetedOrganization().Name,
 		"SpaceName": cmd.Config.TargetedSpace().Name,
 		"Username":  user.Name,

@@ -39,7 +39,7 @@ var _ = Describe("create-package Command", func() {
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
-		app = "some-app"
+		app = "some-agent"
 
 		packageDisplayer := shared.NewPackageDisplayer(
 			testUI,
@@ -53,7 +53,7 @@ var _ = Describe("create-package Command", func() {
 				SharedActor: fakeSharedActor,
 				Actor:       fakeActor,
 			},
-			RequiredArgs:     flag.AppName{AppName: app},
+			RequiredArgs:     flag.AgentName{AgentName: app},
 			PackageDisplayer: packageDisplayer,
 		}
 	})
@@ -98,7 +98,7 @@ var _ = Describe("create-package Command", func() {
 				It("displays the header and ok", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 
-					Expect(testUI.Out).To(Say("Creating and uploading bits package for app some-app in org some-org / space some-space as banana..."))
+					Expect(testUI.Out).To(Say("Creating and uploading bits package for agent some-agent in org some-org / space some-space as banana..."))
 					Expect(testUI.Out).To(Say(`Package with guid '1234' has been created\.`))
 					Expect(testUI.Out).To(Say("OK"))
 
@@ -125,7 +125,7 @@ var _ = Describe("create-package Command", func() {
 				It("displays the header and error", func() {
 					Expect(executeErr).To(MatchError(expectedErr))
 
-					Expect(testUI.Out).To(Say("Creating and uploading bits package for app some-app in org some-org / space some-space as banana..."))
+					Expect(testUI.Out).To(Say("Creating and uploading bits package for agent some-agent in org some-org / space some-space as banana..."))
 
 					Expect(testUI.Err).To(Say("I am a warning"))
 					Expect(testUI.Err).To(Say("I am also a warning"))
@@ -142,7 +142,7 @@ var _ = Describe("create-package Command", func() {
 			It("creates the docker package", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 
-				Expect(testUI.Out).To(Say("Creating docker package for app some-app in org some-org / space some-space as banana..."))
+				Expect(testUI.Out).To(Say("Creating docker package for agent some-agent in org some-org / space some-space as banana..."))
 				Expect(testUI.Out).To(Say(`Package with guid '1234' has been created\.`))
 				Expect(testUI.Out).To(Say("OK"))
 
@@ -160,14 +160,14 @@ var _ = Describe("create-package Command", func() {
 
 		When("the path is provided", func() {
 			BeforeEach(func() {
-				cmd.AppPath = "some-app-path"
+				cmd.AppPath = "some-agent-path"
 				fakeActor.CreateAndUploadBitsPackageByApplicationNameAndSpaceReturns(resources.Package{GUID: "1234"}, v7action.Warnings{"I am a warning", "I am also a warning"}, nil)
 			})
 
 			It("creates the package using the specified directory", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 
-				Expect(testUI.Out).To(Say("Creating and uploading bits package for app some-app in org some-org / space some-space as banana..."))
+				Expect(testUI.Out).To(Say("Creating and uploading bits package for agent some-agent in org some-org / space some-space as banana..."))
 
 				Expect(testUI.Err).To(Say("I am a warning"))
 				Expect(testUI.Err).To(Say("I am also a warning"))
@@ -177,13 +177,13 @@ var _ = Describe("create-package Command", func() {
 				appName, spaceGUID, appPath := fakeActor.CreateAndUploadBitsPackageByApplicationNameAndSpaceArgsForCall(0)
 				Expect(appName).To(Equal(app))
 				Expect(spaceGUID).To(Equal("some-space-guid"))
-				Expect(appPath).To(Equal("some-app-path"))
+				Expect(appPath).To(Equal("some-agent-path"))
 			})
 		})
 
 		When("the docker image and path are both provided", func() {
 			BeforeEach(func() {
-				cmd.AppPath = "some-app-path"
+				cmd.AppPath = "some-agent-path"
 				cmd.DockerImage.Path = "some-docker-image"
 			})
 

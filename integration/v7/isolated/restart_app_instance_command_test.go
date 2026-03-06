@@ -38,7 +38,7 @@ var _ = Describe("restart-app-instance command", func() {
 			Eventually(session).Should(Say("NAME:"))
 			Eventually(session).Should(Say("restart-app-instance - Stop, then start application instance without updating application environment"))
 			Eventually(session).Should(Say("USAGE:"))
-			Eventually(session).Should(Say(`cf restart-app-instance APP_NAME INDEX [--process PROCESS]`))
+			Eventually(session).Should(Say(`cf restart-app-instance AGENT_NAME INDEX [--process PROCESS]`))
 			Eventually(session).Should(Say(`OPTIONS:`))
 			Eventually(session).Should(Say(`--process\s+Process to restart \(Default: web\)`))
 			Eventually(session).Should(Say(`\n`))

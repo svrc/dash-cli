@@ -33,7 +33,7 @@ var _ = Describe("bind-service Command", func() {
 		fakeUserName            = "fake-user-name"
 		fakeServiceInstanceName = "fake-service-instance-name"
 		fakeBindingName         = "fake-binding-name"
-		fakeAppName             = "fake-app-name"
+		fakeAppName             = "fake-agent-name"
 		fakeOrgName             = "fake-org-name"
 		fakeSpaceName           = "fake-space-name"
 		fakeSpaceGUID           = "fake-space-guid"
@@ -93,7 +93,7 @@ var _ = Describe("bind-service Command", func() {
 		Expect(fakeActor.CreateServiceAppBindingArgsForCall(0)).To(Equal(v7action.CreateServiceAppBindingParams{
 			SpaceGUID:           fakeSpaceGUID,
 			ServiceInstanceName: fakeServiceInstanceName,
-			AppName:             fakeAppName,
+			AgentName:           fakeAppName,
 			BindingName:         fakeBindingName,
 			Parameters:          types.NewOptionalObject(map[string]interface{}{"foo": "bar"}),
 		}))
@@ -104,7 +104,7 @@ var _ = Describe("bind-service Command", func() {
 			Expect(executeErr).NotTo(HaveOccurred())
 			Expect(testUI.Err).To(Say("fake warning"))
 			Expect(testUI.Out).To(Say(
-				`Binding service instance %s to app %s in org %s / space %s as %s\.\.\.\n`,
+				`Binding service instance %s to agent %s in org %s / space %s as %s\.\.\.\n`,
 				fakeServiceInstanceName,
 				fakeAppName,
 				fakeOrgName,
@@ -150,7 +150,7 @@ var _ = Describe("bind-service Command", func() {
 		It("prints a message and warnings", func() {
 			Expect(testUI.Out).To(SatisfyAll(
 				Say(
-					`App %s is already bound to service instance %s\.\n`,
+					`Agent %s is already bound to service instance %s\.\n`,
 					fakeAppName,
 					fakeServiceInstanceName,
 				),

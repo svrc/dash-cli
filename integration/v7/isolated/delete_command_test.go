@@ -36,7 +36,7 @@ var _ = Describe("delete command", func() {
 			Eventually(session).Should(Say("NAME:"))
 			Eventually(session).Should(Say("delete - Delete an app"))
 			Eventually(session).Should(Say("USAGE:"))
-			Eventually(session).Should(Say(`cf delete APP_NAME \[-r\] \[-f\]`))
+			Eventually(session).Should(Say(`cf delete AGENT_NAME \[-r\] \[-f\]`))
 			Eventually(session).Should(Say("OPTIONS:"))
 			Eventually(session).Should(Say(`\s+-f\s+Force deletion without confirmation`))
 			Eventually(session).Should(Say(`\s+-r\s+Also delete any mapped routes`))

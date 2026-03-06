@@ -11,7 +11,7 @@ type RouteDestinationNotFoundError struct {
 
 func (e RouteDestinationNotFoundError) Error() string {
 	return fmt.Sprintf(
-		"Destination with app guid '%s' and process type '%s' for route with guid '%s' not found.",
+		"Destination with agent guid '%s' and process type '%s' for route with guid '%s' not found.",
 		e.AppGUID,
 		e.ProcessType,
 		e.RouteGUID,

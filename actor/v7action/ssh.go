@@ -53,7 +53,7 @@ func (actor Actor) GetSecureShellConfigurationByApplicationNameSpaceProcessTypeA
 	}
 
 	if !application.Started() {
-		return SSHAuthentication{}, allWarnings, actionerror.ApplicationNotStartedError{Name: appName}
+		return SSHAuthentication{}, allWarnings, actionerror.AgentNotStartedError{Name: appName}
 	}
 
 	username, processWarnings, err := actor.getUsername(application, processType, processIndex)
@@ -70,7 +70,7 @@ func (actor Actor) GetSecureShellConfigurationByApplicationNameSpaceProcessTypeA
 	}, allWarnings, err
 }
 
-func (actor Actor) getUsername(application resources.Application, processType string, processIndex uint) (string, Warnings, error) {
+func (actor Actor) getUsername(application resources.Agent, processType string, processIndex uint) (string, Warnings, error) {
 	processSummaries, processWarnings, err := actor.getProcessSummariesForApp(application.GUID, false)
 	if err != nil {
 		return "", processWarnings, err

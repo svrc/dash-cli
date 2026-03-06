@@ -61,7 +61,7 @@ type Dependency struct {
 }
 
 type PluginModels struct {
-	Application   *plugin_models.GetAppModel
+	Agent         *plugin_models.GetAppModel
 	AppsSummary   *[]plugin_models.GetAppsModel
 	Organizations *[]plugin_models.GetOrgs_Model
 	Organization  *plugin_models.GetOrg_Model
@@ -111,7 +111,7 @@ func NewDependency(writer io.Writer, logger trace.Printer, envDialTimeout string
 	}
 	deps.RepoLocator = api.NewRepositoryLocator(deps.Config, deps.Gateways, logger, envDialTimeout)
 
-	deps.PluginModels = &PluginModels{Application: nil}
+	deps.PluginModels = &PluginModels{Agent: nil}
 
 	deps.PlanBuilder = planbuilder.NewBuilder(
 		deps.RepoLocator.GetServicePlanRepository(),

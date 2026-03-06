@@ -70,9 +70,9 @@ var _ = Describe("list-apps command", func() {
 				Domain: models.DomainFields{Name: "cfapps.io"},
 			}}
 
-		app := models.Application{}
-		app.Name = "Application-1"
-		app.GUID = "Application-1-guid"
+		app := models.Agent{}
+		app.Name = "Agent-1"
+		app.GUID = "Agent-1-guid"
 		app.State = "started"
 		app.RunningInstances = 1
 		app.InstanceCount = 1
@@ -80,9 +80,9 @@ var _ = Describe("list-apps command", func() {
 		app.DiskQuota = 1024
 		app.Routes = app1Routes
 
-		app2 := models.Application{}
-		app2.Name = "Application-2"
-		app2.GUID = "Application-2-guid"
+		app2 := models.Agent{}
+		app2.Name = "Agent-2"
+		app2.GUID = "Agent-2-guid"
 		app2.State = "started"
 		app2.RunningInstances = 1
 		app2.InstanceCount = 2
@@ -90,7 +90,7 @@ var _ = Describe("list-apps command", func() {
 		app2.DiskQuota = 1024
 		app2.Routes = app2Routes
 
-		appSummaryRepo.GetSummariesInCurrentSpaceApps = []models.Application{app, app2}
+		appSummaryRepo.GetSummariesInCurrentSpaceApps = []models.Agent{app, app2}
 
 		deps = commandregistry.NewDependency(os.Stdout, new(tracefakes.FakePrinter), "")
 	})
@@ -165,10 +165,10 @@ var _ = Describe("list-apps command", func() {
 		It("populates the plugin models upon execution", func() {
 			testcmd.RunCLICommand("apps", []string{}, requirementsFactory, updateCommandDependency, true, ui)
 
-			Expect(pluginAppModels[0].Name).To(Equal("Application-1"))
-			Expect(pluginAppModels[0].Guid).To(Equal("Application-1-guid"))
-			Expect(pluginAppModels[1].Name).To(Equal("Application-2"))
-			Expect(pluginAppModels[1].Guid).To(Equal("Application-2-guid"))
+			Expect(pluginAppModels[0].Name).To(Equal("Agent-1"))
+			Expect(pluginAppModels[0].Guid).To(Equal("Agent-1-guid"))
+			Expect(pluginAppModels[1].Name).To(Equal("Agent-2"))
+			Expect(pluginAppModels[1].Guid).To(Equal("Agent-2-guid"))
 			Expect(pluginAppModels[0].State).To(Equal("started"))
 			Expect(pluginAppModels[0].TotalInstances).To(Equal(1))
 			Expect(pluginAppModels[0].RunningInstances).To(Equal(1))
@@ -191,8 +191,8 @@ var _ = Describe("list-apps command", func() {
 				[]string{"Getting apps in", "my-org", "my-space", "my-user"},
 				[]string{"OK"},
 				[]string{"name", "requested state", "instances", "memory", "disk", "urls"},
-				[]string{"Application-1", "started", "1/1", "512M", "1G", "app1.cfapps.io", "app1.example.com"},
-				[]string{"Application-2", "started", "1/2", "256M", "1G", "app2.cfapps.io"},
+				[]string{"Agent-1", "started", "1/1", "512M", "1G", "app1.cfapps.io", "app1.example.com"},
+				[]string{"Agent-2", "started", "1/2", "256M", "1G", "app2.cfapps.io"},
 			))
 		})
 
@@ -203,9 +203,9 @@ var _ = Describe("list-apps command", func() {
 						Host:   "app1",
 						Domain: models.DomainFields{Name: "cfapps.io"},
 					}}
-				app := models.Application{}
-				app.Name = "Application-1"
-				app.GUID = "Application-1-guid"
+				app := models.Agent{}
+				app.Name = "Agent-1"
+				app.GUID = "Agent-1-guid"
 				app.State = "started"
 				app.RunningInstances = -1
 				app.InstanceCount = 2
@@ -213,21 +213,21 @@ var _ = Describe("list-apps command", func() {
 				app.DiskQuota = 1024
 				app.Routes = appRoutes
 
-				appSummaryRepo.GetSummariesInCurrentSpaceApps = []models.Application{app}
+				appSummaryRepo.GetSummariesInCurrentSpaceApps = []models.Agent{app}
 
 				runCommand()
 
 				Expect(ui.Outputs()).To(ContainSubstrings(
 					[]string{"Getting apps in", "my-org", "my-space", "my-user"},
 					[]string{"OK"},
-					[]string{"Application-1", "started", "?/2", "512M", "1G", "app1.cfapps.io"},
+					[]string{"Agent-1", "started", "?/2", "512M", "1G", "app1.cfapps.io"},
 				))
 			})
 		})
 
 		Context("when there are no apps", func() {
 			It("tells the user that there are no apps", func() {
-				appSummaryRepo.GetSummariesInCurrentSpaceApps = []models.Application{}
+				appSummaryRepo.GetSummariesInCurrentSpaceApps = []models.Agent{}
 
 				runCommand()
 				Expect(ui.Outputs()).To(ContainSubstrings(

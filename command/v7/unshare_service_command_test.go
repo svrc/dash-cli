@@ -160,7 +160,7 @@ var _ = Describe("unshare-service command", func() {
 		})
 
 		It("prompts the user", func() {
-			Expect(testUI.Err).To(Say(`WARNING: Unsharing this service instance will remove any existing bindings originating from the service instance in the space "%s". This could cause apps to stop working.`, expectedSpaceName))
+			Expect(testUI.Err).To(Say(`WARNING: Unsharing this service instance will remove any existing bindings originating from the service instance in the space "%s". This could cause agents to stop working.`, expectedSpaceName))
 			Expect(testUI.Out).To(SatisfyAll(
 				Say(`Really unshare the service instance %s from space %s\? \[yN\]:`,
 					expectedServiceInstanceName,

@@ -18,7 +18,7 @@ var _ = Describe("HandleCNBCredentialsOverride", func() {
 
 	BeforeEach(func() {
 		originalManifest = manifestparser.Manifest{
-			Applications: []manifestparser.Application{{}},
+			Applications: []manifestparser.Agent{{}},
 		}
 		overrides = FlagOverrides{}
 	})
@@ -37,7 +37,7 @@ var _ = Describe("HandleCNBCredentialsOverride", func() {
 		It("add it to the raw manifest", func() {
 			Expect(executeErr).NotTo(HaveOccurred())
 			Expect(transformedManifest).To(Equal(manifestparser.Manifest{
-				Applications: []manifestparser.Application{{
+				Applications: []manifestparser.Agent{{
 					RemainingManifestFields: map[string]interface{}{
 						"cnb-credentials": map[string]interface{}{
 							"foo": "bar",
@@ -57,7 +57,7 @@ var _ = Describe("HandleCNBCredentialsOverride", func() {
 		It("does not add it to the raw manifest", func() {
 			Expect(executeErr).NotTo(HaveOccurred())
 			Expect(transformedManifest).To(Equal(manifestparser.Manifest{
-				Applications: []manifestparser.Application{{}},
+				Applications: []manifestparser.Agent{{}},
 			}))
 
 		})

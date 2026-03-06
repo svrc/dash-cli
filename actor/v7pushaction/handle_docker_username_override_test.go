@@ -32,7 +32,7 @@ var _ = Describe("HandleDockerUsernameOverride", func() {
 			BeforeEach(func() {
 				overrides.DockerUsername = "some-docker-username"
 
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{},
 				}
 			})
@@ -40,7 +40,7 @@ var _ = Describe("HandleDockerUsernameOverride", func() {
 			It("will populate the docker username in the manifest with the provided flag value", func() {
 				Expect(executeErr).To(Not(HaveOccurred()))
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Docker: &manifestparser.Docker{
 							Username: "some-docker-username",
 						},
@@ -53,7 +53,7 @@ var _ = Describe("HandleDockerUsernameOverride", func() {
 			BeforeEach(func() {
 				overrides.DockerUsername = "some-docker-username"
 
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Docker: &manifestparser.Docker{Username: "old-docker-username"},
 					},
@@ -63,7 +63,7 @@ var _ = Describe("HandleDockerUsernameOverride", func() {
 			It("will override the docker username in the manifest with the provided flag value", func() {
 				Expect(executeErr).To(Not(HaveOccurred()))
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Docker: &manifestparser.Docker{
 							Username: "some-docker-username",
 						},
@@ -76,14 +76,14 @@ var _ = Describe("HandleDockerUsernameOverride", func() {
 			BeforeEach(func() {
 				overrides.DockerUsername = "some-docker-username"
 
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{},
 					{},
 				}
 			})
 
 			It("returns an error", func() {
-				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 			})
 		})
 	})

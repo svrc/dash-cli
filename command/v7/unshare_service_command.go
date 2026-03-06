@@ -27,7 +27,7 @@ func (cmd UnshareServiceCommand) Execute(args []string) error {
 
 	if !cmd.Force {
 		cmd.UI.DisplayWarning(
-			`WARNING: Unsharing this service instance will remove any existing bindings originating from the service instance in the space "{{.SpaceName}}". This could cause apps to stop working.`,
+			`WARNING: Unsharing this service instance will remove any existing bindings originating from the service instance in the space "{{.SpaceName}}". This could cause agents to stop working.`,
 			map[string]interface{}{"SpaceName": cmd.SpaceName},
 		)
 

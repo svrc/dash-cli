@@ -316,7 +316,7 @@ var _ = Describe("Task", func() {
 			})
 
 			It("returns a ResourceNotFoundError", func() {
-				Expect(executeErr).To(MatchError(ccerror.ApplicationNotFoundError{}))
+				Expect(executeErr).To(MatchError(ccerror.AgentNotFoundError{}))
 			})
 		})
 

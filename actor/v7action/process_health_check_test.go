@@ -69,14 +69,14 @@ var _ = Describe("Process Health Check Actions", func() {
 		When("application does not exist", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{},
+					[]resources.Agent{},
 					ccv3.Warnings{"some-warning"},
 					nil,
 				)
 			})
 
 			It("returns the error and warnings", func() {
-				Expect(executeErr).To(Equal(actionerror.ApplicationNotFoundError{Name: "some-app-name"}))
+				Expect(executeErr).To(Equal(actionerror.AgentNotFoundError{Name: "some-app-name"}))
 				Expect(warnings).To(ConsistOf("some-warning"))
 			})
 		})
@@ -87,7 +87,7 @@ var _ = Describe("Process Health Check Actions", func() {
 			BeforeEach(func() {
 				expectedErr = errors.New("some-error")
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{},
+					[]resources.Agent{},
 					ccv3.Warnings{"some-warning"},
 					expectedErr,
 				)
@@ -102,7 +102,7 @@ var _ = Describe("Process Health Check Actions", func() {
 		When("application exists", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							GUID: "some-app-guid",
 						},

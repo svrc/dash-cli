@@ -11,7 +11,7 @@ func (actor Actor) CreateDeploymentForApplication(pushPlan PushPlan, eventStream
 	dep := resources.Deployment{
 		Strategy:      pushPlan.Strategy,
 		DropletGUID:   pushPlan.DropletGUID,
-		Relationships: resources.Relationships{constant.RelationshipTypeApplication: resources.Relationship{GUID: pushPlan.Application.GUID}},
+		Relationships: resources.Relationships{constant.RelationshipTypeApplication: resources.Relationship{GUID: pushPlan.Agent.GUID}},
 	}
 
 	if pushPlan.MaxInFlight > 0 {
@@ -46,7 +46,7 @@ func (actor Actor) CreateDeploymentForApplication(pushPlan PushPlan, eventStream
 		}
 	}
 
-	pollWarnings, err := actor.V7Actor.PollStartForDeployment(pushPlan.Application, deploymentGUID, pushPlan.NoWait, handleInstanceDetails)
+	pollWarnings, err := actor.V7Actor.PollStartForDeployment(pushPlan.Agent, deploymentGUID, pushPlan.NoWait, handleInstanceDetails)
 	warnings = append(warnings, pollWarnings...)
 
 	return pushPlan, Warnings(warnings), err

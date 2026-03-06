@@ -1,15 +1,15 @@
 package flag
 
-type AppName struct {
-	AppName string `positional-arg-name:"APP_NAME" required:"true" description:"The application name"`
+type AgentName struct {
+	AgentName string `positional-arg-name:"AGENT_NAME" required:"true" description:"The agent name"`
 }
 
-type OptionalAppName struct {
-	AppName string `positional-arg-name:"APP_NAME" description:"The application name"`
+type OptionalAgentName struct {
+	AgentName string `positional-arg-name:"AGENT_NAME" description:"The agent name"`
 }
 
-type AppDroplet struct {
-	AppName     string `positional-arg-name:"APP_NAME" required:"true" description:"The application name"`
+type AgentDroplet struct {
+	AgentName   string `positional-arg-name:"AGENT_NAME" required:"true" description:"The agent name"`
 	DropletGUID string `positional-arg-name:"DROPLET_GUID" required:"true" description:"The droplet guid"`
 }
 
@@ -74,8 +74,8 @@ type Space struct {
 }
 
 type Rename struct {
-	OldAppName string `positional-arg-name:"APP_NAME" required:"true" description:"The current app name"`
-	NewAppName string `positional-arg-name:"NEW_APP_NAME" required:"true" description:"The new app name"`
+	OldAppName string `positional-arg-name:"AGENT_NAME" required:"true" description:"The current agent name"`
+	NewAppName string `positional-arg-name:"NEW_AGENT_NAME" required:"true" description:"The new agent name"`
 }
 
 type RenameSpace struct {
@@ -109,9 +109,9 @@ type CreateUser struct {
 	Password *string `positional-arg-name:"PASSWORD" description:"The password"`
 }
 
-type AppInstance struct {
-	AppName string `positional-arg-name:"APP_NAME" required:"true" description:"The application name"`
-	Index   int    `positional-arg-name:"INDEX" required:"true" description:"The index of the application instance"`
+type AgentInstance struct {
+	AgentName string `positional-arg-name:"AGENT_NAME" required:"true" description:"The agent name"`
+	Index     int    `positional-arg-name:"INDEX" required:"true" description:"The index of the agent instance"`
 }
 
 type OrgSpace struct {
@@ -124,8 +124,8 @@ type ServiceInstanceKey struct {
 	ServiceKey      string `positional-arg-name:"SERVICE_KEY" required:"true" description:"The service key"`
 }
 
-type AppDomain struct {
-	App    string `positional-arg-name:"APP_NAME" required:"true" description:"The application name"`
+type AgentDomain struct {
+	App    string `positional-arg-name:"AGENT_NAME" required:"true" description:"The agent name"`
 	Domain string `positional-arg-name:"DOMAIN" required:"true" description:"The domain"`
 }
 
@@ -168,28 +168,28 @@ type UnbindSecurityGroupV7Args struct {
 }
 
 type FilesArgs struct {
-	AppName string `positional-arg-name:"APP_NAME" required:"true" description:"The application name"`
-	Path    string `positional-arg-name:"PATH" description:"The file path"`
+	AgentName string `positional-arg-name:"AGENT_NAME" required:"true" description:"The agent name"`
+	Path      string `positional-arg-name:"PATH" description:"The file path"`
 }
 
 type EnvironmentArgs struct {
-	AppName string `positional-arg-name:"APP_NAME" required:"true" description:"The application name"`
+	AgentName string `positional-arg-name:"AGENT_NAME" required:"true" description:"The agent name"`
 }
 
 type SetEnvironmentArgs struct {
-	AppName                  string              `positional-arg-name:"APP_NAME" required:"true" description:"The application name"`
+	AgentName                string              `positional-arg-name:"AGENT_NAME" required:"true" description:"The agent name"`
 	EnvironmentVariableName  string              `positional-arg-name:"ENV_VAR_NAME" required:"true" description:"The environment variable name"`
 	EnvironmentVariableValue EnvironmentVariable `positional-arg-name:"ENV_VAR_VALUE" required:"true" description:"The environment variable value"`
 }
 
 type UnsetEnvironmentArgs struct {
-	AppName                 string `positional-arg-name:"APP_NAME" required:"true" description:"The application name"`
+	AgentName               string `positional-arg-name:"AGENT_NAME" required:"true" description:"The agent name"`
 	EnvironmentVariableName string `positional-arg-name:"ENV_VAR_NAME" required:"true" description:"The environment variable name"`
 }
 
 type CopySourceArgs struct {
-	SourceAppName string `positional-arg-name:"SOURCE-APP" required:"true" description:"The old application name"`
-	TargetAppName string `positional-arg-name:"TARGET-NAME" required:"true" description:"The new application name"`
+	SourceAppName string `positional-arg-name:"SOURCE-APP" required:"true" description:"The old agent name"`
+	TargetAppName string `positional-arg-name:"TARGET-NAME" required:"true" description:"The new agent name"`
 }
 
 type CreateServiceArgs struct {
@@ -208,7 +208,7 @@ type ShareServiceArgs struct {
 }
 
 type BindServiceArgs struct {
-	AppName             string `positional-arg-name:"APP_NAME" required:"true" description:"The application name"`
+	AgentName           string `positional-arg-name:"AGENT_NAME" required:"true" description:"The agent name"`
 	ServiceInstanceName string `positional-arg-name:"SERVICE_INSTANCE" required:"true" description:"The service instance"`
 }
 
@@ -217,9 +217,9 @@ type RouteServiceArgs struct {
 	ServiceInstance string `positional-arg-name:"SERVICE_INSTANCE" required:"true" description:"The service instance"`
 }
 
-type AppRenameArgs struct {
-	OldAppName string `positional-arg-name:"APP_NAME" required:"true" description:"The old application name"`
-	NewAppName string `positional-arg-name:"NEW_APP_NAME" required:"true" description:"The new application name"`
+type AgentRenameArgs struct {
+	OldAppName string `positional-arg-name:"AGENT_NAME" required:"true" description:"The old agent name"`
+	NewAppName string `positional-arg-name:"NEW_AGENT_NAME" required:"true" description:"The new agent name"`
 }
 
 type RenameOrgArgs struct {
@@ -252,12 +252,12 @@ type SetEnvVarGroup struct {
 }
 
 type V6SetHealthCheckArgs struct {
-	AppName     string                             `positional-arg-name:"APP_NAME" required:"true" description:"The application name"`
+	AgentName   string                             `positional-arg-name:"AGENT_NAME" required:"true" description:"The agent name"`
 	HealthCheck HealthCheckTypeWithDeprecatedValue `positional-arg-name:"HEALTH_CHECK_TYPE" required:"true" description:"Set to 'port' or 'none'"`
 }
 
 type SetHealthCheckArgs struct {
-	AppName     string          `positional-arg-name:"APP_NAME" required:"true" description:"The application name"`
+	AgentName   string          `positional-arg-name:"AGENT_NAME" required:"true" description:"The agent name"`
 	HealthCheck HealthCheckType `positional-arg-name:"HEALTH_CHECK_TYPE" required:"true" description:"Set to 'port'"`
 }
 
@@ -356,16 +356,16 @@ type InstallPluginArgs struct {
 }
 
 type RunTaskArgs struct {
-	AppName string `positional-arg-name:"APP_NAME" required:"true" description:"The application name"`
-	Command string `positional-arg-name:"COMMAND" required:"true" description:"The command to execute"`
+	AgentName string `positional-arg-name:"AGENT_NAME" required:"true" description:"The agent name"`
+	Command   string `positional-arg-name:"COMMAND" required:"true" description:"The command to execute"`
 }
 
 type RunTaskArgsV7 struct {
-	AppName string `positional-arg-name:"APP_NAME" required:"true" description:"The application name"`
+	AgentName string `positional-arg-name:"AGENT_NAME" required:"true" description:"The agent name"`
 }
 
 type TerminateTaskArgs struct {
-	AppName    string `positional-arg-name:"APP_NAME" required:"true" description:"The application name"`
+	AgentName  string `positional-arg-name:"AGENT_NAME" required:"true" description:"The agent name"`
 	SequenceID string `positional-arg-name:"TASK_ID" required:"true" description:"The task's unique sequence ID"`
 }
 
@@ -392,12 +392,12 @@ type ResetOrgDefaultIsolationArgs struct {
 }
 
 type AddNetworkPolicyArgs struct {
-	SourceApp string `positional-arg-name:"SOURCE_APP" required:"true" description:"The source app"`
+	SourceApp string `positional-arg-name:"SOURCE_APP" required:"true" description:"The source agent"`
 }
 
 type AddNetworkPolicyArgsV7 struct {
-	SourceApp string `positional-arg-name:"SOURCE_APP" required:"true" description:"The source app"`
-	DestApp   string `positional-arg-name:"DESTINATION_APP" required:"true" description:"The destination app"`
+	SourceApp string `positional-arg-name:"SOURCE_APP" required:"true" description:"The source agent"`
+	DestApp   string `positional-arg-name:"DESTINATION_APP" required:"true" description:"The destination agent"`
 }
 
 type RemoveNetworkPolicyArgs struct {
@@ -405,11 +405,11 @@ type RemoveNetworkPolicyArgs struct {
 }
 
 type RemoveNetworkPolicyArgsV7 struct {
-	SourceApp string `positional-arg-name:"SOURCE_APP" required:"true" description:"The source app"`
-	DestApp   string `positional-arg-name:"DESTINATION_APP" required:"true" description:"The destination app"`
+	SourceApp string `positional-arg-name:"SOURCE_APP" required:"true" description:"The source agent"`
+	DestApp   string `positional-arg-name:"DESTINATION_APP" required:"true" description:"The destination agent"`
 }
 
 type TaskArgs struct {
-	AppName string `positional-arg-name:"APP_NAME" required:"true" description:"The application name"`
-	TaskID  int    `positional-arg-name:"TASK_ID" required:"true" description:"The Task ID for the application"`
+	AgentName string `positional-arg-name:"AGENT_NAME" required:"true" description:"The agent name"`
+	TaskID    int    `positional-arg-name:"TASK_ID" required:"true" description:"The Task ID for the agent"`
 }

@@ -8,7 +8,7 @@ import (
 	"code.dash.sh/cli/v9/actor/v7pushaction/v7pushactionfakes"
 	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
 	"code.dash.sh/cli/v9/resources"
-    "code.dash.sh/cli/v9/types"
+	"code.dash.sh/cli/v9/types"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )
@@ -34,7 +34,7 @@ var _ = Describe("CreateDeploymentForApplication()", func() {
 		fakeProgressBar = new(v7pushactionfakes.FakeProgressBar)
 
 		paramPlan = PushPlan{
-			Application: resources.Application{
+			Agent: resources.Agent{
 				GUID: "some-app-guid",
 			},
 		}
@@ -49,7 +49,7 @@ var _ = Describe("CreateDeploymentForApplication()", func() {
 	Describe("creating deployment", func() {
 		When("creating the deployment is successful", func() {
 			BeforeEach(func() {
-				fakeV7Actor.PollStartForDeploymentCalls(func(_ resources.Application, _ string, _ bool, handleInstanceDetails func(string)) (warnings v7action.Warnings, err error) {
+				fakeV7Actor.PollStartForDeploymentCalls(func(_ resources.Agent, _ string, _ bool, handleInstanceDetails func(string)) (warnings v7action.Warnings, err error) {
 					handleInstanceDetails("Instances starting...")
 					return nil, nil
 				})
@@ -64,7 +64,7 @@ var _ = Describe("CreateDeploymentForApplication()", func() {
 			It("waits for the app to start", func() {
 				Expect(fakeV7Actor.PollStartForDeploymentCallCount()).To(Equal(1))
 				givenApp, givenDeploymentGUID, noWait, _ := fakeV7Actor.PollStartForDeploymentArgsForCall(0)
-				Expect(givenApp).To(Equal(resources.Application{GUID: "some-app-guid"}))
+				Expect(givenApp).To(Equal(resources.Agent{GUID: "some-app-guid"}))
 				Expect(givenDeploymentGUID).To(Equal("some-deployment-guid"))
 				Expect(noWait).To(Equal(false))
 				Expect(events).To(ConsistOf(StartingDeployment, InstanceDetails, WaitingForDeployment))
@@ -111,7 +111,7 @@ var _ = Describe("CreateDeploymentForApplication()", func() {
 
 		When("strategy is provided", func() {
 			BeforeEach(func() {
-				fakeV7Actor.PollStartForDeploymentCalls(func(_ resources.Application, _ string, _ bool, handleInstanceDetails func(string)) (warnings v7action.Warnings, err error) {
+				fakeV7Actor.PollStartForDeploymentCalls(func(_ resources.Agent, _ string, _ bool, handleInstanceDetails func(string)) (warnings v7action.Warnings, err error) {
 					handleInstanceDetails("Instances starting...")
 					return nil, nil
 				})
@@ -132,7 +132,7 @@ var _ = Describe("CreateDeploymentForApplication()", func() {
 			It("waits for the app to start", func() {
 				Expect(fakeV7Actor.PollStartForDeploymentCallCount()).To(Equal(1))
 				givenApp, givenDeploymentGUID, noWait, _ := fakeV7Actor.PollStartForDeploymentArgsForCall(0)
-				Expect(givenApp).To(Equal(resources.Application{GUID: "some-app-guid"}))
+				Expect(givenApp).To(Equal(resources.Agent{GUID: "some-app-guid"}))
 				Expect(givenDeploymentGUID).To(Equal("some-deployment-guid"))
 				Expect(noWait).To(Equal(false))
 				Expect(events).To(ConsistOf(StartingDeployment, InstanceDetails, WaitingForDeployment))
@@ -165,7 +165,7 @@ var _ = Describe("CreateDeploymentForApplication()", func() {
 
 		When("canary weights are provided", func() {
 			BeforeEach(func() {
-				fakeV7Actor.PollStartForDeploymentCalls(func(_ resources.Application, _ string, _ bool, handleInstanceDetails func(string)) (warnings v7action.Warnings, err error) {
+				fakeV7Actor.PollStartForDeploymentCalls(func(_ resources.Agent, _ string, _ bool, handleInstanceDetails func(string)) (warnings v7action.Warnings, err error) {
 					handleInstanceDetails("Instances starting...")
 					return nil, nil
 				})

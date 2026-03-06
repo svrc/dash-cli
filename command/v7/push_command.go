@@ -51,8 +51,8 @@ type PushActor interface {
 //go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 . V7ActorForPush
 
 type V7ActorForPush interface {
-	GetApplicationByNameAndSpace(name string, spaceGUID string) (resources.Application, v7action.Warnings, error)
-	GetDetailedAppSummary(appName string, spaceGUID string, withObfuscatedValues bool) (v7action.DetailedApplicationSummary, v7action.Warnings, error)
+	GetApplicationByNameAndSpace(name string, spaceGUID string) (resources.Agent, v7action.Warnings, error)
+	GetDetailedAppSummary(appName string, spaceGUID string, withObfuscatedValues bool) (v7action.DetailedAgentSummary, v7action.Warnings, error)
 	SetSpaceManifest(spaceGUID string, rawManifest []byte) (v7action.Warnings, error)
 	GetStreamingLogsForApplicationByNameAndSpace(appName string, spaceGUID string, client sharedaction.LogCacheClient) (<-chan sharedaction.LogMessage, <-chan error, context.CancelFunc, v7action.Warnings, error)
 	RestartApplication(appGUID string, noWait bool) (v7action.Warnings, error)
@@ -81,39 +81,39 @@ type DiffDisplayer interface {
 type PushCommand struct {
 	BaseCommand
 
-	OptionalArgs            flag.OptionalAppName                `positional-args:"yes"`
-	HealthCheckTimeout      flag.PositiveInteger                `long:"app-start-timeout" short:"t" description:"Time (in seconds) allowed to elapse between starting up an app and the first healthy response from the app"`
+	OptionalArgs            flag.OptionalAgentName              `positional-args:"yes"`
+	HealthCheckTimeout      flag.PositiveInteger                `long:"agent-start-timeout" short:"t" description:"Time (in seconds) allowed to elapse between starting up an agent and the first healthy response from the agent"`
 	Buildpacks              []string                            `long:"buildpack" short:"b" description:"Custom buildpack by name (e.g. my-buildpack) or Git URL (e.g. 'https://github.com/cloudfoundry/java-buildpack.git') or Git URL with a branch or tag (e.g. 'https://github.com/cloudfoundry/java-buildpack.git#v3.3.0' for 'v3.3.0' tag). To use built-in buildpacks only, specify 'default' or 'null'"`
 	Disk                    string                              `long:"disk" short:"k" description:"Disk limit (e.g. 256M, 1024M, 1G)"`
 	DockerImage             flag.DockerImage                    `long:"docker-image" short:"o" description:"Docker image to use (e.g. user/docker-image-name)"`
 	DockerUsername          string                              `long:"docker-username" description:"Repository username; used with password from environment variable CF_DOCKER_PASSWORD"`
-	DropletPath             flag.PathWithExistenceCheck         `long:"droplet" description:"Path to a tgz file with a pre-staged app"`
-	HealthCheckHTTPEndpoint string                              `long:"endpoint"  description:"Valid path on the app for an HTTP health check. Only used when specifying --health-check-type=http"`
-	HealthCheckType         flag.HealthCheckType                `long:"health-check-type" short:"u" description:"Application health check type. Defaults to 'port'. 'http' requires a valid endpoint, for example, '/health'."`
+	DropletPath             flag.PathWithExistenceCheck         `long:"droplet" description:"Path to a tgz file with a pre-staged agent"`
+	HealthCheckHTTPEndpoint string                              `long:"endpoint"  description:"Valid path on the agent for an HTTP health check. Only used when specifying --health-check-type=http"`
+	HealthCheckType         flag.HealthCheckType                `long:"health-check-type" short:"u" description:"Agent health check type. Defaults to 'port'. 'http' requires a valid endpoint, for example, '/health'."`
 	Instances               flag.Instances                      `long:"instances" short:"i" description:"Number of instances"`
 	InstanceSteps           string                              `long:"instance-steps" description:"An array of percentage steps to deploy when using deployment strategy canary. (e.g. 20,40,60)"`
-	Lifecycle               constant.AppLifecycleType           `long:"lifecycle" description:"App lifecycle type to stage and run the app" default:""`
+	Lifecycle               constant.AppLifecycleType           `long:"lifecycle" description:"Agent lifecycle type to stage and run the agent" default:""`
 	LogRateLimit            string                              `long:"log-rate-limit" short:"l" description:"Log rate limit per second, in bytes (e.g. 128B, 4K, 1M). -l=-1 represents unlimited"`
 	PathToManifest          flag.ManifestPathWithExistenceCheck `long:"manifest" short:"f" description:"Path to manifest"`
 	MaxInFlight             *int                                `long:"max-in-flight" description:"Defines the maximum number of instances that will be actively being started. Only applies when --strategy flag is specified."`
 	Memory                  string                              `long:"memory" short:"m" description:"Memory limit (e.g. 256M, 1024M, 1G)"`
 	NoManifest              bool                                `long:"no-manifest" description:"Ignore manifest file"`
-	NoRoute                 bool                                `long:"no-route" description:"Do not map a route to this app"`
-	NoStart                 bool                                `long:"no-start" description:"Do not stage and start the app after pushing"`
+	NoRoute                 bool                                `long:"no-route" description:"Do not map a route to this agent"`
+	NoStart                 bool                                `long:"no-start" description:"Do not stage and start the agent after pushing"`
 	NoWait                  bool                                `long:"no-wait" description:"Exit when the first instance of the web process is healthy"`
-	AppPath                 flag.PathWithExistenceCheck         `long:"path" short:"p" description:"Path to app directory or to a zip file of the contents of the app directory"`
-	RandomRoute             bool                                `long:"random-route" description:"Create a random route for this app (except when no-route is specified in the manifest)"`
-	RedactEnv               bool                                `long:"redact-env" description:"Do not print values for environment vars set in the application manifest"`
-	Stack                   string                              `long:"stack" short:"s" description:"Stack to use (a stack is a pre-built file system, including an operating system, that can run apps)"`
+	AppPath                 flag.PathWithExistenceCheck         `long:"path" short:"p" description:"Path to agent directory or to a zip file of the contents of the agent directory"`
+	RandomRoute             bool                                `long:"random-route" description:"Create a random route for this agent (except when no-route is specified in the manifest)"`
+	RedactEnv               bool                                `long:"redact-env" description:"Do not print values for environment vars set in the agent manifest"`
+	Stack                   string                              `long:"stack" short:"s" description:"Stack to use (a stack is a pre-built file system, including an operating system, that can run agents)"`
 	StartCommand            flag.Command                        `long:"start-command" short:"c" description:"Startup command, set to null to reset to default start command"`
 	Strategy                flag.DeploymentStrategy             `long:"strategy" description:"Deployment strategy can be canary, rolling or null."`
-	Task                    bool                                `long:"task" description:"Push an app that is used only to execute tasks. The app will be staged, but not started and will have no route assigned."`
+	Task                    bool                                `long:"task" description:"Push an agent that is used only to execute tasks. The agent will be staged, but not started and will have no route assigned."`
 	Vars                    []template.VarKV                    `long:"var" description:"Variable key value pair for variable substitution, (e.g., name=app1); can specify multiple times"`
 	PathsToVarsFiles        []flag.PathWithExistenceCheck       `long:"vars-file" description:"Path to a variable substitution file for manifest; can specify multiple times"`
 	dockerPassword          interface{}                         `environmentName:"DASH_DOCKER_PASSWORD" environmentDescription:"Password used for private docker repository"`
-	usage                   interface{}                         `usage:"CF_NAME push APP_NAME [-b BUILDPACK_NAME]\n   [-c COMMAND] [-f MANIFEST_PATH | --no-manifest] [--lifecycle (buildpack | docker | cnb)] [--no-start] [--no-wait] [-i NUM_INSTANCES]\n   [-k DISK] [-m MEMORY] [-l LOG_RATE_LIMIT] [-p PATH] [-s STACK] [-t HEALTH_TIMEOUT] [--task TASK]\n   [-u (process | port | http)] [--no-route | --random-route]\n   [--var KEY=VALUE] [--vars-file VARS_FILE_PATH]...\n \n   CF_NAME push APP_NAME --docker-image [REGISTRY_HOST:PORT/]IMAGE[:TAG] [--docker-username USERNAME]\n   [-c COMMAND] [-f MANIFEST_PATH | --no-manifest] [--no-start] [--no-wait] [-i NUM_INSTANCES]\n   [-k DISK] [-m MEMORY] [-l LOG_RATE_LIMIT] [-p PATH] [-s STACK] [-t HEALTH_TIMEOUT] [--task TASK]\n   [-u (process | port | http)] [--no-route | --random-route ]\n   [--var KEY=VALUE] [--vars-file VARS_FILE_PATH]..."`
+	usage                   interface{}                         `usage:"CF_NAME push AGENT_NAME [-b BUILDPACK_NAME]\n   [-c COMMAND] [-f MANIFEST_PATH | --no-manifest] [--lifecycle (buildpack | docker | cnb)] [--no-start] [--no-wait] [-i NUM_INSTANCES]\n   [-k DISK] [-m MEMORY] [-l LOG_RATE_LIMIT] [-p PATH] [-s STACK] [-t HEALTH_TIMEOUT] [--task TASK]\n   [-u (process | port | http)] [--no-route | --random-route]\n   [--var KEY=VALUE] [--vars-file VARS_FILE_PATH]...\n \n   CF_NAME push AGENT_NAME --docker-image [REGISTRY_HOST:PORT/]IMAGE[:TAG] [--docker-username USERNAME]\n   [-c COMMAND] [-f MANIFEST_PATH | --no-manifest] [--no-start] [--no-wait] [-i NUM_INSTANCES]\n   [-k DISK] [-m MEMORY] [-l LOG_RATE_LIMIT] [-p PATH] [-s STACK] [-t HEALTH_TIMEOUT] [--task TASK]\n   [-u (process | port | http)] [--no-route | --random-route ]\n   [--var KEY=VALUE] [--vars-file VARS_FILE_PATH]..."`
 	envCFStagingTimeout     interface{}                         `environmentName:"DASH_STAGING_TIMEOUT" environmentDescription:"Max wait time for staging, in minutes" environmentDefault:"15"`
-	envCFStartupTimeout     interface{}                         `environmentName:"DASH_STARTUP_TIMEOUT" environmentDescription:"Max wait time for app instance startup, in minutes" environmentDefault:"5"`
+	envCFStartupTimeout     interface{}                         `environmentName:"DASH_STARTUP_TIMEOUT" environmentDescription:"Max wait time for agent instance startup, in minutes" environmentDefault:"5"`
 
 	LogCacheClient  sharedaction.LogCacheClient
 	PushActor       PushActor
@@ -261,7 +261,7 @@ func (cmd PushCommand) Execute(args []string) error {
 	}()
 
 	for _, plan := range pushPlans {
-		log.WithField("app_name", plan.Application.Name).Info("actualizing")
+		log.WithField("app_name", plan.Agent.Name).Info("actualizing")
 		eventStream := cmd.PushActor.Actualize(plan, cmd.ProgressBar)
 		err := cmd.eventStreamHandler(eventStream)
 
@@ -272,7 +272,7 @@ func (cmd PushCommand) Execute(args []string) error {
 			}
 		}
 		if err != nil {
-			return cmd.mapErr(plan.Application.Name, err)
+			return cmd.mapErr(plan.Agent.Name, err)
 		}
 	}
 
@@ -281,8 +281,8 @@ func (cmd PushCommand) Execute(args []string) error {
 
 func (cmd PushCommand) GetBaseManifest(flagOverrides v7pushaction.FlagOverrides) (manifestparser.Manifest, error) {
 	defaultManifest := manifestparser.Manifest{
-		Applications: []manifestparser.Application{
-			{Name: flagOverrides.AppName},
+		Applications: []manifestparser.Agent{
+			{Name: flagOverrides.AgentName},
 		},
 	}
 	if cmd.NoManifest {
@@ -312,7 +312,7 @@ func (cmd PushCommand) GetBaseManifest(flagOverrides v7pushaction.FlagOverrides)
 	if err != nil {
 		log.Errorln("reading manifest:", err)
 		if _, ok := err.(*yaml.TypeError); ok {
-			return manifestparser.Manifest{}, errors.New(fmt.Sprintf("Unable to push app because manifest %s is not valid yaml.", pathToManifest))
+			return manifestparser.Manifest{}, errors.New(fmt.Sprintf("Unable to push agent because manifest %s is not valid yaml.", pathToManifest))
 		}
 		return manifestparser.Manifest{}, err
 	}
@@ -358,7 +358,7 @@ func (cmd PushCommand) GetFlagOverrides() (v7pushaction.FlagOverrides, error) {
 	}
 
 	return v7pushaction.FlagOverrides{
-		AppName:             cmd.OptionalArgs.AppName,
+		AgentName:           cmd.OptionalArgs.AgentName,
 		Buildpacks:          cmd.Buildpacks,
 		Stack:               cmd.Stack,
 		Disk:                cmd.Disk,
@@ -616,13 +616,13 @@ func (cmd PushCommand) shouldDisplaySummary(err error) bool {
 func (cmd PushCommand) mapErr(appName string, err error) error {
 	switch err.(type) {
 	case actionerror.AllInstancesCrashedError:
-		return translatableerror.ApplicationUnableToStartError{
-			AppName:    appName,
+		return translatableerror.AgentUnableToStartError{
+			AgentName:  appName,
 			BinaryName: cmd.Config.BinaryName(),
 		}
 	case actionerror.StartupTimeoutError:
 		return translatableerror.StartupTimeoutError{
-			AppName:    appName,
+			AgentName:  appName,
 			BinaryName: cmd.Config.BinaryName(),
 		}
 	}
@@ -631,13 +631,13 @@ func (cmd PushCommand) mapErr(appName string, err error) error {
 
 func (cmd PushCommand) announcePushing(appNames []string, user configv3.User) {
 	tokens := map[string]interface{}{
-		"AppName":   strings.Join(appNames, ", "),
+		"AgentName": strings.Join(appNames, ", "),
 		"OrgName":   cmd.Config.TargetedOrganization().Name,
 		"SpaceName": cmd.Config.TargetedSpace().Name,
 		"Username":  user.Name,
 	}
-	singular := "Pushing app {{.AppName}} to org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}..."
-	plural := "Pushing apps {{.AppName}} to org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}..."
+	singular := "Pushing agent {{.AgentName}} to org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}..."
+	plural := "Pushing agents {{.AgentName}} to org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}..."
 
 	if len(appNames) == 1 {
 		cmd.UI.DisplayTextWithFlavor(singular, tokens)
@@ -647,9 +647,9 @@ func (cmd PushCommand) announcePushing(appNames []string, user configv3.User) {
 }
 
 func (cmd PushCommand) displayAppSummary(plan v7pushaction.PushPlan) error {
-	log.Info("getting application summary info")
+	log.Info("getting agent summary info")
 	summary, warnings, err := cmd.VersionActor.GetDetailedAppSummary(
-		plan.Application.Name,
+		plan.Agent.Name,
 		cmd.Config.TargetedSpace().GUID,
 		true,
 	)
@@ -669,7 +669,7 @@ func (cmd *PushCommand) eventStreamHandler(eventStream <-chan *v7pushaction.Push
 		if event.Err != nil {
 			return event.Err
 		}
-		err := cmd.processEvent(event.Event, event.Plan.Application.Name)
+		err := cmd.processEvent(event.Event, event.Plan.Agent.Name)
 		if err != nil {
 			return err
 		}
@@ -702,16 +702,16 @@ func (cmd *PushCommand) processEvent(event v7pushaction.Event, appName string) e
 		cmd.UI.DisplayNewline()
 		cmd.UI.DisplayText("Waiting for API to complete processing files...")
 	case v7pushaction.StoppingApplication:
-		cmd.UI.DisplayText("Stopping Application...")
+		cmd.UI.DisplayText("Stopping Agent...")
 	case v7pushaction.StoppingApplicationComplete:
-		cmd.UI.DisplayText("Application Stopped")
+		cmd.UI.DisplayText("Agent Stopped")
 	case v7pushaction.ApplyManifest:
 		cmd.UI.DisplayText("Applying manifest...")
 	case v7pushaction.ApplyManifestComplete:
 		cmd.UI.DisplayText("Manifest applied")
 	case v7pushaction.StartingStaging:
 		cmd.UI.DisplayNewline()
-		cmd.UI.DisplayText("Staging app and tracing logs...")
+		cmd.UI.DisplayText("Staging agent and tracing logs...")
 		logStream, errStream, cancelFunc, warnings, err := cmd.VersionActor.GetStreamingLogsForApplicationByNameAndSpace(appName, cmd.Config.TargetedSpace().GUID, cmd.LogCacheClient)
 		cmd.UI.DisplayWarnings(warnings)
 		if err != nil {
@@ -730,22 +730,22 @@ func (cmd *PushCommand) processEvent(event v7pushaction.Event, appName string) e
 	case v7pushaction.RestartingApplication:
 		cmd.UI.DisplayNewline()
 		cmd.UI.DisplayTextWithFlavor(
-			"Waiting for app {{.AppName}} to start...",
+			"Waiting for agent {{.AgentName}} to start...",
 			map[string]interface{}{
-				"AppName": appName,
+				"AgentName": appName,
 			},
 		)
 		cmd.UI.DisplayNewline()
 	case v7pushaction.StartingDeployment:
 		cmd.UI.DisplayNewline()
 		cmd.UI.DisplayTextWithFlavor(
-			"Starting deployment for app {{.AppName}}...",
+			"Starting deployment for agent {{.AgentName}}...",
 			map[string]interface{}{
-				"AppName": appName,
+				"AgentName": appName,
 			},
 		)
 	case v7pushaction.WaitingForDeployment:
-		cmd.UI.DisplayText("Waiting for app to deploy...")
+		cmd.UI.DisplayText("Waiting for agent to deploy...")
 		cmd.UI.DisplayNewline()
 	default:
 		log.WithField("event", event).Debug("ignoring event")

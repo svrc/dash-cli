@@ -88,7 +88,7 @@ var _ = Describe("Droplet Actions", func() {
 		When("there are no client errors", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{GUID: "some-app-guid"},
 					},
 					ccv3.Warnings{"get-applications-warning"},
@@ -128,7 +128,7 @@ var _ = Describe("Droplet Actions", func() {
 				expectedErr = errors.New("some get application error")
 
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{},
+					[]resources.Agent{},
 					ccv3.Warnings{"get-applications-warning"},
 					expectedErr,
 				)
@@ -147,7 +147,7 @@ var _ = Describe("Droplet Actions", func() {
 			BeforeEach(func() {
 				expectedErr = errors.New("some set application-droplet error")
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{GUID: "some-app-guid"},
 					},
 					ccv3.Warnings{"get-applications-warning"},
@@ -254,7 +254,7 @@ var _ = Describe("Droplet Actions", func() {
 		When("there are no client errors", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{GUID: "some-app-guid"},
 					},
 					ccv3.Warnings{"get-applications-warning"},
@@ -353,7 +353,7 @@ var _ = Describe("Droplet Actions", func() {
 		When("the application does not have associated droplets", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{GUID: "some-app-guid"},
 					},
 					ccv3.Warnings{"get-applications-warning"},
@@ -384,7 +384,7 @@ var _ = Describe("Droplet Actions", func() {
 				expectedErr = errors.New("some get application error")
 
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{},
+					[]resources.Agent{},
 					ccv3.Warnings{"get-applications-warning"},
 					expectedErr,
 				)
@@ -405,7 +405,7 @@ var _ = Describe("Droplet Actions", func() {
 				expectedErr = errors.New("some get application error")
 
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{GUID: "some-app-guid"},
 					},
 					ccv3.Warnings{"get-applications-warning"},
@@ -430,7 +430,7 @@ var _ = Describe("Droplet Actions", func() {
 		When("the application does not have a current droplet set", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{GUID: "some-app-guid"},
 					},
 					ccv3.Warnings{"get-applications-warning"},
@@ -520,11 +520,11 @@ var _ = Describe("Droplet Actions", func() {
 		When("an error occurs", func() {
 			When("the app does not exist", func() {
 				BeforeEach(func() {
-					fakeCloudControllerClient.GetApplicationDropletCurrentReturns(resources.Droplet{GUID: "some-droplet-guid"}, ccv3.Warnings{"some-warning"}, ccerror.ApplicationNotFoundError{})
+					fakeCloudControllerClient.GetApplicationDropletCurrentReturns(resources.Droplet{GUID: "some-droplet-guid"}, ccv3.Warnings{"some-warning"}, ccerror.AgentNotFoundError{})
 				})
 
-				It("returns an ApplicationNotFoundError and warnings", func() {
-					Expect(executionErr).To(MatchError(actionerror.ApplicationNotFoundError{GUID: appGUID}))
+				It("returns an AgentNotFoundError and warnings", func() {
+					Expect(executionErr).To(MatchError(actionerror.AgentNotFoundError{GUID: appGUID}))
 					Expect(warnings).To(ConsistOf("some-warning"))
 				})
 			})
@@ -655,7 +655,7 @@ var _ = Describe("Droplet Actions", func() {
 			spaceGUID = "some-space-guid"
 
 			fakeCloudControllerClient.GetApplicationsReturns(
-				[]resources.Application{
+				[]resources.Agent{
 					{
 						Name: "some-app-name",
 						GUID: "some-app-guid",
@@ -698,11 +698,11 @@ var _ = Describe("Droplet Actions", func() {
 
 		When("the app does not exist", func() {
 			BeforeEach(func() {
-				fakeCloudControllerClient.GetApplicationsReturns([]resources.Application{}, ccv3.Warnings{"some-warning"}, nil)
+				fakeCloudControllerClient.GetApplicationsReturns([]resources.Agent{}, ccv3.Warnings{"some-warning"}, nil)
 			})
 
-			It("returns an ApplicationNotFoundError and warnings", func() {
-				Expect(executionErr).To(MatchError(actionerror.ApplicationNotFoundError{Name: appName}))
+			It("returns an AgentNotFoundError and warnings", func() {
+				Expect(executionErr).To(MatchError(actionerror.AgentNotFoundError{Name: appName}))
 				Expect(warnings).To(ConsistOf("some-warning"))
 			})
 		})
@@ -747,7 +747,7 @@ var _ = Describe("Droplet Actions", func() {
 			dropletGUID = "some-droplet-guid"
 
 			fakeCloudControllerClient.GetApplicationsReturns(
-				[]resources.Application{
+				[]resources.Agent{
 					{
 						Name: "some-app-name",
 						GUID: "some-app-guid",
@@ -795,11 +795,11 @@ var _ = Describe("Droplet Actions", func() {
 
 		When("the app does not exist", func() {
 			BeforeEach(func() {
-				fakeCloudControllerClient.GetApplicationsReturns([]resources.Application{}, ccv3.Warnings{"some-warning"}, nil)
+				fakeCloudControllerClient.GetApplicationsReturns([]resources.Agent{}, ccv3.Warnings{"some-warning"}, nil)
 			})
 
-			It("returns an ApplicationNotFoundError and warnings", func() {
-				Expect(executionErr).To(MatchError(actionerror.ApplicationNotFoundError{Name: appName}))
+			It("returns an AgentNotFoundError and warnings", func() {
+				Expect(executionErr).To(MatchError(actionerror.AgentNotFoundError{Name: appName}))
 				Expect(warnings).To(ConsistOf("some-warning"))
 			})
 		})

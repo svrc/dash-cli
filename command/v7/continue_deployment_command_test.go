@@ -44,7 +44,7 @@ var _ = Describe("Continue deployment command", func() {
 		fakeConfig.BinaryNameReturns(binaryName)
 
 		cmd = ContinueDeploymentCommand{
-			RequiredArgs: flag.AppName{AppName: appName},
+			RequiredArgs: flag.AgentName{AgentName: appName},
 			NoWait:       noWait,
 			BaseCommand: BaseCommand{
 				UI:          testUI,
@@ -108,34 +108,34 @@ var _ = Describe("Continue deployment command", func() {
 			Expect(actualSpaceGUID).To(Equal(spaceGUID))
 		})
 
-		When("getting the app fails", func() {
+		When("getting the agent fails", func() {
 			BeforeEach(func() {
 				fakeActor.GetApplicationByNameAndSpaceReturns(
-					resources.Application{},
-					v7action.Warnings{"get-app-warning"},
-					errors.New("get-app-error"),
+					resources.Agent{},
+					v7action.Warnings{"get-agent-warning"},
+					errors.New("get-agent-error"),
 				)
 			})
 
 			It("returns the errors and outputs warnings", func() {
-				Expect(executeErr).To(MatchError("get-app-error"))
-				Expect(testUI.Err).To(Say("get-app-warning"))
+				Expect(executeErr).To(MatchError("get-agent-error"))
+				Expect(testUI.Err).To(Say("get-agent-warning"))
 
 				Expect(fakeActor.GetLatestActiveDeploymentForAppCallCount()).To(Equal(0))
 				Expect(fakeActor.ContinueDeploymentCallCount()).To(Equal(0))
 			})
 		})
 
-		When("getting the app succeeds", func() {
+		When("getting the agent succeeds", func() {
 			var appGUID string
-			var returnedApplication resources.Application
+			var returnedApplication resources.Agent
 
 			BeforeEach(func() {
-				appGUID = "some-app-guid"
-				returnedApplication = resources.Application{Name: appName, GUID: appGUID}
+				appGUID = "some-agent-guid"
+				returnedApplication = resources.Agent{Name: appName, GUID: appGUID}
 				fakeActor.GetApplicationByNameAndSpaceReturns(
 					returnedApplication,
-					v7action.Warnings{"get-app-warning"},
+					v7action.Warnings{"get-agent-warning"},
 					nil,
 				)
 			})
@@ -156,7 +156,7 @@ var _ = Describe("Continue deployment command", func() {
 
 				It("returns the error and all warnings", func() {
 					Expect(executeErr).To(MatchError("get-deployment-error"))
-					Expect(testUI.Err).To(Say("get-app-warning"))
+					Expect(testUI.Err).To(Say("get-agent-warning"))
 					Expect(testUI.Err).To(Say("get-deployment-warning"))
 
 					Expect(fakeActor.ContinueDeploymentCallCount()).To(Equal(0))
@@ -189,7 +189,7 @@ var _ = Describe("Continue deployment command", func() {
 
 					It("returns all warnings and errors", func() {
 						Expect(executeErr).To(MatchError("continue-deployment-error"))
-						Expect(testUI.Err).To(Say("get-app-warning"))
+						Expect(testUI.Err).To(Say("get-agent-warning"))
 						Expect(testUI.Err).To(Say("get-deployment-warning"))
 						Expect(testUI.Err).To(Say("continue-deployment-warning"))
 					})
@@ -233,36 +233,36 @@ var _ = Describe("Continue deployment command", func() {
 						})
 					})
 
-					When("polling the application fails", func() {
+					When("polling the agent fails", func() {
 						BeforeEach(func() {
 							fakeActor.PollStartForDeploymentReturns(
-								v7action.Warnings{"poll-app-warning"}, errors.New("poll-app-error"))
+								v7action.Warnings{"poll-agent-warning"}, errors.New("poll-agent-error"))
 						})
 
 						It("returns an error", func() {
-							Expect(executeErr).To(MatchError("poll-app-error"))
+							Expect(executeErr).To(MatchError("poll-agent-error"))
 						})
 					})
 
-					When("polling the application succeeds", func() {
+					When("polling the agent succeeds", func() {
 						BeforeEach(func() {
 							fakeActor.PollStartForDeploymentReturns(nil, nil)
 						})
 
-						When("getting the app summary fails", func() {
+						When("getting the agent summary fails", func() {
 							var expectedErr error
 
 							BeforeEach(func() {
-								expectedErr = actionerror.ApplicationNotFoundError{Name: appName}
-								fakeActor.GetDetailedAppSummaryReturns(v7action.DetailedApplicationSummary{}, v7action.Warnings{"application-summary-warning-1", "application-summary-warning-2"}, expectedErr)
+								expectedErr = actionerror.AgentNotFoundError{Name: appName}
+								fakeActor.GetDetailedAppSummaryReturns(v7action.DetailedAgentSummary{}, v7action.Warnings{"agent-summary-warning-1", "agent-summary-warning-2"}, expectedErr)
 							})
 
 							It("displays all warnings and returns an error", func() {
-								Expect(executeErr).To(Equal(actionerror.ApplicationNotFoundError{Name: appName}))
+								Expect(executeErr).To(Equal(actionerror.AgentNotFoundError{Name: appName}))
 							})
 						})
 
-						When("getting the app summary succeeds", func() {
+						When("getting the agent summary succeeds", func() {
 							It("succeeds", func() {
 								Expect(executeErr).To(Not(HaveOccurred()))
 							})

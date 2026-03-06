@@ -21,7 +21,7 @@ import (
 var _ = Describe("unset-env command", func() {
 	var (
 		ui                  *testterm.FakeUI
-		app                 models.Application
+		app                 models.Agent
 		appRepo             *applicationsfakes.FakeRepository
 		configRepo          coreconfig.Repository
 		requirementsFactory *requirementsfakes.FakeFactory
@@ -37,7 +37,7 @@ var _ = Describe("unset-env command", func() {
 
 	BeforeEach(func() {
 		ui = &testterm.FakeUI{}
-		app = models.Application{}
+		app = models.Agent{}
 		app.Name = "my-app"
 		app.GUID = "my-app-guid"
 		appRepo = new(applicationsfakes.FakeRepository)
@@ -102,7 +102,7 @@ var _ = Describe("unset-env command", func() {
 
 		Context("when updating the app fails", func() {
 			BeforeEach(func() {
-				appRepo.UpdateReturns(models.Application{}, errors.New("Error updating app."))
+				appRepo.UpdateReturns(models.Agent{}, errors.New("Error updating app."))
 				appRepo.ReadReturns(app, nil)
 			})
 

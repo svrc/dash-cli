@@ -47,7 +47,7 @@ var _ = Describe("download-droplet Command", func() {
 			},
 		}
 
-		cmd.RequiredArgs.AppName = "some-app"
+		cmd.RequiredArgs.AgentName = "some-agent"
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
@@ -104,7 +104,7 @@ var _ = Describe("download-droplet Command", func() {
 
 			Expect(fakeActor.DownloadCurrentDropletByAppNameCallCount()).To(Equal(1))
 			appArg, spaceGUIDArg := fakeActor.DownloadCurrentDropletByAppNameArgsForCall(0)
-			Expect(appArg).To(Equal("some-app"))
+			Expect(appArg).To(Equal("some-agent"))
 			Expect(spaceGUIDArg).To(Equal("some-space-guid"))
 
 			fileContents, err := os.ReadFile(pathToDropletFile)
@@ -113,7 +113,7 @@ var _ = Describe("download-droplet Command", func() {
 		})
 
 		It("displays the file it created and returns no errors", func() {
-			Expect(testUI.Out).To(Say("Downloading current droplet for app some-app in org some-org / space some-space as some-user..."))
+			Expect(testUI.Out).To(Say("Downloading current droplet for agent some-agent in org some-org / space some-space as some-user..."))
 			Expect(testUI.Err).To(Say("some-warning"))
 			Expect(testUI.Out).To(Say(`Droplet downloaded successfully at .*droplet_%s.tgz`, dropletGUID))
 			Expect(testUI.Out).To(Say("OK"))
@@ -146,7 +146,7 @@ var _ = Describe("download-droplet Command", func() {
 			Expect(fakeActor.DownloadDropletByGUIDAndAppNameCallCount()).To(Equal(1))
 			dropletGUIDArg, appArg, spaceGUIDArg := fakeActor.DownloadDropletByGUIDAndAppNameArgsForCall(0)
 			Expect(dropletGUIDArg).To(Equal(dropletGUID))
-			Expect(appArg).To(Equal("some-app"))
+			Expect(appArg).To(Equal("some-agent"))
 			Expect(spaceGUIDArg).To(Equal("some-space-guid"))
 
 			fileContents, err := os.ReadFile(pathToDropletFile)
@@ -155,7 +155,7 @@ var _ = Describe("download-droplet Command", func() {
 		})
 
 		It("displays the file it created and returns no errors", func() {
-			Expect(testUI.Out).To(Say("Downloading droplet %s for app some-app in org some-org / space some-space as some-user...", dropletGUID))
+			Expect(testUI.Out).To(Say("Downloading droplet %s for agent some-agent in org some-org / space some-space as some-user...", dropletGUID))
 			Expect(testUI.Err).To(Say("some-warning"))
 			Expect(testUI.Out).To(Say(`Droplet downloaded successfully at .*droplet_%s.tgz`, dropletGUID))
 			Expect(testUI.Out).To(Say("OK"))
@@ -185,7 +185,7 @@ var _ = Describe("download-droplet Command", func() {
 		})
 
 		It("displays the file it created and returns no errors", func() {
-			Expect(testUI.Out).To(Say("Downloading current droplet for app some-app in org some-org / space some-space as some-user..."))
+			Expect(testUI.Out).To(Say("Downloading current droplet for agent some-agent in org some-org / space some-space as some-user..."))
 			Expect(testUI.Err).To(Say("some-warning"))
 			Expect(testUI.Out).To(Say(`Droplet downloaded successfully at %s`, filePath))
 			Expect(testUI.Out).To(Say("OK"))
@@ -220,7 +220,7 @@ var _ = Describe("download-droplet Command", func() {
 
 		It("displays the file it created and returns no errors", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
-			Expect(testUI.Out).To(Say("Downloading current droplet for app some-app in org some-org / space some-space as some-user..."))
+			Expect(testUI.Out).To(Say("Downloading current droplet for agent some-agent in org some-org / space some-space as some-user..."))
 			Expect(testUI.Err).To(Say("some-warning"))
 			pathRegExp := regexp.QuoteMeta(filepath.Join(tmpDir, "droplet_some-droplet-guid.tgz"))
 			Expect(testUI.Out).To(Say(`Droplet downloaded successfully at %s`, pathRegExp))
@@ -251,14 +251,14 @@ var _ = Describe("download-droplet Command", func() {
 		})
 	})
 
-	When("the app does not have a current droplet", func() {
+	When("the agent does not have a current droplet", func() {
 		BeforeEach(func() {
 			fakeActor.DownloadCurrentDropletByAppNameReturns([]byte{}, "", v7action.Warnings{"some-warning"}, actionerror.DropletNotFoundError{})
 		})
 
 		It("displays warnings and returns an error", func() {
 			Expect(testUI.Err).To(Say("some-warning"))
-			Expect(executeErr).To(MatchError(translatableerror.NoDropletForAppError{AppName: "some-app"}))
+			Expect(executeErr).To(MatchError(translatableerror.NoDropletForAppError{AgentName: "some-agent"}))
 		})
 	})
 })

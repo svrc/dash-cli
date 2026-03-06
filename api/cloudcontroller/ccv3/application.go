@@ -7,8 +7,8 @@ import (
 )
 
 // CreateApplication creates an application with the given settings.
-func (client *Client) CreateApplication(app resources.Application) (resources.Application, Warnings, error) {
-	var responseBody resources.Application
+func (client *Client) CreateApplication(app resources.Agent) (resources.Agent, Warnings, error) {
+	var responseBody resources.Agent
 
 	_, warnings, err := client.MakeRequest(RequestParams{
 		RequestName:  internal.PostApplicationRequest,
@@ -19,7 +19,7 @@ func (client *Client) CreateApplication(app resources.Application) (resources.Ap
 	return responseBody, warnings, err
 }
 
-func (client *Client) GetApplicationByNameAndSpace(appName string, spaceGUID string) (resources.Application, Warnings, error) {
+func (client *Client) GetApplicationByNameAndSpace(appName string, spaceGUID string) (resources.Agent, Warnings, error) {
 	apps, warnings, err := client.GetApplications(
 		Query{Key: NameFilter, Values: []string{appName}},
 		Query{Key: SpaceGUIDFilter, Values: []string{spaceGUID}},
@@ -27,26 +27,26 @@ func (client *Client) GetApplicationByNameAndSpace(appName string, spaceGUID str
 		Query{Key: Page, Values: []string{"1"}},
 	)
 	if err != nil {
-		return resources.Application{}, warnings, err
+		return resources.Agent{}, warnings, err
 	}
 
 	if len(apps) == 0 {
-		return resources.Application{}, warnings, ccerror.ApplicationNotFoundError{Name: appName}
+		return resources.Agent{}, warnings, ccerror.AgentNotFoundError{Name: appName}
 	}
 
 	return apps[0], warnings, nil
 }
 
 // GetApplications lists applications with optional queries.
-func (client *Client) GetApplications(query ...Query) ([]resources.Application, Warnings, error) {
-	var apps []resources.Application
+func (client *Client) GetApplications(query ...Query) ([]resources.Agent, Warnings, error) {
+	var apps []resources.Agent
 
 	_, warnings, err := client.MakeListRequest(RequestParams{
 		RequestName:  internal.GetApplicationsRequest,
 		Query:        query,
-		ResponseBody: resources.Application{},
+		ResponseBody: resources.Agent{},
 		AppendToList: func(item interface{}) error {
-			apps = append(apps, item.(resources.Application))
+			apps = append(apps, item.(resources.Agent))
 			return nil
 		},
 	})
@@ -55,8 +55,8 @@ func (client *Client) GetApplications(query ...Query) ([]resources.Application, 
 }
 
 // UpdateApplication updates an application with the given settings.
-func (client *Client) UpdateApplication(app resources.Application) (resources.Application, Warnings, error) {
-	var responseBody resources.Application
+func (client *Client) UpdateApplication(app resources.Agent) (resources.Agent, Warnings, error) {
+	var responseBody resources.Agent
 
 	_, warnings, err := client.MakeRequest(RequestParams{
 		RequestName:  internal.PatchApplicationRequest,
@@ -69,12 +69,12 @@ func (client *Client) UpdateApplication(app resources.Application) (resources.Ap
 }
 
 // UpdateApplicationName updates an application with the new name given
-func (client *Client) UpdateApplicationName(newAppName string, appGUID string) (resources.Application, Warnings, error) {
-	var responseBody resources.Application
+func (client *Client) UpdateApplicationName(newAppName string, appGUID string) (resources.Agent, Warnings, error) {
+	var responseBody resources.Agent
 	_, warnings, err := client.MakeRequest(RequestParams{
 		RequestName:  internal.PatchApplicationRequest,
 		URIParams:    internal.Params{"app_guid": appGUID},
-		RequestBody:  resources.ApplicationNameOnly{Name: newAppName},
+		RequestBody:  resources.AgentNameOnly{Name: newAppName},
 		ResponseBody: &responseBody,
 	})
 
@@ -82,8 +82,8 @@ func (client *Client) UpdateApplicationName(newAppName string, appGUID string) (
 }
 
 // UpdateApplicationRestart restarts the given application.
-func (client *Client) UpdateApplicationRestart(appGUID string) (resources.Application, Warnings, error) {
-	var responseBody resources.Application
+func (client *Client) UpdateApplicationRestart(appGUID string) (resources.Agent, Warnings, error) {
+	var responseBody resources.Agent
 
 	_, warnings, err := client.MakeRequest(RequestParams{
 		RequestName:  internal.PostApplicationActionRestartRequest,
@@ -95,8 +95,8 @@ func (client *Client) UpdateApplicationRestart(appGUID string) (resources.Applic
 }
 
 // UpdateApplicationStart starts the given application.
-func (client *Client) UpdateApplicationStart(appGUID string) (resources.Application, Warnings, error) {
-	var responseBody resources.Application
+func (client *Client) UpdateApplicationStart(appGUID string) (resources.Agent, Warnings, error) {
+	var responseBody resources.Agent
 
 	_, warnings, err := client.MakeRequest(RequestParams{
 		RequestName:  internal.PostApplicationActionStartRequest,
@@ -108,8 +108,8 @@ func (client *Client) UpdateApplicationStart(appGUID string) (resources.Applicat
 }
 
 // UpdateApplicationStop stops the given application.
-func (client *Client) UpdateApplicationStop(appGUID string) (resources.Application, Warnings, error) {
-	var responseBody resources.Application
+func (client *Client) UpdateApplicationStop(appGUID string) (resources.Agent, Warnings, error) {
+	var responseBody resources.Agent
 
 	_, warnings, err := client.MakeRequest(RequestParams{
 		RequestName:  internal.PostApplicationActionStopRequest,

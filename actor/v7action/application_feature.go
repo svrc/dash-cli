@@ -5,7 +5,7 @@ import (
 	"code.dash.sh/cli/v9/resources"
 )
 
-func (actor Actor) GetAppFeature(appGUID string, featureName string) (resources.ApplicationFeature, Warnings, error) {
+func (actor Actor) GetAppFeature(appGUID string, featureName string) (resources.AgentFeature, Warnings, error) {
 	appFeature, warnings, err := actor.CloudControllerClient.GetAppFeature(appGUID, featureName)
 
 	return appFeature, Warnings(warnings), err
@@ -34,7 +34,7 @@ func (actor Actor) GetSSHEnabledByAppName(appName string, spaceGUID string) (ccv
 	return sshEnabled, allWarnings, nil
 }
 
-func (actor Actor) UpdateAppFeature(app resources.Application, enabled bool, featureName string) (Warnings, error) {
+func (actor Actor) UpdateAppFeature(app resources.Agent, enabled bool, featureName string) (Warnings, error) {
 	warnings, err := actor.CloudControllerClient.UpdateAppFeature(app.GUID, enabled, featureName)
 	return Warnings(warnings), err
 }

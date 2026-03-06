@@ -39,7 +39,7 @@ var _ = Describe("disable-ssh command", func() {
 				Eventually(session).Should(Say("NAME:"))
 				Eventually(session).Should(Say("disable-ssh - Disable ssh for the application"))
 				Eventually(session).Should(Say("USAGE:"))
-				Eventually(session).Should(Say("cf disable-ssh APP_NAME"))
+				Eventually(session).Should(Say("cf disable-ssh AGENT_NAME"))
 				Eventually(session).Should(Say("SEE ALSO:"))
 				Eventually(session).Should(Say("disallow-space-ssh, space-ssh-allowed, ssh, ssh-enabled"))
 				Eventually(session).Should(Exit(0))

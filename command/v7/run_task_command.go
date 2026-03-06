@@ -18,7 +18,7 @@ type RunTaskCommand struct {
 	Name            string                  `long:"name" description:"Name to give the task (generated if omitted)"`
 	Process         string                  `long:"process" description:"Process type to use as a template for command, memory, and disk for the created task."`
 	Wait            bool                    `long:"wait" short:"w" description:"Wait for the task to complete before exiting"`
-	usage           interface{}             `usage:"CF_NAME run-task APP_NAME [--command COMMAND] [-k DISK] [-m MEMORY] [-l LOG_RATE_LIMIT] [--name TASK_NAME] [--process PROCESS_TYPE]\n\nTIP:\n   Use 'cf logs' to display the logs of the app and all its tasks. If your task name is unique, grep this command's output for the task name to view task-specific logs.\n\nEXAMPLES:\n   CF_NAME run-task my-app --command \"bundle exec rake db:migrate\" --name migrate\n\n   CF_NAME run-task my-app --process batch_job\n\n   CF_NAME run-task my-app"`
+	usage           interface{}             `usage:"CF_NAME run-task AGENT_NAME [--command COMMAND] [-k DISK] [-m MEMORY] [-l LOG_RATE_LIMIT] [--name TASK_NAME] [--process PROCESS_TYPE]\n\nTIP:\n   Use 'cf logs' to display the logs of the agent and all its tasks. If your task name is unique, grep this command's output for the task name to view task-specific logs.\n\nEXAMPLES:\n   CF_NAME run-task my-agent --command \"bundle exec rake db:migrate\" --name migrate\n\n   CF_NAME run-task my-agent --process batch_job\n\n   CF_NAME run-task my-agent"`
 	relatedCommands interface{}             `related_commands:"logs, tasks, task, terminate-task"`
 }
 
@@ -35,14 +35,14 @@ func (cmd RunTaskCommand) Execute(args []string) error {
 		return err
 	}
 
-	application, warnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AppName, space.GUID)
+	application, warnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AgentName, space.GUID)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		return err
 	}
 
-	cmd.UI.DisplayTextWithFlavor("Creating task for app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...", map[string]interface{}{
-		"AppName":     cmd.RequiredArgs.AppName,
+	cmd.UI.DisplayTextWithFlavor("Creating task for agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...", map[string]interface{}{
+		"AgentName":   cmd.RequiredArgs.AgentName,
 		"OrgName":     cmd.Config.TargetedOrganization().Name,
 		"SpaceName":   space.Name,
 		"CurrentUser": user.Name,

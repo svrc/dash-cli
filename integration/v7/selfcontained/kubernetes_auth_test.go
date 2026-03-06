@@ -27,7 +27,7 @@ var _ = Describe("auth-provider", func() {
 				"GET /v3/apps": {
 					Code: http.StatusOK, Body: map[string]interface{}{
 						"pagination": map[string]interface{}{},
-						"resources":  []resources.Application{},
+						"resources":  []resources.Agent{},
 					},
 				},
 				"GET /whoami": {

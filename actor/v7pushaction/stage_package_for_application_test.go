@@ -29,7 +29,7 @@ var _ = Describe("StagePackageForApplication", func() {
 		actor, fakeV7Actor, _ = getTestPushActor()
 
 		paramPlan = PushPlan{
-			Application: resources.Application{
+			Agent: resources.Agent{
 				GUID: "some-app-guid",
 			},
 			PackageGUID: "some-pkg-guid",

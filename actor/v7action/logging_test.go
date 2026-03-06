@@ -5,14 +5,14 @@ import (
 	"errors"
 	"time"
 
+	logcache "code.cloudfoundry.org/go-log-cache/v2"
+	"code.cloudfoundry.org/go-loggregator/v9/rpc/loggregator_v2"
 	"code.dash.sh/cli/v9/actor/sharedaction"
 	"code.dash.sh/cli/v9/actor/sharedaction/sharedactionfakes"
 	. "code.dash.sh/cli/v9/actor/v7action"
 	"code.dash.sh/cli/v9/actor/v7action/v7actionfakes"
 	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3"
 	"code.dash.sh/cli/v9/resources"
-	logcache "code.cloudfoundry.org/go-log-cache/v2"
-	"code.cloudfoundry.org/go-loggregator/v9/rpc/loggregator_v2"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )
@@ -35,7 +35,7 @@ var _ = Describe("Logging Actions", func() {
 		When("the application can be found", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							Name: "some-app",
 							GUID: "some-app-guid",
@@ -156,7 +156,7 @@ var _ = Describe("Logging Actions", func() {
 				expectedAppGUID = "some-app-guid"
 
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							Name: "some-app",
 							GUID: expectedAppGUID,

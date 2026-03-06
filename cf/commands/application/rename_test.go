@@ -68,7 +68,7 @@ var _ = Describe("Rename command", func() {
 		requirementsFactory.NewLoginRequirementReturns(requirements.Passing{})
 		requirementsFactory.NewTargetedSpaceRequirementReturns(requirements.Passing{})
 
-		app := models.Application{}
+		app := models.Agent{}
 		app.Name = "my-app"
 		app.GUID = "my-app-guid"
 		applicationReq := new(requirementsfakes.FakeApplicationRequirement)

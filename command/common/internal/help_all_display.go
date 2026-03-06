@@ -11,10 +11,10 @@ var HelpCategoryList = []HelpCategory{
 	{
 		CategoryName: "APPS:",
 		CommandList: [][]string{
-			{"apps", "app", "create-app"},
+			{"agents", "agent", "create-agent"},
 			{"push", "scale", "delete", "rename"},
 			{"cancel-deployment", "continue-deployment"},
-			{"start", "stop", "restart", "stage-package", "restage", "restart-app-instance"},
+			{"start", "stop", "restart", "stage-package", "restage", "restart-agent-instance"},
 			{"run-task", "task", "tasks", "terminate-task"},
 			{"packages", "create-package"},
 			{"revision", "revisions", "rollback"},
@@ -22,7 +22,7 @@ var HelpCategoryList = []HelpCategory{
 			{"events", "logs"},
 			{"env", "set-env", "unset-env"},
 			{"stacks", "stack", "update-stack"},
-			{"copy-source", "create-app-manifest"},
+			{"copy-source", "create-agent-manifest"},
 			{"get-health-check", "set-health-check", "get-readiness-health-check"},
 			{"enable-ssh", "disable-ssh", "ssh-enabled", "ssh"},
 		},

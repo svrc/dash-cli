@@ -88,7 +88,7 @@ var _ = Describe("Environment", func() {
 							"mysql": []interface{}{map[string]interface{}{"name": "db-for-my-app"}},
 						},
 					},
-					Application: map[string]interface{}{
+					Agent: map[string]interface{}{
 						"VCAP_APPLICATION": map[string]interface{}{
 							"application_name": "my_app",
 						},

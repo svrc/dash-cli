@@ -106,18 +106,18 @@ type FakeCloudControllerClient struct {
 		result2 ccv3.Warnings
 		result3 error
 	}
-	CreateApplicationStub        func(resources.Application) (resources.Application, ccv3.Warnings, error)
+	CreateApplicationStub        func(resources.Agent) (resources.Agent, ccv3.Warnings, error)
 	createApplicationMutex       sync.RWMutex
 	createApplicationArgsForCall []struct {
-		arg1 resources.Application
+		arg1 resources.Agent
 	}
 	createApplicationReturns struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}
 	createApplicationReturnsOnCall map[int]struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}
@@ -766,35 +766,35 @@ type FakeCloudControllerClient struct {
 		result2 ccv3.Warnings
 		result3 error
 	}
-	GetAppFeatureStub        func(string, string) (resources.ApplicationFeature, ccv3.Warnings, error)
+	GetAppFeatureStub        func(string, string) (resources.AgentFeature, ccv3.Warnings, error)
 	getAppFeatureMutex       sync.RWMutex
 	getAppFeatureArgsForCall []struct {
 		arg1 string
 		arg2 string
 	}
 	getAppFeatureReturns struct {
-		result1 resources.ApplicationFeature
+		result1 resources.AgentFeature
 		result2 ccv3.Warnings
 		result3 error
 	}
 	getAppFeatureReturnsOnCall map[int]struct {
-		result1 resources.ApplicationFeature
+		result1 resources.AgentFeature
 		result2 ccv3.Warnings
 		result3 error
 	}
-	GetApplicationByNameAndSpaceStub        func(string, string) (resources.Application, ccv3.Warnings, error)
+	GetApplicationByNameAndSpaceStub        func(string, string) (resources.Agent, ccv3.Warnings, error)
 	getApplicationByNameAndSpaceMutex       sync.RWMutex
 	getApplicationByNameAndSpaceArgsForCall []struct {
 		arg1 string
 		arg2 string
 	}
 	getApplicationByNameAndSpaceReturns struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}
 	getApplicationByNameAndSpaceReturnsOnCall map[int]struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}
@@ -936,18 +936,18 @@ type FakeCloudControllerClient struct {
 		result2 ccv3.Warnings
 		result3 error
 	}
-	GetApplicationsStub        func(...ccv3.Query) ([]resources.Application, ccv3.Warnings, error)
+	GetApplicationsStub        func(...ccv3.Query) ([]resources.Agent, ccv3.Warnings, error)
 	getApplicationsMutex       sync.RWMutex
 	getApplicationsArgsForCall []struct {
 		arg1 []ccv3.Query
 	}
 	getApplicationsReturns struct {
-		result1 []resources.Application
+		result1 []resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}
 	getApplicationsReturnsOnCall map[int]struct {
-		result1 []resources.Application
+		result1 []resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}
@@ -2294,18 +2294,18 @@ type FakeCloudControllerClient struct {
 		result1 ccv3.Warnings
 		result2 error
 	}
-	UpdateApplicationStub        func(resources.Application) (resources.Application, ccv3.Warnings, error)
+	UpdateApplicationStub        func(resources.Agent) (resources.Agent, ccv3.Warnings, error)
 	updateApplicationMutex       sync.RWMutex
 	updateApplicationArgsForCall []struct {
-		arg1 resources.Application
+		arg1 resources.Agent
 	}
 	updateApplicationReturns struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}
 	updateApplicationReturnsOnCall map[int]struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}
@@ -2341,64 +2341,64 @@ type FakeCloudControllerClient struct {
 		result2 ccv3.Warnings
 		result3 error
 	}
-	UpdateApplicationNameStub        func(string, string) (resources.Application, ccv3.Warnings, error)
+	UpdateApplicationNameStub        func(string, string) (resources.Agent, ccv3.Warnings, error)
 	updateApplicationNameMutex       sync.RWMutex
 	updateApplicationNameArgsForCall []struct {
 		arg1 string
 		arg2 string
 	}
 	updateApplicationNameReturns struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}
 	updateApplicationNameReturnsOnCall map[int]struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}
-	UpdateApplicationRestartStub        func(string) (resources.Application, ccv3.Warnings, error)
+	UpdateApplicationRestartStub        func(string) (resources.Agent, ccv3.Warnings, error)
 	updateApplicationRestartMutex       sync.RWMutex
 	updateApplicationRestartArgsForCall []struct {
 		arg1 string
 	}
 	updateApplicationRestartReturns struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}
 	updateApplicationRestartReturnsOnCall map[int]struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}
-	UpdateApplicationStartStub        func(string) (resources.Application, ccv3.Warnings, error)
+	UpdateApplicationStartStub        func(string) (resources.Agent, ccv3.Warnings, error)
 	updateApplicationStartMutex       sync.RWMutex
 	updateApplicationStartArgsForCall []struct {
 		arg1 string
 	}
 	updateApplicationStartReturns struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}
 	updateApplicationStartReturnsOnCall map[int]struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}
-	UpdateApplicationStopStub        func(string) (resources.Application, ccv3.Warnings, error)
+	UpdateApplicationStopStub        func(string) (resources.Agent, ccv3.Warnings, error)
 	updateApplicationStopMutex       sync.RWMutex
 	updateApplicationStopArgsForCall []struct {
 		arg1 string
 	}
 	updateApplicationStopReturns struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}
 	updateApplicationStopReturnsOnCall map[int]struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}
@@ -3247,11 +3247,11 @@ func (fake *FakeCloudControllerClient) CopyPackageReturnsOnCall(i int, result1 r
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) CreateApplication(arg1 resources.Application) (resources.Application, ccv3.Warnings, error) {
+func (fake *FakeCloudControllerClient) CreateApplication(arg1 resources.Agent) (resources.Agent, ccv3.Warnings, error) {
 	fake.createApplicationMutex.Lock()
 	ret, specificReturn := fake.createApplicationReturnsOnCall[len(fake.createApplicationArgsForCall)]
 	fake.createApplicationArgsForCall = append(fake.createApplicationArgsForCall, struct {
-		arg1 resources.Application
+		arg1 resources.Agent
 	}{arg1})
 	stub := fake.CreateApplicationStub
 	fakeReturns := fake.createApplicationReturns
@@ -3272,43 +3272,43 @@ func (fake *FakeCloudControllerClient) CreateApplicationCallCount() int {
 	return len(fake.createApplicationArgsForCall)
 }
 
-func (fake *FakeCloudControllerClient) CreateApplicationCalls(stub func(resources.Application) (resources.Application, ccv3.Warnings, error)) {
+func (fake *FakeCloudControllerClient) CreateApplicationCalls(stub func(resources.Agent) (resources.Agent, ccv3.Warnings, error)) {
 	fake.createApplicationMutex.Lock()
 	defer fake.createApplicationMutex.Unlock()
 	fake.CreateApplicationStub = stub
 }
 
-func (fake *FakeCloudControllerClient) CreateApplicationArgsForCall(i int) resources.Application {
+func (fake *FakeCloudControllerClient) CreateApplicationArgsForCall(i int) resources.Agent {
 	fake.createApplicationMutex.RLock()
 	defer fake.createApplicationMutex.RUnlock()
 	argsForCall := fake.createApplicationArgsForCall[i]
 	return argsForCall.arg1
 }
 
-func (fake *FakeCloudControllerClient) CreateApplicationReturns(result1 resources.Application, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) CreateApplicationReturns(result1 resources.Agent, result2 ccv3.Warnings, result3 error) {
 	fake.createApplicationMutex.Lock()
 	defer fake.createApplicationMutex.Unlock()
 	fake.CreateApplicationStub = nil
 	fake.createApplicationReturns = struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) CreateApplicationReturnsOnCall(i int, result1 resources.Application, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) CreateApplicationReturnsOnCall(i int, result1 resources.Agent, result2 ccv3.Warnings, result3 error) {
 	fake.createApplicationMutex.Lock()
 	defer fake.createApplicationMutex.Unlock()
 	fake.CreateApplicationStub = nil
 	if fake.createApplicationReturnsOnCall == nil {
 		fake.createApplicationReturnsOnCall = make(map[int]struct {
-			result1 resources.Application
+			result1 resources.Agent
 			result2 ccv3.Warnings
 			result3 error
 		})
 	}
 	fake.createApplicationReturnsOnCall[i] = struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
@@ -6196,7 +6196,7 @@ func (fake *FakeCloudControllerClient) EntitleIsolationSegmentToOrganizationsRet
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) GetAppFeature(arg1 string, arg2 string) (resources.ApplicationFeature, ccv3.Warnings, error) {
+func (fake *FakeCloudControllerClient) GetAppFeature(arg1 string, arg2 string) (resources.AgentFeature, ccv3.Warnings, error) {
 	fake.getAppFeatureMutex.Lock()
 	ret, specificReturn := fake.getAppFeatureReturnsOnCall[len(fake.getAppFeatureArgsForCall)]
 	fake.getAppFeatureArgsForCall = append(fake.getAppFeatureArgsForCall, struct {
@@ -6222,7 +6222,7 @@ func (fake *FakeCloudControllerClient) GetAppFeatureCallCount() int {
 	return len(fake.getAppFeatureArgsForCall)
 }
 
-func (fake *FakeCloudControllerClient) GetAppFeatureCalls(stub func(string, string) (resources.ApplicationFeature, ccv3.Warnings, error)) {
+func (fake *FakeCloudControllerClient) GetAppFeatureCalls(stub func(string, string) (resources.AgentFeature, ccv3.Warnings, error)) {
 	fake.getAppFeatureMutex.Lock()
 	defer fake.getAppFeatureMutex.Unlock()
 	fake.GetAppFeatureStub = stub
@@ -6235,36 +6235,36 @@ func (fake *FakeCloudControllerClient) GetAppFeatureArgsForCall(i int) (string, 
 	return argsForCall.arg1, argsForCall.arg2
 }
 
-func (fake *FakeCloudControllerClient) GetAppFeatureReturns(result1 resources.ApplicationFeature, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) GetAppFeatureReturns(result1 resources.AgentFeature, result2 ccv3.Warnings, result3 error) {
 	fake.getAppFeatureMutex.Lock()
 	defer fake.getAppFeatureMutex.Unlock()
 	fake.GetAppFeatureStub = nil
 	fake.getAppFeatureReturns = struct {
-		result1 resources.ApplicationFeature
+		result1 resources.AgentFeature
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) GetAppFeatureReturnsOnCall(i int, result1 resources.ApplicationFeature, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) GetAppFeatureReturnsOnCall(i int, result1 resources.AgentFeature, result2 ccv3.Warnings, result3 error) {
 	fake.getAppFeatureMutex.Lock()
 	defer fake.getAppFeatureMutex.Unlock()
 	fake.GetAppFeatureStub = nil
 	if fake.getAppFeatureReturnsOnCall == nil {
 		fake.getAppFeatureReturnsOnCall = make(map[int]struct {
-			result1 resources.ApplicationFeature
+			result1 resources.AgentFeature
 			result2 ccv3.Warnings
 			result3 error
 		})
 	}
 	fake.getAppFeatureReturnsOnCall[i] = struct {
-		result1 resources.ApplicationFeature
+		result1 resources.AgentFeature
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) GetApplicationByNameAndSpace(arg1 string, arg2 string) (resources.Application, ccv3.Warnings, error) {
+func (fake *FakeCloudControllerClient) GetApplicationByNameAndSpace(arg1 string, arg2 string) (resources.Agent, ccv3.Warnings, error) {
 	fake.getApplicationByNameAndSpaceMutex.Lock()
 	ret, specificReturn := fake.getApplicationByNameAndSpaceReturnsOnCall[len(fake.getApplicationByNameAndSpaceArgsForCall)]
 	fake.getApplicationByNameAndSpaceArgsForCall = append(fake.getApplicationByNameAndSpaceArgsForCall, struct {
@@ -6290,7 +6290,7 @@ func (fake *FakeCloudControllerClient) GetApplicationByNameAndSpaceCallCount() i
 	return len(fake.getApplicationByNameAndSpaceArgsForCall)
 }
 
-func (fake *FakeCloudControllerClient) GetApplicationByNameAndSpaceCalls(stub func(string, string) (resources.Application, ccv3.Warnings, error)) {
+func (fake *FakeCloudControllerClient) GetApplicationByNameAndSpaceCalls(stub func(string, string) (resources.Agent, ccv3.Warnings, error)) {
 	fake.getApplicationByNameAndSpaceMutex.Lock()
 	defer fake.getApplicationByNameAndSpaceMutex.Unlock()
 	fake.GetApplicationByNameAndSpaceStub = stub
@@ -6303,30 +6303,30 @@ func (fake *FakeCloudControllerClient) GetApplicationByNameAndSpaceArgsForCall(i
 	return argsForCall.arg1, argsForCall.arg2
 }
 
-func (fake *FakeCloudControllerClient) GetApplicationByNameAndSpaceReturns(result1 resources.Application, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) GetApplicationByNameAndSpaceReturns(result1 resources.Agent, result2 ccv3.Warnings, result3 error) {
 	fake.getApplicationByNameAndSpaceMutex.Lock()
 	defer fake.getApplicationByNameAndSpaceMutex.Unlock()
 	fake.GetApplicationByNameAndSpaceStub = nil
 	fake.getApplicationByNameAndSpaceReturns = struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) GetApplicationByNameAndSpaceReturnsOnCall(i int, result1 resources.Application, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) GetApplicationByNameAndSpaceReturnsOnCall(i int, result1 resources.Agent, result2 ccv3.Warnings, result3 error) {
 	fake.getApplicationByNameAndSpaceMutex.Lock()
 	defer fake.getApplicationByNameAndSpaceMutex.Unlock()
 	fake.GetApplicationByNameAndSpaceStub = nil
 	if fake.getApplicationByNameAndSpaceReturnsOnCall == nil {
 		fake.getApplicationByNameAndSpaceReturnsOnCall = make(map[int]struct {
-			result1 resources.Application
+			result1 resources.Agent
 			result2 ccv3.Warnings
 			result3 error
 		})
 	}
 	fake.getApplicationByNameAndSpaceReturnsOnCall[i] = struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
@@ -6938,7 +6938,7 @@ func (fake *FakeCloudControllerClient) GetApplicationTasksReturnsOnCall(i int, r
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) GetApplications(arg1 ...ccv3.Query) ([]resources.Application, ccv3.Warnings, error) {
+func (fake *FakeCloudControllerClient) GetApplications(arg1 ...ccv3.Query) ([]resources.Agent, ccv3.Warnings, error) {
 	fake.getApplicationsMutex.Lock()
 	ret, specificReturn := fake.getApplicationsReturnsOnCall[len(fake.getApplicationsArgsForCall)]
 	fake.getApplicationsArgsForCall = append(fake.getApplicationsArgsForCall, struct {
@@ -6963,7 +6963,7 @@ func (fake *FakeCloudControllerClient) GetApplicationsCallCount() int {
 	return len(fake.getApplicationsArgsForCall)
 }
 
-func (fake *FakeCloudControllerClient) GetApplicationsCalls(stub func(...ccv3.Query) ([]resources.Application, ccv3.Warnings, error)) {
+func (fake *FakeCloudControllerClient) GetApplicationsCalls(stub func(...ccv3.Query) ([]resources.Agent, ccv3.Warnings, error)) {
 	fake.getApplicationsMutex.Lock()
 	defer fake.getApplicationsMutex.Unlock()
 	fake.GetApplicationsStub = stub
@@ -6976,30 +6976,30 @@ func (fake *FakeCloudControllerClient) GetApplicationsArgsForCall(i int) []ccv3.
 	return argsForCall.arg1
 }
 
-func (fake *FakeCloudControllerClient) GetApplicationsReturns(result1 []resources.Application, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) GetApplicationsReturns(result1 []resources.Agent, result2 ccv3.Warnings, result3 error) {
 	fake.getApplicationsMutex.Lock()
 	defer fake.getApplicationsMutex.Unlock()
 	fake.GetApplicationsStub = nil
 	fake.getApplicationsReturns = struct {
-		result1 []resources.Application
+		result1 []resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) GetApplicationsReturnsOnCall(i int, result1 []resources.Application, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) GetApplicationsReturnsOnCall(i int, result1 []resources.Agent, result2 ccv3.Warnings, result3 error) {
 	fake.getApplicationsMutex.Lock()
 	defer fake.getApplicationsMutex.Unlock()
 	fake.GetApplicationsStub = nil
 	if fake.getApplicationsReturnsOnCall == nil {
 		fake.getApplicationsReturnsOnCall = make(map[int]struct {
-			result1 []resources.Application
+			result1 []resources.Agent
 			result2 ccv3.Warnings
 			result3 error
 		})
 	}
 	fake.getApplicationsReturnsOnCall[i] = struct {
-		result1 []resources.Application
+		result1 []resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
@@ -12983,11 +12983,11 @@ func (fake *FakeCloudControllerClient) UpdateAppFeatureReturnsOnCall(i int, resu
 	}{result1, result2}
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplication(arg1 resources.Application) (resources.Application, ccv3.Warnings, error) {
+func (fake *FakeCloudControllerClient) UpdateApplication(arg1 resources.Agent) (resources.Agent, ccv3.Warnings, error) {
 	fake.updateApplicationMutex.Lock()
 	ret, specificReturn := fake.updateApplicationReturnsOnCall[len(fake.updateApplicationArgsForCall)]
 	fake.updateApplicationArgsForCall = append(fake.updateApplicationArgsForCall, struct {
-		arg1 resources.Application
+		arg1 resources.Agent
 	}{arg1})
 	stub := fake.UpdateApplicationStub
 	fakeReturns := fake.updateApplicationReturns
@@ -13008,43 +13008,43 @@ func (fake *FakeCloudControllerClient) UpdateApplicationCallCount() int {
 	return len(fake.updateApplicationArgsForCall)
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplicationCalls(stub func(resources.Application) (resources.Application, ccv3.Warnings, error)) {
+func (fake *FakeCloudControllerClient) UpdateApplicationCalls(stub func(resources.Agent) (resources.Agent, ccv3.Warnings, error)) {
 	fake.updateApplicationMutex.Lock()
 	defer fake.updateApplicationMutex.Unlock()
 	fake.UpdateApplicationStub = stub
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplicationArgsForCall(i int) resources.Application {
+func (fake *FakeCloudControllerClient) UpdateApplicationArgsForCall(i int) resources.Agent {
 	fake.updateApplicationMutex.RLock()
 	defer fake.updateApplicationMutex.RUnlock()
 	argsForCall := fake.updateApplicationArgsForCall[i]
 	return argsForCall.arg1
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplicationReturns(result1 resources.Application, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) UpdateApplicationReturns(result1 resources.Agent, result2 ccv3.Warnings, result3 error) {
 	fake.updateApplicationMutex.Lock()
 	defer fake.updateApplicationMutex.Unlock()
 	fake.UpdateApplicationStub = nil
 	fake.updateApplicationReturns = struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplicationReturnsOnCall(i int, result1 resources.Application, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) UpdateApplicationReturnsOnCall(i int, result1 resources.Agent, result2 ccv3.Warnings, result3 error) {
 	fake.updateApplicationMutex.Lock()
 	defer fake.updateApplicationMutex.Unlock()
 	fake.UpdateApplicationStub = nil
 	if fake.updateApplicationReturnsOnCall == nil {
 		fake.updateApplicationReturnsOnCall = make(map[int]struct {
-			result1 resources.Application
+			result1 resources.Agent
 			result2 ccv3.Warnings
 			result3 error
 		})
 	}
 	fake.updateApplicationReturnsOnCall[i] = struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
@@ -13191,7 +13191,7 @@ func (fake *FakeCloudControllerClient) UpdateApplicationEnvironmentVariablesRetu
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplicationName(arg1 string, arg2 string) (resources.Application, ccv3.Warnings, error) {
+func (fake *FakeCloudControllerClient) UpdateApplicationName(arg1 string, arg2 string) (resources.Agent, ccv3.Warnings, error) {
 	fake.updateApplicationNameMutex.Lock()
 	ret, specificReturn := fake.updateApplicationNameReturnsOnCall[len(fake.updateApplicationNameArgsForCall)]
 	fake.updateApplicationNameArgsForCall = append(fake.updateApplicationNameArgsForCall, struct {
@@ -13217,7 +13217,7 @@ func (fake *FakeCloudControllerClient) UpdateApplicationNameCallCount() int {
 	return len(fake.updateApplicationNameArgsForCall)
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplicationNameCalls(stub func(string, string) (resources.Application, ccv3.Warnings, error)) {
+func (fake *FakeCloudControllerClient) UpdateApplicationNameCalls(stub func(string, string) (resources.Agent, ccv3.Warnings, error)) {
 	fake.updateApplicationNameMutex.Lock()
 	defer fake.updateApplicationNameMutex.Unlock()
 	fake.UpdateApplicationNameStub = stub
@@ -13230,36 +13230,36 @@ func (fake *FakeCloudControllerClient) UpdateApplicationNameArgsForCall(i int) (
 	return argsForCall.arg1, argsForCall.arg2
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplicationNameReturns(result1 resources.Application, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) UpdateApplicationNameReturns(result1 resources.Agent, result2 ccv3.Warnings, result3 error) {
 	fake.updateApplicationNameMutex.Lock()
 	defer fake.updateApplicationNameMutex.Unlock()
 	fake.UpdateApplicationNameStub = nil
 	fake.updateApplicationNameReturns = struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplicationNameReturnsOnCall(i int, result1 resources.Application, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) UpdateApplicationNameReturnsOnCall(i int, result1 resources.Agent, result2 ccv3.Warnings, result3 error) {
 	fake.updateApplicationNameMutex.Lock()
 	defer fake.updateApplicationNameMutex.Unlock()
 	fake.UpdateApplicationNameStub = nil
 	if fake.updateApplicationNameReturnsOnCall == nil {
 		fake.updateApplicationNameReturnsOnCall = make(map[int]struct {
-			result1 resources.Application
+			result1 resources.Agent
 			result2 ccv3.Warnings
 			result3 error
 		})
 	}
 	fake.updateApplicationNameReturnsOnCall[i] = struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplicationRestart(arg1 string) (resources.Application, ccv3.Warnings, error) {
+func (fake *FakeCloudControllerClient) UpdateApplicationRestart(arg1 string) (resources.Agent, ccv3.Warnings, error) {
 	fake.updateApplicationRestartMutex.Lock()
 	ret, specificReturn := fake.updateApplicationRestartReturnsOnCall[len(fake.updateApplicationRestartArgsForCall)]
 	fake.updateApplicationRestartArgsForCall = append(fake.updateApplicationRestartArgsForCall, struct {
@@ -13284,7 +13284,7 @@ func (fake *FakeCloudControllerClient) UpdateApplicationRestartCallCount() int {
 	return len(fake.updateApplicationRestartArgsForCall)
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplicationRestartCalls(stub func(string) (resources.Application, ccv3.Warnings, error)) {
+func (fake *FakeCloudControllerClient) UpdateApplicationRestartCalls(stub func(string) (resources.Agent, ccv3.Warnings, error)) {
 	fake.updateApplicationRestartMutex.Lock()
 	defer fake.updateApplicationRestartMutex.Unlock()
 	fake.UpdateApplicationRestartStub = stub
@@ -13297,36 +13297,36 @@ func (fake *FakeCloudControllerClient) UpdateApplicationRestartArgsForCall(i int
 	return argsForCall.arg1
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplicationRestartReturns(result1 resources.Application, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) UpdateApplicationRestartReturns(result1 resources.Agent, result2 ccv3.Warnings, result3 error) {
 	fake.updateApplicationRestartMutex.Lock()
 	defer fake.updateApplicationRestartMutex.Unlock()
 	fake.UpdateApplicationRestartStub = nil
 	fake.updateApplicationRestartReturns = struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplicationRestartReturnsOnCall(i int, result1 resources.Application, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) UpdateApplicationRestartReturnsOnCall(i int, result1 resources.Agent, result2 ccv3.Warnings, result3 error) {
 	fake.updateApplicationRestartMutex.Lock()
 	defer fake.updateApplicationRestartMutex.Unlock()
 	fake.UpdateApplicationRestartStub = nil
 	if fake.updateApplicationRestartReturnsOnCall == nil {
 		fake.updateApplicationRestartReturnsOnCall = make(map[int]struct {
-			result1 resources.Application
+			result1 resources.Agent
 			result2 ccv3.Warnings
 			result3 error
 		})
 	}
 	fake.updateApplicationRestartReturnsOnCall[i] = struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplicationStart(arg1 string) (resources.Application, ccv3.Warnings, error) {
+func (fake *FakeCloudControllerClient) UpdateApplicationStart(arg1 string) (resources.Agent, ccv3.Warnings, error) {
 	fake.updateApplicationStartMutex.Lock()
 	ret, specificReturn := fake.updateApplicationStartReturnsOnCall[len(fake.updateApplicationStartArgsForCall)]
 	fake.updateApplicationStartArgsForCall = append(fake.updateApplicationStartArgsForCall, struct {
@@ -13351,7 +13351,7 @@ func (fake *FakeCloudControllerClient) UpdateApplicationStartCallCount() int {
 	return len(fake.updateApplicationStartArgsForCall)
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplicationStartCalls(stub func(string) (resources.Application, ccv3.Warnings, error)) {
+func (fake *FakeCloudControllerClient) UpdateApplicationStartCalls(stub func(string) (resources.Agent, ccv3.Warnings, error)) {
 	fake.updateApplicationStartMutex.Lock()
 	defer fake.updateApplicationStartMutex.Unlock()
 	fake.UpdateApplicationStartStub = stub
@@ -13364,36 +13364,36 @@ func (fake *FakeCloudControllerClient) UpdateApplicationStartArgsForCall(i int) 
 	return argsForCall.arg1
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplicationStartReturns(result1 resources.Application, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) UpdateApplicationStartReturns(result1 resources.Agent, result2 ccv3.Warnings, result3 error) {
 	fake.updateApplicationStartMutex.Lock()
 	defer fake.updateApplicationStartMutex.Unlock()
 	fake.UpdateApplicationStartStub = nil
 	fake.updateApplicationStartReturns = struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplicationStartReturnsOnCall(i int, result1 resources.Application, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) UpdateApplicationStartReturnsOnCall(i int, result1 resources.Agent, result2 ccv3.Warnings, result3 error) {
 	fake.updateApplicationStartMutex.Lock()
 	defer fake.updateApplicationStartMutex.Unlock()
 	fake.UpdateApplicationStartStub = nil
 	if fake.updateApplicationStartReturnsOnCall == nil {
 		fake.updateApplicationStartReturnsOnCall = make(map[int]struct {
-			result1 resources.Application
+			result1 resources.Agent
 			result2 ccv3.Warnings
 			result3 error
 		})
 	}
 	fake.updateApplicationStartReturnsOnCall[i] = struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplicationStop(arg1 string) (resources.Application, ccv3.Warnings, error) {
+func (fake *FakeCloudControllerClient) UpdateApplicationStop(arg1 string) (resources.Agent, ccv3.Warnings, error) {
 	fake.updateApplicationStopMutex.Lock()
 	ret, specificReturn := fake.updateApplicationStopReturnsOnCall[len(fake.updateApplicationStopArgsForCall)]
 	fake.updateApplicationStopArgsForCall = append(fake.updateApplicationStopArgsForCall, struct {
@@ -13418,7 +13418,7 @@ func (fake *FakeCloudControllerClient) UpdateApplicationStopCallCount() int {
 	return len(fake.updateApplicationStopArgsForCall)
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplicationStopCalls(stub func(string) (resources.Application, ccv3.Warnings, error)) {
+func (fake *FakeCloudControllerClient) UpdateApplicationStopCalls(stub func(string) (resources.Agent, ccv3.Warnings, error)) {
 	fake.updateApplicationStopMutex.Lock()
 	defer fake.updateApplicationStopMutex.Unlock()
 	fake.UpdateApplicationStopStub = stub
@@ -13431,30 +13431,30 @@ func (fake *FakeCloudControllerClient) UpdateApplicationStopArgsForCall(i int) s
 	return argsForCall.arg1
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplicationStopReturns(result1 resources.Application, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) UpdateApplicationStopReturns(result1 resources.Agent, result2 ccv3.Warnings, result3 error) {
 	fake.updateApplicationStopMutex.Lock()
 	defer fake.updateApplicationStopMutex.Unlock()
 	fake.UpdateApplicationStopStub = nil
 	fake.updateApplicationStopReturns = struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) UpdateApplicationStopReturnsOnCall(i int, result1 resources.Application, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) UpdateApplicationStopReturnsOnCall(i int, result1 resources.Agent, result2 ccv3.Warnings, result3 error) {
 	fake.updateApplicationStopMutex.Lock()
 	defer fake.updateApplicationStopMutex.Unlock()
 	fake.UpdateApplicationStopStub = nil
 	if fake.updateApplicationStopReturnsOnCall == nil {
 		fake.updateApplicationStopReturnsOnCall = make(map[int]struct {
-			result1 resources.Application
+			result1 resources.Agent
 			result2 ccv3.Warnings
 			result3 error
 		})
 	}
 	fake.updateApplicationStopReturnsOnCall[i] = struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}

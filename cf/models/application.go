@@ -7,14 +7,14 @@ import (
 	"time"
 )
 
-type Application struct {
+type Agent struct {
 	ApplicationFields
 	Stack    *Stack
 	Routes   []RouteSummary
 	Services []ServicePlanSummary
 }
 
-func (model Application) HasRoute(route Route) bool {
+func (model Agent) HasRoute(route Route) bool {
 	for _, boundRoute := range model.Routes {
 		if boundRoute.GUID == route.GUID {
 			return true
@@ -23,7 +23,7 @@ func (model Application) HasRoute(route Route) bool {
 	return false
 }
 
-func (model Application) ToParams() AppParams {
+func (model Agent) ToParams() AppParams {
 	state := strings.ToUpper(model.State)
 	params := AppParams{
 		GUID:                    &model.GUID,

@@ -134,7 +134,7 @@ var _ = Describe("reset-org-default-isolation-segment Command", func() {
 						Expect(testUI.Err).To(Say("warning-3"))
 						Expect(testUI.Err).To(Say("warning-4"))
 
-						Expect(testUI.Out).To(Say("TIP: Restart applications in spaces without assigned isolation segments to move them to the platform default."))
+						Expect(testUI.Out).To(Say("TIP: Restart agents in spaces without assigned isolation segments to move them to the platform default."))
 
 						Expect(fakeActor.ResetOrganizationDefaultIsolationSegmentCallCount()).To(Equal(1))
 						orgGUID := fakeActor.ResetOrganizationDefaultIsolationSegmentArgsForCall(0)

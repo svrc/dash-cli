@@ -10,9 +10,9 @@ import (
 type UpdateDestinationCommand struct {
 	BaseCommand
 
-	RequiredArgs flag.AppDomain   `positional-args:"yes"`
+	RequiredArgs flag.AgentDomain `positional-args:"yes"`
 	Hostname     string           `long:"hostname" short:"n" description:"Hostname for the HTTP route (required for shared domains)"`
-	AppProtocol  string           `long:"app-protocol" description:"New Protocol for the route destination (http1 or http2). Only applied to HTTP routes"`
+	AppProtocol  string           `long:"agent-protocol" description:"New Protocol for the route destination (http1 or http2). Only applied to HTTP routes"`
 	Path         flag.V7RoutePath `long:"path" description:"Path for the HTTP route"`
 
 	relatedCommands interface{} `related_commands:"routes, map-route, create-route, unmap-route"`
@@ -21,13 +21,13 @@ type UpdateDestinationCommand struct {
 func (cmd UpdateDestinationCommand) Usage() string {
 	return `
 Edit an existing HTTP route:
-   CF_NAME update-destination APP_NAME DOMAIN [--hostname HOSTNAME] [--app-protocol PROTOCOL] [--path PATH]`
+   CF_NAME update-destination AGENT_NAME DOMAIN [--hostname HOSTNAME] [--agent-protocol PROTOCOL] [--path PATH]`
 }
 
 func (cmd UpdateDestinationCommand) Examples() string {
 	return `
-CF_NAME update-destination my-app example.com --hostname myhost --app-protocol http2                   # myhost.example.com
-CF_NAME update destination my-app example.com --hostname myhost --path foo --app-protocol http2        # myhost.example.com/foo`
+CF_NAME update-destination my-agent example.com --hostname myhost --agent-protocol http2                   # myhost.example.com
+CF_NAME update destination my-agent example.com --hostname myhost --path foo --agent-protocol http2        # myhost.example.com/foo`
 }
 
 func (cmd UpdateDestinationCommand) Execute(args []string) error {
@@ -83,8 +83,8 @@ func (cmd UpdateDestinationCommand) Execute(args []string) error {
 	}
 
 	if dest.Protocol == cmd.AppProtocol {
-		cmd.UI.DisplayText(" App '{{ .AppName }}' is already using '{{ .AppProtocol }}'. Nothing has been updated", map[string]interface{}{
-			"AppName":     cmd.RequiredArgs.App,
+		cmd.UI.DisplayText(" Agent '{{ .AgentName }}' is already using '{{ .AppProtocol }}'. Nothing has been updated", map[string]interface{}{
+			"AgentName":   cmd.RequiredArgs.App,
 			"AppProtocol": cmd.AppProtocol,
 		})
 		cmd.UI.DisplayOK()

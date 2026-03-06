@@ -4,13 +4,13 @@ import (
 	"errors"
 	"time"
 
+	"code.cloudfoundry.org/clock"
 	"code.dash.sh/cli/v9/actor/actionerror"
 	. "code.dash.sh/cli/v9/actor/v7action"
 	"code.dash.sh/cli/v9/actor/v7action/v7actionfakes"
 	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3"
 	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
 	"code.dash.sh/cli/v9/resources"
-	"code.cloudfoundry.org/clock"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )
@@ -75,12 +75,12 @@ var _ = Describe("Build Actions", func() {
 
 		When("app is not found", func() {
 			BeforeEach(func() {
-				fakeCloudControllerClient.GetApplicationsReturns([]resources.Application{}, ccv3.Warnings{"get-apps-warning"}, nil)
+				fakeCloudControllerClient.GetApplicationsReturns([]resources.Agent{}, ccv3.Warnings{"get-apps-warning"}, nil)
 			})
 
 			It("returns the error and warnings", func() {
 				Eventually(warningsStream).Should(Receive(ConsistOf("get-apps-warning")))
-				Eventually(errorStream).Should(Receive(MatchError(actionerror.ApplicationNotFoundError{Name: appName})))
+				Eventually(errorStream).Should(Receive(MatchError(actionerror.AgentNotFoundError{Name: appName})))
 			})
 		})
 
@@ -89,7 +89,7 @@ var _ = Describe("Build Actions", func() {
 
 			BeforeEach(func() {
 				expectedErr = errors.New("I am a passion fruit")
-				fakeCloudControllerClient.GetApplicationsReturns([]resources.Application{{GUID: appGUID}}, ccv3.Warnings{"get-apps-warning"}, nil)
+				fakeCloudControllerClient.GetApplicationsReturns([]resources.Agent{{GUID: appGUID}}, ccv3.Warnings{"get-apps-warning"}, nil)
 				fakeCloudControllerClient.GetPackagesReturns([]resources.Package{}, ccv3.Warnings{"get-packages-warning"}, expectedErr)
 			})
 
@@ -102,7 +102,7 @@ var _ = Describe("Build Actions", func() {
 
 		When("the package does not belong to the app", func() {
 			BeforeEach(func() {
-				fakeCloudControllerClient.GetApplicationsReturns([]resources.Application{{GUID: appGUID}}, ccv3.Warnings{"get-apps-warning"}, nil)
+				fakeCloudControllerClient.GetApplicationsReturns([]resources.Agent{{GUID: appGUID}}, ccv3.Warnings{"get-apps-warning"}, nil)
 				fakeCloudControllerClient.GetPackagesReturns(
 					[]resources.Package{},
 					ccv3.Warnings{"get-packages-warning"},
@@ -113,13 +113,13 @@ var _ = Describe("Build Actions", func() {
 			It("returns a not found error and warnings", func() {
 				Eventually(warningsStream).Should(Receive(ConsistOf("get-apps-warning")))
 				Eventually(warningsStream).Should(Receive(ConsistOf("get-packages-warning")))
-				Eventually(errorStream).Should(Receive(MatchError(actionerror.PackageNotFoundInAppError{GUID: packageGUID, AppName: appName})))
+				Eventually(errorStream).Should(Receive(MatchError(actionerror.PackageNotFoundInAgentError{GUID: packageGUID, AgentName: appName})))
 			})
 		})
 
 		When("the creation is successful", func() {
 			BeforeEach(func() {
-				fakeCloudControllerClient.GetApplicationsReturns([]resources.Application{{GUID: appGUID}}, ccv3.Warnings{"get-apps-warning"}, nil)
+				fakeCloudControllerClient.GetApplicationsReturns([]resources.Agent{{GUID: appGUID}}, ccv3.Warnings{"get-apps-warning"}, nil)
 				fakeCloudControllerClient.GetPackagesReturns(
 					[]resources.Package{{GUID: packageGUID}},
 					ccv3.Warnings{"get-packages-warning"},
@@ -234,7 +234,7 @@ var _ = Describe("Build Actions", func() {
 				var expectedErr error
 
 				BeforeEach(func() {
-					expectedErr = actionerror.StagingTimeoutError{AppName: "some-app", Timeout: 0}
+					expectedErr = actionerror.StagingTimeoutError{AgentName: "some-app", Timeout: 0}
 					fakeConfig.StagingTimeoutReturns(0)
 				})
 
@@ -268,7 +268,7 @@ var _ = Describe("Build Actions", func() {
 			var expectedErr error
 
 			BeforeEach(func() {
-				fakeCloudControllerClient.GetApplicationsReturns([]resources.Application{{GUID: appGUID}}, ccv3.Warnings{"get-apps-warning"}, nil)
+				fakeCloudControllerClient.GetApplicationsReturns([]resources.Agent{{GUID: appGUID}}, ccv3.Warnings{"get-apps-warning"}, nil)
 				fakeCloudControllerClient.GetPackagesReturns(
 					[]resources.Package{{GUID: packageGUID}},
 					ccv3.Warnings{"get-packages-warning"},
@@ -408,7 +408,7 @@ var _ = Describe("Build Actions", func() {
 			})
 
 			It("returns the error and warnings", func() {
-				Expect(executeErr).To(MatchError(actionerror.StagingTimeoutError{AppName: "some-app", Timeout: 500 * time.Millisecond}))
+				Expect(executeErr).To(MatchError(actionerror.StagingTimeoutError{AgentName: "some-app", Timeout: 500 * time.Millisecond}))
 				Expect(warnings).To(ConsistOf("some-get-build-warnings"))
 			})
 		})

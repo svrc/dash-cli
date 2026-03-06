@@ -42,7 +42,7 @@ var _ = Describe("droplets Command", func() {
 		fakeConfig.BinaryNameReturns(binaryName)
 
 		cmd = DropletsCommand{
-			RequiredArgs: flag.AppName{AppName: "some-app"},
+			RequiredArgs: flag.AgentName{AgentName: "some-agent"},
 			BaseCommand: BaseCommand{
 				UI:          testUI,
 				Config:      fakeConfig,
@@ -95,7 +95,7 @@ var _ = Describe("droplets Command", func() {
 		})
 	})
 
-	When("getting the application droplets returns an error", func() {
+	When("getting the agent droplets returns an error", func() {
 		var expectedErr error
 
 		BeforeEach(func() {
@@ -106,14 +106,14 @@ var _ = Describe("droplets Command", func() {
 		It("returns the error and prints warnings", func() {
 			Expect(executeErr).To(Equal(ccerror.RequestError{}))
 
-			Expect(testUI.Out).To(Say(`Getting droplets of app some-app in org some-org / space some-space as steve\.\.\.`))
+			Expect(testUI.Out).To(Say(`Getting droplets of agent some-agent in org some-org / space some-space as steve\.\.\.`))
 
 			Expect(testUI.Err).To(Say("warning-1"))
 			Expect(testUI.Err).To(Say("warning-2"))
 		})
 	})
 
-	When("getting the application droplets returns some droplets", func() {
+	When("getting the agent droplets returns some droplets", func() {
 		var createdAtOne, createdAtTwo string
 		BeforeEach(func() {
 			createdAtOne = "2017-08-14T21:16:42Z"
@@ -135,10 +135,10 @@ var _ = Describe("droplets Command", func() {
 			fakeActor.GetApplicationDropletsReturns(droplets, v7action.Warnings{"warning-1", "warning-2"}, nil)
 		})
 
-		It("prints the application droplets and outputs warnings", func() {
+		It("prints the agent droplets and outputs warnings", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 
-			Expect(testUI.Out).To(Say(`Getting droplets of app some-app in org some-org / space some-space as steve\.\.\.\n`))
+			Expect(testUI.Out).To(Say(`Getting droplets of agent some-agent in org some-org / space some-space as steve\.\.\.\n`))
 			Expect(testUI.Out).To(Say("\n"))
 
 			createdAtOneParsed, err := time.Parse(time.RFC3339, createdAtOne)
@@ -155,12 +155,12 @@ var _ = Describe("droplets Command", func() {
 
 			Expect(fakeActor.GetApplicationDropletsCallCount()).To(Equal(1))
 			appName, spaceGUID := fakeActor.GetApplicationDropletsArgsForCall(0)
-			Expect(appName).To(Equal("some-app"))
+			Expect(appName).To(Equal("some-agent"))
 			Expect(spaceGUID).To(Equal("some-space-guid"))
 		})
 	})
 
-	When("getting the application droplets returns no droplets", func() {
+	When("getting the agent droplets returns no droplets", func() {
 		BeforeEach(func() {
 			fakeActor.GetApplicationDropletsReturns([]resources.Droplet{}, v7action.Warnings{"warning-1", "warning-2"}, nil)
 		})
@@ -168,7 +168,7 @@ var _ = Describe("droplets Command", func() {
 		It("displays there are no droplets", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 
-			Expect(testUI.Out).To(Say(`Getting droplets of app some-app in org some-org / space some-space as steve\.\.\.`))
+			Expect(testUI.Out).To(Say(`Getting droplets of agent some-agent in org some-org / space some-space as steve\.\.\.`))
 			Expect(testUI.Out).To(Say("No droplets found"))
 
 			Expect(testUI.Err).To(Say("warning-1"))

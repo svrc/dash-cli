@@ -13,7 +13,7 @@ func NewClient(config command.Config, ui command.UI, skipSSLValidation bool) *pl
 	verbose, location := config.Verbose()
 
 	pluginClient := plugin.NewClient(plugin.Config{
-		AppName:           config.BinaryName(),
+		AgentName:         config.BinaryName(),
 		AppVersion:        config.BinaryVersion(),
 		DialTimeout:       config.DialTimeout(),
 		SkipSSLValidation: skipSSLValidation,

@@ -14,7 +14,7 @@ type UnbindServiceCommand struct {
 	RequiredArgs    flag.BindServiceArgs `positional-args:"yes"`
 	Wait            bool                 `short:"w" long:"wait" description:"Wait for the operation to complete"`
 	Guid            string               `long:"guid" description:"Only delete the service binding with the specified GUID"`
-	relatedCommands interface{}          `related_commands:"apps, delete-service, services"`
+	relatedCommands interface{}          `related_commands:"agents, delete-service, services"`
 }
 
 func (cmd UnbindServiceCommand) Execute(args []string) error {
@@ -29,13 +29,13 @@ func (cmd UnbindServiceCommand) Execute(args []string) error {
 	bindings, warnings, err := cmd.Actor.ListServiceAppBindings(v7action.ListServiceAppBindingParams{
 		SpaceGUID:           cmd.Config.TargetedSpace().GUID,
 		ServiceInstanceName: cmd.RequiredArgs.ServiceInstanceName,
-		AppName:             cmd.RequiredArgs.AppName,
+		AgentName:           cmd.RequiredArgs.AgentName,
 	})
 	cmd.UI.DisplayWarnings(warnings)
 	switch err.(type) {
 	case nil:
 	case actionerror.ServiceBindingNotFoundError:
-		cmd.UI.DisplayText("Binding between {{.ServiceInstanceName}} and {{.AppName}} does not exist", cmd.names())
+		cmd.UI.DisplayText("Binding between {{.ServiceInstanceName}} and {{.AgentName}} does not exist", cmd.names())
 		cmd.UI.DisplayOK()
 		return nil
 	default:
@@ -86,7 +86,7 @@ func (cmd UnbindServiceCommand) Execute(args []string) error {
 }
 
 func (cmd UnbindServiceCommand) Usage() string {
-	return `CF_NAME unbind-service APP_NAME SERVICE_INSTANCE`
+	return `CF_NAME unbind-service AGENT_NAME SERVICE_INSTANCE`
 }
 
 func (cmd UnbindServiceCommand) displayIntro() error {
@@ -96,10 +96,10 @@ func (cmd UnbindServiceCommand) displayIntro() error {
 	}
 
 	cmd.UI.DisplayTextWithFlavor(
-		"Unbinding app {{.AppName}} from service {{.ServiceInstance}} in org {{.Org}} / space {{.Space}} as {{.User}}...",
+		"Unbinding agent {{.AgentName}} from service {{.ServiceInstance}} in org {{.Org}} / space {{.Space}} as {{.User}}...",
 		map[string]interface{}{
 			"ServiceInstance": cmd.RequiredArgs.ServiceInstanceName,
-			"AppName":         cmd.RequiredArgs.AppName,
+			"AgentName":       cmd.RequiredArgs.AgentName,
 			"User":            user.Name,
 			"Space":           cmd.Config.TargetedSpace().Name,
 			"Org":             cmd.Config.TargetedOrganization().Name,
@@ -112,6 +112,6 @@ func (cmd UnbindServiceCommand) displayIntro() error {
 func (cmd UnbindServiceCommand) names() map[string]interface{} {
 	return map[string]interface{}{
 		"ServiceInstanceName": cmd.RequiredArgs.ServiceInstanceName,
-		"AppName":             cmd.RequiredArgs.AppName,
+		"AgentName":           cmd.RequiredArgs.AgentName,
 	}
 }

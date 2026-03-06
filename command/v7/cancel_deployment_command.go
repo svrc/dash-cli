@@ -7,9 +7,9 @@ import (
 type CancelDeploymentCommand struct {
 	BaseCommand
 
-	RequiredArgs    flag.AppName `positional-args:"yes"`
-	usage           interface{}  `usage:"CF_NAME cancel-deployment APP_NAME\n\nEXAMPLES:\n   cf cancel-deployment my-app"`
-	relatedCommands interface{}  `related_commands:"app, push"`
+	RequiredArgs    flag.AgentName `positional-args:"yes"`
+	usage           interface{}    `usage:"CF_NAME cancel-deployment AGENT_NAME\n\nEXAMPLES:\n   cf cancel-deployment my-agent"`
+	relatedCommands interface{}    `related_commands:"agent, push"`
 }
 
 func (cmd *CancelDeploymentCommand) Execute(args []string) error {
@@ -24,16 +24,16 @@ func (cmd *CancelDeploymentCommand) Execute(args []string) error {
 	}
 
 	cmd.UI.DisplayTextWithFlavor(
-		"Canceling deployment for app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.UserName}}...",
+		"Canceling deployment for agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.UserName}}...",
 		map[string]interface{}{
-			"AppName":   cmd.RequiredArgs.AppName,
+			"AgentName": cmd.RequiredArgs.AgentName,
 			"OrgName":   cmd.Config.TargetedOrganization().Name,
 			"SpaceName": cmd.Config.TargetedSpace().Name,
 			"UserName":  user.Name,
 		},
 	)
 
-	application, warnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AppName, cmd.Config.TargetedSpace().GUID)
+	application, warnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AgentName, cmd.Config.TargetedSpace().GUID)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		return err
@@ -52,6 +52,6 @@ func (cmd *CancelDeploymentCommand) Execute(args []string) error {
 	}
 
 	cmd.UI.DisplayOK()
-	cmd.UI.DisplayText("TIP: Run 'cf app {{.AppName}}' to view app status.", map[string]interface{}{"AppName": cmd.RequiredArgs.AppName})
+	cmd.UI.DisplayText("TIP: Run 'cf agent {{.AgentName}}' to view agent status.", map[string]interface{}{"AgentName": cmd.RequiredArgs.AgentName})
 	return nil
 }

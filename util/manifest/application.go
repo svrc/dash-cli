@@ -7,7 +7,7 @@ import (
 	"code.dash.sh/cli/v9/types"
 )
 
-type Application struct {
+type Agent struct {
 	Buildpack      types.FilteredString
 	Buildpacks     []string
 	Command        types.FilteredString
@@ -47,7 +47,7 @@ type Application struct {
 	DeprecatedNoHostname interface{}
 }
 
-func (app Application) MarshalYAML() (interface{}, error) {
+func (app Agent) MarshalYAML() (interface{}, error) {
 	var m = rawManifestApplication{
 		Buildpack:               app.Buildpack.Value,
 		Buildpacks:              app.Buildpacks,
@@ -79,7 +79,7 @@ func (app Application) MarshalYAML() (interface{}, error) {
 	return m, nil
 }
 
-func (app Application) String() string {
+func (app Agent) String() string {
 	return fmt.Sprintf(
 		"App Name: '%s', Buildpack IsSet: %t, Buildpack: '%s',  Buildpacks: [%s], Command IsSet: %t, Command: '%s', Disk Quota: '%s', Docker Image: '%s', Droplet Path: '%s', Health Check HTTP Endpoint: '%s', Health Check Timeout: '%d', Health Check Type: '%s', Hostname: '%s', Instances IsSet: %t, Instances: '%d', Memory: '%s', No-Hostname: %t, No-Route: %t, Path: '%s', RandomRoute: %t, RoutePath: '%s', Routes: [%s], Services: [%s], Stack Name: '%s'",
 		app.Name,
@@ -109,7 +109,7 @@ func (app Application) String() string {
 	)
 }
 
-func (app *Application) UnmarshalYAML(unmarshaller func(interface{}) error) error {
+func (app *Agent) UnmarshalYAML(unmarshaller func(interface{}) error) error {
 	var m rawManifestApplication
 
 	err := unmarshaller(&m)

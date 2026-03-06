@@ -9,7 +9,7 @@ type TerminateTaskCommand struct {
 	BaseCommand
 
 	RequiredArgs    flag.TerminateTaskArgs `positional-args:"yes"`
-	usage           interface{}            `usage:"CF_NAME terminate-task APP_NAME TASK_ID\n\nEXAMPLES:\n   CF_NAME terminate-task my-app 3"`
+	usage           interface{}            `usage:"CF_NAME terminate-task AGENT_NAME TASK_ID\n\nEXAMPLES:\n   CF_NAME terminate-task my-agent 3"`
 	relatedCommands interface{}            `related_commands:"tasks, task"`
 }
 
@@ -38,7 +38,7 @@ func (cmd TerminateTaskCommand) Execute(args []string) error {
 		return err
 	}
 
-	application, warnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AppName, space.GUID)
+	application, warnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AgentName, space.GUID)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		return err
@@ -50,10 +50,10 @@ func (cmd TerminateTaskCommand) Execute(args []string) error {
 		return err
 	}
 
-	cmd.UI.DisplayTextWithFlavor("Terminating task {{.TaskSequenceID}} of app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
+	cmd.UI.DisplayTextWithFlavor("Terminating task {{.TaskSequenceID}} of agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
 		map[string]interface{}{
 			"TaskSequenceID": cmd.RequiredArgs.SequenceID,
-			"AppName":        cmd.RequiredArgs.AppName,
+			"AgentName":      cmd.RequiredArgs.AgentName,
 			"OrgName":        cmd.Config.TargetedOrganization().Name,
 			"SpaceName":      space.Name,
 			"CurrentUser":    user.Name,

@@ -33,7 +33,7 @@ var _ = Describe("HandleDropletPathOverride", func() {
 		When("there are multiple apps in the manifest", func() {
 			BeforeEach(func() {
 				parsedManifest = manifestparser.Manifest{
-					Applications: []manifestparser.Application{
+					Applications: []manifestparser.Agent{
 						{},
 						{},
 					},
@@ -41,14 +41,14 @@ var _ = Describe("HandleDropletPathOverride", func() {
 			})
 
 			It("returns an error", func() {
-				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 			})
 		})
 
 		When("there is a single app in the manifest", func() {
 			BeforeEach(func() {
 				parsedManifest = manifestparser.Manifest{
-					Applications: []manifestparser.Application{
+					Applications: []manifestparser.Agent{
 						{},
 					},
 				}
@@ -57,7 +57,7 @@ var _ = Describe("HandleDropletPathOverride", func() {
 			It("returns the unchanged manifest", func() {
 				Expect(executeErr).NotTo(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{},
+					manifestparser.Agent{},
 				))
 			})
 		})
@@ -65,7 +65,7 @@ var _ = Describe("HandleDropletPathOverride", func() {
 		When("when docker is set in the manifest", func() {
 			BeforeEach(func() {
 				parsedManifest = manifestparser.Manifest{
-					Applications: []manifestparser.Application{
+					Applications: []manifestparser.Agent{
 						{
 							Name: "some-app",
 							Docker: &manifestparser.Docker{
@@ -87,7 +87,7 @@ var _ = Describe("HandleDropletPathOverride", func() {
 		When("when buildpacks is set in the manifest", func() {
 			BeforeEach(func() {
 				parsedManifest = manifestparser.Manifest{
-					Applications: []manifestparser.Application{
+					Applications: []manifestparser.Agent{
 						{
 							Name:                    "some-app",
 							RemainingManifestFields: map[string]interface{}{"buildpacks": []string{"ruby_buildpack"}},
@@ -107,7 +107,7 @@ var _ = Describe("HandleDropletPathOverride", func() {
 		When("when path is set in the manifest", func() {
 			BeforeEach(func() {
 				parsedManifest = manifestparser.Manifest{
-					Applications: []manifestparser.Application{
+					Applications: []manifestparser.Agent{
 						{
 							Name: "some-app",
 							Path: "~",
@@ -133,7 +133,7 @@ var _ = Describe("HandleDropletPathOverride", func() {
 		When("there are multiple apps in the manifest", func() {
 			BeforeEach(func() {
 				parsedManifest = manifestparser.Manifest{
-					Applications: []manifestparser.Application{
+					Applications: []manifestparser.Agent{
 						{},
 						{},
 					},

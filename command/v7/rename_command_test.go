@@ -42,13 +42,13 @@ var _ = Describe("rename Command", func() {
 			},
 		}
 
-		cmd.RequiredArgs.OldAppName = "old-app-name"
-		cmd.RequiredArgs.NewAppName = "new-app-name"
+		cmd.RequiredArgs.OldAppName = "old-agent-name"
+		cmd.RequiredArgs.NewAppName = "new-agent-name"
 
 		fakeActor.GetCurrentUserReturns(configv3.User{Name: "username"}, nil)
 		fakeConfig.TargetedOrganizationReturns(configv3.Organization{Name: "targeted-org"})
 		fakeConfig.TargetedSpaceReturns(configv3.Space{Name: "targeted-space"})
-		fakeActor.RenameApplicationByNameAndSpaceGUIDReturns(resources.Application{Name: "new-app-name"}, v7action.Warnings{"rename-app-warning"}, nil)
+		fakeActor.RenameApplicationByNameAndSpaceGUIDReturns(resources.Agent{Name: "new-agent-name"}, v7action.Warnings{"rename-agent-warning"}, nil)
 	})
 
 	JustBeforeEach(func() {
@@ -57,14 +57,14 @@ var _ = Describe("rename Command", func() {
 
 	When("checking target succeeds", func() {
 
-		It("renames the app", func() {
-			Expect(testUI.Out).To(Say("Renaming app old-app-name to new-app-name in org targeted-org / space targeted-space as username..."))
-			Expect(testUI.Err).To(Say("rename-app-warning"))
+		It("renames the agent", func() {
+			Expect(testUI.Out).To(Say("Renaming agent old-agent-name to new-agent-name in org targeted-org / space targeted-space as username..."))
+			Expect(testUI.Err).To(Say("rename-agent-warning"))
 			Expect(testUI.Out).To(Say("OK"))
 		})
 	})
 
-	When("app and space are not targeted", func() {
+	When("agent and space are not targeted", func() {
 		var (
 			returnedError error
 		)
@@ -98,13 +98,13 @@ var _ = Describe("rename Command", func() {
 			returnedError error
 		)
 		BeforeEach(func() {
-			returnedError = errors.New("app rename failed!")
-			fakeActor.RenameApplicationByNameAndSpaceGUIDReturns(resources.Application{Name: "new-app-name"}, v7action.Warnings{"rename-app-warning"}, returnedError)
+			returnedError = errors.New("agent rename failed!")
+			fakeActor.RenameApplicationByNameAndSpaceGUIDReturns(resources.Agent{Name: "new-agent-name"}, v7action.Warnings{"rename-agent-warning"}, returnedError)
 		})
 
 		It("returns the error", func() {
-			Expect(testUI.Out).To(Say("Renaming app old-app-name to new-app-name in org targeted-org / space targeted-space as username..."))
-			Expect(testUI.Err).To(Say("rename-app-warning"))
+			Expect(testUI.Out).To(Say("Renaming agent old-agent-name to new-agent-name in org targeted-org / space targeted-space as username..."))
+			Expect(testUI.Err).To(Say("rename-agent-warning"))
 			Expect(executeErr).To(MatchError(returnedError))
 		})
 	})

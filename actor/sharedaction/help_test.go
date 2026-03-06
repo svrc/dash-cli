@@ -10,7 +10,7 @@ import (
 )
 
 type commandList struct {
-	App     appCommand         `command:"app" description:"Display health and status for an app"`
+	App     appCommand         `command:"agent" description:"Display health and status for an app"`
 	Restage restageCommand     `command:"restage" alias:"rg" description:"Restage an app"`
 	Help    helpCommand        `command:"help" alias:"h" description:"Show help"`
 	Usage   usageMethodCommand `command:"fancy"`
@@ -18,7 +18,7 @@ type commandList struct {
 
 type appCommand struct {
 	GUID            bool        `long:"guid" description:"Retrieve and display the given app's guid.  All other health and status output for the app is suppressed." default:"some-default"`
-	usage           interface{} `usage:"CF_NAME app APP_NAME"`
+	usage           interface{} `usage:"CF_NAME app AGENT_NAME"`
 	relatedCommands interface{} `related_commands:"apps, events, logs, map-route, unmap-route, push"`
 }
 
@@ -73,7 +73,7 @@ var _ = Describe("Help Actions", func() {
 					Expect(commandInfo.Name).To(Equal("app"))
 					Expect(commandInfo.Description).To(Equal("Display health and status for an app"))
 					Expect(commandInfo.Alias).To(BeEmpty())
-					Expect(commandInfo.Usage).To(Equal("CF_NAME app APP_NAME"))
+					Expect(commandInfo.Usage).To(Equal("CF_NAME app AGENT_NAME"))
 					Expect(commandInfo.Flags).To(HaveLen(1))
 					Expect(commandInfo.Flags).To(ContainElement(CommandFlag{
 						Short:       "",

@@ -17,7 +17,7 @@ var _ = Describe("RestartApplication", func() {
 		actor       *Actor
 		fakeV7Actor *v7pushactionfakes.FakeV7Actor
 
-		app       resources.Application
+		app       resources.Agent
 		paramPlan PushPlan
 
 		warnings   Warnings
@@ -29,12 +29,12 @@ var _ = Describe("RestartApplication", func() {
 	BeforeEach(func() {
 		actor, fakeV7Actor, _ = getTestPushActor()
 
-		app = resources.Application{
+		app = resources.Agent{
 			GUID:  "some-app-guid",
 			State: constant.ApplicationStarted,
 		}
 		paramPlan = PushPlan{
-			Application: app,
+			Agent: app,
 		}
 	})
 
@@ -51,13 +51,13 @@ var _ = Describe("RestartApplication", func() {
 
 	When("Restarting the app succeeds", func() {
 		BeforeEach(func() {
-			fakeV7Actor.PollStartCalls(func(app resources.Application, b bool, handleInstanceDetails func(string)) (warnings v7action.Warnings, err error) {
+			fakeV7Actor.PollStartCalls(func(app resources.Agent, b bool, handleInstanceDetails func(string)) (warnings v7action.Warnings, err error) {
 				handleInstanceDetails("Instances starting...")
 				return nil, nil
 			})
 
 			fakeV7Actor.RestartApplicationReturns(v7action.Warnings{"some-restarting-warning"}, nil)
-			paramPlan.Application.State = constant.ApplicationStarted
+			paramPlan.Agent.State = constant.ApplicationStarted
 		})
 
 		When("the noWait flag is set", func() {

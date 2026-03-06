@@ -273,9 +273,9 @@ var _ = Describe("Push Command", func() {
 				}
 				manifestRepo.ReadManifestReturns(m, nil)
 
-				appRepo.ReadReturns(models.Application{}, errors.NewModelNotFoundError("App", "the-app"))
-				appRepo.CreateStub = func(params models.AppParams) (models.Application, error) {
-					a := models.Application{}
+				appRepo.ReadReturns(models.Agent{}, errors.NewModelNotFoundError("App", "the-app"))
+				appRepo.CreateStub = func(params models.AppParams) (models.Agent, error) {
+					a := models.Agent{}
 					a.GUID = *params.Name + "-guid"
 					a.Name = *params.Name
 					a.State = "stopped"
@@ -1521,11 +1521,11 @@ var _ = Describe("Push Command", func() {
 		})
 
 		Context("re-pushing an existing app", func() {
-			var existingApp models.Application
+			var existingApp models.Agent
 
 			BeforeEach(func() {
 				deps.UI = uiWithContents
-				existingApp = models.Application{
+				existingApp = models.Agent{
 					ApplicationFields: models.ApplicationFields{
 						Name:    "existing-app",
 						GUID:    "existing-app-guid",
@@ -1776,8 +1776,8 @@ var _ = Describe("Push Command", func() {
 
 			Context("service instances", func() {
 				BeforeEach(func() {
-					appRepo.CreateStub = func(params models.AppParams) (models.Application, error) {
-						a := models.Application{}
+					appRepo.CreateStub = func(params models.AppParams) (models.Agent, error) {
+						a := models.Agent{}
 						a.Name = *params.Name
 						a.GUID = *params.Name + "-guid"
 
@@ -1817,7 +1817,7 @@ var _ = Describe("Push Command", func() {
 
 				Context("when the service is not bound", func() {
 					BeforeEach(func() {
-						appRepo.ReadReturns(models.Application{}, errors.NewModelNotFoundError("App", "the-app"))
+						appRepo.ReadReturns(models.Agent{}, errors.NewModelNotFoundError("App", "the-app"))
 					})
 
 					It("binds service instances to the app", func() {
@@ -1846,7 +1846,7 @@ var _ = Describe("Push Command", func() {
 
 				Context("when the app is already bound to the service", func() {
 					BeforeEach(func() {
-						appRepo.ReadReturns(models.Application{
+						appRepo.ReadReturns(models.Agent{
 							ApplicationFields: models.ApplicationFields{Name: "app-name"},
 						}, nil)
 						serviceBinder.BindApplicationReturns.Error = errors.NewHTTPError(500, errors.ServiceBindingAppServiceTaken, "it don't work")
@@ -1872,7 +1872,7 @@ var _ = Describe("Push Command", func() {
 
 			Context("checking for bad flags", func() {
 				BeforeEach(func() {
-					appRepo.ReadReturns(models.Application{}, errors.NewModelNotFoundError("App", "the-app"))
+					appRepo.ReadReturns(models.Agent{}, errors.NewModelNotFoundError("App", "the-app"))
 					args = []string{"-t", "FooeyTimeout", "app-name"}
 				})
 
@@ -1953,8 +1953,8 @@ var _ = Describe("Push Command", func() {
 					}
 					manifestRepo.ReadManifestReturns(m, nil)
 
-					appRepo.ReadStub = func(appName string) (models.Application, error) {
-						return models.Application{
+					appRepo.ReadStub = func(appName string) (models.Agent, error) {
+						return models.Agent{
 							ApplicationFields: models.ApplicationFields{
 								Name: appName,
 								GUID: appName + "-guid",
@@ -1962,8 +1962,8 @@ var _ = Describe("Push Command", func() {
 						}, nil
 					}
 
-					appRepo.UpdateStub = func(appGUID string, appParams models.AppParams) (models.Application, error) {
-						return models.Application{
+					appRepo.UpdateStub = func(appGUID string, appParams models.AppParams) (models.Agent, error) {
+						return models.Agent{
 							ApplicationFields: models.ApplicationFields{
 								GUID: appGUID,
 							},
@@ -2032,8 +2032,8 @@ var _ = Describe("Push Command", func() {
 					}
 					manifestRepo.ReadManifestReturns(m, nil)
 
-					appRepo.ReadStub = func(appName string) (models.Application, error) {
-						return models.Application{
+					appRepo.ReadStub = func(appName string) (models.Agent, error) {
+						return models.Agent{
 							ApplicationFields: models.ApplicationFields{
 								Name: appName,
 								GUID: appName + "-guid",
@@ -2041,8 +2041,8 @@ var _ = Describe("Push Command", func() {
 						}, nil
 					}
 
-					appRepo.UpdateStub = func(appGUID string, appParams models.AppParams) (models.Application, error) {
-						return models.Application{
+					appRepo.UpdateStub = func(appGUID string, appParams models.AppParams) (models.Agent, error) {
+						return models.Agent{
 							ApplicationFields: models.ApplicationFields{
 								GUID: appGUID,
 							},

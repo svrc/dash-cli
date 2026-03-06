@@ -39,15 +39,15 @@ var _ = Describe("service command", func() {
 		pluginCall = false
 
 		appRepo := new(applicationsfakes.FakeRepository)
-		appRepo.GetAppStub = func(appGUID string) (models.Application, error) {
+		appRepo.GetAppStub = func(appGUID string) (models.Agent, error) {
 			if appGUID == "app1-guid" {
-				return models.Application{
+				return models.Agent{
 					ApplicationFields: models.ApplicationFields{
 						Name: "app1",
 					},
 				}, nil
 			}
-			return models.Application{}, fmt.Errorf("Called stubbed applications repo GetApp with incorrect app GUID\nExpected \"app1-guid\"\nGot \"%s\"\n", appGUID)
+			return models.Agent{}, fmt.Errorf("Called stubbed applications repo GetApp with incorrect app GUID\nExpected \"app1-guid\"\nGot \"%s\"\n", appGUID)
 		}
 
 		deps = commandregistry.Dependency{

@@ -1,17 +1,17 @@
 package translatableerror
 
-type ApplicationUnableToStartError struct {
-	AppName    string
+type AgentUnableToStartError struct {
+	AgentName  string
 	BinaryName string
 }
 
-func (ApplicationUnableToStartError) Error() string {
-	return "Start unsuccessful\n\nTIP: use '{{.BinaryName}} logs {{.AppName}} --recent' for more information"
+func (AgentUnableToStartError) Error() string {
+	return "Start unsuccessful\n\nTIP: use '{{.BinaryName}} logs {{.AgentName}} --recent' for more information"
 }
 
-func (e ApplicationUnableToStartError) Translate(translate func(string, ...interface{}) string) string {
+func (e AgentUnableToStartError) Translate(translate func(string, ...interface{}) string) string {
 	return translate(e.Error(), map[string]interface{}{
-		"AppName":    e.AppName,
+		"AgentName":  e.AgentName,
 		"BinaryName": e.BinaryName,
 	})
 }

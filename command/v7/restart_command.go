@@ -1,18 +1,18 @@
 package v7
 
 import (
-    "strconv"
-    "strings"
+	"strconv"
+	"strings"
 
-    "code.dash.sh/cli/v9/actor/v7action"
+	"code.dash.sh/cli/v9/actor/v7action"
 	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
-    "code.dash.sh/cli/v9/api/cloudcontroller/ccversion"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccversion"
 	"code.dash.sh/cli/v9/api/logcache"
 	"code.dash.sh/cli/v9/command"
 	"code.dash.sh/cli/v9/command/flag"
 	"code.dash.sh/cli/v9/command/translatableerror"
 	"code.dash.sh/cli/v9/command/v7/shared"
-    "code.dash.sh/cli/v9/resources"
+	"code.dash.sh/cli/v9/resources"
 )
 
 type RestartCommand struct {
@@ -20,15 +20,15 @@ type RestartCommand struct {
 
 	InstanceSteps       string                  `long:"instance-steps" description:"An array of percentage steps to deploy when using deployment strategy canary. (e.g. 20,40,60)"`
 	MaxInFlight         *int                    `long:"max-in-flight" description:"Defines the maximum number of instances that will be actively restarted at any given time. Only applies when --strategy flag is specified."`
-	RequiredArgs        flag.AppName            `positional-args:"yes"`
+	RequiredArgs        flag.AgentName          `positional-args:"yes"`
 	Strategy            flag.DeploymentStrategy `long:"strategy" description:"Deployment strategy can be canary, rolling or null."`
 	NoWait              bool                    `long:"no-wait" description:"Exit when the first instance of the web process is healthy"`
-	usage               interface{}             `usage:"CF_NAME restart APP_NAME\n\n   This command will cause downtime unless you use '--strategy canary' or '--strategy rolling'.\n\n   If the app's most recent package is unstaged, restarting the app will stage and run that package.\n   Otherwise, the app's current droplet will be run."`
-	relatedCommands     interface{}             `related_commands:"restage, restart-app-instance"`
+	usage               interface{}             `usage:"CF_NAME restart AGENT_NAME\n\n   This command will cause downtime unless you use '--strategy canary' or '--strategy rolling'.\n\n   If the agent's most recent package is unstaged, restarting the agent will stage and run that package.\n   Otherwise, the agent's current droplet will be run."`
+	relatedCommands     interface{}             `related_commands:"restage, restart-agent-instance"`
 	envCFStagingTimeout interface{}             `environmentName:"DASH_STAGING_TIMEOUT" environmentDescription:"Max wait time for staging, in minutes" environmentDefault:"15"`
-	envCFStartupTimeout interface{}             `environmentName:"DASH_STARTUP_TIMEOUT" environmentDescription:"Max wait time for app instance startup, in minutes" environmentDefault:"5"`
+	envCFStartupTimeout interface{}             `environmentName:"DASH_STARTUP_TIMEOUT" environmentDescription:"Max wait time for agent instance startup, in minutes" environmentDefault:"5"`
 
-	Stager shared.AppStager
+	Stager shared.AgentStager
 }
 
 func (cmd *RestartCommand) Setup(config command.Config, ui command.UI) error {
@@ -63,7 +63,7 @@ func (cmd RestartCommand) Execute(args []string) error {
 		return err
 	}
 
-	app, warnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AppName, cmd.Config.TargetedSpace().GUID)
+	app, warnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AgentName, cmd.Config.TargetedSpace().GUID)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		return err
@@ -76,8 +76,8 @@ func (cmd RestartCommand) Execute(args []string) error {
 	}
 
 	if packageGUID != "" || len(cmd.Strategy.Name) > 0 {
-		cmd.UI.DisplayTextWithFlavor("Restarting app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
-			"AppName":   cmd.RequiredArgs.AppName,
+		cmd.UI.DisplayTextWithFlavor("Restarting agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
+			"AgentName": cmd.RequiredArgs.AgentName,
 			"OrgName":   cmd.Config.TargetedOrganization().Name,
 			"SpaceName": cmd.Config.TargetedSpace().Name,
 			"Username":  user.Name,
@@ -85,7 +85,7 @@ func (cmd RestartCommand) Execute(args []string) error {
 		cmd.UI.DisplayNewline()
 	}
 
-	opts := shared.AppStartOpts{
+	opts := shared.AgentStartOpts{
 		Strategy:  cmd.Strategy.Name,
 		NoWait:    cmd.NoWait,
 		AppAction: constant.ApplicationRestarting,

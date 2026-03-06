@@ -1,17 +1,17 @@
 package translatableerror
 
-type PackageNotFoundInAppError struct {
-	AppName    string
+type PackageNotFoundInAgentError struct {
+	AgentName  string
 	BinaryName string
 }
 
-func (PackageNotFoundInAppError) Error() string {
-	return "Package not found in app '{{.AppName}}'.\n\nTIP: Use '{{.BinaryName}} packages {{.AppName}}' to list packages in your app. Use '{{.BinaryName}} create-package' to create one."
+func (PackageNotFoundInAgentError) Error() string {
+	return "Package not found in agent '{{.AgentName}}'.\n\nTIP: Use '{{.BinaryName}} packages {{.AgentName}}' to list packages in your agent. Use '{{.BinaryName}} create-package' to create one."
 }
 
-func (e PackageNotFoundInAppError) Translate(translate func(string, ...interface{}) string) string {
+func (e PackageNotFoundInAgentError) Translate(translate func(string, ...interface{}) string) string {
 	return translate(e.Error(), map[string]interface{}{
-		"AppName":    e.AppName,
+		"AgentName":  e.AgentName,
 		"BinaryName": e.BinaryName,
 	})
 }

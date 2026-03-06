@@ -376,7 +376,7 @@ var _ = Describe("Process", func() {
 				response := `{
 					"errors": [
 						{
-							"detail": "Application not found",
+							"detail": "Agent not found",
 							"title": "CF-ResourceNotFound",
 							"code": 10010
 						}
@@ -392,7 +392,7 @@ var _ = Describe("Process", func() {
 
 			It("returns a ResourceNotFoundError", func() {
 				Expect(warnings).To(ConsistOf("this is a warning"))
-				Expect(err).To(MatchError(ccerror.ResourceNotFoundError{Message: "Application not found"}))
+				Expect(err).To(MatchError(ccerror.ResourceNotFoundError{Message: "Agent not found"}))
 			})
 		})
 
@@ -577,7 +577,7 @@ var _ = Describe("Process", func() {
 
 			It("returns the error", func() {
 				_, _, err := client.GetApplicationProcesses("some-app-guid")
-				Expect(err).To(MatchError(ccerror.ApplicationNotFoundError{}))
+				Expect(err).To(MatchError(ccerror.AgentNotFoundError{}))
 			})
 		})
 	})

@@ -32,7 +32,7 @@ var _ = Describe("HandleBuildpacksOverride", func() {
 			BeforeEach(func() {
 				overrides.Buildpacks = []string{"buildpack-1", "buildpack-2"}
 
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						RemainingManifestFields: map[string]interface{}{"buildpacks": []string{"buildpack-3"}},
 					},
@@ -42,7 +42,7 @@ var _ = Describe("HandleBuildpacksOverride", func() {
 			It("will override the buildpacks in the manifest with the provided flag value", func() {
 				Expect(executeErr).To(Not(HaveOccurred()))
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						RemainingManifestFields: map[string]interface{}{"buildpacks": []string{"buildpack-1", "buildpack-2"}},
 					},
 				))
@@ -53,7 +53,7 @@ var _ = Describe("HandleBuildpacksOverride", func() {
 			BeforeEach(func() {
 				overrides.Buildpacks = []string{"default"}
 
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						RemainingManifestFields: map[string]interface{}{"buildpacks": []string{"buildpack-3"}},
 					},
@@ -63,7 +63,7 @@ var _ = Describe("HandleBuildpacksOverride", func() {
 			It("sets the buildpacks list in the manifest to be an empty array", func() {
 				Expect(executeErr).To(Not(HaveOccurred()))
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						RemainingManifestFields: map[string]interface{}{"buildpacks": []string{}},
 					},
 				))
@@ -74,7 +74,7 @@ var _ = Describe("HandleBuildpacksOverride", func() {
 			BeforeEach(func() {
 				overrides.Buildpacks = []string{"null"}
 
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						RemainingManifestFields: map[string]interface{}{"buildpacks": []string{"buildpack-3"}},
 					},
@@ -84,7 +84,7 @@ var _ = Describe("HandleBuildpacksOverride", func() {
 			It("sets the buildpacks list in the manifest to be an empty array", func() {
 				Expect(executeErr).To(Not(HaveOccurred()))
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						RemainingManifestFields: map[string]interface{}{"buildpacks": []string{}},
 					},
 				))
@@ -95,14 +95,14 @@ var _ = Describe("HandleBuildpacksOverride", func() {
 			BeforeEach(func() {
 				overrides.Buildpacks = []string{"buildpack-1", "buildpack-2"}
 
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{},
 					{},
 				}
 			})
 
 			It("returns an error", func() {
-				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 			})
 		})
 
@@ -110,7 +110,7 @@ var _ = Describe("HandleBuildpacksOverride", func() {
 			BeforeEach(func() {
 				overrides.Buildpacks = []string{"buildpack-1", "buildpack-2"}
 
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Name: "some-app",
 						Docker: &manifestparser.Docker{

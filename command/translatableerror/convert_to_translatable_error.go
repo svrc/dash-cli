@@ -22,12 +22,12 @@ func ConvertToTranslatableError(err error) error {
 	// Action Errors
 	case actionerror.AddPluginRepositoryError:
 		return AddPluginRepositoryError(e)
-	case actionerror.ApplicationNotFoundError:
-		return ApplicationNotFoundError(e)
-	case actionerror.ApplicationNotStartedError:
-		return ApplicationNotStartedError(e)
-	case actionerror.AppNotFoundInManifestError:
-		return AppNotFoundInManifestError(e)
+	case actionerror.AgentNotFoundError:
+		return AgentNotFoundError(e)
+	case actionerror.AgentNotStartedError:
+		return AgentNotStartedError(e)
+	case actionerror.AgentNotFoundInManifestError:
+		return AgentNotFoundInManifestError(e)
 	case actionerror.AssignDropletError:
 		return AssignDropletError(e)
 	case actionerror.BuildpackNotFoundError:
@@ -35,7 +35,7 @@ func ConvertToTranslatableError(err error) error {
 	case actionerror.BuildpackStackChangeError:
 		return BuildpackStackChangeError(e)
 	case actionerror.CommandLineOptionsWithMultipleAppsError:
-		return CommandLineArgsWithMultipleAppsError{}
+		return CommandLineArgsWithMultipleAgentsError{}
 	case actionerror.DockerPasswordNotSetError:
 		return DockerPasswordNotSetError{}
 	case actionerror.DomainNotFoundError:
@@ -67,7 +67,7 @@ func ConvertToTranslatableError(err error) error {
 	case actionerror.IsolationSegmentNotFoundError:
 		return IsolationSegmentNotFoundError(e)
 	case actionerror.MissingNameError:
-		return AppNameOrManifestRequiredError{}
+		return AgentNameOrManifestRequiredError{}
 	case actionerror.MultipleBuildpacksFoundError:
 		return MultipleBuildpacksFoundError(e)
 	case actionerror.NoCompatibleBinaryError:
@@ -184,8 +184,8 @@ func ConvertToTranslatableError(err error) error {
 	case ccerror.MultiError:
 		return MultiError{Messages: e.Details()}
 	case ccerror.UnprocessableEntityError:
-		if strings.Contains(e.Message, "Task must have a droplet. Specify droplet or assign current droplet to app.") {
-			return RunTaskError{Message: "App is not staged."}
+		if strings.Contains(e.Message, "Task must have a droplet. Specify droplet or assign current droplet to agent.") {
+			return RunTaskError{Message: "Agent is not staged."}
 		}
 
 		if strings.Contains(e.Message, "Unknown field(s): 'options'") {

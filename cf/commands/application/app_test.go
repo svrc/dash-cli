@@ -67,7 +67,7 @@ var _ = Describe("App", func() {
 			UI:     ui,
 			Config: testconfig.NewRepositoryWithDefaults(),
 			PluginModels: &commandregistry.PluginModels{
-				Application: getAppModel,
+				Agent: getAppModel,
 			},
 			RepoLocator: repoLocator,
 		}
@@ -137,8 +137,8 @@ var _ = Describe("App", func() {
 
 	Describe("Execute", func() {
 		var (
-			getApplicationModel models.Application
-			getAppSummaryModel  models.Application
+			getApplicationModel models.Agent
+			getAppSummaryModel  models.Agent
 			appStackModel       models.Stack
 			appInstanceFields   []models.AppInstanceFields
 			getAppSummaryErr    error
@@ -490,7 +490,7 @@ var _ = Describe("App", func() {
 
 			Context("when the there are no routes", func() {
 				BeforeEach(func() {
-					app := models.Application{
+					app := models.Agent{
 						Stack: &models.Stack{
 							GUID: "stack-guid",
 							Name: "stack-name",
@@ -509,7 +509,7 @@ var _ = Describe("App", func() {
 
 			Context("when the there are no services", func() {
 				BeforeEach(func() {
-					app := models.Application{
+					app := models.Agent{
 						Stack: &models.Stack{
 							GUID: "stack-guid",
 							Name: "stack-name",

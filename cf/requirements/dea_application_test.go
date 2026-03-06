@@ -27,12 +27,12 @@ var _ = Describe("DeaApplication", func() {
 
 	Describe("GetApplication", func() {
 		It("returns an empty application", func() {
-			Expect(req.GetApplication()).To(Equal(models.Application{}))
+			Expect(req.GetApplication()).To(Equal(models.Agent{}))
 		})
 
 		Context("when the requirement has been executed", func() {
 			BeforeEach(func() {
-				app := models.Application{}
+				app := models.Agent{}
 				app.GUID = "fake-app-guid"
 				appRepo.ReadReturns(app, nil)
 
@@ -48,7 +48,7 @@ var _ = Describe("DeaApplication", func() {
 	Describe("Execute", func() {
 		Context("when the returned application is a Diego application", func() {
 			BeforeEach(func() {
-				app := models.Application{}
+				app := models.Agent{}
 				app.Diego = true
 				appRepo.ReadReturns(app, nil)
 			})
@@ -62,7 +62,7 @@ var _ = Describe("DeaApplication", func() {
 
 		Context("when the returned application is not a Diego application", func() {
 			BeforeEach(func() {
-				app := models.Application{}
+				app := models.Agent{}
 				app.Diego = false
 				appRepo.ReadReturns(app, nil)
 			})
@@ -75,7 +75,7 @@ var _ = Describe("DeaApplication", func() {
 
 		Context("when finding the application results in an error", func() {
 			BeforeEach(func() {
-				appRepo.ReadReturns(models.Application{}, errors.New("find-err"))
+				appRepo.ReadReturns(models.Agent{}, errors.New("find-err"))
 			})
 
 			It("fails with error", func() {

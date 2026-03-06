@@ -14,7 +14,7 @@ type BindServiceCommand struct {
 	BaseCommand
 
 	RequiredArgs           flag.BindServiceArgs          `positional-args:"yes"`
-	BindingName            flag.BindingName              `long:"binding-name" description:"Name to expose service instance to app process with (Default: service instance name)"`
+	BindingName            flag.BindingName              `long:"binding-name" description:"Name to expose service instance to agent process with (Default: service instance name)"`
 	ParametersAsJSON       flag.JSONOrFileWithValidation `short:"c" description:"Valid JSON object containing service-specific configuration parameters, provided either in-line or in a file. For a list of supported configuration parameters, see documentation for the particular service offering."`
 	ServiceBindingStrategy flag.ServiceBindingStrategy   `long:"strategy" description:"Service binding strategy. Valid values are 'single' (default) and 'multiple'."`
 	Wait                   bool                          `short:"w" long:"wait" description:"Wait for the operation to complete"`
@@ -40,7 +40,7 @@ func (cmd BindServiceCommand) Execute(args []string) error {
 	stream, warnings, err := cmd.Actor.CreateServiceAppBinding(v7action.CreateServiceAppBindingParams{
 		SpaceGUID:           cmd.Config.TargetedSpace().GUID,
 		ServiceInstanceName: cmd.RequiredArgs.ServiceInstanceName,
-		AppName:             cmd.RequiredArgs.AppName,
+		AgentName:           cmd.RequiredArgs.AgentName,
 		BindingName:         cmd.BindingName.Value,
 		Parameters:          types.OptionalObject(cmd.ParametersAsJSON),
 		Strategy:            cmd.ServiceBindingStrategy.Strategy,
@@ -50,7 +50,7 @@ func (cmd BindServiceCommand) Execute(args []string) error {
 	switch err.(type) {
 	case nil:
 	case actionerror.ResourceAlreadyExistsError:
-		cmd.UI.DisplayText("App {{.AppName}} is already bound to service instance {{.ServiceInstanceName}}.", cmd.names())
+		cmd.UI.DisplayText("Agent {{.AgentName}} is already bound to service instance {{.ServiceInstanceName}}.", cmd.names())
 		cmd.UI.DisplayOK()
 		return nil
 	default:
@@ -63,42 +63,42 @@ func (cmd BindServiceCommand) Execute(args []string) error {
 		return err
 	case completed:
 		cmd.UI.DisplayOK()
-		cmd.UI.DisplayText("TIP: Use 'cf restage {{.AppName}}' to ensure your env variable changes take effect", cmd.names())
+		cmd.UI.DisplayText("TIP: Use 'cf restage {{.AgentName}}' to ensure your env variable changes take effect", cmd.names())
 		return nil
 	default:
 		cmd.UI.DisplayOK()
 		cmd.UI.DisplayText("Binding in progress. Use 'cf service {{.ServiceInstanceName}}' to check operation status.", cmd.names())
 		cmd.UI.DisplayNewline()
-		cmd.UI.DisplayText("TIP: Once this operation succeeds, use 'cf restage {{.AppName}}' to ensure your env variable changes take effect", cmd.names())
+		cmd.UI.DisplayText("TIP: Once this operation succeeds, use 'cf restage {{.AgentName}}' to ensure your env variable changes take effect", cmd.names())
 		return nil
 	}
 }
 
 func (cmd BindServiceCommand) Usage() string {
-	return `CF_NAME bind-service APP_NAME SERVICE_INSTANCE [-c PARAMETERS_AS_JSON] [--binding-name BINDING_NAME]
+	return `CF_NAME bind-service AGENT_NAME SERVICE_INSTANCE [-c PARAMETERS_AS_JSON] [--binding-name BINDING_NAME]
 
 Optionally provide service-specific configuration parameters in a valid JSON object in-line:
 
-CF_NAME bind-service APP_NAME SERVICE_INSTANCE -c '{"name":"value","name":"value"}'
+CF_NAME bind-service AGENT_NAME SERVICE_INSTANCE -c '{"name":"value","name":"value"}'
 
 Optionally provide a file containing service-specific configuration parameters in a valid JSON object.
 The path to the parameters file can be an absolute or relative path to a file.
 
-CF_NAME bind-service APP_NAME SERVICE_INSTANCE -c PATH_TO_FILE
+CF_NAME bind-service AGENT_NAME SERVICE_INSTANCE -c PATH_TO_FILE
 
 Example of valid JSON object:
 {
    "permissions": "read-only"
 }
 
-Optionally provide a binding name for the association between an app and a service instance:
+Optionally provide a binding name for the association between an agent and a service instance:
 
-CF_NAME bind-service APP_NAME SERVICE_INSTANCE --binding-name BINDING_NAME
+CF_NAME bind-service AGENT_NAME SERVICE_INSTANCE --binding-name BINDING_NAME
 
-Optionally provide the binding strategy type. Valid options are 'single' (default) and 'multiple'. The 'multiple' strategy allows multiple bindings between the same app and service instance.
+Optionally provide the binding strategy type. Valid options are 'single' (default) and 'multiple'. The 'multiple' strategy allows multiple bindings between the same agent and service instance.
 This is useful for credential rotation scenarios.
 
-CF_NAME bind-service APP_NAME SERVICE_INSTANCE --strategy multiple`
+CF_NAME bind-service AGENT_NAME SERVICE_INSTANCE --strategy multiple`
 }
 
 func (cmd BindServiceCommand) Examples() string {
@@ -123,10 +123,10 @@ func (cmd BindServiceCommand) displayIntro() error {
 	}
 
 	cmd.UI.DisplayTextWithFlavor(
-		"Binding service instance {{.ServiceInstance}} to app {{.AppName}} in org {{.Org}} / space {{.Space}} as {{.User}}...",
+		"Binding service instance {{.ServiceInstance}} to agent {{.AgentName}} in org {{.Org}} / space {{.Space}} as {{.User}}...",
 		map[string]interface{}{
 			"ServiceInstance": cmd.RequiredArgs.ServiceInstanceName,
-			"AppName":         cmd.RequiredArgs.AppName,
+			"AgentName":       cmd.RequiredArgs.AgentName,
 			"User":            user.Name,
 			"Space":           cmd.Config.TargetedSpace().Name,
 			"Org":             cmd.Config.TargetedOrganization().Name,
@@ -139,6 +139,6 @@ func (cmd BindServiceCommand) displayIntro() error {
 func (cmd BindServiceCommand) names() map[string]interface{} {
 	return map[string]interface{}{
 		"ServiceInstanceName": cmd.RequiredArgs.ServiceInstanceName,
-		"AppName":             cmd.RequiredArgs.AppName,
+		"AgentName":           cmd.RequiredArgs.AgentName,
 	}
 }

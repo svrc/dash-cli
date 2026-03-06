@@ -29,7 +29,7 @@ var _ = Describe("HandleHealthCheckEndpointOverride", func() {
 
 	When("manifest web process does not specify health check type", func() {
 		BeforeEach(func() {
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "web"},
@@ -42,7 +42,7 @@ var _ = Describe("HandleHealthCheckEndpointOverride", func() {
 			It("does not change the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "web"},
 						},
@@ -59,7 +59,7 @@ var _ = Describe("HandleHealthCheckEndpointOverride", func() {
 			It("changes the health check type of the web process in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "web", HealthCheckEndpoint: "/health"},
 						},
@@ -73,7 +73,7 @@ var _ = Describe("HandleHealthCheckEndpointOverride", func() {
 		BeforeEach(func() {
 			overrides.HealthCheckEndpoint = "/health"
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "worker", HealthCheckEndpoint: "/health2"},
@@ -85,7 +85,7 @@ var _ = Describe("HandleHealthCheckEndpointOverride", func() {
 		It("changes the health check type in the app level only", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					HealthCheckEndpoint: "/health",
 					Processes: []manifestparser.Process{
 						{Type: "worker", HealthCheckEndpoint: "/health2"},
@@ -99,7 +99,7 @@ var _ = Describe("HandleHealthCheckEndpointOverride", func() {
 		BeforeEach(func() {
 			overrides.HealthCheckEndpoint = "/health"
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "worker", HealthCheckEndpoint: "/health2"},
@@ -113,7 +113,7 @@ var _ = Describe("HandleHealthCheckEndpointOverride", func() {
 		It("changes the health check type of the web process in the manifest", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					HealthCheckEndpoint: "/health2",
 					Processes: []manifestparser.Process{
 						{Type: "worker", HealthCheckEndpoint: "/health2"},
@@ -128,14 +128,14 @@ var _ = Describe("HandleHealthCheckEndpointOverride", func() {
 		BeforeEach(func() {
 			overrides.HealthCheckEndpoint = "/health"
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{},
 				{},
 			}
 		})
 
 		It("returns an error", func() {
-			Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+			Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 		})
 	})
 
@@ -143,7 +143,7 @@ var _ = Describe("HandleHealthCheckEndpointOverride", func() {
 		BeforeEach(func() {
 			overrides.HealthCheckEndpoint = "/health"
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					HealthCheckType: "port",
 				},
@@ -163,7 +163,7 @@ var _ = Describe("HandleHealthCheckEndpointOverride", func() {
 		BeforeEach(func() {
 			overrides.HealthCheckEndpoint = "/health"
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "web", HealthCheckType: "port"},

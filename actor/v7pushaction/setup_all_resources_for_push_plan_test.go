@@ -53,7 +53,7 @@ var _ = Describe("SetupAllResourcesForPushPlan", func() {
 
 	When("the application is a docker app", func() {
 		BeforeEach(func() {
-			pushPlan.Application.LifecycleType = constant.AppLifecycleTypeDocker
+			pushPlan.Agent.LifecycleType = constant.AppLifecycleTypeDocker
 		})
 
 		It("skips settings the resources", func() {

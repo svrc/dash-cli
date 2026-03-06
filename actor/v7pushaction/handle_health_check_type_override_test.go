@@ -30,7 +30,7 @@ var _ = Describe("HandleHealthCheckTypeOverride", func() {
 
 	When("manifest web process does not specify health check type", func() {
 		BeforeEach(func() {
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "web"},
@@ -54,7 +54,7 @@ var _ = Describe("HandleHealthCheckTypeOverride", func() {
 			It("changes the health check type of the web process in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "web", HealthCheckType: constant.HTTP},
 						},
@@ -68,7 +68,7 @@ var _ = Describe("HandleHealthCheckTypeOverride", func() {
 		BeforeEach(func() {
 			overrides.HealthCheckType = constant.HTTP
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "worker", HealthCheckType: constant.Port},
@@ -80,7 +80,7 @@ var _ = Describe("HandleHealthCheckTypeOverride", func() {
 		It("changes the health check type in the app level only", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					HealthCheckType: constant.HTTP,
 					Processes: []manifestparser.Process{
 						{Type: "worker", HealthCheckType: constant.Port},
@@ -94,7 +94,7 @@ var _ = Describe("HandleHealthCheckTypeOverride", func() {
 		BeforeEach(func() {
 			overrides.HealthCheckType = constant.HTTP
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "worker", HealthCheckType: constant.Port},
@@ -108,7 +108,7 @@ var _ = Describe("HandleHealthCheckTypeOverride", func() {
 		It("changes the health check type of the web process in the manifest", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					Processes: []manifestparser.Process{
 						{Type: "worker", HealthCheckType: constant.Port},
 						{Type: "web", HealthCheckType: constant.HTTP},
@@ -123,14 +123,14 @@ var _ = Describe("HandleHealthCheckTypeOverride", func() {
 		BeforeEach(func() {
 			overrides.HealthCheckType = constant.HTTP
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{},
 				{},
 			}
 		})
 
 		It("returns an error", func() {
-			Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+			Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 		})
 	})
 
@@ -138,7 +138,7 @@ var _ = Describe("HandleHealthCheckTypeOverride", func() {
 		BeforeEach(func() {
 			overrides.HealthCheckType = constant.Port
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					HealthCheckType:     constant.HTTP,
 					HealthCheckEndpoint: "/",
@@ -150,7 +150,7 @@ var _ = Describe("HandleHealthCheckTypeOverride", func() {
 
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					HealthCheckType: constant.Port,
 				},
 			))

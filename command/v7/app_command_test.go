@@ -19,9 +19,9 @@ import (
 	. "github.com/onsi/gomega/gbytes"
 )
 
-var _ = Describe("app Command", func() {
+var _ = Describe("agent Command", func() {
 	var (
-		cmd             v7.AppCommand
+		cmd             v7.AgentCommand
 		testUI          *ui.UI
 		fakeConfig      *commandfakes.FakeConfig
 		fakeSharedActor *commandfakes.FakeSharedActor
@@ -39,10 +39,10 @@ var _ = Describe("app Command", func() {
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
-		app = "some-app"
+		app = "some-agent"
 
-		cmd = v7.AppCommand{
-			RequiredArgs: flag.AppName{AppName: app},
+		cmd = v7.AgentCommand{
+			RequiredArgs: flag.AgentName{AgentName: app},
 			BaseCommand: v7.BaseCommand{
 				UI:          testUI,
 				Config:      fakeConfig,
@@ -103,12 +103,12 @@ var _ = Describe("app Command", func() {
 		When("no errors occur", func() {
 			BeforeEach(func() {
 				fakeActor.GetApplicationByNameAndSpaceReturns(
-					resources.Application{GUID: "some-guid"},
+					resources.Agent{GUID: "some-guid"},
 					v7action.Warnings{"warning-1", "warning-2"},
 					nil)
 			})
 
-			It("displays the application guid and all warnings", func() {
+			It("displays the agent guid and all warnings", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 
 				Expect(testUI.Out).To(Say("some-guid"))
@@ -117,22 +117,22 @@ var _ = Describe("app Command", func() {
 
 				Expect(fakeActor.GetApplicationByNameAndSpaceCallCount()).To(Equal(1))
 				appName, spaceGUID := fakeActor.GetApplicationByNameAndSpaceArgsForCall(0)
-				Expect(appName).To(Equal("some-app"))
+				Expect(appName).To(Equal("some-agent"))
 				Expect(spaceGUID).To(Equal("some-space-guid"))
 			})
 		})
 
-		When("an error is encountered getting the app", func() {
+		When("an error is encountered getting the agent", func() {
 			When("the error is translatable", func() {
 				BeforeEach(func() {
 					fakeActor.GetApplicationByNameAndSpaceReturns(
-						resources.Application{},
+						resources.Agent{},
 						v7action.Warnings{"warning-1", "warning-2"},
-						actionerror.ApplicationNotFoundError{Name: "some-app"})
+						actionerror.AgentNotFoundError{Name: "some-agent"})
 				})
 
 				It("returns a translatable error and all warnings", func() {
-					Expect(executeErr).To(MatchError(actionerror.ApplicationNotFoundError{Name: "some-app"}))
+					Expect(executeErr).To(MatchError(actionerror.AgentNotFoundError{Name: "some-agent"}))
 
 					Expect(testUI.Err).To(Say("warning-1"))
 					Expect(testUI.Err).To(Say("warning-2"))
@@ -143,9 +143,9 @@ var _ = Describe("app Command", func() {
 				var expectedErr error
 
 				BeforeEach(func() {
-					expectedErr = errors.New("get app summary error")
+					expectedErr = errors.New("get agent summary error")
 					fakeActor.GetApplicationByNameAndSpaceReturns(
-						resources.Application{},
+						resources.Agent{},
 						v7action.Warnings{"warning-1", "warning-2"},
 						expectedErr)
 				})
@@ -161,30 +161,30 @@ var _ = Describe("app Command", func() {
 	})
 
 	When("the --guid is not passed", func() {
-		When("getting the application summary returns an error", func() {
+		When("getting the agent summary returns an error", func() {
 			var expectedErr error
 
 			BeforeEach(func() {
-				expectedErr = actionerror.ApplicationNotFoundError{Name: app}
-				fakeActor.GetDetailedAppSummaryReturns(v7action.DetailedApplicationSummary{}, v7action.Warnings{"warning-1", "warning-2"}, expectedErr)
+				expectedErr = actionerror.AgentNotFoundError{Name: app}
+				fakeActor.GetDetailedAppSummaryReturns(v7action.DetailedAgentSummary{}, v7action.Warnings{"warning-1", "warning-2"}, expectedErr)
 			})
 
 			It("returns the error and prints warnings", func() {
-				Expect(executeErr).To(Equal(actionerror.ApplicationNotFoundError{Name: app}))
+				Expect(executeErr).To(Equal(actionerror.AgentNotFoundError{Name: app}))
 
-				Expect(testUI.Out).To(Say(`Showing health and status for app some-app in org some-org / space some-space as steve\.\.\.`))
+				Expect(testUI.Out).To(Say(`Showing health and status for agent some-agent in org some-org / space some-space as steve\.\.\.`))
 
 				Expect(testUI.Err).To(Say("warning-1"))
 				Expect(testUI.Err).To(Say("warning-2"))
 			})
 		})
 
-		When("getting the application summary is successful", func() {
+		When("getting the agent summary is successful", func() {
 			BeforeEach(func() {
-				summary := v7action.DetailedApplicationSummary{
-					ApplicationSummary: v7action.ApplicationSummary{
-						Application: resources.Application{
-							Name:  "some-app",
+				summary := v7action.DetailedAgentSummary{
+					AgentSummary: v7action.AgentSummary{
+						Agent: resources.Agent{
+							Name:  "some-agent",
 							State: constant.ApplicationStarted,
 						},
 						ProcessSummaries: v7action.ProcessSummaries{
@@ -219,11 +219,11 @@ var _ = Describe("app Command", func() {
 				fakeActor.GetDetailedAppSummaryReturns(summary, v7action.Warnings{"warning-1", "warning-2"}, nil)
 			})
 
-			It("prints the application summary and outputs warnings", func() {
+			It("prints the agent summary and outputs warnings", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 
-				Expect(testUI.Out).To(Say(`(?m)Showing health and status for app some-app in org some-org / space some-space as steve\.\.\.\n\n`))
-				Expect(testUI.Out).To(Say(`name:\s+some-app`))
+				Expect(testUI.Out).To(Say(`(?m)Showing health and status for agent some-agent in org some-org / space some-space as steve\.\.\.\n\n`))
+				Expect(testUI.Out).To(Say(`name:\s+some-agent`))
 				Expect(testUI.Out).To(Say(`requested state:\s+started`))
 				Expect(testUI.Out).ToNot(Say("start command:"))
 
@@ -232,7 +232,7 @@ var _ = Describe("app Command", func() {
 
 				Expect(fakeActor.GetDetailedAppSummaryCallCount()).To(Equal(1))
 				appName, spaceGUID, withObfuscatedValues := fakeActor.GetDetailedAppSummaryArgsForCall(0)
-				Expect(appName).To(Equal("some-app"))
+				Expect(appName).To(Equal("some-agent"))
 				Expect(spaceGUID).To(Equal("some-space-guid"))
 				Expect(withObfuscatedValues).To(BeFalse())
 			})

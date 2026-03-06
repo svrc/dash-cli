@@ -30,14 +30,14 @@ func (cmd *DisableSSH) MetaData() commandregistry.CommandMetadata {
 		Name:        "disable-ssh",
 		Description: T("Disable ssh for the application"),
 		Usage: []string{
-			T("CF_NAME disable-ssh APP_NAME"),
+			T("CF_NAME disable-ssh AGENT_NAME"),
 		},
 	}
 }
 
 func (cmd *DisableSSH) Requirements(requirementsFactory requirements.Factory, fc flags.FlagContext) ([]requirements.Requirement, error) {
 	if len(fc.Args()) != 1 {
-		cmd.ui.Failed(T("Incorrect Usage. Requires APP_NAME as argument\n\n") + commandregistry.Commands.CommandUsage("disable-ssh"))
+		cmd.ui.Failed(T("Incorrect Usage. Requires AGENT_NAME as argument\n\n") + commandregistry.Commands.CommandUsage("disable-ssh"))
 		return nil, fmt.Errorf("Incorrect usage: %d arguments of %d required", len(fc.Args()), 1)
 	}
 
@@ -67,9 +67,9 @@ func (cmd *DisableSSH) Execute(fc flags.FlagContext) error {
 		return nil
 	}
 
-	cmd.ui.Say(T("Disabling ssh support for '{{.AppName}}'...",
+	cmd.ui.Say(T("Disabling ssh support for '{{.AgentName}}'...",
 		map[string]interface{}{
-			"AppName": app.Name,
+			"AgentName": app.Name,
 		},
 	))
 	cmd.ui.Say("")

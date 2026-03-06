@@ -19,13 +19,13 @@ func NewPackageDisplayer(ui command.UI, config command.Config) PackageDisplayer 
 func (display PackageDisplayer) DisplaySetupMessage(appName, currentUser string, isDockerImage bool) error {
 	var flavorTextTemplate string
 	if isDockerImage {
-		flavorTextTemplate = "Creating docker package for app {{.AppName}} in org {{.CurrentOrg}} / space {{.CurrentSpace}} as {{.CurrentUser}}..."
+		flavorTextTemplate = "Creating docker package for agent {{.AgentName}} in org {{.CurrentOrg}} / space {{.CurrentSpace}} as {{.CurrentUser}}..."
 	} else {
-		flavorTextTemplate = "Creating and uploading bits package for app {{.AppName}} in org {{.CurrentOrg}} / space {{.CurrentSpace}} as {{.CurrentUser}}..."
+		flavorTextTemplate = "Creating and uploading bits package for agent {{.AgentName}} in org {{.CurrentOrg}} / space {{.CurrentSpace}} as {{.CurrentUser}}..."
 	}
 
 	display.ui.DisplayTextWithFlavor(flavorTextTemplate, map[string]interface{}{
-		"AppName":      appName,
+		"AgentName":    appName,
 		"CurrentSpace": display.config.TargetedSpace().Name,
 		"CurrentOrg":   display.config.TargetedOrganization().Name,
 		"CurrentUser":  currentUser,

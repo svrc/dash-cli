@@ -5,17 +5,17 @@ import (
 )
 
 type PropertyCombinationError struct {
-	AppName    string
+	AgentName  string
 	Properties []string
 }
 
 func (e PropertyCombinationError) Error() string {
-	return "Application {{.AppName}} cannot use the combination of properties: {{.Properties}}"
+	return "Agent {{.AgentName}} cannot use the combination of properties: {{.Properties}}"
 }
 
 func (e PropertyCombinationError) Translate(translate func(string, ...interface{}) string) string {
 	return translate(e.Error(), map[string]interface{}{
-		"AppName":    e.AppName,
+		"AgentName":  e.AgentName,
 		"Properties": strings.Join(e.Properties, ", "),
 	})
 }

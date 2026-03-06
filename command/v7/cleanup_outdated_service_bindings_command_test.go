@@ -35,11 +35,11 @@ var _ = Describe("cleanup-outdated-service-bindings Command", func() {
 		fakeSpaceName = "fake-space-name"
 		fakeSpaceGUID = "fake-space-guid"
 
-		fakeAppName1 = "fake-app-name-1"
-		fakeAppGUID1 = "fake-app-guid-1"
+		fakeAppName1 = "fake-agent-name-1"
+		fakeAppGUID1 = "fake-agent-guid-1"
 
-		fakeAppName2 = "fake-app-name-2"
-		fakeAppGUID2 = "fake-app-guid-2"
+		fakeAppName2 = "fake-agent-name-2"
+		fakeAppGUID2 = "fake-agent-guid-2"
 
 		fakeServiceInstanceGUID1 = "fake-service-instance-guid-1"
 
@@ -91,13 +91,13 @@ var _ = Describe("cleanup-outdated-service-bindings Command", func() {
 		fakeActor.ListAppBindingsReturns(
 			[]resources.ServiceCredentialBinding{
 				// without any optional parameters, fakeBindingGUID1, 2 and 4 should be deleted (keeping last 1 per service instance)
-				{GUID: fakeBindingGUID1, CreatedAt: fakeTimestamp1, AppName: fakeAppName1, AppGUID: fakeAppGUID1, ServiceInstanceGUID: fakeServiceInstanceGUID1},
-				{GUID: fakeBindingGUID2, CreatedAt: fakeTimestamp2, AppName: fakeAppName1, AppGUID: fakeAppGUID1, ServiceInstanceGUID: fakeServiceInstanceGUID2},
-				{GUID: fakeBindingGUID3, CreatedAt: fakeTimestamp3, AppName: fakeAppName1, AppGUID: fakeAppGUID1, ServiceInstanceGUID: fakeServiceInstanceGUID1},
-				{GUID: fakeBindingGUID4, CreatedAt: fakeTimestamp4, AppName: fakeAppName1, AppGUID: fakeAppGUID1, ServiceInstanceGUID: fakeServiceInstanceGUID2},
-				{GUID: fakeBindingGUID5, CreatedAt: fakeTimestamp5, AppName: fakeAppName1, AppGUID: fakeAppGUID1, ServiceInstanceGUID: fakeServiceInstanceGUID2},
+				{GUID: fakeBindingGUID1, CreatedAt: fakeTimestamp1, AgentName: fakeAppName1, AppGUID: fakeAppGUID1, ServiceInstanceGUID: fakeServiceInstanceGUID1},
+				{GUID: fakeBindingGUID2, CreatedAt: fakeTimestamp2, AgentName: fakeAppName1, AppGUID: fakeAppGUID1, ServiceInstanceGUID: fakeServiceInstanceGUID2},
+				{GUID: fakeBindingGUID3, CreatedAt: fakeTimestamp3, AgentName: fakeAppName1, AppGUID: fakeAppGUID1, ServiceInstanceGUID: fakeServiceInstanceGUID1},
+				{GUID: fakeBindingGUID4, CreatedAt: fakeTimestamp4, AgentName: fakeAppName1, AppGUID: fakeAppGUID1, ServiceInstanceGUID: fakeServiceInstanceGUID2},
+				{GUID: fakeBindingGUID5, CreatedAt: fakeTimestamp5, AgentName: fakeAppName1, AppGUID: fakeAppGUID1, ServiceInstanceGUID: fakeServiceInstanceGUID2},
 				// binding for another app - should be ignored
-				{GUID: fakeBindingGUID6, CreatedAt: fakeTimestamp6, AppName: fakeAppName2, AppGUID: fakeAppGUID2, ServiceInstanceGUID: fakeServiceInstanceGUID2},
+				{GUID: fakeBindingGUID6, CreatedAt: fakeTimestamp6, AgentName: fakeAppName2, AppGUID: fakeAppGUID2, ServiceInstanceGUID: fakeServiceInstanceGUID2},
 			},
 			v7action.Warnings{"list warning"},
 			nil,
@@ -155,7 +155,7 @@ var _ = Describe("cleanup-outdated-service-bindings Command", func() {
 				Say("list warning"),
 			))
 
-			Expect(testUI.Out).To(Say(`Cleaning up outdated service bindings for app %s in org %s / space %s as %s\.\.\.\n`, fakeAppName1, fakeOrgName, fakeSpaceName, fakeUserName))
+			Expect(testUI.Out).To(Say(`Cleaning up outdated service bindings for agent %s in org %s / space %s as %s\.\.\.\n`, fakeAppName1, fakeOrgName, fakeSpaceName, fakeUserName))
 			Expect(testUI.Out).To(Say(`Really delete all outdated service bindings\?`))
 		})
 	})
@@ -182,7 +182,7 @@ var _ = Describe("cleanup-outdated-service-bindings Command", func() {
 			Expect(outdatedBindings).To(BeEmpty())
 		})
 
-		It("returns all but the newest per app/service pair when keepLast=1, sorted by 1. ServiceInstanceGUID and 2. CreatedAt", func() {
+		It("returns all but the newest per agent/service pair when keepLast=1, sorted by 1. ServiceInstanceGUID and 2. CreatedAt", func() {
 			outdatedBindings := v7.GetOutdatedServiceBindings(bindings, 1)
 
 			Expect(outdatedBindings).To(HaveExactElements(
@@ -213,7 +213,7 @@ var _ = Describe("cleanup-outdated-service-bindings Command", func() {
 					Expect(fakeActor.ListAppBindingsCallCount()).To(Equal(1))
 					Expect(fakeActor.ListAppBindingsArgsForCall(0)).To(Equal(v7action.ListAppBindingParams{
 						SpaceGUID: fakeSpaceGUID,
-						AppName:   fakeAppName1,
+						AgentName: fakeAppName1,
 					}))
 
 					Expect(fakeActor.DeleteServiceAppBindingCallCount()).To(Equal(3))
@@ -235,11 +235,11 @@ var _ = Describe("cleanup-outdated-service-bindings Command", func() {
 					fakeActor.ListServiceAppBindingsReturns(
 						[]resources.ServiceCredentialBinding{
 							// fakeBindingGUID2 and 4 should be deleted
-							{GUID: fakeBindingGUID2, CreatedAt: fakeTimestamp2, AppName: fakeAppName1, AppGUID: fakeAppGUID1, ServiceInstanceGUID: fakeServiceInstanceGUID2},
-							{GUID: fakeBindingGUID4, CreatedAt: fakeTimestamp4, AppName: fakeAppName1, AppGUID: fakeAppGUID1, ServiceInstanceGUID: fakeServiceInstanceGUID2},
-							{GUID: fakeBindingGUID5, CreatedAt: fakeTimestamp5, AppName: fakeAppName1, AppGUID: fakeAppGUID1, ServiceInstanceGUID: fakeServiceInstanceGUID2},
+							{GUID: fakeBindingGUID2, CreatedAt: fakeTimestamp2, AgentName: fakeAppName1, AppGUID: fakeAppGUID1, ServiceInstanceGUID: fakeServiceInstanceGUID2},
+							{GUID: fakeBindingGUID4, CreatedAt: fakeTimestamp4, AgentName: fakeAppName1, AppGUID: fakeAppGUID1, ServiceInstanceGUID: fakeServiceInstanceGUID2},
+							{GUID: fakeBindingGUID5, CreatedAt: fakeTimestamp5, AgentName: fakeAppName1, AppGUID: fakeAppGUID1, ServiceInstanceGUID: fakeServiceInstanceGUID2},
 							// binding for another app - should be ignored
-							{GUID: fakeBindingGUID6, CreatedAt: fakeTimestamp6, AppName: fakeAppName2, AppGUID: fakeAppGUID2, ServiceInstanceGUID: fakeServiceInstanceGUID2},
+							{GUID: fakeBindingGUID6, CreatedAt: fakeTimestamp6, AgentName: fakeAppName2, AppGUID: fakeAppGUID2, ServiceInstanceGUID: fakeServiceInstanceGUID2},
 						},
 						v7action.Warnings{"list warning"},
 						nil,
@@ -260,7 +260,7 @@ var _ = Describe("cleanup-outdated-service-bindings Command", func() {
 					Expect(fakeActor.ListServiceAppBindingsArgsForCall(0)).To(Equal(v7action.ListServiceAppBindingParams{
 						SpaceGUID:           fakeSpaceGUID,
 						ServiceInstanceName: fakeServiceInstanceName2,
-						AppName:             fakeAppName1,
+						AgentName:           fakeAppName1,
 					}))
 
 					Expect(fakeActor.DeleteServiceAppBindingCallCount()).To(Equal(2))
@@ -278,7 +278,7 @@ var _ = Describe("cleanup-outdated-service-bindings Command", func() {
 					Expect(fakeActor.ListAppBindingsCallCount()).To(Equal(1))
 					Expect(fakeActor.ListAppBindingsArgsForCall(0)).To(Equal(v7action.ListAppBindingParams{
 						SpaceGUID: fakeSpaceGUID,
-						AppName:   fakeAppName1,
+						AgentName: fakeAppName1,
 					}))
 
 					Expect(fakeActor.DeleteServiceAppBindingCallCount()).To(Equal(1))
@@ -462,8 +462,8 @@ var _ = Describe("cleanup-outdated-service-bindings Command", func() {
 
 				fakeActor.ListAppBindingsReturns(
 					[]resources.ServiceCredentialBinding{
-						{GUID: fakeBindingGUID1, CreatedAt: fakeTimestamp1, AppName: fakeAppName1, AppGUID: fakeAppGUID1, ServiceInstanceGUID: fakeServiceInstanceGUID1},
-						{GUID: fakeBindingGUID3, CreatedAt: fakeTimestamp3, AppName: fakeAppName1, AppGUID: fakeAppGUID1, ServiceInstanceGUID: fakeServiceInstanceGUID1},
+						{GUID: fakeBindingGUID1, CreatedAt: fakeTimestamp1, AgentName: fakeAppName1, AppGUID: fakeAppGUID1, ServiceInstanceGUID: fakeServiceInstanceGUID1},
+						{GUID: fakeBindingGUID3, CreatedAt: fakeTimestamp3, AgentName: fakeAppName1, AppGUID: fakeAppGUID1, ServiceInstanceGUID: fakeServiceInstanceGUID1},
 					},
 					v7action.Warnings{"list warning"},
 					nil,

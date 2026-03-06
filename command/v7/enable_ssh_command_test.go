@@ -45,7 +45,7 @@ var _ = Describe("enable-ssh Command", func() {
 			},
 		}
 
-		cmd.RequiredArgs.AppName = "some-app"
+		cmd.RequiredArgs.AgentName = "some-agent"
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
@@ -76,12 +76,12 @@ var _ = Describe("enable-ssh Command", func() {
 		When("no errors occur", func() {
 			BeforeEach(func() {
 				fakeEnableSSHActor.GetApplicationByNameAndSpaceReturns(
-					resources.Application{Name: "some-app", GUID: "some-app-guid"},
-					v7action.Warnings{"some-get-app-warnings"},
+					resources.Agent{Name: "some-agent", GUID: "some-agent-guid"},
+					v7action.Warnings{"some-get-agent-warnings"},
 					nil,
 				)
 				fakeEnableSSHActor.GetAppFeatureReturns(
-					resources.ApplicationFeature{Enabled: false, Name: "ssh"},
+					resources.AgentFeature{Enabled: false, Name: "ssh"},
 					v7action.Warnings{"some-feature-warnings"},
 					nil,
 				)
@@ -96,38 +96,38 @@ var _ = Describe("enable-ssh Command", func() {
 				)
 			})
 
-			It("enables ssh on the app", func() {
+			It("enables ssh on the agent", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 
 				Expect(fakeEnableSSHActor.GetApplicationByNameAndSpaceCallCount()).To(Equal(1))
 
 				appName, spaceGUID := fakeEnableSSHActor.GetApplicationByNameAndSpaceArgsForCall(0)
-				Expect(appName).To(Equal(cmd.RequiredArgs.AppName))
+				Expect(appName).To(Equal(cmd.RequiredArgs.AgentName))
 				Expect(spaceGUID).To(Equal(cmd.Config.TargetedSpace().GUID))
 
 				Expect(fakeEnableSSHActor.GetAppFeatureCallCount()).To(Equal(1))
 
 				appGUID, featureName := fakeEnableSSHActor.GetAppFeatureArgsForCall(0)
-				Expect(appGUID).To(Equal("some-app-guid"))
+				Expect(appGUID).To(Equal("some-agent-guid"))
 				Expect(featureName).To(Equal("ssh"))
 
 				Expect(fakeEnableSSHActor.UpdateAppFeatureCallCount()).To(Equal(1))
 				app, enabled, featureName := fakeEnableSSHActor.UpdateAppFeatureArgsForCall(0)
-				Expect(app.Name).To(Equal("some-app"))
+				Expect(app.Name).To(Equal("some-agent"))
 				Expect(enabled).To(Equal(true))
 				Expect(featureName).To(Equal("ssh"))
 
 				Expect(fakeEnableSSHActor.GetSSHEnabledCallCount()).To(Equal(1))
 
-				Expect(testUI.Err).To(Say("some-get-app-warnings"))
+				Expect(testUI.Err).To(Say("some-get-agent-warnings"))
 				Expect(testUI.Err).To(Say("some-feature-warnings"))
 				Expect(testUI.Err).To(Say("some-update-ssh-warnings"))
 				Expect(testUI.Err).To(Say("some-get-ssh-enabled-warnings"))
-				Expect(testUI.Out).To(Say(`Enabling ssh support for app %s as %s\.\.\.`, appName, currentUserName))
+				Expect(testUI.Out).To(Say(`Enabling ssh support for agent %s as %s\.\.\.`, appName, currentUserName))
 				Expect(testUI.Out).To(Say("OK"))
 			})
 
-			When("SSH is disabled at a level above the app level", func() {
+			When("SSH is disabled at a level above the agent level", func() {
 				BeforeEach(func() {
 					fakeEnableSSHActor.GetSSHEnabledReturns(
 						ccv3.SSHEnabled{Enabled: false, Reason: "get-ssh-reason"},
@@ -144,23 +144,23 @@ var _ = Describe("enable-ssh Command", func() {
 			})
 		})
 
-		When("app ssh is already enabled", func() {
+		When("agent ssh is already enabled", func() {
 			BeforeEach(func() {
 				fakeEnableSSHActor.UpdateAppFeatureReturns(
-					v7action.Warnings{"ssh support for app 'some-app' is already enabled.", "some-other-warnings"},
+					v7action.Warnings{"ssh support for agent 'some-agent' is already enabled.", "some-other-warnings"},
 					nil,
 				)
 				fakeEnableSSHActor.GetAppFeatureReturns(
-					resources.ApplicationFeature{Enabled: true, Name: "ssh"},
+					resources.AgentFeature{Enabled: true, Name: "ssh"},
 					v7action.Warnings{},
 					nil,
 				)
 			})
 
-			It("shows the app ssh is already enabled", func() {
-				Expect(testUI.Out).To(Say("ssh support for app 'some-app' is already enabled."))
+			It("shows the agent ssh is already enabled", func() {
+				Expect(testUI.Out).To(Say("ssh support for agent 'some-agent' is already enabled."))
 				Expect(testUI.Out).To(Say("OK"))
-				Expect(testUI.Out).To(Say("TIP: An app restart may be required for the change to take effect."))
+				Expect(testUI.Out).To(Say("TIP: An agent restart may be required for the change to take effect."))
 			})
 		})
 
@@ -170,9 +170,9 @@ var _ = Describe("enable-ssh Command", func() {
 					var returnedErr error
 
 					BeforeEach(func() {
-						returnedErr = actionerror.ApplicationNotFoundError{Name: "some-app"}
+						returnedErr = actionerror.AgentNotFoundError{Name: "some-agent"}
 						fakeEnableSSHActor.GetApplicationByNameAndSpaceReturns(
-							resources.Application{},
+							resources.Agent{},
 							nil,
 							returnedErr)
 					})
@@ -188,7 +188,7 @@ var _ = Describe("enable-ssh Command", func() {
 				returnedErr := errors.New("some-error")
 				BeforeEach(func() {
 					fakeEnableSSHActor.GetAppFeatureReturns(
-						resources.ApplicationFeature{},
+						resources.AgentFeature{},
 						nil,
 						returnedErr,
 					)
@@ -206,7 +206,7 @@ var _ = Describe("enable-ssh Command", func() {
 				BeforeEach(func() {
 					returnedErr = errors.New("some-error")
 					fakeEnableSSHActor.GetApplicationByNameAndSpaceReturns(
-						resources.Application{Name: "some-app"},
+						resources.Agent{Name: "some-agent"},
 						v7action.Warnings{"some-warning"},
 						nil,
 					)

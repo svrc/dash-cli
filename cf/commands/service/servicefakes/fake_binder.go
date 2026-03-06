@@ -9,10 +9,10 @@ import (
 )
 
 type FakeBinder struct {
-	BindApplicationStub        func(models.Application, models.ServiceInstance, map[string]interface{}) error
+	BindApplicationStub        func(models.Agent, models.ServiceInstance, map[string]interface{}) error
 	bindApplicationMutex       sync.RWMutex
 	bindApplicationArgsForCall []struct {
-		arg1 models.Application
+		arg1 models.Agent
 		arg2 models.ServiceInstance
 		arg3 map[string]interface{}
 	}
@@ -26,11 +26,11 @@ type FakeBinder struct {
 	invocationsMutex sync.RWMutex
 }
 
-func (fake *FakeBinder) BindApplication(arg1 models.Application, arg2 models.ServiceInstance, arg3 map[string]interface{}) error {
+func (fake *FakeBinder) BindApplication(arg1 models.Agent, arg2 models.ServiceInstance, arg3 map[string]interface{}) error {
 	fake.bindApplicationMutex.Lock()
 	ret, specificReturn := fake.bindApplicationReturnsOnCall[len(fake.bindApplicationArgsForCall)]
 	fake.bindApplicationArgsForCall = append(fake.bindApplicationArgsForCall, struct {
-		arg1 models.Application
+		arg1 models.Agent
 		arg2 models.ServiceInstance
 		arg3 map[string]interface{}
 	}{arg1, arg2, arg3})
@@ -53,13 +53,13 @@ func (fake *FakeBinder) BindApplicationCallCount() int {
 	return len(fake.bindApplicationArgsForCall)
 }
 
-func (fake *FakeBinder) BindApplicationCalls(stub func(models.Application, models.ServiceInstance, map[string]interface{}) error) {
+func (fake *FakeBinder) BindApplicationCalls(stub func(models.Agent, models.ServiceInstance, map[string]interface{}) error) {
 	fake.bindApplicationMutex.Lock()
 	defer fake.bindApplicationMutex.Unlock()
 	fake.BindApplicationStub = stub
 }
 
-func (fake *FakeBinder) BindApplicationArgsForCall(i int) (models.Application, models.ServiceInstance, map[string]interface{}) {
+func (fake *FakeBinder) BindApplicationArgsForCall(i int) (models.Agent, models.ServiceInstance, map[string]interface{}) {
 	fake.bindApplicationMutex.RLock()
 	defer fake.bindApplicationMutex.RUnlock()
 	argsForCall := fake.bindApplicationArgsForCall[i]

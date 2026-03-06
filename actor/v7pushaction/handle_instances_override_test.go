@@ -1,7 +1,7 @@
 package v7pushaction_test
 
 import (
-    "code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
 	"code.dash.sh/cli/v9/command/translatableerror"
 	"code.dash.sh/cli/v9/types"
 	"code.dash.sh/cli/v9/util/manifestparser"
@@ -31,7 +31,7 @@ var _ = Describe("HandleInstancesOverride", func() {
 
 	When("manifest web process does not specify instances", func() {
 		BeforeEach(func() {
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "web"},
@@ -79,7 +79,7 @@ var _ = Describe("HandleInstancesOverride", func() {
 			It("changes the instances of the web process in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "web", Instances: &overrides.Instances.Value},
 						},
@@ -93,7 +93,7 @@ var _ = Describe("HandleInstancesOverride", func() {
 		BeforeEach(func() {
 			overrides.Instances = types.NullInt{IsSet: true, Value: 4}
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "worker"},
@@ -105,7 +105,7 @@ var _ = Describe("HandleInstancesOverride", func() {
 		It("changes the instances of the app in the manifest", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					Instances: &overrides.Instances.Value,
 					Processes: []manifestparser.Process{
 						{Type: "worker"},
@@ -121,7 +121,7 @@ var _ = Describe("HandleInstancesOverride", func() {
 		BeforeEach(func() {
 			overrides.Instances = types.NullInt{IsSet: true, Value: 4}
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "worker"},
@@ -135,7 +135,7 @@ var _ = Describe("HandleInstancesOverride", func() {
 		It("changes the instances of the web process in the manifest", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					Processes: []manifestparser.Process{
 						{Type: "worker"},
 						{Type: "web", Instances: &overrides.Instances.Value},
@@ -150,14 +150,14 @@ var _ = Describe("HandleInstancesOverride", func() {
 		BeforeEach(func() {
 			overrides.Instances = types.NullInt{IsSet: true, Value: 4}
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{},
 				{},
 			}
 		})
 
 		It("returns an error", func() {
-			Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+			Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 		})
 	})
 })
@@ -181,7 +181,7 @@ var _ = Describe("HandleInstancesOverrideForDeployment", func() {
 
 	When("manifest web process does not specify instances", func() {
 		BeforeEach(func() {
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{
 					Processes: []manifestparser.Process{
 						{Type: "web"},
@@ -217,7 +217,7 @@ var _ = Describe("HandleInstancesOverrideForDeployment", func() {
 			It("changes the instances of the web process in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "web", Instances: &overrides.Instances.Value},
 						},
@@ -234,7 +234,7 @@ var _ = Describe("HandleInstancesOverrideForDeployment", func() {
 
 		When("manifest app has non-web processes", func() {
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
@@ -246,7 +246,7 @@ var _ = Describe("HandleInstancesOverrideForDeployment", func() {
 			It("changes the instances of the app in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Instances: &overrides.Instances.Value,
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
@@ -260,7 +260,7 @@ var _ = Describe("HandleInstancesOverrideForDeployment", func() {
 			var instances = 5
 
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
@@ -274,7 +274,7 @@ var _ = Describe("HandleInstancesOverrideForDeployment", func() {
 			It("changes the instances of the web process in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
 							{Type: "web", Instances: &overrides.Instances.Value},
@@ -287,14 +287,14 @@ var _ = Describe("HandleInstancesOverrideForDeployment", func() {
 
 		When("there are multiple apps in the manifest", func() {
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{},
 					{},
 				}
 			})
 
 			It("returns an error", func() {
-				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 			})
 		})
 	})
@@ -306,7 +306,7 @@ var _ = Describe("HandleInstancesOverrideForDeployment", func() {
 
 		When("manifest app has non-web processes", func() {
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
@@ -318,7 +318,7 @@ var _ = Describe("HandleInstancesOverrideForDeployment", func() {
 			It("changes the instances of the app in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Instances: &overrides.Instances.Value,
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
@@ -332,7 +332,7 @@ var _ = Describe("HandleInstancesOverrideForDeployment", func() {
 			var instances = 5
 
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
@@ -346,7 +346,7 @@ var _ = Describe("HandleInstancesOverrideForDeployment", func() {
 			It("changes the instances of the web process in the manifest", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Processes: []manifestparser.Process{
 							{Type: "worker"},
 							{Type: "web", Instances: &overrides.Instances.Value},
@@ -359,14 +359,14 @@ var _ = Describe("HandleInstancesOverrideForDeployment", func() {
 
 		When("there are multiple apps in the manifest", func() {
 			BeforeEach(func() {
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{},
 					{},
 				}
 			})
 
 			It("returns an error", func() {
-				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 			})
 		})
 	})

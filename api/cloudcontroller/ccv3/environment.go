@@ -8,9 +8,9 @@ import (
 // include environment variables for Environment Variable Groups and Service
 // Bindings.
 type Environment struct {
-	// Application contains basic application settings set by the user and CF
+	// Agent contains basic application settings set by the user and CF
 	// instance.
-	Application map[string]interface{} `json:"application_env_json"`
+	Agent map[string]interface{} `json:"application_env_json"`
 	// EnvironmentVariables are user provided environment variables.
 	EnvironmentVariables map[string]interface{} `json:"environment_variables"`
 	// Running is the set of default environment variables available to running

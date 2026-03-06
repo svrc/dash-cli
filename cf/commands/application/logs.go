@@ -34,7 +34,7 @@ func (cmd *Logs) MetaData() commandregistry.CommandMetadata {
 		Name:        "logs",
 		Description: T("Tail or show recent logs for an app"),
 		Usage: []string{
-			T("CF_NAME logs APP_NAME"),
+			T("CF_NAME logs AGENT_NAME"),
 		},
 		Flags: fs,
 	}
@@ -79,10 +79,10 @@ func (cmd *Logs) Execute(c flags.FlagContext) error {
 	return nil
 }
 
-func (cmd *Logs) recentLogsFor(app models.Application) error {
-	cmd.ui.Say(T("Connected, dumping recent logs for app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...\n",
+func (cmd *Logs) recentLogsFor(app models.Agent) error {
+	cmd.ui.Say(T("Connected, dumping recent logs for app {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...\n",
 		map[string]interface{}{
-			"AppName":   terminal.EntityNameColor(app.Name),
+			"AgentName": terminal.EntityNameColor(app.Name),
 			"OrgName":   terminal.EntityNameColor(cmd.config.OrganizationFields().Name),
 			"SpaceName": terminal.EntityNameColor(cmd.config.SpaceFields().Name),
 			"Username":  terminal.EntityNameColor(cmd.config.Username())}))
@@ -98,11 +98,11 @@ func (cmd *Logs) recentLogsFor(app models.Application) error {
 	return nil
 }
 
-func (cmd *Logs) tailLogsFor(app models.Application) error {
+func (cmd *Logs) tailLogsFor(app models.Agent) error {
 	onConnect := func() {
-		cmd.ui.Say(T("Connected, tailing logs for app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...\n",
+		cmd.ui.Say(T("Connected, tailing logs for app {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...\n",
 			map[string]interface{}{
-				"AppName":   terminal.EntityNameColor(app.Name),
+				"AgentName": terminal.EntityNameColor(app.Name),
 				"OrgName":   terminal.EntityNameColor(cmd.config.OrganizationFields().Name),
 				"SpaceName": terminal.EntityNameColor(cmd.config.SpaceFields().Name),
 				"Username":  terminal.EntityNameColor(cmd.config.Username())}))

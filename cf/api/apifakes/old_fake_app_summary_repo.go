@@ -6,19 +6,19 @@ import (
 )
 
 type OldFakeAppSummaryRepo struct {
-	GetSummariesInCurrentSpaceApps []models.Application
+	GetSummariesInCurrentSpaceApps []models.Agent
 
 	GetSummaryErrorCode string
 	GetSummaryAppGUID   string
-	GetSummarySummary   models.Application
+	GetSummarySummary   models.Agent
 }
 
-func (repo *OldFakeAppSummaryRepo) GetSummariesInCurrentSpace() (apps []models.Application, apiErr error) {
+func (repo *OldFakeAppSummaryRepo) GetSummariesInCurrentSpace() (apps []models.Agent, apiErr error) {
 	apps = repo.GetSummariesInCurrentSpaceApps
 	return
 }
 
-func (repo *OldFakeAppSummaryRepo) GetSummary(appGUID string) (summary models.Application, apiErr error) {
+func (repo *OldFakeAppSummaryRepo) GetSummary(appGUID string) (summary models.Agent, apiErr error) {
 	repo.GetSummaryAppGUID = appGUID
 	summary = repo.GetSummarySummary
 

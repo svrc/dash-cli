@@ -12,10 +12,10 @@ import (
 
 type RevisionCommand struct {
 	BaseCommand
-	usage           interface{}   `usage:"CF_NAME revision APP_NAME [--version VERSION]"`
-	RequiredArgs    flag.AppName  `positional-args:"yes"`
-	Version         flag.Revision `long:"version" description:"The integer representing the specific revision to show"`
-	relatedCommands interface{}   `related_commands:"revisions, rollback"`
+	usage           interface{}    `usage:"CF_NAME revision AGENT_NAME [--version VERSION]"`
+	RequiredArgs    flag.AgentName `positional-args:"yes"`
+	Version         flag.Revision  `long:"version" description:"The integer representing the specific revision to show"`
+	relatedCommands interface{}    `related_commands:"revisions, rollback"`
 }
 
 func (cmd RevisionCommand) Execute(_ []string) error {
@@ -29,18 +29,18 @@ func (cmd RevisionCommand) Execute(_ []string) error {
 		return err
 	}
 
-	appName := cmd.RequiredArgs.AppName
+	appName := cmd.RequiredArgs.AgentName
 	if cmd.Version.Value > 0 {
-		cmd.UI.DisplayTextWithFlavor("Showing revision {{.Version}} for app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
-			"AppName":   appName,
+		cmd.UI.DisplayTextWithFlavor("Showing revision {{.Version}} for agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
+			"AgentName": appName,
 			"OrgName":   cmd.Config.TargetedOrganization().Name,
 			"SpaceName": cmd.Config.TargetedSpace().Name,
 			"Username":  user.Name,
 			"Version":   cmd.Version.Value,
 		})
 	} else {
-		cmd.UI.DisplayTextWithFlavor("Showing revisions for app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
-			"AppName":   appName,
+		cmd.UI.DisplayTextWithFlavor("Showing revisions for agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
+			"AgentName": appName,
 			"OrgName":   cmd.Config.TargetedOrganization().Name,
 			"SpaceName": cmd.Config.TargetedSpace().Name,
 			"Username":  user.Name,
@@ -97,7 +97,7 @@ func (cmd RevisionCommand) displayRevisionInfo(revision resources.Revision, isDe
 	cmd.UI.DisplayHeader("annotations:")
 	cmd.displayMetaData(revision.Metadata.Annotations)
 
-	cmd.UI.DisplayHeader("application environment variables:")
+	cmd.UI.DisplayHeader("agent environment variables:")
 	envVars, isPresent, warnings, err := cmd.Actor.GetEnvironmentVariableGroupByRevision(revision)
 	if err != nil {
 		return err

@@ -13,22 +13,22 @@ import (
 )
 
 /*
-	AppStager interface extracts the complexity of the asynchronous
+	AgentStager interface extracts the complexity of the asynchronous
     staging process, which is used by several commands (e.g. restage,
     copy-package).
 */
 
-//go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 . AppStager
+//go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 . AgentStager
 
-type AppStager interface {
-	StageAndStart(app resources.Application, space configv3.Space, organization configv3.Organization, packageGUID string, opts AppStartOpts) error
+type AgentStager interface {
+	StageAndStart(app resources.Agent, space configv3.Space, organization configv3.Organization, packageGUID string, opts AgentStartOpts) error
 
-	StageApp(app resources.Application, packageGUID string, space configv3.Space) (resources.Droplet, error)
+	StageApp(app resources.Agent, packageGUID string, space configv3.Space) (resources.Droplet, error)
 
-	StartApp(app resources.Application, space configv3.Space, organization configv3.Organization, resourceGuid string, opts AppStartOpts) error
+	StartApp(app resources.Agent, space configv3.Space, organization configv3.Organization, resourceGuid string, opts AgentStartOpts) error
 }
 
-type AppStartOpts struct {
+type AgentStartOpts struct {
 	AppAction   constant.ApplicationAction
 	MaxInFlight int
 	NoWait      bool
@@ -46,17 +46,17 @@ type Stager struct {
 type stagingAndStartActor interface {
 	CreateDeployment(dep resources.Deployment) (string, v7action.Warnings, error)
 	GetCurrentUser() (configv3.User, error)
-	GetDetailedAppSummary(appName string, spaceGUID string, withObfuscatedValues bool) (v7action.DetailedApplicationSummary, v7action.Warnings, error)
+	GetDetailedAppSummary(appName string, spaceGUID string, withObfuscatedValues bool) (v7action.DetailedAgentSummary, v7action.Warnings, error)
 	GetStreamingLogsForApplicationByNameAndSpace(appName string, spaceGUID string, client sharedaction.LogCacheClient) (<-chan sharedaction.LogMessage, <-chan error, context.CancelFunc, v7action.Warnings, error)
-	PollStart(app resources.Application, noWait bool, handleProcessStats func(string)) (v7action.Warnings, error)
-	PollStartForDeployment(app resources.Application, deploymentGUID string, noWait bool, handleProcessStats func(string)) (v7action.Warnings, error)
+	PollStart(app resources.Agent, noWait bool, handleProcessStats func(string)) (v7action.Warnings, error)
+	PollStartForDeployment(app resources.Agent, deploymentGUID string, noWait bool, handleProcessStats func(string)) (v7action.Warnings, error)
 	SetApplicationDroplet(appGUID string, dropletGUID string) (v7action.Warnings, error)
 	StagePackage(packageGUID, appName, spaceGUID string) (<-chan resources.Droplet, <-chan v7action.Warnings, <-chan error)
 	StartApplication(appGUID string) (v7action.Warnings, error)
 	StopApplication(appGUID string) (v7action.Warnings, error)
 }
 
-func NewAppStager(actor stagingAndStartActor, ui command.UI, config command.Config, logCache sharedaction.LogCacheClient) AppStager {
+func NewAppStager(actor stagingAndStartActor, ui command.UI, config command.Config, logCache sharedaction.LogCacheClient) AgentStager {
 	return &Stager{
 		Actor:    actor,
 		UI:       ui,
@@ -65,7 +65,7 @@ func NewAppStager(actor stagingAndStartActor, ui command.UI, config command.Conf
 	}
 }
 
-func (stager *Stager) StageAndStart(app resources.Application, space configv3.Space, organization configv3.Organization, packageGUID string, opts AppStartOpts) error {
+func (stager *Stager) StageAndStart(app resources.Agent, space configv3.Space, organization configv3.Organization, packageGUID string, opts AgentStartOpts) error {
 	droplet, err := stager.StageApp(app, packageGUID, space)
 	if err != nil {
 		return err
@@ -81,7 +81,7 @@ func (stager *Stager) StageAndStart(app resources.Application, space configv3.Sp
 	return nil
 }
 
-func (stager *Stager) StageApp(app resources.Application, packageGUID string, space configv3.Space) (resources.Droplet, error) {
+func (stager *Stager) StageApp(app resources.Agent, packageGUID string, space configv3.Space) (resources.Droplet, error) {
 	logStream, logErrStream, stopLogStreamFunc, logWarnings, logErr := stager.Actor.GetStreamingLogsForApplicationByNameAndSpace(app.Name, space.GUID, stager.LogCache)
 	stager.UI.DisplayWarnings(logWarnings)
 	if logErr != nil {
@@ -89,7 +89,7 @@ func (stager *Stager) StageApp(app resources.Application, packageGUID string, sp
 	}
 	defer stopLogStreamFunc()
 
-	stager.UI.DisplayText("Staging app and tracing logs...")
+	stager.UI.DisplayText("Staging agent and tracing logs...")
 	dropletStream, warningsStream, errStream := stager.Actor.StagePackage(
 		packageGUID,
 		app.Name,
@@ -104,11 +104,11 @@ func (stager *Stager) StageApp(app resources.Application, packageGUID string, sp
 	return droplet, nil
 }
 
-func (stager *Stager) StartApp(app resources.Application, space configv3.Space, organization configv3.Organization, resourceGuid string, opts AppStartOpts) error {
+func (stager *Stager) StartApp(app resources.Agent, space configv3.Space, organization configv3.Organization, resourceGuid string, opts AgentStartOpts) error {
 	if len(opts.Strategy) > 0 {
-		stager.UI.DisplayText("Creating deployment for app {{.AppName}}...\n",
+		stager.UI.DisplayText("Creating deployment for agent {{.AgentName}}...\n",
 			map[string]interface{}{
-				"AppName": app.Name,
+				"AgentName": app.Name,
 			},
 		)
 
@@ -142,7 +142,7 @@ func (stager *Stager) StartApp(app resources.Application, space configv3.Space, 
 			return err
 		}
 
-		stager.UI.DisplayText("Waiting for app to deploy...\n")
+		stager.UI.DisplayText("Waiting for agent to deploy...\n")
 
 		handleInstanceDetails := func(instanceDetails string) {
 			stager.UI.DisplayText(instanceDetails)
@@ -165,10 +165,10 @@ func (stager *Stager) StartApp(app resources.Application, space configv3.Space, 
 			return err
 		}
 
-		flavorText := fmt.Sprintf("%s app {{.App}} in org {{.Org}} / space {{.Space}} as {{.UserName}}...", opts.AppAction)
+		flavorText := fmt.Sprintf("%s agent {{.Agent}} in org {{.Org}} / space {{.Space}} as {{.UserName}}...", opts.AppAction)
 		stager.UI.DisplayTextWithFlavor(flavorText,
 			map[string]interface{}{
-				"App":      app.Name,
+				"Agent":    app.Name,
 				"Org":      organization.Name,
 				"Space":    space.Name,
 				"UserName": user.Name,
@@ -178,15 +178,15 @@ func (stager *Stager) StartApp(app resources.Application, space configv3.Space, 
 
 		if app.Started() {
 			if opts.AppAction == constant.ApplicationStarting {
-				stager.UI.DisplayText("App '{{.AppName}}' is already started.",
+				stager.UI.DisplayText("Agent '{{.AgentName}}' is already started.",
 					map[string]interface{}{
-						"AppName": app.Name,
+						"AgentName": app.Name,
 					})
 				stager.UI.DisplayOK()
 				return nil
 
 			} else {
-				stager.UI.DisplayText("Stopping app...")
+				stager.UI.DisplayText("Stopping agent...")
 				stager.UI.DisplayNewline()
 
 				warnings, err := stager.Actor.StopApplication(app.GUID)
@@ -206,7 +206,7 @@ func (stager *Stager) StartApp(app resources.Application, space configv3.Space, 
 			}
 		}
 
-		stager.UI.DisplayText("Waiting for app to start...")
+		stager.UI.DisplayText("Waiting for agent to start...")
 		stager.UI.DisplayNewline()
 
 		// start the application

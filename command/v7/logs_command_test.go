@@ -50,7 +50,7 @@ var _ = Describe("logs command", func() {
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
-		cmd.RequiredArgs.AppName = "some-app"
+		cmd.RequiredArgs.AgentName = "some-agent"
 		fakeActor.GetCurrentUserReturns(configv3.User{Name: "some-user"}, nil)
 	})
 
@@ -90,7 +90,7 @@ var _ = Describe("logs command", func() {
 			})
 
 			It("displays flavor text", func() {
-				Expect(testUI.Out).To(Say("Retrieving logs for app some-app in org some-org-name / space some-space-name as some-user..."))
+				Expect(testUI.Out).To(Say("Retrieving logs for agent some-agent in org some-org-name / space some-space-name as some-user..."))
 			})
 
 			When("the logs actor returns an error", func() {
@@ -103,7 +103,7 @@ var _ = Describe("logs command", func() {
 								"all your base are belong to us",
 								"1",
 								time.Unix(0, 0),
-								"app",
+								"agent",
 								"1",
 							),
 						},
@@ -127,14 +127,14 @@ var _ = Describe("logs command", func() {
 								"i am message 1",
 								"1",
 								time.Unix(0, 0),
-								"app",
+								"agent",
 								"1",
 							),
 							*sharedaction.NewLogMessage(
 								"i am message 2",
 								"1",
 								time.Unix(1, 0),
-								"another-app",
+								"another-agent",
 								"2",
 							),
 						},
@@ -153,7 +153,7 @@ var _ = Describe("logs command", func() {
 					Expect(fakeActor.GetRecentLogsForApplicationByNameAndSpaceCallCount()).To(Equal(1))
 					appName, spaceGUID, client := fakeActor.GetRecentLogsForApplicationByNameAndSpaceArgsForCall(0)
 
-					Expect(appName).To(Equal("some-app"))
+					Expect(appName).To(Equal("some-agent"))
 					Expect(spaceGUID).To(Equal("some-space-guid"))
 					Expect(client).To(Equal(logCacheClient))
 				})
@@ -279,7 +279,7 @@ var _ = Describe("logs command", func() {
 				})
 
 				It("displays flavor text", func() {
-					Expect(testUI.Out).To(Say("Retrieving logs for app some-app in org some-org-name / space some-space-name as some-user..."))
+					Expect(testUI.Out).To(Say("Retrieving logs for agent some-agent in org some-org-name / space some-space-name as some-user..."))
 				})
 
 				It("displays all streaming log messages and warnings", func() {
@@ -293,7 +293,7 @@ var _ = Describe("logs command", func() {
 					Expect(fakeActor.GetStreamingLogsForApplicationByNameAndSpaceCallCount()).To(Equal(1))
 					appName, spaceGUID, client := fakeActor.GetStreamingLogsForApplicationByNameAndSpaceArgsForCall(0)
 
-					Expect(appName).To(Equal("some-app"))
+					Expect(appName).To(Equal("some-agent"))
 					Expect(spaceGUID).To(Equal("some-space-guid"))
 					Expect(client).To(Equal(logCacheClient))
 				})

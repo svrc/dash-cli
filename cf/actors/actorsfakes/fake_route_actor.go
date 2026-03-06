@@ -9,10 +9,10 @@ import (
 )
 
 type FakeRouteActor struct {
-	BindRouteStub        func(models.Application, models.Route) error
+	BindRouteStub        func(models.Agent, models.Route) error
 	bindRouteMutex       sync.RWMutex
 	bindRouteArgsForCall []struct {
-		arg1 models.Application
+		arg1 models.Agent
 		arg2 models.Route
 	}
 	bindRouteReturns struct {
@@ -34,11 +34,11 @@ type FakeRouteActor struct {
 		result1 models.Route
 		result2 error
 	}
-	FindAndBindRouteStub        func(string, models.Application, models.AppParams) error
+	FindAndBindRouteStub        func(string, models.Agent, models.AppParams) error
 	findAndBindRouteMutex       sync.RWMutex
 	findAndBindRouteArgsForCall []struct {
 		arg1 string
-		arg2 models.Application
+		arg2 models.Agent
 		arg3 models.AppParams
 	}
 	findAndBindRouteReturns struct {
@@ -107,10 +107,10 @@ type FakeRouteActor struct {
 		result2 int
 		result3 error
 	}
-	UnbindAllStub        func(models.Application) error
+	UnbindAllStub        func(models.Agent) error
 	unbindAllMutex       sync.RWMutex
 	unbindAllArgsForCall []struct {
-		arg1 models.Application
+		arg1 models.Agent
 	}
 	unbindAllReturns struct {
 		result1 error
@@ -122,11 +122,11 @@ type FakeRouteActor struct {
 	invocationsMutex sync.RWMutex
 }
 
-func (fake *FakeRouteActor) BindRoute(arg1 models.Application, arg2 models.Route) error {
+func (fake *FakeRouteActor) BindRoute(arg1 models.Agent, arg2 models.Route) error {
 	fake.bindRouteMutex.Lock()
 	ret, specificReturn := fake.bindRouteReturnsOnCall[len(fake.bindRouteArgsForCall)]
 	fake.bindRouteArgsForCall = append(fake.bindRouteArgsForCall, struct {
-		arg1 models.Application
+		arg1 models.Agent
 		arg2 models.Route
 	}{arg1, arg2})
 	stub := fake.BindRouteStub
@@ -148,13 +148,13 @@ func (fake *FakeRouteActor) BindRouteCallCount() int {
 	return len(fake.bindRouteArgsForCall)
 }
 
-func (fake *FakeRouteActor) BindRouteCalls(stub func(models.Application, models.Route) error) {
+func (fake *FakeRouteActor) BindRouteCalls(stub func(models.Agent, models.Route) error) {
 	fake.bindRouteMutex.Lock()
 	defer fake.bindRouteMutex.Unlock()
 	fake.BindRouteStub = stub
 }
 
-func (fake *FakeRouteActor) BindRouteArgsForCall(i int) (models.Application, models.Route) {
+func (fake *FakeRouteActor) BindRouteArgsForCall(i int) (models.Agent, models.Route) {
 	fake.bindRouteMutex.RLock()
 	defer fake.bindRouteMutex.RUnlock()
 	argsForCall := fake.bindRouteArgsForCall[i]
@@ -248,12 +248,12 @@ func (fake *FakeRouteActor) CreateRandomTCPRouteReturnsOnCall(i int, result1 mod
 	}{result1, result2}
 }
 
-func (fake *FakeRouteActor) FindAndBindRoute(arg1 string, arg2 models.Application, arg3 models.AppParams) error {
+func (fake *FakeRouteActor) FindAndBindRoute(arg1 string, arg2 models.Agent, arg3 models.AppParams) error {
 	fake.findAndBindRouteMutex.Lock()
 	ret, specificReturn := fake.findAndBindRouteReturnsOnCall[len(fake.findAndBindRouteArgsForCall)]
 	fake.findAndBindRouteArgsForCall = append(fake.findAndBindRouteArgsForCall, struct {
 		arg1 string
-		arg2 models.Application
+		arg2 models.Agent
 		arg3 models.AppParams
 	}{arg1, arg2, arg3})
 	stub := fake.FindAndBindRouteStub
@@ -275,13 +275,13 @@ func (fake *FakeRouteActor) FindAndBindRouteCallCount() int {
 	return len(fake.findAndBindRouteArgsForCall)
 }
 
-func (fake *FakeRouteActor) FindAndBindRouteCalls(stub func(string, models.Application, models.AppParams) error) {
+func (fake *FakeRouteActor) FindAndBindRouteCalls(stub func(string, models.Agent, models.AppParams) error) {
 	fake.findAndBindRouteMutex.Lock()
 	defer fake.findAndBindRouteMutex.Unlock()
 	fake.FindAndBindRouteStub = stub
 }
 
-func (fake *FakeRouteActor) FindAndBindRouteArgsForCall(i int) (string, models.Application, models.AppParams) {
+func (fake *FakeRouteActor) FindAndBindRouteArgsForCall(i int) (string, models.Agent, models.AppParams) {
 	fake.findAndBindRouteMutex.RLock()
 	defer fake.findAndBindRouteMutex.RUnlock()
 	argsForCall := fake.findAndBindRouteArgsForCall[i]
@@ -577,11 +577,11 @@ func (fake *FakeRouteActor) FindPortReturnsOnCall(i int, result1 string, result2
 	}{result1, result2, result3}
 }
 
-func (fake *FakeRouteActor) UnbindAll(arg1 models.Application) error {
+func (fake *FakeRouteActor) UnbindAll(arg1 models.Agent) error {
 	fake.unbindAllMutex.Lock()
 	ret, specificReturn := fake.unbindAllReturnsOnCall[len(fake.unbindAllArgsForCall)]
 	fake.unbindAllArgsForCall = append(fake.unbindAllArgsForCall, struct {
-		arg1 models.Application
+		arg1 models.Agent
 	}{arg1})
 	stub := fake.UnbindAllStub
 	fakeReturns := fake.unbindAllReturns
@@ -602,13 +602,13 @@ func (fake *FakeRouteActor) UnbindAllCallCount() int {
 	return len(fake.unbindAllArgsForCall)
 }
 
-func (fake *FakeRouteActor) UnbindAllCalls(stub func(models.Application) error) {
+func (fake *FakeRouteActor) UnbindAllCalls(stub func(models.Agent) error) {
 	fake.unbindAllMutex.Lock()
 	defer fake.unbindAllMutex.Unlock()
 	fake.UnbindAllStub = stub
 }
 
-func (fake *FakeRouteActor) UnbindAllArgsForCall(i int) models.Application {
+func (fake *FakeRouteActor) UnbindAllArgsForCall(i int) models.Agent {
 	fake.unbindAllMutex.RLock()
 	defer fake.unbindAllMutex.RUnlock()
 	argsForCall := fake.unbindAllArgsForCall[i]

@@ -5,13 +5,13 @@ import (
 )
 
 func (actor Actor) RestartApplication(pushPlan PushPlan, eventStream chan<- *PushEvent, progressBar ProgressBar) (PushPlan, Warnings, error) {
-	log.Info("Restarting Application")
+	log.Info("Restarting Agent")
 
 	var allWarnings Warnings
 
 	eventStream <- &PushEvent{Plan: pushPlan, Event: RestartingApplication}
 
-	warnings, err := actor.V7Actor.RestartApplication(pushPlan.Application.GUID, pushPlan.NoWait)
+	warnings, err := actor.V7Actor.RestartApplication(pushPlan.Agent.GUID, pushPlan.NoWait)
 	allWarnings = append(allWarnings, Warnings(warnings)...)
 	if err != nil {
 		return pushPlan, allWarnings, err
@@ -25,7 +25,7 @@ func (actor Actor) RestartApplication(pushPlan PushPlan, eventStream chan<- *Pus
 		}
 	}
 
-	warnings, err = actor.V7Actor.PollStart(pushPlan.Application, pushPlan.NoWait, handleInstanceDetails)
+	warnings, err = actor.V7Actor.PollStart(pushPlan.Agent, pushPlan.NoWait, handleInstanceDetails)
 
 	allWarnings = append(allWarnings, Warnings(warnings)...)
 	if err != nil {

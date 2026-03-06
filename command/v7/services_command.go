@@ -13,7 +13,7 @@ import (
 type ServicesCommand struct {
 	BaseCommand
 
-	OmitApps        bool        `long:"no-apps" description:"Do not retrieve bound apps information."`
+	OmitApps        bool        `long:"no-agents" description:"Do not retrieve bound agents information."`
 	relatedCommands interface{} `related_commands:"create-service, marketplace"`
 }
 
@@ -107,12 +107,12 @@ func (t *ServicesTable) withHeaders() *ServicesTable {
 	headers := []string{"name"}
 	if t.short {
 		if t.showApps {
-			headers = append(headers, "bound apps")
+			headers = append(headers, "bound agents")
 		}
 	} else {
 		headers = append(headers, "offering", "plan")
 		if t.showApps {
-			headers = append(headers, "bound apps")
+			headers = append(headers, "bound agents")
 		}
 		headers = append(headers, "last operation", "broker", "upgrade available")
 	}

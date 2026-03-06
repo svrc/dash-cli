@@ -3,16 +3,16 @@ package actionerror
 import "fmt"
 
 type NoEligiblePackagesError struct {
-	AppName    string
+	AgentName  string
 	BinaryName string
 }
 
 func (e NoEligiblePackagesError) Error() string {
 	switch {
-	case e.AppName != "":
-		return fmt.Sprintf("App '%s' has no eligible packages.", e.AppName)
+	case e.AgentName != "":
+		return fmt.Sprintf("Agent '%s' has no eligible packages.", e.AgentName)
 	default:
-		return fmt.Sprintf("No eligible packages available for app.")
+		return fmt.Sprintf("No eligible packages available for agent.")
 	}
 
 }

@@ -88,9 +88,9 @@ var _ = Describe("Service Instance Details Action", func() {
 			fakeCloudControllerClient.GetServiceCredentialBindingsReturns(
 				[]resources.ServiceCredentialBinding{
 					{
-						Type:    resources.AppBinding,
-						Name:    "binding-1",
-						AppName: "app-1",
+						Type:      resources.AppBinding,
+						Name:      "binding-1",
+						AgentName: "app-1",
 						LastOperation: resources.LastOperation{
 							Type:        resources.CreateOperation,
 							State:       resources.OperationSucceeded,
@@ -98,9 +98,9 @@ var _ = Describe("Service Instance Details Action", func() {
 						},
 					},
 					{
-						Type:    resources.AppBinding,
-						Name:    "binding-2",
-						AppName: "app-2",
+						Type:      resources.AppBinding,
+						Name:      "binding-2",
+						AgentName: "app-2",
 						LastOperation: resources.LastOperation{
 							Type:        resources.UpdateOperation,
 							State:       resources.OperationInProgress,
@@ -150,9 +150,9 @@ var _ = Describe("Service Instance Details Action", func() {
 					SharedStatus:      SharedStatus{},
 					BoundApps: []resources.ServiceCredentialBinding{
 						{
-							Type:    resources.AppBinding,
-							Name:    "binding-1",
-							AppName: "app-1",
+							Type:      resources.AppBinding,
+							Name:      "binding-1",
+							AgentName: "app-1",
 							LastOperation: resources.LastOperation{
 								Type:        resources.CreateOperation,
 								State:       resources.OperationSucceeded,
@@ -160,9 +160,9 @@ var _ = Describe("Service Instance Details Action", func() {
 							},
 						},
 						{
-							Type:    resources.AppBinding,
-							Name:    "binding-2",
-							AppName: "app-2",
+							Type:      resources.AppBinding,
+							Name:      "binding-2",
+							AgentName: "app-2",
 							LastOperation: resources.LastOperation{
 								Type:        resources.UpdateOperation,
 								State:       resources.OperationInProgress,

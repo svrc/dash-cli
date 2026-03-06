@@ -79,8 +79,8 @@ var _ = Describe("Actor", func() {
 		When("the plan requires stopping an app", func() {
 			BeforeEach(func() {
 				plan = PushPlan{
-					NoStart:     true,
-					Application: resources.Application{State: constant.ApplicationStarted},
+					NoStart: true,
+					Agent:   resources.Agent{State: constant.ApplicationStarted},
 				}
 			})
 

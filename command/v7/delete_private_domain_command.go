@@ -51,7 +51,7 @@ func (cmd DeletePrivateDomainCommand) Execute(args []string) error {
 		return fmt.Errorf("Domain '%s' is a shared domain, not a private domain.", domainName)
 	}
 
-	cmd.UI.DisplayText("Deleting the private domain will remove associated routes which will make apps with this domain unreachable.")
+	cmd.UI.DisplayText("Deleting the private domain will remove associated routes which will make agents with this domain unreachable.")
 
 	if !cmd.Force {
 		response, promptErr := cmd.UI.DisplayBoolPrompt(false, "Really delete the private domain {{.DomainName}}?", map[string]interface{}{

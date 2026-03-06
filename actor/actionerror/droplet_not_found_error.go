@@ -9,5 +9,5 @@ type DropletNotFoundError struct {
 }
 
 func (e DropletNotFoundError) Error() string {
-	return fmt.Sprintf("Droplet from App GUID '%s' not found.", e.AppGUID)
+	return fmt.Sprintf("Droplet from Agent GUID '%s' not found.", e.AppGUID)
 }

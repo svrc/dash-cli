@@ -10,5 +10,5 @@ type ServiceBindingNotFoundError struct {
 }
 
 func (e ServiceBindingNotFoundError) Error() string {
-	return fmt.Sprintf("Service binding for application GUID '%s', and service instance GUID '%s' not found.", e.AppGUID, e.ServiceInstanceGUID)
+	return fmt.Sprintf("Service binding for agent GUID '%s', and service instance GUID '%s' not found.", e.AppGUID, e.ServiceInstanceGUID)
 }

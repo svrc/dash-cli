@@ -13,14 +13,14 @@ import (
 type StartCommand struct {
 	BaseCommand
 
-	RequiredArgs        flag.AppName `positional-args:"yes"`
-	usage               interface{}  `usage:"CF_NAME start APP_NAME\n\n   If the app's most recent package is unstaged, starting the app will stage and run that package.\n   Otherwise, the app's current droplet will be run."`
-	relatedCommands     interface{}  `related_commands:"apps, logs, scale, ssh, stop, restart, run-task"`
-	envCFStagingTimeout interface{}  `environmentName:"DASH_STAGING_TIMEOUT" environmentDescription:"Max wait time for staging, in minutes" environmentDefault:"15"`
-	envCFStartupTimeout interface{}  `environmentName:"DASH_STARTUP_TIMEOUT" environmentDescription:"Max wait time for app instance startup, in minutes" environmentDefault:"5"`
+	RequiredArgs        flag.AgentName `positional-args:"yes"`
+	usage               interface{}    `usage:"CF_NAME start AGENT_NAME\n\n   If the agent's most recent package is unstaged, starting the agent will stage and run that package.\n   Otherwise, the agent's current droplet will be run."`
+	relatedCommands     interface{}    `related_commands:"agents, logs, scale, ssh, stop, restart, run-task"`
+	envCFStagingTimeout interface{}    `environmentName:"DASH_STAGING_TIMEOUT" environmentDescription:"Max wait time for staging, in minutes" environmentDefault:"15"`
+	envCFStartupTimeout interface{}    `environmentName:"DASH_STARTUP_TIMEOUT" environmentDescription:"Max wait time for agent instance startup, in minutes" environmentDefault:"5"`
 
 	LogCacheClient sharedaction.LogCacheClient
-	Stager         shared.AppStager
+	Stager         shared.AgentStager
 }
 
 func (cmd *StartCommand) Setup(config command.Config, ui command.UI) error {
@@ -50,7 +50,7 @@ func (cmd StartCommand) Execute(args []string) error {
 		return err
 	}
 
-	app, warnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AppName, cmd.Config.TargetedSpace().GUID)
+	app, warnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AgentName, cmd.Config.TargetedSpace().GUID)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		return err
@@ -62,15 +62,15 @@ func (cmd StartCommand) Execute(args []string) error {
 		return err
 	}
 
-	opts := shared.AppStartOpts{
+	opts := shared.AgentStartOpts{
 		Strategy:  constant.DeploymentStrategyDefault,
 		NoWait:    false,
 		AppAction: constant.ApplicationStarting,
 	}
 
 	if packageGUID != "" && app.Stopped() {
-		cmd.UI.DisplayTextWithFlavor("Starting app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
-			"AppName":   cmd.RequiredArgs.AppName,
+		cmd.UI.DisplayTextWithFlavor("Starting agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
+			"AgentName": cmd.RequiredArgs.AgentName,
 			"OrgName":   cmd.Config.TargetedOrganization().Name,
 			"SpaceName": cmd.Config.TargetedSpace().Name,
 			"Username":  user.Name,

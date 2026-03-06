@@ -125,9 +125,9 @@ var _ = Describe("SSH command", func() {
 
 	Describe("Specifying application index", func() {
 		BeforeEach(func() {
-			var app models.Application
+			var app models.Agent
 
-			app = models.Application{}
+			app = models.Agent{}
 			app.Name = "my-app"
 			app.State = "started"
 			app.GUID = "my-app-guid"
@@ -165,13 +165,13 @@ var _ = Describe("SSH command", func() {
 
 	Describe("ssh", func() {
 		var (
-			currentApp models.Application
+			currentApp models.Agent
 		)
 
 		BeforeEach(func() {
 			requirementsFactory.NewLoginRequirementReturns(requirements.Passing{})
 			requirementsFactory.NewTargetedSpaceRequirementReturns(requirements.Passing{})
-			currentApp = models.Application{}
+			currentApp = models.Agent{}
 			currentApp.Name = "my-app"
 			currentApp.State = "started"
 			currentApp.GUID = "my-app-guid"

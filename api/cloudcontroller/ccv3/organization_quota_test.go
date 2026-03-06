@@ -154,7 +154,7 @@ var _ = Describe("Organization Quotas", func() {
 						Quota: resources.Quota{
 							GUID: "quota-guid",
 							Name: "don-quixote",
-							Apps: resources.AppLimit{
+							Apps: resources.AgentLimit{
 								TotalMemory:       &types.NullInt{Value: 5120, IsSet: true},
 								InstanceMemory:    &types.NullInt{Value: 1024, IsSet: true},
 								TotalAppInstances: &types.NullInt{Value: 10, IsSet: true},
@@ -174,7 +174,7 @@ var _ = Describe("Organization Quotas", func() {
 						Quota: resources.Quota{
 							GUID: "quota-2-guid",
 							Name: "sancho-panza",
-							Apps: resources.AppLimit{
+							Apps: resources.AgentLimit{
 								TotalMemory:       &types.NullInt{Value: 10240, IsSet: true},
 								InstanceMemory:    &types.NullInt{Value: 1024, IsSet: true},
 								TotalAppInstances: &types.NullInt{Value: 8, IsSet: true},
@@ -258,7 +258,7 @@ var _ = Describe("Organization Quotas", func() {
 						Quota: resources.Quota{
 							GUID: "quota-2-guid",
 							Name: "sancho-panza",
-							Apps: resources.AppLimit{
+							Apps: resources.AgentLimit{
 								TotalMemory:       &types.NullInt{Value: 10240, IsSet: true},
 								InstanceMemory:    &types.NullInt{Value: 1024, IsSet: true},
 								TotalAppInstances: &types.NullInt{Value: 8, IsSet: true},
@@ -387,7 +387,7 @@ var _ = Describe("Organization Quotas", func() {
 						Quota: resources.Quota{
 							GUID: "quota-guid",
 							Name: "don-quixote",
-							Apps: resources.AppLimit{
+							Apps: resources.AgentLimit{
 								TotalMemory:       &types.NullInt{Value: 5120, IsSet: true},
 								InstanceMemory:    &types.NullInt{Value: 1024, IsSet: true},
 								TotalAppInstances: &types.NullInt{Value: 10, IsSet: true},
@@ -464,7 +464,7 @@ var _ = Describe("Organization Quotas", func() {
 			inputQuota = resources.OrganizationQuota{
 				Quota: resources.Quota{
 					Name: "elephant-trunk",
-					Apps: resources.AppLimit{
+					Apps: resources.AgentLimit{
 						TotalMemory:       &types.NullInt{Value: 2048, IsSet: true},
 						InstanceMemory:    &types.NullInt{Value: 1024, IsSet: true},
 						TotalAppInstances: &types.NullInt{Value: 0, IsSet: false},
@@ -718,7 +718,7 @@ var _ = Describe("Organization Quotas", func() {
 				Quota: resources.Quota{
 					GUID: "elephant-trunk-guid",
 					Name: "elephant-trunk",
-					Apps: resources.AppLimit{
+					Apps: resources.AgentLimit{
 						TotalMemory:       &types.NullInt{Value: 2048, IsSet: true},
 						InstanceMemory:    &types.NullInt{Value: 1024, IsSet: true},
 						TotalAppInstances: &types.NullInt{Value: 0, IsSet: false},
@@ -801,7 +801,7 @@ var _ = Describe("Organization Quotas", func() {
 					Quota: resources.Quota{
 						GUID: "elephant-trunk-guid",
 						Name: "elephant-trunk",
-						Apps: resources.AppLimit{
+						Apps: resources.AgentLimit{
 							TotalMemory:       &types.NullInt{IsSet: true, Value: 2048},
 							InstanceMemory:    &types.NullInt{IsSet: true, Value: 1024},
 							TotalAppInstances: &types.NullInt{IsSet: false, Value: 0},

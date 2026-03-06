@@ -7,9 +7,9 @@ import (
 type EnableSSHCommand struct {
 	BaseCommand
 
-	RequiredArgs    flag.AppName `positional-args:"yes"`
-	usage           interface{}  `usage:"CF_NAME enable-ssh APP_NAME"`
-	relatedCommands interface{}  `related_commands:"allow-space-ssh, space-ssh-allowed, ssh, ssh-enabled"`
+	RequiredArgs    flag.AgentName `positional-args:"yes"`
+	usage           interface{}    `usage:"CF_NAME enable-ssh AGENT_NAME"`
+	relatedCommands interface{}    `related_commands:"allow-space-ssh, space-ssh-allowed, ssh, ssh-enabled"`
 }
 
 func (cmd *EnableSSHCommand) Execute(args []string) error {
@@ -23,12 +23,12 @@ func (cmd *EnableSSHCommand) Execute(args []string) error {
 		return err
 	}
 
-	cmd.UI.DisplayTextWithFlavor("Enabling ssh support for app {{.AppName}} as {{.CurrentUserName}}...", map[string]interface{}{
-		"AppName":         cmd.RequiredArgs.AppName,
+	cmd.UI.DisplayTextWithFlavor("Enabling ssh support for agent {{.AgentName}} as {{.CurrentUserName}}...", map[string]interface{}{
+		"AgentName":       cmd.RequiredArgs.AgentName,
 		"CurrentUserName": user.Name,
 	})
 
-	app, getAppWarnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AppName, cmd.Config.TargetedSpace().GUID)
+	app, getAppWarnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AgentName, cmd.Config.TargetedSpace().GUID)
 	if err != nil {
 		return err
 	}
@@ -42,8 +42,8 @@ func (cmd *EnableSSHCommand) Execute(args []string) error {
 	cmd.UI.DisplayWarnings(getAppFeatureWarnings)
 
 	if appFeature.Enabled {
-		cmd.UI.DisplayTextWithFlavor("ssh support for app '{{.AppName}}' is already enabled.", map[string]interface{}{
-			"AppName": cmd.RequiredArgs.AppName,
+		cmd.UI.DisplayTextWithFlavor("ssh support for agent '{{.AgentName}}' is already enabled.", map[string]interface{}{
+			"AgentName": cmd.RequiredArgs.AgentName,
 		})
 	}
 
@@ -66,11 +66,11 @@ func (cmd *EnableSSHCommand) Execute(args []string) error {
 	}
 
 	if sshEnabled.Enabled && !appFeature.Enabled {
-		cmd.UI.DisplayText("TIP: An app restart is required for the change to take effect.")
+		cmd.UI.DisplayText("TIP: An agent restart is required for the change to take effect.")
 	}
 
 	if appFeature.Enabled {
-		cmd.UI.DisplayText("TIP: An app restart may be required for the change to take effect.")
+		cmd.UI.DisplayText("TIP: An agent restart may be required for the change to take effect.")
 	}
 
 	return nil

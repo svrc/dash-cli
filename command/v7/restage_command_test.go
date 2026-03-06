@@ -31,11 +31,11 @@ var _ = Describe("restage Command", func() {
 
 		executeErr  error
 		expectedErr error
-		app         resources.Application
+		app         resources.Agent
 	)
 
 	BeforeEach(func() {
-		app = resources.Application{Name: "some-app", GUID: "app-guid"}
+		app = resources.Agent{Name: "some-agent", GUID: "agent-guid"}
 
 		testUI = ui.NewTestUI(nil, NewBuffer(), NewBuffer())
 		fakeConfig = new(commandfakes.FakeConfig)
@@ -44,7 +44,7 @@ var _ = Describe("restage Command", func() {
 		fakeAppStager = new(sharedfakes.FakeAppStager)
 
 		cmd = v7.RestageCommand{
-			RequiredArgs: flag.AppName{AppName: app.Name},
+			RequiredArgs: flag.AgentName{AgentName: app.Name},
 			BaseCommand: v7.BaseCommand{
 				UI:          testUI,
 				Config:      fakeConfig,
@@ -66,7 +66,7 @@ var _ = Describe("restage Command", func() {
 		fakeSharedActor.CheckTargetReturns(nil)
 		fakeActor.GetApplicationByNameAndSpaceReturns(
 			app,
-			v7action.Warnings{"get-app-warning"},
+			v7action.Warnings{"get-agent-warning"},
 			nil,
 		)
 		fakeActor.GetNewestReadyPackageForApplicationReturns(
@@ -115,8 +115,8 @@ var _ = Describe("restage Command", func() {
 			cmd.Strategy.Name = constant.DeploymentStrategyDefault
 			cmd.MaxInFlight = nil
 		})
-		It("warns that there will be app downtime", func() {
-			Expect(testUI.Err).To(Say("This action will cause app downtime."))
+		It("warns that there will be agent downtime", func() {
+			Expect(testUI.Err).To(Say("This action will cause agent downtime."))
 		})
 	})
 
@@ -129,7 +129,7 @@ var _ = Describe("restage Command", func() {
 			cmd.Config = fakeConfig
 		})
 
-		It("starts the app with the current droplet", func() {
+		It("starts the agent with the current droplet", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(fakeAppStager.StageAndStartCallCount()).To(Equal(1))
 
@@ -145,29 +145,29 @@ var _ = Describe("restage Command", func() {
 	})
 
 	It("displays that it's restaging", func() {
-		Expect(testUI.Out).To(Say("Restaging app some-app in org some-org / space some-space as steve..."))
+		Expect(testUI.Out).To(Say("Restaging agent some-agent in org some-org / space some-space as steve..."))
 	})
 
-	It("gets the application and displays all warnings", func() {
+	It("gets the agent and displays all warnings", func() {
 		Expect(fakeActor.GetApplicationByNameAndSpaceCallCount()).To(Equal(1))
 		appName, spaceGUID := fakeActor.GetApplicationByNameAndSpaceArgsForCall(0)
-		Expect(appName).To(Equal("some-app"))
+		Expect(appName).To(Equal("some-agent"))
 		Expect(spaceGUID).To(Equal("some-space-guid"))
 
-		Expect(testUI.Err).To(Say("get-app-warning"))
+		Expect(testUI.Err).To(Say("get-agent-warning"))
 	})
 
-	When("getting the application fails", func() {
+	When("getting the agent fails", func() {
 		BeforeEach(func() {
 			fakeActor.GetApplicationByNameAndSpaceReturns(
-				resources.Application{},
-				v7action.Warnings{"get-app-warning"},
-				errors.New("get-app-error"),
+				resources.Agent{},
+				v7action.Warnings{"get-agent-warning"},
+				errors.New("get-agent-error"),
 			)
 		})
 
 		It("returns an error", func() {
-			Expect(executeErr).To(MatchError("get-app-error"))
+			Expect(executeErr).To(MatchError("get-agent-error"))
 		})
 	})
 
@@ -193,7 +193,7 @@ var _ = Describe("restage Command", func() {
 		})
 	})
 
-	It("stages and starts the app", func() {
+	It("stages and starts the agent", func() {
 		Expect(fakeAppStager.StageAndStartCallCount()).To(Equal(1))
 		returnedApp, spaceForApp, orgForApp, pkgGUID, opts := fakeAppStager.StageAndStartArgsForCall(0)
 		Expect(returnedApp).To(Equal(app))
@@ -206,7 +206,7 @@ var _ = Describe("restage Command", func() {
 		Expect(opts.AppAction).To(Equal(constant.ApplicationRestarting))
 	})
 
-	When("staging and starting the app fails", func() {
+	When("staging and starting the agent fails", func() {
 		BeforeEach(func() {
 			fakeAppStager.StageAndStartReturns(errors.New("stage-and-start-error"))
 		})

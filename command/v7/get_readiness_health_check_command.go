@@ -12,8 +12,8 @@ import (
 type GetReadinessHealthCheckCommand struct {
 	BaseCommand
 
-	RequiredArgs flag.AppName `positional-args:"yes"`
-	usage        interface{}  `usage:"CF_NAME get-readiness-health-check APP_NAME"`
+	RequiredArgs flag.AgentName `positional-args:"yes"`
+	usage        interface{}    `usage:"CF_NAME get-readiness-health-check AGENT_NAME"`
 }
 
 func (cmd GetReadinessHealthCheckCommand) Execute(args []string) error {
@@ -27,14 +27,14 @@ func (cmd GetReadinessHealthCheckCommand) Execute(args []string) error {
 		return err
 	}
 
-	cmd.UI.DisplayTextWithFlavor("Getting readiness health check type for app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
-		"AppName":   cmd.RequiredArgs.AppName,
+	cmd.UI.DisplayTextWithFlavor("Getting readiness health check type for agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
+		"AgentName": cmd.RequiredArgs.AgentName,
 		"OrgName":   cmd.Config.TargetedOrganization().Name,
 		"SpaceName": cmd.Config.TargetedSpace().Name,
 		"Username":  user.Name,
 	})
 
-	processReadinessHealthChecks, warnings, err := cmd.Actor.GetApplicationProcessReadinessHealthChecksByNameAndSpace(cmd.RequiredArgs.AppName, cmd.Config.TargetedSpace().GUID)
+	processReadinessHealthChecks, warnings, err := cmd.Actor.GetApplicationProcessReadinessHealthChecksByNameAndSpace(cmd.RequiredArgs.AgentName, cmd.Config.TargetedSpace().GUID)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		return err
@@ -43,7 +43,7 @@ func (cmd GetReadinessHealthCheckCommand) Execute(args []string) error {
 	cmd.UI.DisplayNewline()
 
 	if len(processReadinessHealthChecks) == 0 {
-		cmd.UI.DisplayText("App has no processes")
+		cmd.UI.DisplayText("Agent has no processes")
 		return nil
 	}
 

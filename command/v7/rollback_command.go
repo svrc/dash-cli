@@ -7,29 +7,29 @@ import (
 
 	"code.dash.sh/cli/v9/actor/sharedaction"
 	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
-    "code.dash.sh/cli/v9/api/cloudcontroller/ccversion"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccversion"
 	"code.dash.sh/cli/v9/cf/errors"
 	"code.dash.sh/cli/v9/command"
 	"code.dash.sh/cli/v9/command/flag"
 	"code.dash.sh/cli/v9/command/translatableerror"
 	"code.dash.sh/cli/v9/command/v7/shared"
-    "code.dash.sh/cli/v9/resources"
+	"code.dash.sh/cli/v9/resources"
 )
 
 type RollbackCommand struct {
 	BaseCommand
 
-	RequiredArgs    flag.AppName            `positional-args:"yes"`
+	RequiredArgs    flag.AgentName          `positional-args:"yes"`
 	Force           bool                    `short:"f" description:"Force rollback without confirmation"`
 	InstanceSteps   string                  `long:"instance-steps" description:"An array of percentage steps to deploy when using deployment strategy canary. (e.g. 20,40,60)"`
 	MaxInFlight     *int                    `long:"max-in-flight" description:"Defines the maximum number of instances that will be actively being rolled back."`
 	Strategy        flag.DeploymentStrategy `long:"strategy" description:"Deployment strategy can be canary or rolling. When not specified, it defaults to rolling."`
 	Version         flag.Revision           `long:"version" required:"true" description:"Roll back to the specified revision"`
 	relatedCommands interface{}             `related_commands:"revision, revisions"`
-	usage           interface{}             `usage:"CF_NAME rollback APP_NAME [--version VERSION] [-f]"`
+	usage           interface{}             `usage:"CF_NAME rollback AGENT_NAME [--version VERSION] [-f]"`
 
 	LogCacheClient sharedaction.LogCacheClient
-	Stager         shared.AppStager
+	Stager         shared.AgentStager
 }
 
 func (cmd *RollbackCommand) Setup(config command.Config, ui command.UI) error {
@@ -59,7 +59,7 @@ func (cmd RollbackCommand) Execute(args []string) error {
 		return err
 	}
 
-	app, warnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AppName, cmd.Config.TargetedSpace().GUID)
+	app, warnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AgentName, cmd.Config.TargetedSpace().GUID)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		return err
@@ -72,7 +72,7 @@ func (cmd RollbackCommand) Execute(args []string) error {
 	}
 
 	if len(revisions) == 0 {
-		return errors.New(fmt.Sprintf("No revisions for app %s", cmd.RequiredArgs.AppName))
+		return errors.New(fmt.Sprintf("No revisions for agent %s", cmd.RequiredArgs.AgentName))
 	}
 
 	revision, warnings, err := cmd.Actor.GetRevisionByApplicationAndVersion(app.GUID, targetRevision)
@@ -83,8 +83,8 @@ func (cmd RollbackCommand) Execute(args []string) error {
 
 	// TODO Localization?
 	if !cmd.Force {
-		cmd.UI.DisplayTextWithFlavor("Rolling '{{.AppName}}' back to revision '{{.TargetRevision}}' will create a new revision. The new revision will use the settings from revision '{{.TargetRevision}}'.", map[string]interface{}{
-			"AppName":        cmd.RequiredArgs.AppName,
+		cmd.UI.DisplayTextWithFlavor("Rolling '{{.AgentName}}' back to revision '{{.TargetRevision}}' will create a new revision. The new revision will use the settings from revision '{{.TargetRevision}}'.", map[string]interface{}{
+			"AgentName":      cmd.RequiredArgs.AgentName,
 			"TargetRevision": targetRevision,
 		})
 
@@ -96,23 +96,23 @@ func (cmd RollbackCommand) Execute(args []string) error {
 		}
 
 		if !response {
-			cmd.UI.DisplayText("App '{{.AppName}}' has not been rolled back to revision '{{.TargetRevision}}'.", map[string]interface{}{
-				"AppName":        cmd.RequiredArgs.AppName,
+			cmd.UI.DisplayText("Agent '{{.AgentName}}' has not been rolled back to revision '{{.TargetRevision}}'.", map[string]interface{}{
+				"AgentName":      cmd.RequiredArgs.AgentName,
 				"TargetRevision": targetRevision,
 			})
 			return nil
 		}
 	}
 
-	cmd.UI.DisplayTextWithFlavor("Rolling back to revision {{.TargetRevision}} for app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
-		"AppName":        cmd.RequiredArgs.AppName,
+	cmd.UI.DisplayTextWithFlavor("Rolling back to revision {{.TargetRevision}} for agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
+		"AgentName":      cmd.RequiredArgs.AgentName,
 		"TargetRevision": targetRevision,
 		"OrgName":        cmd.Config.TargetedOrganization().Name,
 		"SpaceName":      cmd.Config.TargetedSpace().Name,
 		"Username":       user.Name,
 	})
 
-	opts := shared.AppStartOpts{
+	opts := shared.AgentStartOpts{
 		AppAction: constant.ApplicationRollingBack,
 		NoWait:    false,
 		Strategy:  constant.DeploymentStrategyRolling,

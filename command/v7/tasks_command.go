@@ -12,9 +12,9 @@ import (
 type TasksCommand struct {
 	BaseCommand
 
-	RequiredArgs    flag.AppName `positional-args:"yes"`
-	usage           interface{}  `usage:"CF_NAME tasks APP_NAME"`
-	relatedCommands interface{}  `related_commands:"apps, logs, run-task, task, terminate-task"`
+	RequiredArgs    flag.AgentName `positional-args:"yes"`
+	usage           interface{}    `usage:"CF_NAME tasks AGENT_NAME"`
+	relatedCommands interface{}    `related_commands:"agents, logs, run-task, task, terminate-task"`
 }
 
 func (cmd TasksCommand) Execute(args []string) error {
@@ -30,14 +30,14 @@ func (cmd TasksCommand) Execute(args []string) error {
 		return err
 	}
 
-	application, warnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AppName, space.GUID)
+	application, warnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AgentName, space.GUID)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		return err
 	}
 
-	cmd.UI.DisplayTextWithFlavor("Getting tasks for app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...", map[string]interface{}{
-		"AppName":     cmd.RequiredArgs.AppName,
+	cmd.UI.DisplayTextWithFlavor("Getting tasks for agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...", map[string]interface{}{
+		"AgentName":   cmd.RequiredArgs.AgentName,
 		"OrgName":     cmd.Config.TargetedOrganization().Name,
 		"SpaceName":   space.Name,
 		"CurrentUser": user.Name,
@@ -51,7 +51,7 @@ func (cmd TasksCommand) Execute(args []string) error {
 	}
 
 	if len(tasks) == 0 {
-		cmd.UI.DisplayText("No tasks found for application.")
+		cmd.UI.DisplayText("No tasks found for agent.")
 		return nil
 	}
 

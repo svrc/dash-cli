@@ -22,7 +22,7 @@ var _ = Describe("set-env command", func() {
 	var (
 		ui                  *testterm.FakeUI
 		configRepo          coreconfig.Repository
-		app                 models.Application
+		app                 models.Agent
 		appRepo             *applicationsfakes.FakeRepository
 		requirementsFactory *requirementsfakes.FakeFactory
 		deps                commandregistry.Dependency
@@ -37,7 +37,7 @@ var _ = Describe("set-env command", func() {
 
 	BeforeEach(func() {
 		ui = &testterm.FakeUI{}
-		app = models.Application{}
+		app = models.Agent{}
 		app.Name = "my-app"
 		app.GUID = "my-app-guid"
 		appRepo = new(applicationsfakes.FakeRepository)
@@ -163,7 +163,7 @@ var _ = Describe("set-env command", func() {
 
 		Context("when setting fails", func() {
 			BeforeEach(func() {
-				appRepo.UpdateReturns(models.Application{}, errors.New("Error updating app."))
+				appRepo.UpdateReturns(models.Agent{}, errors.New("Error updating app."))
 			})
 
 			It("tells the user", func() {

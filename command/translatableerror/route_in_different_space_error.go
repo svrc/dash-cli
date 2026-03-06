@@ -5,7 +5,7 @@ type RouteInDifferentSpaceError struct {
 }
 
 func (e RouteInDifferentSpaceError) Error() string {
-	return "The app cannot be mapped to route {{.URL}} because the route exists in a different space."
+	return "The agent cannot be mapped to route {{.URL}} because the route exists in a different space."
 }
 
 func (e RouteInDifferentSpaceError) Translate(translate func(string, ...interface{}) string) string {

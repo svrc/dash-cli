@@ -38,7 +38,7 @@ func (actor Actor) DeleteApplicationByNameAndSpace(name, spaceGUID string, delet
 				for _, destination := range route.Destinations {
 					guid := destination.App.GUID
 					if guid != app.GUID {
-						return allWarnings, actionerror.RouteBoundToMultipleAppsError{AppName: app.Name, RouteURL: route.URL}
+						return allWarnings, actionerror.RouteBoundToMultipleAppsError{AgentName: app.Name, RouteURL: route.URL}
 					}
 				}
 			}
@@ -83,10 +83,10 @@ func (actor Actor) DeleteApplicationByNameAndSpace(name, spaceGUID string, delet
 	return allWarnings, err
 }
 
-func (actor Actor) GetApplicationsByGUIDs(appGUIDs []string) ([]resources.Application, Warnings, error) {
+func (actor Actor) GetApplicationsByGUIDs(appGUIDs []string) ([]resources.Agent, Warnings, error) {
 	uniqueAppGUIDs := unique.StringSlice(appGUIDs)
 
-	var apps []resources.Application
+	var apps []resources.Agent
 	warnings, err := batcher.RequestByGUID(appGUIDs, func(guids []string) (ccv3.Warnings, error) {
 		batch, warnings, err := actor.CloudControllerClient.GetApplications(
 			ccv3.Query{Key: ccv3.GUIDFilter, Values: guids},
@@ -106,7 +106,7 @@ func (actor Actor) GetApplicationsByGUIDs(appGUIDs []string) ([]resources.Applic
 	return apps, Warnings(warnings), nil
 }
 
-func (actor Actor) GetApplicationsByNamesAndSpace(appNames []string, spaceGUID string) ([]resources.Application, Warnings, error) {
+func (actor Actor) GetApplicationsByNamesAndSpace(appNames []string, spaceGUID string) ([]resources.Agent, Warnings, error) {
 	uniqueAppNames := unique.StringSlice(appNames)
 
 	apps, warnings, err := actor.CloudControllerClient.GetApplications(
@@ -127,27 +127,27 @@ func (actor Actor) GetApplicationsByNamesAndSpace(appNames []string, spaceGUID s
 
 // GetApplicationByNameAndSpace returns the application with the given
 // name in the given space.
-func (actor Actor) GetApplicationByNameAndSpace(appName string, spaceGUID string) (resources.Application, Warnings, error) {
+func (actor Actor) GetApplicationByNameAndSpace(appName string, spaceGUID string) (resources.Agent, Warnings, error) {
 	apps, warnings, err := actor.GetApplicationsByNamesAndSpace([]string{appName}, spaceGUID)
 
 	if err != nil {
 		if _, ok := err.(actionerror.ApplicationsNotFoundError); ok {
-			return resources.Application{}, warnings, actionerror.ApplicationNotFoundError{Name: appName}
+			return resources.Agent{}, warnings, actionerror.AgentNotFoundError{Name: appName}
 		}
-		return resources.Application{}, warnings, err
+		return resources.Agent{}, warnings, err
 	}
 
 	return apps[0], warnings, nil
 }
 
 // GetApplicationsBySpace returns all applications in a space.
-func (actor Actor) GetApplicationsBySpace(spaceGUID string) ([]resources.Application, Warnings, error) {
+func (actor Actor) GetApplicationsBySpace(spaceGUID string) ([]resources.Agent, Warnings, error) {
 	apps, warnings, err := actor.CloudControllerClient.GetApplications(
 		ccv3.Query{Key: ccv3.SpaceGUIDFilter, Values: []string{spaceGUID}},
 	)
 
 	if err != nil {
-		return []resources.Application{}, Warnings(warnings), err
+		return []resources.Agent{}, Warnings(warnings), err
 	}
 
 	return apps, Warnings(warnings), nil
@@ -155,9 +155,9 @@ func (actor Actor) GetApplicationsBySpace(spaceGUID string) ([]resources.Applica
 
 // CreateApplicationInSpace creates and returns the application with the given
 // name in the given space.
-func (actor Actor) CreateApplicationInSpace(app resources.Application, spaceGUID string) (resources.Application, Warnings, error) {
+func (actor Actor) CreateApplicationInSpace(app resources.Agent, spaceGUID string) (resources.Agent, Warnings, error) {
 	createdApp, warnings, err := actor.CloudControllerClient.CreateApplication(
-		resources.Application{
+		resources.Agent{
 			LifecycleType:       app.LifecycleType,
 			LifecycleBuildpacks: app.LifecycleBuildpacks,
 			StackName:           app.StackName,
@@ -167,7 +167,7 @@ func (actor Actor) CreateApplicationInSpace(app resources.Application, spaceGUID
 		})
 
 	if err != nil {
-		return resources.Application{}, Warnings(warnings), err
+		return resources.Agent{}, Warnings(warnings), err
 	}
 
 	return createdApp, Warnings(warnings), nil
@@ -183,11 +183,11 @@ func (actor Actor) SetApplicationProcessHealthCheckTypeByNameAndSpace(
 	httpEndpoint string,
 	processType string,
 	invocationTimeout int64,
-) (resources.Application, Warnings, error) {
+) (resources.Agent, Warnings, error) {
 
 	app, getWarnings, err := actor.GetApplicationByNameAndSpace(appName, spaceGUID)
 	if err != nil {
-		return resources.Application{}, getWarnings, err
+		return resources.Agent{}, getWarnings, err
 	}
 
 	setWarnings, err := actor.UpdateProcessByTypeAndApplication(
@@ -260,7 +260,7 @@ func (actor Actor) GetUnstagedNewestPackageGUID(appGUID string) (string, Warning
 // PollStart polls an application's processes until some are started. If noWait is false,
 // it waits for at least one instance of all processes to be running. If noWait is true,
 // it only waits for an instance of the web process to be running.
-func (actor Actor) PollStart(app resources.Application, noWait bool, handleInstanceDetails func(string)) (Warnings, error) {
+func (actor Actor) PollStart(app resources.Agent, noWait bool, handleInstanceDetails func(string)) (Warnings, error) {
 	var allWarnings Warnings
 	processes, warnings, err := actor.CloudControllerClient.GetApplicationProcesses(app.GUID)
 	allWarnings = append(allWarnings, warnings...)
@@ -301,7 +301,7 @@ func (actor Actor) PollStart(app resources.Application, noWait bool, handleInsta
 
 // PollStartForDeployment polls a deploying application's processes until some are started. It does the same thing as PollStart, except it accounts for rolling/canary deployments and whether
 // they have failed or been canceled during polling.
-func (actor Actor) PollStartForDeployment(app resources.Application, deploymentGUID string, noWait bool, handleInstanceDetails func(string)) (Warnings, error) {
+func (actor Actor) PollStartForDeployment(app resources.Agent, deploymentGUID string, noWait bool, handleInstanceDetails func(string)) (Warnings, error) {
 	var (
 		deployment  resources.Deployment
 		processes   []resources.Process
@@ -390,8 +390,8 @@ func (actor Actor) PollProcesses(processes []resources.Process, handleInstanceDe
 }
 
 // UpdateApplication updates the buildpacks on an application
-func (actor Actor) UpdateApplication(app resources.Application) (resources.Application, Warnings, error) {
-	ccApp := resources.Application{
+func (actor Actor) UpdateApplication(app resources.Agent) (resources.Agent, Warnings, error) {
+	ccApp := resources.Agent{
 		GUID:                app.GUID,
 		StackName:           app.StackName,
 		LifecycleType:       app.LifecycleType,
@@ -402,18 +402,18 @@ func (actor Actor) UpdateApplication(app resources.Application) (resources.Appli
 
 	updatedApp, warnings, err := actor.CloudControllerClient.UpdateApplication(ccApp)
 	if err != nil {
-		return resources.Application{}, Warnings(warnings), err
+		return resources.Agent{}, Warnings(warnings), err
 	}
 
 	return updatedApp, Warnings(warnings), nil
 }
 
 // UpdateApplicationName updates the name of an application
-func (actor Actor) UpdateApplicationName(newAppName string, appGUID string) (resources.Application, Warnings, error) {
+func (actor Actor) UpdateApplicationName(newAppName string, appGUID string) (resources.Agent, Warnings, error) {
 
 	updatedApp, warnings, err := actor.CloudControllerClient.UpdateApplicationName(newAppName, appGUID)
 	if err != nil {
-		return resources.Application{}, Warnings(warnings), err
+		return resources.Agent{}, Warnings(warnings), err
 	}
 
 	return updatedApp, Warnings(warnings), nil
@@ -456,18 +456,18 @@ func (actor Actor) getProcesses(deployment resources.Deployment, appGUID string,
 	return nil, nil, nil
 }
 
-func (actor Actor) RenameApplicationByNameAndSpaceGUID(appName, newAppName, spaceGUID string) (resources.Application, Warnings, error) {
+func (actor Actor) RenameApplicationByNameAndSpaceGUID(appName, newAppName, spaceGUID string) (resources.Agent, Warnings, error) {
 	allWarnings := Warnings{}
 	application, warnings, err := actor.GetApplicationByNameAndSpace(appName, spaceGUID)
 	allWarnings = append(allWarnings, warnings...)
 	if err != nil {
-		return resources.Application{}, allWarnings, err
+		return resources.Agent{}, allWarnings, err
 	}
 	appGUID := application.GUID
 	application, warnings, err = actor.UpdateApplicationName(newAppName, appGUID)
 	allWarnings = append(allWarnings, warnings...)
 	if err != nil {
-		return resources.Application{}, allWarnings, err
+		return resources.Agent{}, allWarnings, err
 	}
 
 	return application, allWarnings, nil

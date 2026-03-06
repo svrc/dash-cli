@@ -11,9 +11,9 @@ import (
 type PackagesCommand struct {
 	BaseCommand
 
-	RequiredArgs    flag.AppName `positional-args:"yes"`
-	usage           interface{}  `usage:"CF_NAME packages APP_NAME"`
-	relatedCommands interface{}  `related_commands:"droplets, create-package, app, push"`
+	RequiredArgs    flag.AgentName `positional-args:"yes"`
+	usage           interface{}    `usage:"CF_NAME packages AGENT_NAME"`
+	relatedCommands interface{}    `related_commands:"droplets, create-package, agent, push"`
 }
 
 func (cmd PackagesCommand) Execute(args []string) error {
@@ -27,15 +27,15 @@ func (cmd PackagesCommand) Execute(args []string) error {
 		return err
 	}
 
-	cmd.UI.DisplayTextWithFlavor("Getting packages of app {{.AppName}} in org {{.CurrentOrg}} / space {{.CurrentSpace}} as {{.CurrentUser}}...", map[string]interface{}{
-		"AppName":      cmd.RequiredArgs.AppName,
+	cmd.UI.DisplayTextWithFlavor("Getting packages of agent {{.AgentName}} in org {{.CurrentOrg}} / space {{.CurrentSpace}} as {{.CurrentUser}}...", map[string]interface{}{
+		"AgentName":    cmd.RequiredArgs.AgentName,
 		"CurrentSpace": cmd.Config.TargetedSpace().Name,
 		"CurrentOrg":   cmd.Config.TargetedOrganization().Name,
 		"CurrentUser":  user.Name,
 	})
 	cmd.UI.DisplayNewline()
 
-	packages, warnings, err := cmd.Actor.GetApplicationPackages(cmd.RequiredArgs.AppName, cmd.Config.TargetedSpace().GUID)
+	packages, warnings, err := cmd.Actor.GetApplicationPackages(cmd.RequiredArgs.AgentName, cmd.Config.TargetedSpace().GUID)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		return err

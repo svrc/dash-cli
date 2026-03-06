@@ -41,7 +41,7 @@ func (cmd ResetOrgDefaultIsolationSegmentCommand) Execute(args []string) error {
 	}
 
 	cmd.UI.DisplayOK()
-	cmd.UI.DisplayText("TIP: Restart applications in spaces without assigned isolation segments to move them to the platform default.")
+	cmd.UI.DisplayText("TIP: Restart agents in spaces without assigned isolation segments to move them to the platform default.")
 
 	return nil
 }

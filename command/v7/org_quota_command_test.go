@@ -101,7 +101,7 @@ var _ = Describe("Org Quota Command", func() {
 				resources.OrganizationQuota{
 					Quota: resources.Quota{
 						Name: "some-org-quota",
-						Apps: resources.AppLimit{
+						Apps: resources.AgentLimit{
 							TotalMemory:       &types.NullInt{IsSet: true, Value: 2048},
 							InstanceMemory:    &types.NullInt{IsSet: true, Value: 1024},
 							TotalAppInstances: &types.NullInt{IsSet: true, Value: 2},
@@ -137,7 +137,7 @@ var _ = Describe("Org Quota Command", func() {
 			Expect(testUI.Out).To(Say(`routes:\s+4`))
 			Expect(testUI.Out).To(Say(`service instances:\s+unlimited`))
 			Expect(testUI.Out).To(Say(`paid service plans:\s+disallowed`))
-			Expect(testUI.Out).To(Say(`app instances:\s+2`))
+			Expect(testUI.Out).To(Say(`agent instances:\s+2`))
 			Expect(testUI.Out).To(Say(`route ports:\s+unlimited`))
 			Expect(testUI.Out).To(Say(`log volume per second:\s+512B`))
 		})

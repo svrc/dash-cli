@@ -20,7 +20,7 @@ var _ = Describe("HandleTaskOverride", func() {
 
 	BeforeEach(func() {
 		originalManifest = manifestparser.Manifest{
-			Applications: []manifestparser.Application{{}},
+			Applications: []manifestparser.Agent{{}},
 		}
 		overrides = FlagOverrides{}
 	})
@@ -37,7 +37,7 @@ var _ = Describe("HandleTaskOverride", func() {
 		It("changes the no-route of the only app in the manifest", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(transformedManifest.Applications).To(ConsistOf(
-				manifestparser.Application{
+				manifestparser.Agent{
 					NoRoute: true,
 				},
 			))
@@ -48,14 +48,14 @@ var _ = Describe("HandleTaskOverride", func() {
 		BeforeEach(func() {
 			overrides.Task = true
 
-			originalManifest.Applications = []manifestparser.Application{
+			originalManifest.Applications = []manifestparser.Agent{
 				{},
 				{},
 			}
 		})
 
 		It("returns an error", func() {
-			Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+			Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 		})
 	})
 })

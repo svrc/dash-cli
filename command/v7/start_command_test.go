@@ -32,7 +32,7 @@ var _ = Describe("start Command", func() {
 
 		binaryName string
 		executeErr error
-		app        resources.Application
+		app        resources.Agent
 	)
 
 	BeforeEach(func() {
@@ -45,7 +45,7 @@ var _ = Describe("start Command", func() {
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
-		app = resources.Application{Name: "app-name", GUID: "app-guid"}
+		app = resources.Agent{Name: "agent-name", GUID: "agent-guid"}
 
 		fakeConfig.TargetedOrganizationReturns(configv3.Organization{
 			Name: "some-org",
@@ -55,10 +55,10 @@ var _ = Describe("start Command", func() {
 			GUID: "some-space-guid",
 		})
 		fakeActor.GetCurrentUserReturns(configv3.User{Name: "steve"}, nil)
-		fakeActor.GetApplicationByNameAndSpaceReturns(app, v7action.Warnings{"get-app-warning"}, nil)
+		fakeActor.GetApplicationByNameAndSpaceReturns(app, v7action.Warnings{"get-agent-warning"}, nil)
 
 		cmd = v7.StartCommand{
-			RequiredArgs: flag.AppName{AppName: app.Name},
+			RequiredArgs: flag.AgentName{AgentName: app.Name},
 			BaseCommand: v7.BaseCommand{
 				UI:          testUI,
 				Config:      fakeConfig,
@@ -102,41 +102,41 @@ var _ = Describe("start Command", func() {
 		})
 	})
 
-	It("gets the application", func() {
+	It("gets the agent", func() {
 		Expect(fakeActor.GetApplicationByNameAndSpaceCallCount()).To(Equal(1))
 		inputAppName, inputSpaceGUID := fakeActor.GetApplicationByNameAndSpaceArgsForCall(0)
 		Expect(inputAppName).To(Equal(app.Name))
 		Expect(inputSpaceGUID).To(Equal("some-space-guid"))
 	})
 
-	When("Getting the application fails", func() {
+	When("Getting the agent fails", func() {
 		BeforeEach(func() {
 			fakeActor.GetApplicationByNameAndSpaceReturns(
-				resources.Application{},
-				v7action.Warnings{"get-app-warning"},
-				errors.New("get-app-error"),
+				resources.Agent{},
+				v7action.Warnings{"get-agent-warning"},
+				errors.New("get-agent-error"),
 			)
 		})
 
 		It("displays all warnings and returns an error", func() {
-			Expect(executeErr).To(MatchError("get-app-error"))
-			Expect(testUI.Err).To(Say("get-app-warning"))
+			Expect(executeErr).To(MatchError("get-agent-error"))
+			Expect(testUI.Err).To(Say("get-agent-warning"))
 		})
 	})
 
 	Context("a new package is available", func() {
 		BeforeEach(func() {
 			fakeActor.GetUnstagedNewestPackageGUIDReturns("package-guid", v7action.Warnings{}, nil)
-			fakeActor.GetApplicationByNameAndSpaceReturns(app, v7action.Warnings{"get-app-warning"}, nil)
+			fakeActor.GetApplicationByNameAndSpaceReturns(app, v7action.Warnings{"get-agent-warning"}, nil)
 		})
 
-		When("the app is stopped", func() {
+		When("the agent is stopped", func() {
 			BeforeEach(func() {
-				app = resources.Application{Name: "app-name", GUID: "app-guid", State: constant.ApplicationStopped}
-				fakeActor.GetApplicationByNameAndSpaceReturns(app, v7action.Warnings{"get-app-warning"}, nil)
+				app = resources.Agent{Name: "agent-name", GUID: "agent-guid", State: constant.ApplicationStopped}
+				fakeActor.GetApplicationByNameAndSpaceReturns(app, v7action.Warnings{"get-agent-warning"}, nil)
 			})
 
-			It("stages the new package and starts the app with the new droplet", func() {
+			It("stages the new package and starts the agent with the new droplet", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(fakeAppStager.StageAndStartCallCount()).To(Equal(1))
 
@@ -150,7 +150,7 @@ var _ = Describe("start Command", func() {
 				Expect(opts.AppAction).To(Equal(constant.ApplicationStarting))
 			})
 
-			When("staging and starting the app returns an error", func() {
+			When("staging and starting the agent returns an error", func() {
 				BeforeEach(func() {
 					fakeAppStager.StageAndStartReturns(errors.New("stage-and-start-error"))
 				})
@@ -161,13 +161,13 @@ var _ = Describe("start Command", func() {
 			})
 		})
 
-		When("the app is started", func() {
+		When("the agent is started", func() {
 			BeforeEach(func() {
-				app = resources.Application{Name: "app-name", GUID: "app-guid", State: constant.ApplicationStarted}
-				fakeActor.GetApplicationByNameAndSpaceReturns(app, v7action.Warnings{"get-app-warning"}, nil)
+				app = resources.Agent{Name: "agent-name", GUID: "agent-guid", State: constant.ApplicationStarted}
+				fakeActor.GetApplicationByNameAndSpaceReturns(app, v7action.Warnings{"get-agent-warning"}, nil)
 			})
 
-			It("starts the app with the current droplet", func() {
+			It("starts the agent with the current droplet", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(fakeAppStager.StartAppCallCount()).To(Equal(1))
 
@@ -181,7 +181,7 @@ var _ = Describe("start Command", func() {
 				Expect(opts.AppAction).To(Equal(constant.ApplicationStarting))
 			})
 
-			When("starting the app returns an error", func() {
+			When("starting the agent returns an error", func() {
 				BeforeEach(func() {
 					fakeAppStager.StartAppReturns(errors.New("start-error"))
 				})
@@ -198,7 +198,7 @@ var _ = Describe("start Command", func() {
 			fakeActor.GetUnstagedNewestPackageGUIDReturns("", v7action.Warnings{}, nil)
 		})
 
-		It("starts the app with the current droplet", func() {
+		It("starts the agent with the current droplet", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(fakeAppStager.StartAppCallCount()).To(Equal(1))
 
@@ -212,7 +212,7 @@ var _ = Describe("start Command", func() {
 			Expect(opts.AppAction).To(Equal(constant.ApplicationStarting))
 		})
 
-		When("starting the app returns an error", func() {
+		When("starting the agent returns an error", func() {
 			BeforeEach(func() {
 				fakeAppStager.StartAppReturns(errors.New("start-error"))
 			})
@@ -235,7 +235,7 @@ var _ = Describe("start Command", func() {
 			Expect(executeErr).To(MatchError(expectedErr))
 			Expect(fakeActor.GetUnstagedNewestPackageGUIDCallCount()).To(Equal(1))
 			appGUID := fakeActor.GetUnstagedNewestPackageGUIDArgsForCall(0)
-			Expect(appGUID).To(Equal("app-guid"))
+			Expect(appGUID).To(Equal("agent-guid"))
 		})
 	})
 

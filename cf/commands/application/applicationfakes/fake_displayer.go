@@ -9,10 +9,10 @@ import (
 )
 
 type FakeDisplayer struct {
-	ShowAppStub        func(models.Application, string, string) error
+	ShowAppStub        func(models.Agent, string, string) error
 	showAppMutex       sync.RWMutex
 	showAppArgsForCall []struct {
-		arg1 models.Application
+		arg1 models.Agent
 		arg2 string
 		arg3 string
 	}
@@ -26,11 +26,11 @@ type FakeDisplayer struct {
 	invocationsMutex sync.RWMutex
 }
 
-func (fake *FakeDisplayer) ShowApp(arg1 models.Application, arg2 string, arg3 string) error {
+func (fake *FakeDisplayer) ShowApp(arg1 models.Agent, arg2 string, arg3 string) error {
 	fake.showAppMutex.Lock()
 	ret, specificReturn := fake.showAppReturnsOnCall[len(fake.showAppArgsForCall)]
 	fake.showAppArgsForCall = append(fake.showAppArgsForCall, struct {
-		arg1 models.Application
+		arg1 models.Agent
 		arg2 string
 		arg3 string
 	}{arg1, arg2, arg3})
@@ -53,13 +53,13 @@ func (fake *FakeDisplayer) ShowAppCallCount() int {
 	return len(fake.showAppArgsForCall)
 }
 
-func (fake *FakeDisplayer) ShowAppCalls(stub func(models.Application, string, string) error) {
+func (fake *FakeDisplayer) ShowAppCalls(stub func(models.Agent, string, string) error) {
 	fake.showAppMutex.Lock()
 	defer fake.showAppMutex.Unlock()
 	fake.ShowAppStub = stub
 }
 
-func (fake *FakeDisplayer) ShowAppArgsForCall(i int) (models.Application, string, string) {
+func (fake *FakeDisplayer) ShowAppArgsForCall(i int) (models.Agent, string, string) {
 	fake.showAppMutex.RLock()
 	defer fake.showAppMutex.RUnlock()
 	argsForCall := fake.showAppArgsForCall[i]

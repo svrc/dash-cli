@@ -21,16 +21,16 @@ import (
 	. "github.com/onsi/gomega/gbytes"
 )
 
-var _ = Describe("app stager", func() {
+var _ = Describe("agent stager", func() {
 	var (
-		appStager          shared.AppStager
+		appStager          shared.AgentStager
 		executeErr         error
 		testUI             *ui.UI
 		fakeConfig         *commandfakes.FakeConfig
 		fakeActor          *v7fakes.FakeActor
 		fakeLogCacheClient *sharedactionfakes.FakeLogCacheClient
 
-		app               resources.Application
+		app               resources.Agent
 		space             configv3.Space
 		organization      configv3.Organization
 		pkgGUID           string
@@ -56,7 +56,7 @@ var _ = Describe("app stager", func() {
 			allLogsWritten = make(chan bool)
 
 			pkgGUID = "package-guid"
-			app = resources.Application{GUID: "app-guid", Name: "app-name"}
+			app = resources.Agent{GUID: "agent-guid", Name: "agent-name"}
 			space = configv3.Space{Name: "some-space", GUID: "some-space-guid"}
 			organization = configv3.Organization{Name: "some-org"}
 			strategy = constant.DeploymentStrategyDefault
@@ -109,7 +109,7 @@ var _ = Describe("app stager", func() {
 
 		JustBeforeEach(func() {
 			appStager = shared.NewAppStager(fakeActor, testUI, fakeConfig, fakeLogCacheClient)
-			opts := shared.AppStartOpts{
+			opts := shared.AgentStartOpts{
 				AppAction:   appAction,
 				MaxInFlight: maxInFlight,
 				NoWait:      noWait,
@@ -119,14 +119,14 @@ var _ = Describe("app stager", func() {
 			executeErr = appStager.StageAndStart(app, space, organization, pkgGUID, opts)
 		})
 
-		It("stages and starts the app", func() {
+		It("stages and starts the agent", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
-			Expect(testUI.Out).To(Say("Staging app and tracing logs..."))
+			Expect(testUI.Out).To(Say("Staging agent and tracing logs..."))
 
 			user, err := fakeActor.GetCurrentUser()
 			Expect(err).NotTo(HaveOccurred())
-			Expect(testUI.Out).To(Say(`Restarting app %s in org %s / space %s as %s\.\.\.`, app.Name, organization.Name, space.Name, user.Name))
-			Expect(testUI.Out).To(Say("Waiting for app to start..."))
+			Expect(testUI.Out).To(Say(`Restarting agent %s in org %s / space %s as %s\.\.\.`, app.Name, organization.Name, space.Name, user.Name))
+			Expect(testUI.Out).To(Say("Waiting for agent to start..."))
 
 		})
 
@@ -166,11 +166,11 @@ var _ = Describe("app stager", func() {
 		When("starting fails", func() {
 			BeforeEach(func() {
 				fakeActor.StartApplicationReturns(
-					v7action.Warnings{"start-app-warning"}, errors.New("start-app-error"))
+					v7action.Warnings{"start-agent-warning"}, errors.New("start-agent-error"))
 			})
 
 			It("returns an error", func() {
-				Expect(executeErr).To(MatchError("start-app-error"))
+				Expect(executeErr).To(MatchError("start-agent-error"))
 			})
 		})
 
@@ -182,11 +182,11 @@ var _ = Describe("app stager", func() {
 				appStager = shared.NewAppStager(fakeActor, testUI, fakeConfig, fakeLogCacheClient)
 			})
 
-			It("Restages and starts the app", func() {
+			It("Restages and starts the agent", func() {
 				Expect(executeErr).NotTo(HaveOccurred())
 
-				Expect(testUI.Out).To(Say("Creating deployment for app %s...", app.Name))
-				Expect(testUI.Out).To(Say("Waiting for app to deploy..."))
+				Expect(testUI.Out).To(Say("Creating deployment for agent %s...", app.Name))
+				Expect(testUI.Out).To(Say("Waiting for agent to deploy..."))
 
 				Expect(testUI.Out).To(Say("First instance restaged correctly, restaging remaining in the background"))
 			})
@@ -232,7 +232,7 @@ var _ = Describe("app stager", func() {
 			allLogsWritten = make(chan bool)
 
 			pkgGUID = "package-guid"
-			app = resources.Application{GUID: "app-guid", Name: "app-name"}
+			app = resources.Agent{GUID: "agent-guid", Name: "agent-name"}
 			space = configv3.Space{Name: "some-space", GUID: "some-space-guid"}
 			organization = configv3.Organization{Name: "some-org"}
 			strategy = constant.DeploymentStrategyDefault
@@ -290,8 +290,8 @@ var _ = Describe("app stager", func() {
 			)
 		})
 
-		It("stages the app and polls until it is complete", func() {
-			Expect(testUI.Out).To(Say("Staging app and tracing logs..."))
+		It("stages the agent and polls until it is complete", func() {
+			Expect(testUI.Out).To(Say("Staging agent and tracing logs..."))
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(droplet).To(Equal(
 				resources.Droplet{
@@ -303,11 +303,11 @@ var _ = Describe("app stager", func() {
 			Expect(fakeActor.StagePackageCallCount()).To(Equal(1))
 			inputPackageGUID, inputAppName, inputSpaceGUID := fakeActor.StagePackageArgsForCall(0)
 			Expect(inputPackageGUID).To(Equal("package-guid"))
-			Expect(inputAppName).To(Equal("app-name"))
+			Expect(inputAppName).To(Equal("agent-name"))
 			Expect(inputSpaceGUID).To(Equal("some-space-guid"))
 		})
 
-		When("getting logs for the app fails because getting the app fails", func() {
+		When("getting logs for the agent fails because getting the agent fails", func() {
 			BeforeEach(func() {
 				fakeActor.GetStreamingLogsForApplicationByNameAndSpaceReturns(
 					nil, nil, nil, v7action.Warnings{"get-log-streaming-warning"}, errors.New("get-log-streaming-error"))
@@ -373,18 +373,18 @@ var _ = Describe("app stager", func() {
 			appAction = constant.ApplicationRestarting
 			canaryWeightSteps = nil
 
-			app = resources.Application{GUID: "app-guid", Name: "app-name", State: constant.ApplicationStarted}
+			app = resources.Agent{GUID: "agent-guid", Name: "agent-name", State: constant.ApplicationStarted}
 			space = configv3.Space{Name: "some-space", GUID: "some-space-guid"}
 			organization = configv3.Organization{Name: "some-org"}
 			resourceGUID = "droplet-guid"
 
 			fakeActor.GetCurrentUserReturns(configv3.User{Name: "steve"}, nil)
-			fakeActor.GetDetailedAppSummaryReturns(v7action.DetailedApplicationSummary{}, v7action.Warnings{"application-summary-warning-1", "application-summary-warning-2"}, nil)
+			fakeActor.GetDetailedAppSummaryReturns(v7action.DetailedAgentSummary{}, v7action.Warnings{"agent-summary-warning-1", "agent-summary-warning-2"}, nil)
 		})
 
 		JustBeforeEach(func() {
 			appStager = shared.NewAppStager(fakeActor, testUI, fakeConfig, fakeLogCacheClient)
-			opts := shared.AppStartOpts{
+			opts := shared.AgentStartOpts{
 				Strategy:    strategy,
 				NoWait:      noWait,
 				MaxInFlight: maxInFlight,
@@ -423,7 +423,7 @@ var _ = Describe("app stager", func() {
 				It("displays output for each step of rolling back", func() {
 					Expect(executeErr).NotTo(HaveOccurred())
 
-					Expect(testUI.Out).To(Say("Creating deployment for app %s...", app.Name))
+					Expect(testUI.Out).To(Say("Creating deployment for agent %s...", app.Name))
 					Expect(fakeActor.CreateDeploymentCallCount()).To(Equal(1), "CreateDeployment...")
 					dep := fakeActor.CreateDeploymentArgsForCall(0)
 					Expect(dep.Relationships[constant.RelationshipTypeApplication].GUID).To(Equal(app.GUID))
@@ -431,13 +431,13 @@ var _ = Describe("app stager", func() {
 					Expect(dep.Options.MaxInFlight).To(Equal(2))
 					Expect(testUI.Err).To(Say("create-deployment-warning"))
 
-					Expect(testUI.Out).To(Say("Waiting for app to deploy..."))
+					Expect(testUI.Out).To(Say("Waiting for agent to deploy..."))
 					Expect(fakeActor.PollStartForDeploymentCallCount()).To(Equal(1))
 					Expect(testUI.Err).To(Say("poll-start-warning"))
 				})
 			})
 
-			When("the app starts successfully", func() {
+			When("the agent starts successfully", func() {
 				BeforeEach(func() {
 					maxInFlight = 3
 				})
@@ -445,7 +445,7 @@ var _ = Describe("app stager", func() {
 				It("displays output for each step of deploying", func() {
 					Expect(executeErr).To(BeNil())
 
-					Expect(testUI.Out).To(Say("Creating deployment for app %s...", app.Name))
+					Expect(testUI.Out).To(Say("Creating deployment for agent %s...", app.Name))
 					Expect(fakeActor.CreateDeploymentCallCount()).To(Equal(1))
 					dep := fakeActor.CreateDeploymentArgsForCall(0)
 					Expect(dep.Relationships[constant.RelationshipTypeApplication].GUID).To(Equal(app.GUID))
@@ -453,7 +453,7 @@ var _ = Describe("app stager", func() {
 					Expect(dep.Options.MaxInFlight).To(Equal(3))
 					Expect(testUI.Err).To(Say("create-deployment-warning"))
 
-					Expect(testUI.Out).To(Say("Waiting for app to deploy..."))
+					Expect(testUI.Out).To(Say("Waiting for agent to deploy..."))
 					Expect(fakeActor.PollStartForDeploymentCallCount()).To(Equal(1))
 					Expect(testUI.Err).To(Say("poll-start-warning"))
 				})
@@ -490,20 +490,20 @@ var _ = Describe("app stager", func() {
 		When("the deployment strategy is NOT rolling", func() {
 			BeforeEach(func() {
 				fakeActor.StopApplicationReturns(
-					v7action.Warnings{"stop-app-warning"}, nil)
+					v7action.Warnings{"stop-agent-warning"}, nil)
 				fakeActor.SetApplicationDropletReturns(
 					v7action.Warnings{"set-droplet-warning"}, nil)
 				fakeActor.StartApplicationReturns(
-					v7action.Warnings{"start-app-warning"}, nil)
+					v7action.Warnings{"start-agent-warning"}, nil)
 				fakeActor.PollStartReturns(
-					v7action.Warnings{"poll-app-warning"}, nil)
+					v7action.Warnings{"poll-agent-warning"}, nil)
 
 			})
 
-			When("the app action is starting", func() {
+			When("the agent action is starting", func() {
 				BeforeEach(func() {
 					appAction = constant.ApplicationStarting
-					app = resources.Application{GUID: "app-guid", Name: "app-name", State: constant.ApplicationStopped}
+					app = resources.Agent{GUID: "agent-guid", Name: "agent-name", State: constant.ApplicationStopped}
 				})
 
 				It("displays output for each step of starting", func() {
@@ -511,40 +511,40 @@ var _ = Describe("app stager", func() {
 
 					user, err := fakeActor.GetCurrentUser()
 					Expect(err).NotTo(HaveOccurred())
-					Expect(testUI.Out).To(Say(`Starting app %s in org %s / space %s as %s\.\.\.`, app.Name, organization.Name, space.Name, user.Name))
+					Expect(testUI.Out).To(Say(`Starting agent %s in org %s / space %s as %s\.\.\.`, app.Name, organization.Name, space.Name, user.Name))
 
-					Expect(testUI.Out).NotTo(Say("Stopping app..."))
+					Expect(testUI.Out).NotTo(Say("Stopping agent..."))
 					Expect(fakeActor.StopApplicationCallCount()).To(Equal(0))
 
 					Expect(fakeActor.SetApplicationDropletCallCount()).To(Equal(1))
 					Expect(testUI.Err).To(Say("set-droplet-warning"))
 
-					Expect(testUI.Out).To(Say("Waiting for app to start..."))
+					Expect(testUI.Out).To(Say("Waiting for agent to start..."))
 					Expect(fakeActor.StartApplicationCallCount()).To(Equal(1))
-					Expect(testUI.Err).To(Say("start-app-warning"))
+					Expect(testUI.Err).To(Say("start-agent-warning"))
 
 					Expect(fakeActor.PollStartCallCount()).To(Equal(1))
-					Expect(testUI.Err).To(Say("poll-app-warning"))
+					Expect(testUI.Err).To(Say("poll-agent-warning"))
 				})
 
-				When("the app is already started", func() {
+				When("the agent is already started", func() {
 					BeforeEach(func() {
-						app = resources.Application{GUID: "app-guid", Name: "app-name", State: constant.ApplicationStarted}
+						app = resources.Agent{GUID: "agent-guid", Name: "agent-name", State: constant.ApplicationStarted}
 					})
-					It("does not attempt to start the application", func() {
+					It("does not attempt to start the agent", func() {
 						Expect(executeErr).To(BeNil())
-						Expect(testUI.Out).To(Say(`App '%s' is already started.`, app.Name))
+						Expect(testUI.Out).To(Say(`Agent '%s' is already started.`, app.Name))
 						Expect(fakeActor.StartApplicationCallCount()).To(Equal(0))
 					})
 				})
 			})
 
-			When("the app action is rollback", func() {
+			When("the agent action is rollback", func() {
 				BeforeEach(func() {
 					appAction = constant.ApplicationRollingBack
 					strategy = constant.DeploymentStrategyCanary
 					canaryWeightSteps = []resources.CanaryStep{{InstanceWeight: 1}, {InstanceWeight: 2}}
-					app = resources.Application{GUID: "app-guid", Name: "app-name", State: constant.ApplicationStarted}
+					app = resources.Agent{GUID: "agent-guid", Name: "agent-name", State: constant.ApplicationStarted}
 				})
 
 				It("displays output for each step of starting", func() {
@@ -557,49 +557,49 @@ var _ = Describe("app stager", func() {
 				})
 			})
 
-			When("the app action is restarting", func() {
+			When("the agent action is restarting", func() {
 				It("displays output for each step of restarting", func() {
 					Expect(executeErr).To(BeNil())
 
 					user, err := fakeActor.GetCurrentUser()
 					Expect(err).NotTo(HaveOccurred())
-					Expect(testUI.Out).To(Say(`Restarting app %s in org %s / space %s as %s\.\.\.`, app.Name, organization.Name, space.Name, user.Name))
+					Expect(testUI.Out).To(Say(`Restarting agent %s in org %s / space %s as %s\.\.\.`, app.Name, organization.Name, space.Name, user.Name))
 
-					Expect(testUI.Out).To(Say("Stopping app..."))
+					Expect(testUI.Out).To(Say("Stopping agent..."))
 					Expect(fakeActor.StopApplicationCallCount()).To(Equal(1))
-					Expect(testUI.Err).To(Say("stop-app-warning"))
+					Expect(testUI.Err).To(Say("stop-agent-warning"))
 
 					Expect(fakeActor.SetApplicationDropletCallCount()).To(Equal(1))
 					Expect(testUI.Err).To(Say("set-droplet-warning"))
 
-					Expect(testUI.Out).To(Say("Waiting for app to start..."))
+					Expect(testUI.Out).To(Say("Waiting for agent to start..."))
 					Expect(fakeActor.StartApplicationCallCount()).To(Equal(1))
-					Expect(testUI.Err).To(Say("start-app-warning"))
+					Expect(testUI.Err).To(Say("start-agent-warning"))
 
 					Expect(fakeActor.PollStartCallCount()).To(Equal(1))
-					Expect(testUI.Err).To(Say("poll-app-warning"))
+					Expect(testUI.Err).To(Say("poll-agent-warning"))
 				})
 
-				When("the app is already stopped", func() {
+				When("the agent is already stopped", func() {
 					BeforeEach(func() {
-						app = resources.Application{GUID: "app-guid", Name: "app-name", State: constant.ApplicationStopped}
+						app = resources.Agent{GUID: "agent-guid", Name: "agent-name", State: constant.ApplicationStopped}
 					})
 
-					It("does not stop the application", func() {
+					It("does not stop the agent", func() {
 						Expect(executeErr).To(BeNil())
-						Expect(testUI.Out).NotTo(Say("Stopping app..."))
+						Expect(testUI.Out).NotTo(Say("Stopping agent..."))
 						Expect(fakeActor.StopApplicationCallCount()).To(Equal(0))
 					})
 				})
 
-				When("stopping the app fails", func() {
+				When("stopping the agent fails", func() {
 					BeforeEach(func() {
 						fakeActor.StopApplicationReturns(
-							v7action.Warnings{"stop-app-warning"}, errors.New("stop-app-error"))
+							v7action.Warnings{"stop-agent-warning"}, errors.New("stop-agent-error"))
 					})
 
 					It("returns an error", func() {
-						Expect(executeErr).To(MatchError("stop-app-error"))
+						Expect(executeErr).To(MatchError("stop-agent-error"))
 					})
 				})
 			})
@@ -609,7 +609,7 @@ var _ = Describe("app stager", func() {
 					appAction = constant.ApplicationStarting
 					strategy = constant.DeploymentStrategyCanary
 					canaryWeightSteps = []resources.CanaryStep{{InstanceWeight: 1}, {InstanceWeight: 2}, {InstanceWeight: 3}}
-					app = resources.Application{GUID: "app-guid", Name: "app-name", State: constant.ApplicationStopped}
+					app = resources.Agent{GUID: "agent-guid", Name: "agent-name", State: constant.ApplicationStopped}
 				})
 
 				It("displays output for each step of starting", func() {
@@ -627,7 +627,7 @@ var _ = Describe("app stager", func() {
 					resourceGUID = ""
 				})
 
-				It("does not try to set the application droplet", func() {
+				It("does not try to set the agent droplet", func() {
 					Expect(executeErr).To(BeNil())
 					Expect(fakeActor.SetApplicationDropletCallCount()).To(Equal(0))
 				})
@@ -644,30 +644,30 @@ var _ = Describe("app stager", func() {
 				})
 			})
 
-			When("starting the application fails", func() {
+			When("starting the agent fails", func() {
 				BeforeEach(func() {
 					fakeActor.StartApplicationReturns(
-						v7action.Warnings{"start-app-warning"}, errors.New("start-app-error"))
+						v7action.Warnings{"start-agent-warning"}, errors.New("start-agent-error"))
 				})
 
 				It("returns an error", func() {
-					Expect(executeErr).To(MatchError("start-app-error"))
+					Expect(executeErr).To(MatchError("start-agent-error"))
 				})
 			})
 
-			When("polling the application fails", func() {
+			When("polling the agent fails", func() {
 				BeforeEach(func() {
 					fakeActor.PollStartReturns(
-						v7action.Warnings{"poll-app-warning"}, errors.New("poll-app-error"))
+						v7action.Warnings{"poll-agent-warning"}, errors.New("poll-agent-error"))
 				})
 
 				It("returns an error", func() {
-					Expect(executeErr).To(MatchError("poll-app-error"))
+					Expect(executeErr).To(MatchError("poll-agent-error"))
 				})
 			})
 		})
 
-		It("Gets the detailed app summary", func() {
+		It("Gets the detailed agent summary", func() {
 			Expect(fakeActor.GetDetailedAppSummaryCallCount()).To(Equal(1))
 			appName, targetedSpaceGUID, obfuscatedValues := fakeActor.GetDetailedAppSummaryArgsForCall(0)
 			Expect(appName).To(Equal(app.Name))
@@ -676,21 +676,21 @@ var _ = Describe("app stager", func() {
 		})
 
 		It("displays the warnings", func() {
-			Expect(testUI.Err).To(Say("application-summary-warning-1"))
-			Expect(testUI.Err).To(Say("application-summary-warning-2"))
+			Expect(testUI.Err).To(Say("agent-summary-warning-1"))
+			Expect(testUI.Err).To(Say("agent-summary-warning-2"))
 
 		})
 
-		When("getting the app summary fails", func() {
+		When("getting the agent summary fails", func() {
 			var expectedErr error
 
 			BeforeEach(func() {
-				expectedErr = actionerror.ApplicationNotFoundError{Name: app.Name}
-				fakeActor.GetDetailedAppSummaryReturns(v7action.DetailedApplicationSummary{}, v7action.Warnings{"application-summary-warning-1", "application-summary-warning-2"}, expectedErr)
+				expectedErr = actionerror.AgentNotFoundError{Name: app.Name}
+				fakeActor.GetDetailedAppSummaryReturns(v7action.DetailedAgentSummary{}, v7action.Warnings{"agent-summary-warning-1", "agent-summary-warning-2"}, expectedErr)
 			})
 
 			It("displays all warnings and returns an error", func() {
-				Expect(executeErr).To(Equal(actionerror.ApplicationNotFoundError{Name: app.Name}))
+				Expect(executeErr).To(Equal(actionerror.AgentNotFoundError{Name: app.Name}))
 			})
 		})
 

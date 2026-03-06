@@ -4,16 +4,16 @@ import (
 	"errors"
 	"time"
 
+	"code.cloudfoundry.org/clock/fakeclock"
 	. "code.dash.sh/cli/v9/actor/v7action"
 	"code.dash.sh/cli/v9/actor/v7action/v7actionfakes"
 	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3"
 	"code.dash.sh/cli/v9/resources"
-	"code.cloudfoundry.org/clock/fakeclock"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )
 
-var _ = Describe("Application Feature Actions", func() {
+var _ = Describe("Agent Feature Actions", func() {
 	var (
 		actor                     *Actor
 		fakeCloudControllerClient *v7actionfakes.FakeCloudControllerClient
@@ -33,7 +33,7 @@ var _ = Describe("Application Feature Actions", func() {
 			appGUID    = "some-app-guid"
 			warnings   Warnings
 			executeErr error
-			appFeature resources.ApplicationFeature
+			appFeature resources.AgentFeature
 		)
 
 		JustBeforeEach(func() {
@@ -44,7 +44,7 @@ var _ = Describe("Application Feature Actions", func() {
 			When("it succeeds", func() {
 				BeforeEach(func() {
 					fakeCloudControllerClient.GetAppFeatureReturns(
-						resources.ApplicationFeature{Name: "ssh", Enabled: true},
+						resources.AgentFeature{Name: "ssh", Enabled: true},
 						ccv3.Warnings{},
 						nil,
 					)
@@ -65,7 +65,7 @@ var _ = Describe("Application Feature Actions", func() {
 				When("desired enabled state is already, the current state", func() {
 					BeforeEach(func() {
 						fakeCloudControllerClient.GetAppFeatureReturns(
-							resources.ApplicationFeature{Enabled: true},
+							resources.AgentFeature{Enabled: true},
 							ccv3.Warnings{"some-ccv3-warning"},
 							nil,
 						)
@@ -80,7 +80,7 @@ var _ = Describe("Application Feature Actions", func() {
 			When("when the API layer call returns an error", func() {
 				BeforeEach(func() {
 					fakeCloudControllerClient.GetAppFeatureReturns(
-						resources.ApplicationFeature{Enabled: false},
+						resources.AgentFeature{Enabled: false},
 						ccv3.Warnings{"some-get-ssh-warning"},
 						errors.New("some-get-ssh-error"),
 					)
@@ -98,7 +98,7 @@ var _ = Describe("Application Feature Actions", func() {
 
 	Describe("UpdateAppFeature", func() {
 		var (
-			app        = resources.Application{Name: "some-app", GUID: "some-app-guid"}
+			app        = resources.Agent{Name: "some-app", GUID: "some-app-guid"}
 			enabled    = true
 			warnings   Warnings
 			executeErr error
@@ -234,7 +234,7 @@ var _ = Describe("Application Feature Actions", func() {
 
 		BeforeEach(func() {
 			fakeCloudControllerClient.GetApplicationByNameAndSpaceReturns(
-				resources.Application{Name: appName, GUID: appGUID},
+				resources.Agent{Name: appName, GUID: appGUID},
 				ccv3.Warnings{"get-app-warning"},
 				nil,
 			)
@@ -270,7 +270,7 @@ var _ = Describe("Application Feature Actions", func() {
 		When("getting the app fails", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationByNameAndSpaceReturns(
-					resources.Application{},
+					resources.Agent{},
 					ccv3.Warnings{"get-app-warning"},
 					errors.New("get-app-error"),
 				)
@@ -285,7 +285,7 @@ var _ = Describe("Application Feature Actions", func() {
 		When("checking if SSH is enabled fails", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationByNameAndSpaceReturns(
-					resources.Application{Name: appName, GUID: appGUID},
+					resources.Agent{Name: appName, GUID: appGUID},
 					ccv3.Warnings{"get-app-warning"},
 					nil,
 				)

@@ -1,8 +1,8 @@
 package resources
 
 import (
-	"code.dash.sh/cli/v9/types"
 	"code.cloudfoundry.org/jsonry"
+	"code.dash.sh/cli/v9/types"
 )
 
 type ServiceCredentialBindingType string
@@ -30,8 +30,8 @@ type ServiceCredentialBinding struct {
 	ServiceInstanceGUID string `jsonry:"relationships.service_instance.data.guid,omitempty"`
 	// AppGUID is the application that this binding is attached to
 	AppGUID string `jsonry:"relationships.app.data.guid,omitempty"`
-	// AppName is the application name. It is not part of the API response, and is here as pragmatic convenience.
-	AppName string `jsonry:"-"`
+	// AgentName is the application name. It is not part of the API response, and is here as pragmatic convenience.
+	AgentName string `jsonry:"-"`
 	// AppSpaceGUID is the space guid of the app. It is not part of the API response, and is here as pragmatic convenience.
 	AppSpaceGUID string `jsonry:"-"`
 	// LastOperation is the last operation on the service credential binding

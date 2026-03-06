@@ -25,22 +25,22 @@ func (actor Actor) CreatePushPlans(
 
 	for _, manifestApplication := range manifest.Applications {
 		plan := PushPlan{
-			OrgGUID:     orgGUID,
-			SpaceGUID:   spaceGUID,
-			Application: nameToApp[manifestApplication.Name],
-			BitsPath:    manifestApplication.Path,
+			OrgGUID:   orgGUID,
+			SpaceGUID: spaceGUID,
+			Agent:     nameToApp[manifestApplication.Name],
+			BitsPath:  manifestApplication.Path,
 		}
 
 		if manifestApplication.Lifecycle != "" {
-			plan.Application.LifecycleType = manifestApplication.Lifecycle
+			plan.Agent.LifecycleType = manifestApplication.Lifecycle
 		}
 
 		if overrides.Lifecycle != "" {
-			plan.Application.LifecycleType = overrides.Lifecycle
+			plan.Agent.LifecycleType = overrides.Lifecycle
 		}
 
 		if overrides.CNBCredentials != nil {
-			plan.Application.Credentials = overrides.CNBCredentials
+			plan.Agent.Credentials = overrides.CNBCredentials
 		}
 
 		if manifestApplication.Docker != nil {
@@ -66,8 +66,8 @@ func (actor Actor) CreatePushPlans(
 	return pushPlans, warnings, nil
 }
 
-func (actor Actor) generateAppNameToApplicationMapping(applications []resources.Application) map[string]resources.Application {
-	nameToApp := make(map[string]resources.Application, len(applications))
+func (actor Actor) generateAppNameToApplicationMapping(applications []resources.Agent) map[string]resources.Agent {
+	nameToApp := make(map[string]resources.Agent, len(applications))
 	for _, app := range applications {
 		nameToApp[app.Name] = app
 	}

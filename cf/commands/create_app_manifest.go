@@ -42,7 +42,7 @@ func (cmd *CreateAppManifest) MetaData() commandregistry.CommandMetadata {
 		Name:        "create-app-manifest",
 		Description: T("Create an app manifest for an app that has been pushed successfully"),
 		Usage: []string{
-			T("CF_NAME create-app-manifest APP_NAME [-p /path/to/<app-name>-manifest.yml ]"),
+			T("CF_NAME create-app-manifest AGENT_NAME [-p /path/to/<app-name>-manifest.yml ]"),
 		},
 		Flags: fs,
 	}
@@ -50,7 +50,7 @@ func (cmd *CreateAppManifest) MetaData() commandregistry.CommandMetadata {
 
 func (cmd *CreateAppManifest) Requirements(requirementsFactory requirements.Factory, fc flags.FlagContext) ([]requirements.Requirement, error) {
 	if len(fc.Args()) != 1 {
-		cmd.ui.Failed(T("Incorrect Usage. Requires APP_NAME as argument\n\n") + commandregistry.Commands.CommandUsage("create-app-manifest"))
+		cmd.ui.Failed(T("Incorrect Usage. Requires AGENT_NAME as argument\n\n") + commandregistry.Commands.CommandUsage("create-app-manifest"))
 		return nil, fmt.Errorf("Incorrect usage: %d arguments of %d required", len(fc.Args()), 1)
 	}
 
@@ -117,7 +117,7 @@ func (cmd *CreateAppManifest) Execute(c flags.FlagContext) error {
 	return nil
 }
 
-func (cmd *CreateAppManifest) createManifest(app models.Application) error {
+func (cmd *CreateAppManifest) createManifest(app models.Agent) error {
 	cmd.manifest.Memory(app.Name, app.Memory)
 	cmd.manifest.Instances(app.Name, app.InstanceCount)
 	cmd.manifest.Stack(app.Name, app.Stack.Name)

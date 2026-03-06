@@ -65,7 +65,7 @@ var _ = Describe("space-quotas command", func() {
 				{
 					Quota: resources.Quota{
 						Name: "space-quota-1",
-						Apps: resources.AppLimit{
+						Apps: resources.AgentLimit{
 							TotalMemory:       &types.NullInt{Value: 1048576, IsSet: true},
 							InstanceMemory:    &types.NullInt{Value: 32, IsSet: true},
 							TotalAppInstances: &types.NullInt{Value: 3, IsSet: true},
@@ -99,7 +99,7 @@ var _ = Describe("space-quotas command", func() {
 			orgGUID := fakeActor.GetSpaceQuotasByOrgGUIDArgsForCall(0)
 			Expect(orgGUID).To(Equal(fakeConfig.TargetedOrganization().GUID))
 
-			Expect(testUI.Out).To(Say(`name\s+total memory\s+instance memory\s+routes\s+service instances\s+paid service plans\s+app instances\s+route ports\s+log volume per second`))
+			Expect(testUI.Out).To(Say(`name\s+total memory\s+instance memory\s+routes\s+service instances\s+paid service plans\s+agent instances\s+route ports\s+log volume per second`))
 			Expect(testUI.Out).To(Say(`space-quota-1\s+1T\s+32M\s+5\s+3\s+allowed\s+3\s+2\s+512B`))
 		})
 
@@ -109,7 +109,7 @@ var _ = Describe("space-quotas command", func() {
 					{
 						Quota: resources.Quota{
 							Name: "default",
-							Apps: resources.AppLimit{
+							Apps: resources.AgentLimit{
 								TotalMemory:       &types.NullInt{Value: 0, IsSet: false},
 								InstanceMemory:    &types.NullInt{Value: 0, IsSet: false},
 								TotalAppInstances: &types.NullInt{Value: 0, IsSet: false},
@@ -132,7 +132,7 @@ var _ = Describe("space-quotas command", func() {
 
 			It("should convert default values from the API into readable outputs", func() {
 				Expect(executeErr).NotTo(HaveOccurred())
-				Expect(testUI.Out).To(Say(`name\s+total memory\s+instance memory\s+routes\s+service instances\s+paid service plans\s+app instances\s+route ports\s+log volume per second`))
+				Expect(testUI.Out).To(Say(`name\s+total memory\s+instance memory\s+routes\s+service instances\s+paid service plans\s+agent instances\s+route ports\s+log volume per second`))
 				Expect(testUI.Out).To(Say(`default\s+unlimited\s+unlimited\s+unlimited\s+unlimited\s+allowed\s+unlimited\s+unlimited\s+unlimited`))
 
 			})

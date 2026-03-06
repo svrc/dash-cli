@@ -66,9 +66,9 @@ var _ = Describe("i18n", func() {
 				It("interpolates them properly", func() {
 					translationFunc, err := GetTranslationFunc(fakeConfig)
 					Expect(err).ToNot(HaveOccurred())
-					translated := translationFunc("\nApp {{.AppName}} was started using this command `{{.Command}}`\n", map[string]interface{}{
-						"AppName": "some-app-name",
-						"Command": "some-command-name",
+					translated := translationFunc("\nApp {{.AgentName}} was started using this command `{{.Command}}`\n", map[string]interface{}{
+						"AgentName": "some-app-name",
+						"Command":   "some-command-name",
 					})
 					Expect(translated).To(Equal("\nL'application some-app-name a été démarrée avec la commande `some-command-name`\n"))
 				})

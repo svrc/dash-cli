@@ -45,9 +45,9 @@ var _ = Describe("SSHOptions", func() {
 					args = append(args, "app-1")
 				})
 
-				It("populates the AppName field", func() {
+				It("populates the AgentName field", func() {
 					Expect(parseError).NotTo(HaveOccurred())
-					Expect(opts.AppName).To(Equal("app-1"))
+					Expect(opts.AgentName).To(Equal("app-1"))
 				})
 			})
 
@@ -56,9 +56,9 @@ var _ = Describe("SSHOptions", func() {
 					args = append(args, "-i", "3", "app-1")
 				})
 
-				It("populates the AppName field", func() {
+				It("populates the AgentName field", func() {
 					Expect(parseError).NotTo(HaveOccurred())
-					Expect(opts.AppName).To(Equal("app-1"))
+					Expect(opts.AgentName).To(Equal("app-1"))
 				})
 			})
 		})
@@ -71,7 +71,7 @@ var _ = Describe("SSHOptions", func() {
 			It("disables host key validation", func() {
 				Expect(parseError).ToNot(HaveOccurred())
 				Expect(opts.SkipHostValidation).To(BeTrue())
-				Expect(opts.AppName).To(Equal("app-name"))
+				Expect(opts.AgentName).To(Equal("app-name"))
 			})
 		})
 
@@ -83,7 +83,7 @@ var _ = Describe("SSHOptions", func() {
 			It("disables host key validation", func() {
 				Expect(parseError).ToNot(HaveOccurred())
 				Expect(opts.SkipHostValidation).To(BeTrue())
-				Expect(opts.AppName).To(Equal("app-name"))
+				Expect(opts.AgentName).To(Equal("app-name"))
 			})
 		})
 
@@ -155,7 +155,7 @@ var _ = Describe("SSHOptions", func() {
 				It("handles the app and command correctly", func() {
 					Expect(opts.SkipHostValidation).To(BeTrue())
 					Expect(opts.TerminalRequest).To(Equal(options.RequestTTYYes))
-					Expect(opts.AppName).To(Equal("app-name"))
+					Expect(opts.AgentName).To(Equal("app-name"))
 					Expect(opts.Command).To(ConsistOf("true"))
 				})
 			})
@@ -168,7 +168,7 @@ var _ = Describe("SSHOptions", func() {
 				It("handles the app and command correctly", func() {
 					Expect(opts.SkipHostValidation).To(BeTrue())
 					Expect(opts.TerminalRequest).To(Equal(options.RequestTTYYes))
-					Expect(opts.AppName).To(Equal("app-name"))
+					Expect(opts.AgentName).To(Equal("app-name"))
 					Expect(opts.Command).To(ConsistOf("echo", "-n", "hello!"))
 				})
 			})
@@ -289,7 +289,7 @@ var _ = Describe("SSHOptions", func() {
 			It("indicates that no remote command should be run", func() {
 				Expect(parseError).ToNot(HaveOccurred())
 				Expect(opts.SkipRemoteExecution).To(BeTrue())
-				Expect(opts.AppName).To(Equal("app-name"))
+				Expect(opts.AgentName).To(Equal("app-name"))
 			})
 		})
 	})

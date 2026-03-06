@@ -59,19 +59,19 @@ var _ = Describe("Actualize", func() {
 		Expect(eStream).ToNot(BeNil())
 		Expect(progressBar).To(Equal(fakeProgressBar))
 
-		pushPlan.Application.GUID = "successful-app-guid"
+		pushPlan.Agent.GUID = "successful-app-guid"
 		successfulChangeAppFuncCallCount++
 		return pushPlan, nil, nil
 	}
 
 	warningChangeAppFunc := func(pushPlan PushPlan, eventStream chan<- *PushEvent, progressBar ProgressBar) (PushPlan, Warnings, error) {
-		pushPlan.Application.GUID = "warning-app-guid"
+		pushPlan.Agent.GUID = "warning-app-guid"
 		warningChangeAppFuncCallCount++
 		return pushPlan, Warnings{"warning-1", "warning-2"}, nil
 	}
 
 	errorChangeAppFunc := func(pushPlan PushPlan, eventStream chan<- *PushEvent, progressBar ProgressBar) (PushPlan, Warnings, error) {
-		pushPlan.Application.GUID = "error-app-guid"
+		pushPlan.Agent.GUID = "error-app-guid"
 		errorChangeAppFuncCallCount++
 		return pushPlan, nil, errors.New("some error")
 	}
@@ -85,7 +85,7 @@ var _ = Describe("Actualize", func() {
 
 		fakeProgressBar = new(v7pushactionfakes.FakeProgressBar)
 		plan = PushPlan{
-			Application: resources.Application{
+			Agent: resources.Agent{
 				Name: "some-app",
 				GUID: "some-app-guid",
 			},
@@ -115,10 +115,10 @@ var _ = Describe("Actualize", func() {
 			})
 
 			It("iterates over the actor's ChangeApplicationSequence", func() {
-				expectedPlan.Application.GUID = "successful-app-guid"
+				expectedPlan.Agent.GUID = "successful-app-guid"
 				Eventually(eventStream).Should(Receive(Equal(&PushEvent{Plan: expectedPlan})))
 
-				expectedPlan.Application.GUID = "warning-app-guid"
+				expectedPlan.Agent.GUID = "warning-app-guid"
 				Eventually(eventStream).Should(Receive(Equal(&PushEvent{Plan: expectedPlan, Warnings: Warnings{"warning-1", "warning-2"}})))
 
 				Expect(successfulChangeAppFuncCallCount).To(Equal(1))
@@ -138,7 +138,7 @@ var _ = Describe("Actualize", func() {
 			})
 
 			It("iterates over the actor's ChangeApplicationSequence", func() {
-				expectedPlan.Application.GUID = "error-app-guid"
+				expectedPlan.Agent.GUID = "error-app-guid"
 				Eventually(eventStream).Should(Receive(Equal(&PushEvent{Plan: expectedPlan, Err: errors.New("some error")})))
 
 				Expect(successfulChangeAppFuncCallCount).To(Equal(0))

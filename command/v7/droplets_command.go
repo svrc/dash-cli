@@ -12,9 +12,9 @@ import (
 type DropletsCommand struct {
 	BaseCommand
 
-	RequiredArgs    flag.AppName `positional-args:"yes"`
-	usage           interface{}  `usage:"CF_NAME droplets APP_NAME"`
-	relatedCommands interface{}  `related_commands:"set-droplet, create-package, packages, app, push"`
+	RequiredArgs    flag.AgentName `positional-args:"yes"`
+	usage           interface{}    `usage:"CF_NAME droplets AGENT_NAME"`
+	relatedCommands interface{}    `related_commands:"set-droplet, create-package, packages, agent, push"`
 }
 
 func (cmd DropletsCommand) Execute(args []string) error {
@@ -29,15 +29,15 @@ func (cmd DropletsCommand) Execute(args []string) error {
 		return err
 	}
 
-	cmd.UI.DisplayTextWithFlavor("Getting droplets of app {{.AppName}} in org {{.CurrentOrg}} / space {{.CurrentSpace}} as {{.CurrentUser}}...", map[string]interface{}{
-		"AppName":      cmd.RequiredArgs.AppName,
+	cmd.UI.DisplayTextWithFlavor("Getting droplets of agent {{.AgentName}} in org {{.CurrentOrg}} / space {{.CurrentSpace}} as {{.CurrentUser}}...", map[string]interface{}{
+		"AgentName":    cmd.RequiredArgs.AgentName,
 		"CurrentSpace": cmd.Config.TargetedSpace().Name,
 		"CurrentOrg":   cmd.Config.TargetedOrganization().Name,
 		"CurrentUser":  user.Name,
 	})
 	cmd.UI.DisplayNewline()
 
-	droplets, warnings, err := cmd.Actor.GetApplicationDroplets(cmd.RequiredArgs.AppName, cmd.Config.TargetedSpace().GUID)
+	droplets, warnings, err := cmd.Actor.GetApplicationDroplets(cmd.RequiredArgs.AgentName, cmd.Config.TargetedSpace().GUID)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		return err

@@ -37,10 +37,10 @@ var _ = Describe("get-readiness-health-check Command", func() {
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
-		app = "some-app"
+		app = "some-agent"
 
 		cmd = GetReadinessHealthCheckCommand{
-			RequiredArgs: flag.AppName{AppName: app},
+			RequiredArgs: flag.AgentName{AgentName: app},
 
 			BaseCommand: BaseCommand{
 				UI:          testUI,
@@ -94,25 +94,25 @@ var _ = Describe("get-readiness-health-check Command", func() {
 		})
 	})
 
-	When("getting the application process readiness health checks returns an error", func() {
+	When("getting the agent process readiness health checks returns an error", func() {
 		var expectedErr error
 
 		BeforeEach(func() {
-			expectedErr = actionerror.ApplicationNotFoundError{Name: app}
+			expectedErr = actionerror.AgentNotFoundError{Name: app}
 			fakeActor.GetApplicationProcessReadinessHealthChecksByNameAndSpaceReturns(nil, v7action.Warnings{"warning-1", "warning-2"}, expectedErr)
 		})
 
 		It("returns the error and prints warnings", func() {
-			Expect(executeErr).To(Equal(actionerror.ApplicationNotFoundError{Name: app}))
+			Expect(executeErr).To(Equal(actionerror.AgentNotFoundError{Name: app}))
 
-			Expect(testUI.Out).To(Say("Getting readiness health check type for app some-app in org some-org / space some-space as steve..."))
+			Expect(testUI.Out).To(Say("Getting readiness health check type for agent some-agent in org some-org / space some-space as steve..."))
 
 			Expect(testUI.Err).To(Say("warning-1"))
 			Expect(testUI.Err).To(Say("warning-2"))
 		})
 	})
 
-	When("app has no processes", func() {
+	When("agent has no processes", func() {
 		BeforeEach(func() {
 			fakeActor.GetApplicationProcessReadinessHealthChecksByNameAndSpaceReturns(
 				[]v7action.ProcessReadinessHealthCheck{},
@@ -123,17 +123,17 @@ var _ = Describe("get-readiness-health-check Command", func() {
 		It("displays a message that there are no processes", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 
-			Expect(testUI.Out).To(Say("Getting readiness health check type for app some-app in org some-org / space some-space as steve..."))
-			Expect(testUI.Out).To(Say("App has no processes"))
+			Expect(testUI.Out).To(Say("Getting readiness health check type for agent some-agent in org some-org / space some-space as steve..."))
+			Expect(testUI.Out).To(Say("Agent has no processes"))
 
 			Expect(fakeActor.GetApplicationProcessReadinessHealthChecksByNameAndSpaceCallCount()).To(Equal(1))
 			appName, spaceGUID := fakeActor.GetApplicationProcessReadinessHealthChecksByNameAndSpaceArgsForCall(0)
-			Expect(appName).To(Equal("some-app"))
+			Expect(appName).To(Equal("some-agent"))
 			Expect(spaceGUID).To(Equal("some-space-guid"))
 		})
 	})
 
-	When("app has processes", func() {
+	When("agent has processes", func() {
 		BeforeEach(func() {
 			appProcessReadinessHealthChecks := []v7action.ProcessReadinessHealthCheck{
 				{ProcessType: constant.ProcessTypeWeb, HealthCheckType: constant.HTTP, Endpoint: "/foo", InvocationTimeout: 10, Interval: 2},
@@ -146,7 +146,7 @@ var _ = Describe("get-readiness-health-check Command", func() {
 		It("prints the readiness health check type of each process and warnings", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 
-			Expect(testUI.Out).To(Say("Getting readiness health check type for app some-app in org some-org / space some-space as steve..."))
+			Expect(testUI.Out).To(Say("Getting readiness health check type for agent some-agent in org some-org / space some-space as steve..."))
 			Expect(testUI.Out).To(Say(`process\s+type\s+endpoint\s+\(for http\)\s+invocation timeout\s+interval\n`))
 			Expect(testUI.Out).To(Say(`web\s+http\s+/foo\s+10\s+2\n`))
 			Expect(testUI.Out).To(Say(`queue\s+port\s+\n`))
@@ -154,7 +154,7 @@ var _ = Describe("get-readiness-health-check Command", func() {
 
 			Expect(fakeActor.GetApplicationProcessReadinessHealthChecksByNameAndSpaceCallCount()).To(Equal(1))
 			appName, spaceGUID := fakeActor.GetApplicationProcessReadinessHealthChecksByNameAndSpaceArgsForCall(0)
-			Expect(appName).To(Equal("some-app"))
+			Expect(appName).To(Equal("some-agent"))
 			Expect(spaceGUID).To(Equal("some-space-guid"))
 		})
 	})

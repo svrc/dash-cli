@@ -233,10 +233,10 @@ func (cmd ServiceCommand) displaySharedTo(serviceInstanceWithDetails v7action.Se
 }
 
 func (cmd ServiceCommand) displayBoundApps(serviceInstanceWithDetails v7action.ServiceInstanceDetails) {
-	cmd.UI.DisplayText("Showing bound apps:")
+	cmd.UI.DisplayText("Showing bound agents:")
 
 	if len(serviceInstanceWithDetails.BoundApps) == 0 {
-		cmd.UI.DisplayText(indent + "There are no bound apps for this service instance.")
+		cmd.UI.DisplayText(indent + "There are no bound agents for this service instance.")
 		cmd.UI.DisplayNewline()
 		return
 	}
@@ -246,15 +246,15 @@ func (cmd ServiceCommand) displayBoundApps(serviceInstanceWithDetails v7action.S
 	bindings := serviceInstanceWithDetails.BoundApps
 	// sort by app name, then by created at descending
 	sort.Slice(bindings, func(i, j int) bool {
-		if bindings[i].AppName == bindings[j].AppName {
+		if bindings[i].AgentName == bindings[j].AgentName {
 			return bindings[i].CreatedAt > bindings[j].CreatedAt
 		}
-		return bindings[i].AppName < bindings[j].AppName
+		return bindings[i].AgentName < bindings[j].AgentName
 	})
 
 	for _, app := range bindings {
 		table = append(table, []string{
-			app.AppName,
+			app.AgentName,
 			app.Name,
 			fmt.Sprintf("%s %s", app.LastOperation.Type, app.LastOperation.State),
 			app.LastOperation.Description,

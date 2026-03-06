@@ -18,9 +18,9 @@ import (
 	. "github.com/onsi/gomega/gbytes"
 )
 
-var _ = Describe("apps Command", func() {
+var _ = Describe("agents Command", func() {
 	var (
-		cmd             v7.AppsCommand
+		cmd             v7.AgentsCommand
 		testUI          *ui.UI
 		fakeConfig      *commandfakes.FakeConfig
 		fakeSharedActor *commandfakes.FakeSharedActor
@@ -38,7 +38,7 @@ var _ = Describe("apps Command", func() {
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
 
-		cmd = v7.AppsCommand{
+		cmd = v7.AgentsCommand{
 			BaseCommand: v7.BaseCommand{
 				UI:          testUI,
 				Config:      fakeConfig,
@@ -95,18 +95,18 @@ var _ = Describe("apps Command", func() {
 		})
 	})
 
-	When("getting the applications returns an error", func() {
+	When("getting the agents returns an error", func() {
 		var expectedErr error
 
 		BeforeEach(func() {
 			expectedErr = ccerror.RequestError{}
-			fakeActor.GetAppSummariesForSpaceReturns([]v7action.ApplicationSummary{}, v7action.Warnings{"warning-1", "warning-2"}, expectedErr)
+			fakeActor.GetAppSummariesForSpaceReturns([]v7action.AgentSummary{}, v7action.Warnings{"warning-1", "warning-2"}, expectedErr)
 		})
 
 		It("returns the error and prints warnings", func() {
 			Expect(executeErr).To(Equal(ccerror.RequestError{}))
 
-			Expect(testUI.Out).To(Say(`Getting apps in org some-org / space some-space as steve\.\.\.`))
+			Expect(testUI.Out).To(Say(`Getting agents in org some-org / space some-space as steve\.\.\.`))
 
 			Expect(testUI.Err).To(Say("warning-1"))
 			Expect(testUI.Err).To(Say("warning-2"))
@@ -118,11 +118,11 @@ var _ = Describe("apps Command", func() {
 
 		BeforeEach(func() {
 			expectedErr = ccerror.RequestError{}
-			fakeActor.GetAppSummariesForSpaceReturns([]v7action.ApplicationSummary{
+			fakeActor.GetAppSummariesForSpaceReturns([]v7action.AgentSummary{
 				{
-					Application: resources.Application{
-						GUID:  "app-guid",
-						Name:  "some-app",
+					Agent: resources.Agent{
+						GUID:  "agent-guid",
+						Name:  "some-agent",
 						State: constant.ApplicationStarted,
 					},
 					ProcessSummaries: []v7action.ProcessSummary{{Process: resources.Process{Type: "process-type"}}},
@@ -134,7 +134,7 @@ var _ = Describe("apps Command", func() {
 		It("returns the error and prints warnings", func() {
 			Expect(executeErr).To(Equal(ccerror.RequestError{}))
 
-			Expect(testUI.Out).To(Say(`Getting apps in org some-org / space some-space as steve\.\.\.`))
+			Expect(testUI.Out).To(Say(`Getting agents in org some-org / space some-space as steve\.\.\.`))
 
 			Expect(testUI.Err).To(Say("warning-1"))
 			Expect(testUI.Err).To(Say("warning-2"))
@@ -142,15 +142,15 @@ var _ = Describe("apps Command", func() {
 	})
 
 	When("the route actor does not return any errors", func() {
-		Context("with existing apps", func() {
+		Context("with existing agents", func() {
 			BeforeEach(func() {
 				lbLCVal := "least-connection"
 				lbLeastConnections := &lbLCVal
-				appSummaries := []v7action.ApplicationSummary{
+				appSummaries := []v7action.AgentSummary{
 					{
-						Application: resources.Application{
-							GUID:  "app-guid-1",
-							Name:  "some-app-1",
+						Agent: resources.Agent{
+							GUID:  "agent-guid-1",
+							Name:  "some-agent-1",
 							State: constant.ApplicationStarted,
 						},
 						ProcessSummaries: []v7action.ProcessSummary{
@@ -189,20 +189,20 @@ var _ = Describe("apps Command", func() {
 						},
 						Routes: []resources.Route{
 							{
-								Host:    "some-app-1",
-								URL:     "some-app-1.some-other-domain",
+								Host:    "some-agent-1",
+								URL:     "some-agent-1.some-other-domain",
 								Options: map[string]*string{"loadbalancing": lbLeastConnections},
 							},
 							{
-								Host: "some-app-1",
-								URL:  "some-app-1.some-domain",
+								Host: "some-agent-1",
+								URL:  "some-agent-1.some-domain",
 							},
 						},
 					},
 					{
-						Application: resources.Application{
-							GUID:  "app-guid-2",
-							Name:  "some-app-2",
+						Agent: resources.Agent{
+							GUID:  "agent-guid-2",
+							Name:  "some-agent-2",
 							State: constant.ApplicationStopped,
 						},
 						ProcessSummaries: []v7action.ProcessSummary{
@@ -224,8 +224,8 @@ var _ = Describe("apps Command", func() {
 						},
 						Routes: []resources.Route{
 							{
-								Host: "some-app-2",
-								URL:  "some-app-2.some-domain",
+								Host: "some-agent-2",
+								URL:  "some-agent-2.some-domain",
 							},
 						},
 					},
@@ -233,13 +233,13 @@ var _ = Describe("apps Command", func() {
 				fakeActor.GetAppSummariesForSpaceReturns(appSummaries, v7action.Warnings{"warning-1", "warning-2"}, nil)
 			})
 
-			It("prints the application summary and outputs warnings", func() {
+			It("prints the agent summary and outputs warnings", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 
-				Expect(testUI.Out).To(Say(`Getting apps in org some-org / space some-space as steve\.\.\.`))
+				Expect(testUI.Out).To(Say(`Getting agents in org some-org / space some-space as steve\.\.\.`))
 
 				Expect(testUI.Out).To(Say(`name\s+requested state\s+processes\s+routes`))
-				Expect(testUI.Out).To(Say(`some-app-1\s+started\s+web:2/2, console:0/0, worker:0/1\s+some-app-1.some-other-domain, some-app-1.some-domain`))
+				Expect(testUI.Out).To(Say(`some-agent-1\s+started\s+web:2/2, console:0/0, worker:0/1\s+some-agent-1.some-other-domain, some-agent-1.some-domain`))
 
 				Expect(testUI.Err).To(Say("warning-1"))
 				Expect(testUI.Err).To(Say("warning-2"))
@@ -252,13 +252,13 @@ var _ = Describe("apps Command", func() {
 			})
 		})
 
-		When("app does not have processes", func() {
+		When("agent does not have processes", func() {
 			BeforeEach(func() {
-				appSummaries := []v7action.ApplicationSummary{
+				appSummaries := []v7action.AgentSummary{
 					{
-						Application: resources.Application{
-							GUID:  "app-guid",
-							Name:  "some-app",
+						Agent: resources.Agent{
+							GUID:  "agent-guid",
+							Name:  "some-agent",
 							State: constant.ApplicationStarted,
 						},
 						ProcessSummaries: []v7action.ProcessSummary{},
@@ -267,13 +267,13 @@ var _ = Describe("apps Command", func() {
 				fakeActor.GetAppSummariesForSpaceReturns(appSummaries, v7action.Warnings{"warning"}, nil)
 			})
 
-			It("it does not request or display routes information for app", func() {
+			It("it does not request or display routes information for agent", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 
-				Expect(testUI.Out).To(Say(`Getting apps in org some-org / space some-space as steve\.\.\.`))
+				Expect(testUI.Out).To(Say(`Getting agents in org some-org / space some-space as steve\.\.\.`))
 
 				Expect(testUI.Out).To(Say(`name\s+requested state\s+processes\s+routes`))
-				Expect(testUI.Out).To(Say(`some-app\s+started\s+$`))
+				Expect(testUI.Out).To(Say(`some-agent\s+started\s+$`))
 				Expect(testUI.Err).To(Say("warning"))
 
 				Expect(fakeActor.GetAppSummariesForSpaceCallCount()).To(Equal(1))
@@ -284,16 +284,16 @@ var _ = Describe("apps Command", func() {
 			})
 		})
 
-		Context("with no apps", func() {
+		Context("with no agents", func() {
 			BeforeEach(func() {
-				fakeActor.GetAppSummariesForSpaceReturns([]v7action.ApplicationSummary{}, v7action.Warnings{"warning-1", "warning-2"}, nil)
+				fakeActor.GetAppSummariesForSpaceReturns([]v7action.AgentSummary{}, v7action.Warnings{"warning-1", "warning-2"}, nil)
 			})
 
-			It("displays there are no apps", func() {
+			It("displays there are no agents", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 
-				Expect(testUI.Out).To(Say(`Getting apps in org some-org / space some-space as steve\.\.\.`))
-				Expect(testUI.Out).To(Say("No apps found"))
+				Expect(testUI.Out).To(Say(`Getting agents in org some-org / space some-space as steve\.\.\.`))
+				Expect(testUI.Out).To(Say("No agents found"))
 			})
 
 		})
@@ -314,18 +314,18 @@ var _ = Describe("apps Command", func() {
 		BeforeEach(func() {
 			cmd.OmitStats = true
 
-			appSummaries := []v7action.ApplicationSummary{
+			appSummaries := []v7action.AgentSummary{
 				{
-					Application: resources.Application{
-						GUID:  "app-guid-1",
-						Name:  "some-app-1",
+					Agent: resources.Agent{
+						GUID:  "agent-guid-1",
+						Name:  "some-agent-1",
 						State: constant.ApplicationStarted,
 					},
 					ProcessSummaries: []v7action.ProcessSummary{},
 					Routes: []resources.Route{
 						{
-							Host: "some-app-1",
-							URL:  "some-app-1.some-domain",
+							Host: "some-agent-1",
+							URL:  "some-agent-1.some-domain",
 						},
 					},
 				},
@@ -334,13 +334,13 @@ var _ = Describe("apps Command", func() {
 
 		})
 
-		It("prints the application summary without process information", func() {
+		It("prints the agent summary without process information", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 
-			Expect(testUI.Out).To(Say(`Getting apps in org some-org / space some-space as steve\.\.\.`))
+			Expect(testUI.Out).To(Say(`Getting agents in org some-org / space some-space as steve\.\.\.`))
 
 			Expect(testUI.Out).To(Say(`name\s+requested state\s+routes`))
-			Expect(testUI.Out).To(Say(`some-app-1\s+started\s+some-app-1.some-domain`))
+			Expect(testUI.Out).To(Say(`some-agent-1\s+started\s+some-agent-1.some-domain`))
 			Expect(fakeActor.GetAppSummariesForSpaceCallCount()).To(Equal(1))
 			_, _, omitStats := fakeActor.GetAppSummariesForSpaceArgsForCall(0)
 			Expect(omitStats).To(Equal(true))

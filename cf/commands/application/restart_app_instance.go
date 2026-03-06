@@ -30,7 +30,7 @@ func (cmd *RestartAppInstance) MetaData() commandregistry.CommandMetadata {
 		Name:        "restart-app-instance",
 		Description: T("Terminate the running application Instance at the given index and instantiate a new instance of the application with the same index"),
 		Usage: []string{
-			T("CF_NAME restart-app-instance APP_NAME INDEX"),
+			T("CF_NAME restart-app-instance AGENT_NAME INDEX"),
 		},
 	}
 }
@@ -71,11 +71,11 @@ func (cmd *RestartAppInstance) Execute(fc flags.FlagContext) error {
 		return errors.New(T("Instance must be a non-negative integer"))
 	}
 
-	cmd.ui.Say(T("Restarting instance {{.Instance}} of application {{.AppName}} as {{.Username}}",
+	cmd.ui.Say(T("Restarting instance {{.Instance}} of application {{.AgentName}} as {{.Username}}",
 		map[string]interface{}{
-			"Instance": instance,
-			"AppName":  terminal.EntityNameColor(app.Name),
-			"Username": terminal.EntityNameColor(cmd.config.Username()),
+			"Instance":  instance,
+			"AgentName": terminal.EntityNameColor(app.Name),
+			"Username":  terminal.EntityNameColor(cmd.config.Username()),
 		}))
 
 	err = cmd.appInstancesRepo.DeleteInstance(app.GUID, instance)

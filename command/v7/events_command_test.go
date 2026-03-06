@@ -42,7 +42,7 @@ var _ = Describe("events Command", func() {
 		fakeConfig.BinaryNameReturns(binaryName)
 
 		cmd = EventsCommand{
-			RequiredArgs: flag.AppName{AppName: "some-app"},
+			RequiredArgs: flag.AgentName{AgentName: "some-agent"},
 			BaseCommand: BaseCommand{
 				UI:          testUI,
 				Config:      fakeConfig,
@@ -106,7 +106,7 @@ var _ = Describe("events Command", func() {
 		It("returns the error and prints warnings", func() {
 			Expect(executeErr).To(Equal(ccerror.RequestError{}))
 
-			Expect(testUI.Out).To(Say(`Getting events for app some-app in org some-org / space some-space as steve\.\.\.`))
+			Expect(testUI.Out).To(Say(`Getting events for agent some-agent in org some-org / space some-space as steve\.\.\.`))
 
 			Expect(testUI.Err).To(Say("warning-1"))
 			Expect(testUI.Err).To(Say("warning-2"))
@@ -125,13 +125,13 @@ var _ = Describe("events Command", func() {
 			events := []v7action.Event{
 				{
 					GUID:      "some-event-guid-1",
-					Type:      "audit.app.wow",
+					Type:      "audit.agent.wow",
 					ActorName: "user1",
 					Time:      createdAtOne,
 				},
 				{
 					GUID:        "some-event-guid-2",
-					Type:        "audit.app.cool",
+					Type:        "audit.agent.cool",
 					ActorName:   "user2",
 					Time:        createdAtTwo,
 					Description: `"hello": "world"`,
@@ -146,12 +146,12 @@ var _ = Describe("events Command", func() {
 			Expect(errOne).ToNot(HaveOccurred())
 			Expect(errTwo).ToNot(HaveOccurred())
 
-			Expect(testUI.Out).To(Say(`Getting events for app some-app in org some-org / space some-space as steve\.\.\.`))
+			Expect(testUI.Out).To(Say(`Getting events for agent some-agent in org some-org / space some-space as steve\.\.\.`))
 			Expect(testUI.Out).To(Say("\n"))
 
 			Expect(testUI.Out).To(Say(`time\s+event\s+actor\s+description`))
-			Expect(testUI.Out).To(Say(`%s\s+audit.app.wow\s+user1\s+`, regexp.QuoteMeta(createdAtOne.Local().Format("2006-01-02T15:04:05.00-0700"))))
-			Expect(testUI.Out).To(Say(`%s\s+audit.app.cool\s+user2\s+`, regexp.QuoteMeta(createdAtTwo.Local().Format("2006-01-02T15:04:05.00-0700"))))
+			Expect(testUI.Out).To(Say(`%s\s+audit.agent.wow\s+user1\s+`, regexp.QuoteMeta(createdAtOne.Local().Format("2006-01-02T15:04:05.00-0700"))))
+			Expect(testUI.Out).To(Say(`%s\s+audit.agent.cool\s+user2\s+`, regexp.QuoteMeta(createdAtTwo.Local().Format("2006-01-02T15:04:05.00-0700"))))
 			Expect(testUI.Out).To(Say(`"hello": "world"`))
 
 			Expect(testUI.Err).To(Say("warning-1"))
@@ -159,12 +159,12 @@ var _ = Describe("events Command", func() {
 
 			Expect(fakeActor.GetRecentEventsByApplicationNameAndSpaceCallCount()).To(Equal(1))
 			appName, spaceGUID := fakeActor.GetRecentEventsByApplicationNameAndSpaceArgsForCall(0)
-			Expect(appName).To(Equal("some-app"))
+			Expect(appName).To(Equal("some-agent"))
 			Expect(spaceGUID).To(Equal("some-space-guid"))
 		})
 	})
 
-	When("getting the application events returns no events", func() {
+	When("getting the agent events returns no events", func() {
 		BeforeEach(func() {
 			fakeActor.GetRecentEventsByApplicationNameAndSpaceReturns([]v7action.Event{}, v7action.Warnings{"warning-1", "warning-2"}, nil)
 		})
@@ -172,7 +172,7 @@ var _ = Describe("events Command", func() {
 		It("displays there are no events", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 
-			Expect(testUI.Out).To(Say(`Getting events for app some-app in org some-org / space some-space as steve\.\.\.`))
+			Expect(testUI.Out).To(Say(`Getting events for agent some-agent in org some-org / space some-space as steve\.\.\.`))
 			Expect(testUI.Out).To(Say("No events found"))
 
 			Expect(testUI.Err).To(Say("warning-1"))

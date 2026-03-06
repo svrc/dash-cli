@@ -7,14 +7,14 @@ import (
 	"path/filepath"
 	"runtime"
 
-    "errors"
+	"errors"
 
-    "code.dash.sh/cli/v9/cf/api/applicationbits"
+	"code.cloudfoundry.org/gofileutils/fileutils"
+	"code.dash.sh/cli/v9/cf/api/applicationbits"
 	"code.dash.sh/cli/v9/cf/api/resources"
 	"code.dash.sh/cli/v9/cf/appfiles"
 	. "code.dash.sh/cli/v9/cf/i18n"
 	"code.dash.sh/cli/v9/cf/models"
-	"code.cloudfoundry.org/gofileutils/fileutils"
 )
 
 const windowsPathPrefix = `\\?\`
@@ -26,7 +26,7 @@ type PushActor interface {
 	ProcessPath(dirOrZipFile string, f func(string) error) error
 	GatherFiles(localFiles []models.AppFileFields, appDir string, uploadDir string, useCache bool) ([]resources.AppFileResource, bool, error)
 	ValidateAppParams(apps []models.AppParams) []error
-	MapManifestRoute(routeName string, app models.Application, appParamsFromContext models.AppParams) error
+	MapManifestRoute(routeName string, app models.Agent, appParamsFromContext models.AppParams) error
 }
 
 type PushActorImpl struct {
@@ -193,24 +193,24 @@ func (actor PushActorImpl) ValidateAppParams(apps []models.AppParams) []error {
 
 		if app.Routes != nil {
 			if app.Hosts != nil {
-				errs = append(errs, errors.New(T("Application {{.AppName}} must not be configured with both 'routes' and 'host'/'hosts'", map[string]interface{}{"AppName": appName})))
+				errs = append(errs, errors.New(T("Agent {{.AgentName}} must not be configured with both 'routes' and 'host'/'hosts'", map[string]interface{}{"AgentName": appName})))
 			}
 
 			if app.Domains != nil {
-				errs = append(errs, errors.New(T("Application {{.AppName}} must not be configured with both 'routes' and 'domain'/'domains'", map[string]interface{}{"AppName": appName})))
+				errs = append(errs, errors.New(T("Agent {{.AgentName}} must not be configured with both 'routes' and 'domain'/'domains'", map[string]interface{}{"AgentName": appName})))
 			}
 
 			if app.NoHostname != nil {
-				errs = append(errs, errors.New(T("Application {{.AppName}} must not be configured with both 'routes' and 'no-hostname'", map[string]interface{}{"AppName": appName})))
+				errs = append(errs, errors.New(T("Agent {{.AgentName}} must not be configured with both 'routes' and 'no-hostname'", map[string]interface{}{"AgentName": appName})))
 			}
 		}
 
 		if app.BuildpackURL != nil && app.DockerImage != nil {
-			errs = append(errs, errors.New(T("Application {{.AppName}} must not be configured with both 'buildpack' and 'docker'", map[string]interface{}{"AppName": appName})))
+			errs = append(errs, errors.New(T("Agent {{.AgentName}} must not be configured with both 'buildpack' and 'docker'", map[string]interface{}{"AgentName": appName})))
 		}
 
 		if app.Path != nil && app.DockerImage != nil {
-			errs = append(errs, errors.New(T("Application {{.AppName}} must not be configured with both 'docker' and 'path'", map[string]interface{}{"AppName": appName})))
+			errs = append(errs, errors.New(T("Agent {{.AgentName}} must not be configured with both 'docker' and 'path'", map[string]interface{}{"AgentName": appName})))
 		}
 	}
 
@@ -221,6 +221,6 @@ func (actor PushActorImpl) ValidateAppParams(apps []models.AppParams) []error {
 	return nil
 }
 
-func (actor PushActorImpl) MapManifestRoute(routeName string, app models.Application, appParamsFromContext models.AppParams) error {
+func (actor PushActorImpl) MapManifestRoute(routeName string, app models.Agent, appParamsFromContext models.AppParams) error {
 	return actor.routeActor.FindAndBindRoute(routeName, app, appParamsFromContext)
 }

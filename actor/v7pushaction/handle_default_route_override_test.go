@@ -29,13 +29,13 @@ var _ = Describe("HandleDefaultRouteOverride", func() {
 	When("the manifest has the no-route field", func() {
 		BeforeEach(func() {
 			originalManifest = manifestparser.Manifest{
-				Applications: []manifestparser.Application{{NoRoute: true}},
+				Applications: []manifestparser.Agent{{NoRoute: true}},
 			}
 		})
 		It("does not add default route", func() {
 			Expect(executeErr).NotTo(HaveOccurred())
 			Expect(transformedManifest).To(Equal(manifestparser.Manifest{
-				Applications: []manifestparser.Application{{NoRoute: true}},
+				Applications: []manifestparser.Agent{{NoRoute: true}},
 			}))
 		})
 
@@ -44,13 +44,13 @@ var _ = Describe("HandleDefaultRouteOverride", func() {
 	When("the manifest has the random-route field", func() {
 		BeforeEach(func() {
 			originalManifest = manifestparser.Manifest{
-				Applications: []manifestparser.Application{{RandomRoute: true}},
+				Applications: []manifestparser.Agent{{RandomRoute: true}},
 			}
 		})
 		It("does not add default route", func() {
 			Expect(executeErr).NotTo(HaveOccurred())
 			Expect(transformedManifest).To(Equal(manifestparser.Manifest{
-				Applications: []manifestparser.Application{{RandomRoute: true}},
+				Applications: []manifestparser.Agent{{RandomRoute: true}},
 			}))
 
 		})
@@ -63,13 +63,13 @@ var _ = Describe("HandleDefaultRouteOverride", func() {
 	When("the manifest has no routing fields", func() {
 		BeforeEach(func() {
 			originalManifest = manifestparser.Manifest{
-				Applications: []manifestparser.Application{{}},
+				Applications: []manifestparser.Agent{{}},
 			}
 		})
 		It("does add default route", func() {
 			Expect(executeErr).NotTo(HaveOccurred())
 			Expect(transformedManifest).To(Equal(manifestparser.Manifest{
-				Applications: []manifestparser.Application{{DefaultRoute: true}},
+				Applications: []manifestparser.Agent{{DefaultRoute: true}},
 			}))
 
 		})

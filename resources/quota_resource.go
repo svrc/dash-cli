@@ -12,22 +12,22 @@ type Quota struct {
 	// Name is the name of the organization quota
 	Name string `json:"name"`
 	// Apps contain the various limits that are associated with applications
-	Apps AppLimit `json:"apps"`
+	Apps AgentLimit `json:"apps"`
 	// Services contain the various limits that are associated with services
 	Services ServiceLimit `json:"services"`
 	// Routes contain the various limits that are associated with routes
 	Routes RouteLimit `json:"routes"`
 }
 
-type AppLimit struct {
+type AgentLimit struct {
 	TotalMemory       *types.NullInt `json:"total_memory_in_mb,omitempty"`
 	InstanceMemory    *types.NullInt `json:"per_process_memory_in_mb,omitempty"`
 	TotalAppInstances *types.NullInt `json:"total_instances,omitempty"`
 	TotalLogVolume    *types.NullInt `json:"log_rate_limit_in_bytes_per_second,omitempty"`
 }
 
-func (al *AppLimit) UnmarshalJSON(rawJSON []byte) error {
-	type Alias AppLimit
+func (al *AgentLimit) UnmarshalJSON(rawJSON []byte) error {
+	type Alias AgentLimit
 
 	var aux Alias
 	err := json.Unmarshal(rawJSON, &aux)
@@ -35,7 +35,7 @@ func (al *AppLimit) UnmarshalJSON(rawJSON []byte) error {
 		return err
 	}
 
-	*al = AppLimit(aux)
+	*al = AgentLimit(aux)
 
 	if al.TotalMemory == nil {
 		al.TotalMemory = &types.NullInt{

@@ -55,14 +55,14 @@ var _ = Describe("bind-service command", func() {
 
 	Context("when logged in", func() {
 		var (
-			app             models.Application
+			app             models.Agent
 			serviceInstance models.ServiceInstance
 		)
 
 		BeforeEach(func() {
 			requirementsFactory.NewLoginRequirementReturns(requirements.Passing{})
 
-			app = models.Application{
+			app = models.Agent{
 				ApplicationFields: models.ApplicationFields{
 					Name: "my-app",
 					GUID: "my-app-guid",

@@ -10,8 +10,8 @@ type SSHEnabled struct {
 	Reason  string
 }
 
-func (client *Client) GetAppFeature(appGUID string, featureName string) (resources.ApplicationFeature, Warnings, error) {
-	var responseBody resources.ApplicationFeature
+func (client *Client) GetAppFeature(appGUID string, featureName string) (resources.AgentFeature, Warnings, error) {
+	var responseBody resources.AgentFeature
 
 	_, warnings, err := client.MakeRequest(RequestParams{
 		RequestName:  internal.GetApplicationFeaturesRequest,

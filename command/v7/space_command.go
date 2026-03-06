@@ -53,7 +53,7 @@ func (cmd SpaceCommand) Execute(args []string) error {
 	table := [][]string{
 		{cmd.UI.TranslateText("name:"), spaceSummary.Name},
 		{cmd.UI.TranslateText("org:"), spaceSummary.OrgName},
-		{cmd.UI.TranslateText("apps:"), strings.Join(spaceSummary.AppNames, ", ")},
+		{cmd.UI.TranslateText("agents:"), strings.Join(spaceSummary.AppNames, ", ")},
 		{cmd.UI.TranslateText("services:"), strings.Join(spaceSummary.ServiceInstanceNames, ", ")},
 		{cmd.UI.TranslateText("isolation segment:"), spaceSummary.IsolationSegmentName},
 		{cmd.UI.TranslateText("quota:"), spaceSummary.QuotaName},

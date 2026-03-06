@@ -12,10 +12,10 @@ import (
 )
 
 type FakeRestarter struct {
-	ApplicationRestartStub        func(models.Application, string, string) error
+	ApplicationRestartStub        func(models.Agent, string, string) error
 	applicationRestartMutex       sync.RWMutex
 	applicationRestartArgsForCall []struct {
-		arg1 models.Application
+		arg1 models.Agent
 		arg2 string
 		arg3 string
 	}
@@ -76,11 +76,11 @@ type FakeRestarter struct {
 	invocationsMutex sync.RWMutex
 }
 
-func (fake *FakeRestarter) ApplicationRestart(arg1 models.Application, arg2 string, arg3 string) error {
+func (fake *FakeRestarter) ApplicationRestart(arg1 models.Agent, arg2 string, arg3 string) error {
 	fake.applicationRestartMutex.Lock()
 	ret, specificReturn := fake.applicationRestartReturnsOnCall[len(fake.applicationRestartArgsForCall)]
 	fake.applicationRestartArgsForCall = append(fake.applicationRestartArgsForCall, struct {
-		arg1 models.Application
+		arg1 models.Agent
 		arg2 string
 		arg3 string
 	}{arg1, arg2, arg3})
@@ -103,13 +103,13 @@ func (fake *FakeRestarter) ApplicationRestartCallCount() int {
 	return len(fake.applicationRestartArgsForCall)
 }
 
-func (fake *FakeRestarter) ApplicationRestartCalls(stub func(models.Application, string, string) error) {
+func (fake *FakeRestarter) ApplicationRestartCalls(stub func(models.Agent, string, string) error) {
 	fake.applicationRestartMutex.Lock()
 	defer fake.applicationRestartMutex.Unlock()
 	fake.ApplicationRestartStub = stub
 }
 
-func (fake *FakeRestarter) ApplicationRestartArgsForCall(i int) (models.Application, string, string) {
+func (fake *FakeRestarter) ApplicationRestartArgsForCall(i int) (models.Agent, string, string) {
 	fake.applicationRestartMutex.RLock()
 	defer fake.applicationRestartMutex.RUnlock()
 	argsForCall := fake.applicationRestartArgsForCall[i]

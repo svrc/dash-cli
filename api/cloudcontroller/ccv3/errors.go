@@ -125,7 +125,7 @@ func handleBadRequest(errorResponse ccerror.V3Error, _ *cloudcontroller.Request)
 func handleNotFound(errorResponse ccerror.V3Error, request *cloudcontroller.Request) error {
 	switch errorResponse.Detail {
 	case "App not found":
-		return ccerror.ApplicationNotFoundError{}
+		return ccerror.AgentNotFoundError{}
 	case "Droplet not found":
 		return ccerror.DropletNotFoundError{}
 	case "Deployment not found":

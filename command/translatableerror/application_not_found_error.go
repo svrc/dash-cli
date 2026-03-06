@@ -1,20 +1,20 @@
 package translatableerror
 
-type ApplicationNotFoundError struct {
+type AgentNotFoundError struct {
 	GUID string
 	Name string
 }
 
-func (e ApplicationNotFoundError) Error() string {
+func (e AgentNotFoundError) Error() string {
 	if e.GUID != "" {
-		return "Application with GUID {{.GUID}} not found."
+		return "Agent with GUID {{.GUID}} not found."
 	}
-	return "App '{{.AppName}}' not found."
+	return "Agent '{{.AgentName}}' not found."
 }
 
-func (e ApplicationNotFoundError) Translate(translate func(string, ...interface{}) string) string {
+func (e AgentNotFoundError) Translate(translate func(string, ...interface{}) string) string {
 	return translate(e.Error(), map[string]interface{}{
-		"GUID":    e.GUID,
-		"AppName": e.Name,
+		"GUID":      e.GUID,
+		"AgentName": e.Name,
 	})
 }

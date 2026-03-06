@@ -153,7 +153,7 @@ var _ = Describe("push with --strategy canary", func() {
 				Expect(session).To(Say(`Waiting for app to deploy\.\.\.`))
 				Expect(session).To(Say(`FAILED`))
 				Expect(session.Err).To(Say(`Start app timeout`))
-				Expect(session.Err).To(Say(`TIP: Application must be listening on the right port\. Instead of hard coding the port, use the \$PORT environment variable\.`))
+				Expect(session.Err).To(Say(`TIP: Agent must be listening on the right port\. Instead of hard coding the port, use the \$PORT environment variable\.`))
 				Expect(session.Err).To(Say(`Use 'cf logs %s --recent' for more information`, appName))
 				appGUID := helpers.AppGUID(appName)
 				Eventually(func() *Buffer {

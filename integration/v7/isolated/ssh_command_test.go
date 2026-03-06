@@ -42,7 +42,7 @@ var _ = Describe("ssh command", func() {
 			Eventually(session).Should(Say(`NAME:`))
 			Eventually(session).Should(Say(`ssh - SSH to an application container instance`))
 			Eventually(session).Should(Say(`USAGE:`))
-			Eventually(session).Should(Say(`cf ssh APP_NAME \[--process PROCESS\] \[-i INDEX\] \[-c COMMAND\]...\n`))
+			Eventually(session).Should(Say(`cf ssh AGENT_NAME \[--process PROCESS\] \[-i INDEX\] \[-c COMMAND\]...\n`))
 			Eventually(session).Should(Say(`\[-L \[BIND_ADDRESS:\]LOCAL_PORT:REMOTE_HOST:REMOTE_PORT\]\.\.\. \[--skip-remote-execution\]`))
 			Eventually(session).Should(Say(`\[--disable-pseudo-tty \| --force-pseudo-tty \| --request-pseudo-tty\] \[--skip-host-validation\]`))
 			Eventually(session).Should(Say(`OPTIONS:`))
@@ -267,7 +267,7 @@ var _ = Describe("ssh command", func() {
 				It("prints an error message", func() {
 					session := helpers.CF("ssh", appName)
 					Eventually(session).Should(Say("FAILED"))
-					Eventually(session.Err).Should(Say(fmt.Sprintf("Application '%s' is not in the STARTED state", appName)))
+					Eventually(session.Err).Should(Say(fmt.Sprintf("Agent '%s' is not in the STARTED state", appName)))
 					Eventually(session).Should(Exit(1))
 				})
 			})

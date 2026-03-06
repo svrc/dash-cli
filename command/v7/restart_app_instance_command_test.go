@@ -16,9 +16,9 @@ import (
 	. "github.com/onsi/gomega/gbytes"
 )
 
-var _ = Describe("restart-app-instance Command", func() {
+var _ = Describe("restart-agent-instance Command", func() {
 	var (
-		cmd             v7.RestartAppInstanceCommand
+		cmd             v7.RestartAgentInstanceCommand
 		testUI          *ui.UI
 		fakeConfig      *commandfakes.FakeConfig
 		fakeSharedActor *commandfakes.FakeSharedActor
@@ -37,11 +37,11 @@ var _ = Describe("restart-app-instance Command", func() {
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
-		app = "some-app"
+		app = "some-agent"
 		processType = "some-special-type"
 
-		cmd = v7.RestartAppInstanceCommand{
-			RequiredArgs: flag.AppInstance{AppName: app, Index: 6},
+		cmd = v7.RestartAgentInstanceCommand{
+			RequiredArgs: flag.AgentInstance{AgentName: app, Index: 6},
 			ProcessType:  processType,
 
 			BaseCommand: v7.BaseCommand{
@@ -109,7 +109,7 @@ var _ = Describe("restart-app-instance Command", func() {
 			It("displays all warnings and returns the error", func() {
 				Expect(executeErr).To(MatchError("some-error"))
 
-				Expect(testUI.Out).To(Say("Restarting instance 6 of process some-special-type of app some-app in org some-org / space some-space as steve"))
+				Expect(testUI.Out).To(Say("Restarting instance 6 of process some-special-type of agent some-agent in org some-org / space some-space as steve"))
 				Expect(testUI.Err).To(Say("some-warning"))
 			})
 		})
@@ -119,7 +119,7 @@ var _ = Describe("restart-app-instance Command", func() {
 				fakeActor.DeleteInstanceByApplicationNameSpaceProcessTypeAndIndexReturns(v7action.Warnings{"some-warning"}, nil)
 			})
 
-			It("deletes application process instance", func() {
+			It("deletes agent process instance", func() {
 				Expect(fakeActor.DeleteInstanceByApplicationNameSpaceProcessTypeAndIndexCallCount()).To(Equal(1))
 				appName, spaceGUID, pType, index := fakeActor.DeleteInstanceByApplicationNameSpaceProcessTypeAndIndexArgsForCall(0)
 				Expect(appName).To(Equal(app))
@@ -131,7 +131,7 @@ var _ = Describe("restart-app-instance Command", func() {
 			It("displays all warnings and OK", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 
-				Expect(testUI.Out).To(Say("Restarting instance 6 of process some-special-type of app some-app in org some-org / space some-space as steve"))
+				Expect(testUI.Out).To(Say("Restarting instance 6 of process some-special-type of agent some-agent in org some-org / space some-space as steve"))
 				Expect(testUI.Out).To(Say("OK"))
 				Expect(testUI.Err).To(Say("some-warning"))
 			})

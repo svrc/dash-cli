@@ -38,7 +38,7 @@ func (cmd *UnsetEnv) MetaData() commandregistry.CommandMetadata {
 		ShortName:   "ue",
 		Description: T("Remove an env variable from an app"),
 		Usage: []string{
-			T("CF_NAME unset-env APP_NAME ENV_VAR_NAME"),
+			T("CF_NAME unset-env AGENT_NAME ENV_VAR_NAME"),
 		},
 	}
 }
@@ -64,10 +64,10 @@ func (cmd *UnsetEnv) Execute(c flags.FlagContext) error {
 	varName := c.Args()[1]
 	app := cmd.appReq.GetApplication()
 
-	cmd.ui.Say(T("Removing env variable {{.VarName}} from app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
+	cmd.ui.Say(T("Removing env variable {{.VarName}} from app {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.CurrentUser}}...",
 		map[string]interface{}{
 			"VarName":     terminal.EntityNameColor(varName),
-			"AppName":     terminal.EntityNameColor(app.Name),
+			"AgentName":   terminal.EntityNameColor(app.Name),
 			"OrgName":     terminal.EntityNameColor(cmd.config.OrganizationFields().Name),
 			"SpaceName":   terminal.EntityNameColor(cmd.config.SpaceFields().Name),
 			"CurrentUser": terminal.EntityNameColor(cmd.config.Username())}))

@@ -6,7 +6,7 @@ import (
 )
 
 type PropertyCombinationError struct {
-	AppName    string
+	AgentName  string
 	Properties []string
 }
 

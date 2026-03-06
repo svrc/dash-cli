@@ -11,7 +11,7 @@ type CreateOrgQuotaCommand struct {
 	BaseCommand
 
 	RequiredArgs          flag.OrganizationQuota      `positional-args:"yes"`
-	NumAppInstances       flag.IntegerLimit           `short:"a" description:"Total number of application instances. (Default: unlimited)."`
+	NumAppInstances       flag.IntegerLimit           `short:"a" description:"Total number of agent instances. (Default: unlimited)."`
 	PaidServicePlans      bool                        `long:"allow-paid-service-plans" description:"Allow provisioning instances of paid service plans. (Default: disallowed)."`
 	PerProcessMemory      flag.MegabytesWithUnlimited `short:"i" description:"Maximum amount of memory a process can have (e.g. 1024M, 1G, 10G). (Default: unlimited)."`
 	TotalMemory           flag.MegabytesWithUnlimited `short:"m" description:"Total amount of memory all processes can have (e.g. 1024M, 1G, 10G).  -1 represents an unlimited amount. (Default: 0)."`

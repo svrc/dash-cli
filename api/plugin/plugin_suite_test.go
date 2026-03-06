@@ -36,5 +36,5 @@ var _ = BeforeEach(func() {
 })
 
 func NewTestClient() *Client {
-	return NewClient(Config{SkipSSLValidation: true, AppName: "CF CLI API Plugin Test", AppVersion: "Unknown"})
+	return NewClient(Config{SkipSSLValidation: true, AgentName: "CF CLI API Plugin Test", AppVersion: "Unknown"})
 }

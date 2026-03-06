@@ -115,7 +115,7 @@ func (actor Actor) UpdateOrganizationQuota(quotaName string, newName string, lim
 }
 
 func createQuotaStruct(name string, limits QuotaLimits) resources.OrganizationQuota {
-	AppLimit := resources.AppLimit{
+	AgentLimit := resources.AgentLimit{
 		TotalMemory:       limits.TotalMemoryInMB,
 		InstanceMemory:    limits.PerProcessMemoryInMB,
 		TotalAppInstances: limits.TotalInstances,
@@ -133,7 +133,7 @@ func createQuotaStruct(name string, limits QuotaLimits) resources.OrganizationQu
 	quota := resources.OrganizationQuota{
 		Quota: resources.Quota{
 			Name:     name,
-			Apps:     AppLimit,
+			Apps:     AgentLimit,
 			Services: ServiceLimit,
 			Routes:   RouteLimit,
 		},
@@ -142,7 +142,7 @@ func createQuotaStruct(name string, limits QuotaLimits) resources.OrganizationQu
 	return quota
 }
 
-func setZeroDefaultsForQuotaCreation(apps *resources.AppLimit, routes *resources.RouteLimit, services *resources.ServiceLimit) {
+func setZeroDefaultsForQuotaCreation(apps *resources.AgentLimit, routes *resources.RouteLimit, services *resources.ServiceLimit) {
 	if apps.TotalMemory == nil {
 		apps.TotalMemory = &types.NullInt{IsSet: true, Value: 0}
 	}
@@ -160,7 +160,7 @@ func setZeroDefaultsForQuotaCreation(apps *resources.AppLimit, routes *resources
 	}
 }
 
-func convertUnlimitedToNil(apps *resources.AppLimit, routes *resources.RouteLimit, services *resources.ServiceLimit) {
+func convertUnlimitedToNil(apps *resources.AgentLimit, routes *resources.RouteLimit, services *resources.ServiceLimit) {
 	flags := []*types.NullInt{
 		apps.TotalMemory,
 		apps.InstanceMemory,

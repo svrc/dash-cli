@@ -49,7 +49,7 @@ var _ = Describe("unmap-route Command", func() {
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
-		appName = "my-app"
+		appName = "my-agent"
 		domain = "some-domain.com"
 		hostname = "host"
 		path = "/path"
@@ -61,7 +61,7 @@ var _ = Describe("unmap-route Command", func() {
 		port = 0
 
 		cmd = UnmapRouteCommand{
-			RequiredArgs: flag.AppDomain{App: appName, Domain: domain},
+			RequiredArgs: flag.AgentDomain{App: appName, Domain: domain},
 			Hostname:     hostname,
 			Path:         flag.V7RoutePath{Path: path},
 			Port:         port,
@@ -92,8 +92,8 @@ var _ = Describe("unmap-route Command", func() {
 		)
 
 		fakeActor.GetApplicationByNameAndSpaceReturns(
-			resources.Application{Name: "app", GUID: "app-guid"},
-			v7action.Warnings{"get-app-warnings"},
+			resources.Agent{Name: "agent", GUID: "agent-guid"},
+			v7action.Warnings{"get-agent-warnings"},
 			nil,
 		)
 
@@ -165,24 +165,24 @@ var _ = Describe("unmap-route Command", func() {
 		Expect(fakeActor.GetDomainByNameArgsForCall(0)).To(Equal(domain))
 	})
 
-	When("getting the app errors", func() {
+	When("getting the agent errors", func() {
 		BeforeEach(func() {
 			fakeActor.GetApplicationByNameAndSpaceReturns(
-				resources.Application{},
-				v7action.Warnings{"get-app-warnings"},
-				errors.New("get-app-error"),
+				resources.Agent{},
+				v7action.Warnings{"get-agent-warnings"},
+				errors.New("get-agent-error"),
 			)
 		})
 
 		It("returns the error and displays warnings", func() {
-			Expect(testUI.Err).To(Say("get-app-warnings"))
-			Expect(executeErr).To(MatchError(errors.New("get-app-error")))
+			Expect(testUI.Err).To(Say("get-agent-warnings"))
+			Expect(executeErr).To(MatchError(errors.New("get-agent-error")))
 			Expect(fakeActor.UnmapRouteCallCount()).To(Equal(0))
 		})
 	})
 
-	It("gets the app and displays the warnings", func() {
-		Expect(testUI.Err).To(Say("get-app-warnings"))
+	It("gets the agent and displays the warnings", func() {
+		Expect(testUI.Err).To(Say("get-agent-warnings"))
 
 		Expect(fakeActor.GetApplicationByNameAndSpaceCallCount()).To(Equal(1))
 		actualAppName, actualSpaceGUID := fakeActor.GetApplicationByNameAndSpaceArgsForCall(0)
@@ -218,7 +218,7 @@ var _ = Describe("unmap-route Command", func() {
 			Expect(testUI.Err).To(Say("get-route-warnings"))
 
 			Expect(testUI.Out).To(Say(
-				`Removing route %s from app %s in org %s / space %s as %s\.\.\.`,
+				`Removing route %s from agent %s in org %s / space %s as %s\.\.\.`,
 				"some-domain.com:1024",
 				appName,
 				orgName,
@@ -248,7 +248,7 @@ var _ = Describe("unmap-route Command", func() {
 
 	It("prints flavor text", func() {
 		Expect(testUI.Out).To(Say(
-			`Removing route %s from app %s in org %s / space %s as %s\.\.\.`,
+			`Removing route %s from agent %s in org %s / space %s as %s\.\.\.`,
 			"host.some-domain.com/path",
 			appName,
 			orgName,
@@ -257,7 +257,7 @@ var _ = Describe("unmap-route Command", func() {
 		))
 	})
 
-	When("getting the route destination fails because the app is not mapped", func() {
+	When("getting the route destination fails because the agent is not mapped", func() {
 		BeforeEach(func() {
 			fakeActor.GetRouteDestinationByAppGUIDReturns(
 				resources.RouteDestination{},
@@ -267,7 +267,7 @@ var _ = Describe("unmap-route Command", func() {
 
 		It("prints a message and returns without an error", func() {
 			Expect(executeErr).NotTo(HaveOccurred())
-			Expect(testUI.Out).To(Say("Route to be unmapped is not currently mapped to the application."))
+			Expect(testUI.Out).To(Say("Route to be unmapped is not currently mapped to the agent."))
 			Expect(testUI.Out).To(Say("OK"))
 		})
 	})
@@ -276,7 +276,7 @@ var _ = Describe("unmap-route Command", func() {
 		Expect(fakeActor.GetRouteDestinationByAppGUIDCallCount()).To(Equal(1))
 		givenRoute, givenAppGUID := fakeActor.GetRouteDestinationByAppGUIDArgsForCall(0)
 		Expect(givenRoute.GUID).To(Equal("route-guid"))
-		Expect(givenAppGUID).To(Equal("app-guid"))
+		Expect(givenAppGUID).To(Equal("agent-guid"))
 	})
 
 	When("unmapping the route fails", func() {

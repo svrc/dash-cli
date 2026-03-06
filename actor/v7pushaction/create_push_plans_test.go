@@ -40,7 +40,7 @@ var _ = Describe("CreatePushPlans", func() {
 		pushActor.PreparePushPlanSequence = []UpdatePushPlanFunc{testUpdatePlan, testUpdatePlan}
 
 		manifest = manifestparser.Manifest{
-			Applications: []manifestparser.Application{
+			Applications: []manifestparser.Agent{
 				{Name: "name-1", Path: "path1", Lifecycle: "cnb"},
 				{Name: "name-2", Path: "path2", Docker: &manifestparser.Docker{Image: "image", Username: "uname"}},
 			},
@@ -95,7 +95,7 @@ var _ = Describe("CreatePushPlans", func() {
 	When("getting the apps succeeds", func() {
 		BeforeEach(func() {
 			fakeV7Actor.GetApplicationsByNamesAndSpaceReturns(
-				[]resources.Application{
+				[]resources.Agent{
 					{Name: "name-1", GUID: "app-guid-1"},
 					{Name: "name-2", GUID: "app-guid-2"},
 				},
@@ -115,27 +115,27 @@ var _ = Describe("CreatePushPlans", func() {
 		})
 
 		It("it creates pushPlans based on the apps in the manifest", func() {
-			Expect(pushPlans[0].Application.Name).To(Equal("name-1"))
-			Expect(pushPlans[0].Application.GUID).To(Equal("app-guid-1"))
+			Expect(pushPlans[0].Agent.Name).To(Equal("name-1"))
+			Expect(pushPlans[0].Agent.GUID).To(Equal("app-guid-1"))
 			Expect(pushPlans[0].SpaceGUID).To(Equal(spaceGUID))
 			Expect(pushPlans[0].OrgGUID).To(Equal(orgGUID))
 			Expect(pushPlans[0].DockerImageCredentials.Path).To(Equal(""))
 			Expect(pushPlans[0].DockerImageCredentials.Username).To(Equal(""))
 			Expect(pushPlans[0].DockerImageCredentials.Password).To(Equal(""))
 			Expect(pushPlans[0].BitsPath).To(Equal("path1"))
-			Expect(pushPlans[0].Application.LifecycleType).To(BeEquivalentTo("cnb"))
-			Expect(pushPlans[0].Application.Credentials).To(Equal(map[string]interface{}{
+			Expect(pushPlans[0].Agent.LifecycleType).To(BeEquivalentTo("cnb"))
+			Expect(pushPlans[0].Agent.Credentials).To(Equal(map[string]interface{}{
 				"foo": "bar",
 			}))
-			Expect(pushPlans[1].Application.Name).To(Equal("name-2"))
-			Expect(pushPlans[1].Application.GUID).To(Equal("app-guid-2"))
+			Expect(pushPlans[1].Agent.Name).To(Equal("name-2"))
+			Expect(pushPlans[1].Agent.GUID).To(Equal("app-guid-2"))
 			Expect(pushPlans[1].SpaceGUID).To(Equal(spaceGUID))
 			Expect(pushPlans[1].OrgGUID).To(Equal(orgGUID))
 			Expect(pushPlans[1].DockerImageCredentials.Path).To(Equal("image"))
 			Expect(pushPlans[1].DockerImageCredentials.Username).To(Equal("uname"))
 			Expect(pushPlans[1].DockerImageCredentials.Password).To(Equal("passwd"))
 			Expect(pushPlans[1].BitsPath).To(Equal("path2"))
-			Expect(pushPlans[1].Application.LifecycleType).To(BeEquivalentTo(""))
+			Expect(pushPlans[1].Agent.LifecycleType).To(BeEquivalentTo(""))
 		})
 	})
 
@@ -147,7 +147,7 @@ var _ = Describe("CreatePushPlans", func() {
 		})
 
 		It("uses the lifecycle from the command line", func() {
-			Expect(pushPlans[0].Application.LifecycleType).To(BeEquivalentTo("buildpack"))
+			Expect(pushPlans[0].Agent.LifecycleType).To(BeEquivalentTo("buildpack"))
 		})
 	})
 

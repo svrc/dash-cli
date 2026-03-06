@@ -7,17 +7,17 @@ import (
 	"code.dash.sh/cli/v9/util/ui"
 )
 
-type AppsCommand struct {
+type AgentsCommand struct {
 	BaseCommand
 
-	usage           interface{} `usage:"CF_NAME apps [--labels SELECTOR]\n\nEXAMPLES:\n   CF_NAME apps\n   CF_NAME apps --labels 'environment in (production,staging),tier in (backend)'\n   CF_NAME apps --labels 'env=dev,!chargeback-code,tier in (backend,worker)'"`
+	usage           interface{} `usage:"CF_NAME agents [--labels SELECTOR]\n\nEXAMPLES:\n   CF_NAME agents\n   CF_NAME agents --labels 'environment in (production,staging),tier in (backend)'\n   CF_NAME agents --labels 'env=dev,!chargeback-code,tier in (backend,worker)'"`
 	relatedCommands interface{} `related_commands:"events, logs, map-route, push, scale, start, stop, restart"`
 
-	Labels    string `long:"labels" description:"Selector to filter apps by labels"`
+	Labels    string `long:"labels" description:"Selector to filter agents by labels"`
 	OmitStats bool   `long:"no-stats" description:"Do not retrieve process stats"`
 }
 
-func (cmd AppsCommand) Execute(args []string) error {
+func (cmd AgentsCommand) Execute(args []string) error {
 	err := cmd.SharedActor.CheckTarget(true, true)
 	if err != nil {
 		return err
@@ -28,7 +28,7 @@ func (cmd AppsCommand) Execute(args []string) error {
 		return err
 	}
 
-	cmd.UI.DisplayTextWithFlavor("Getting apps in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
+	cmd.UI.DisplayTextWithFlavor("Getting agents in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
 		"OrgName":   cmd.Config.TargetedOrganization().Name,
 		"SpaceName": cmd.Config.TargetedSpace().Name,
 		"Username":  user.Name,
@@ -42,7 +42,7 @@ func (cmd AppsCommand) Execute(args []string) error {
 	}
 
 	if len(summaries) == 0 {
-		cmd.UI.DisplayText("No apps found")
+		cmd.UI.DisplayText("No agents found")
 		return nil
 	}
 

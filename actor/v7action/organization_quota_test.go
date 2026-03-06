@@ -438,7 +438,7 @@ var _ = Describe("Organization Quota Actions", func() {
 				ccv3Quota = resources.OrganizationQuota{
 					Quota: resources.Quota{
 						Name: quotaName,
-						Apps: resources.AppLimit{
+						Apps: resources.AgentLimit{
 							TotalMemory:       &types.NullInt{Value: 0, IsSet: true},
 							InstanceMemory:    nil,
 							TotalAppInstances: nil,
@@ -490,7 +490,7 @@ var _ = Describe("Organization Quota Actions", func() {
 				ccv3Quota = resources.OrganizationQuota{
 					Quota: resources.Quota{
 						Name: quotaName,
-						Apps: resources.AppLimit{
+						Apps: resources.AgentLimit{
 							TotalMemory:       &types.NullInt{Value: 0, IsSet: false},
 							InstanceMemory:    &types.NullInt{Value: 0, IsSet: false},
 							TotalAppInstances: &types.NullInt{Value: 0, IsSet: false},
@@ -531,7 +531,7 @@ var _ = Describe("Organization Quota Actions", func() {
 				ccv3Quota = resources.OrganizationQuota{
 					Quota: resources.Quota{
 						Name: quotaName,
-						Apps: resources.AppLimit{
+						Apps: resources.AgentLimit{
 							TotalMemory:       &types.NullInt{Value: 2048, IsSet: true},
 							InstanceMemory:    &types.NullInt{Value: 1024, IsSet: true},
 							TotalAppInstances: &types.NullInt{Value: 0, IsSet: false},
@@ -627,7 +627,7 @@ var _ = Describe("Organization Quota Actions", func() {
 				ccv3Quota = resources.OrganizationQuota{
 					Quota: resources.Quota{
 						Name: oldQuotaName,
-						Apps: resources.AppLimit{
+						Apps: resources.AgentLimit{
 							TotalMemory:       nil,
 							InstanceMemory:    nil,
 							TotalAppInstances: nil,
@@ -684,7 +684,7 @@ var _ = Describe("Organization Quota Actions", func() {
 				ccv3Quota = resources.OrganizationQuota{
 					Quota: resources.Quota{
 						Name: oldQuotaName,
-						Apps: resources.AppLimit{
+						Apps: resources.AgentLimit{
 							TotalMemory:       &types.NullInt{Value: 0, IsSet: false},
 							InstanceMemory:    &types.NullInt{Value: 0, IsSet: false},
 							TotalAppInstances: &types.NullInt{Value: 0, IsSet: false},
@@ -730,7 +730,7 @@ var _ = Describe("Organization Quota Actions", func() {
 				ccv3Quota = resources.OrganizationQuota{
 					Quota: resources.Quota{
 						Name: oldQuotaName,
-						Apps: resources.AppLimit{
+						Apps: resources.AgentLimit{
 							TotalMemory:       &types.NullInt{Value: 2048, IsSet: true},
 							InstanceMemory:    &types.NullInt{Value: 1024, IsSet: true},
 							TotalAppInstances: &types.NullInt{Value: 0, IsSet: false},
@@ -779,7 +779,7 @@ var _ = Describe("Organization Quota Actions", func() {
 				ccv3Quota = resources.OrganizationQuota{
 					Quota: resources.Quota{
 						Name: oldQuotaName,
-						Apps: resources.AppLimit{
+						Apps: resources.AgentLimit{
 							TotalMemory:       &types.NullInt{Value: 2048, IsSet: true},
 							InstanceMemory:    &types.NullInt{Value: 1024, IsSet: true},
 							TotalAppInstances: &types.NullInt{Value: 0, IsSet: false},

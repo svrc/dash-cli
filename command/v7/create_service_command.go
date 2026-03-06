@@ -43,7 +43,7 @@ Example of valid JSON object:
 }
 
 TIP:
-	Use 'CF_NAME create-user-provided-service' to make user-provided service instances available to CF apps
+	Use 'CF_NAME create-user-provided-service' to make user-provided service instances available to CF agents
 
 EXAMPLES:
 	Linux/Mac:

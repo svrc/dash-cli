@@ -32,7 +32,7 @@ var _ = Describe("HandleDockerImageOverride", func() {
 			BeforeEach(func() {
 				overrides.DockerImage = "some-docker-image"
 
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{},
 				}
 			})
@@ -40,7 +40,7 @@ var _ = Describe("HandleDockerImageOverride", func() {
 			It("will populate the docker image in the manifest with the provided flag value", func() {
 				Expect(executeErr).To(Not(HaveOccurred()))
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Docker: &manifestparser.Docker{
 							Image: "some-docker-image",
 						},
@@ -53,7 +53,7 @@ var _ = Describe("HandleDockerImageOverride", func() {
 			BeforeEach(func() {
 				overrides.DockerImage = "some-docker-image"
 
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Docker: &manifestparser.Docker{Image: "old-docker-image"},
 					},
@@ -63,7 +63,7 @@ var _ = Describe("HandleDockerImageOverride", func() {
 			It("will override the docker image in the manifest with the provided flag value", func() {
 				Expect(executeErr).To(Not(HaveOccurred()))
 				Expect(transformedManifest.Applications).To(ConsistOf(
-					manifestparser.Application{
+					manifestparser.Agent{
 						Docker: &manifestparser.Docker{
 							Image: "some-docker-image",
 						},
@@ -76,7 +76,7 @@ var _ = Describe("HandleDockerImageOverride", func() {
 			BeforeEach(func() {
 				overrides.DockerImage = "some-docker-image"
 
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Name:                    "some-app",
 						RemainingManifestFields: map[string]interface{}{"buildpacks": []string{"buildpack-1"}},
@@ -96,7 +96,7 @@ var _ = Describe("HandleDockerImageOverride", func() {
 			BeforeEach(func() {
 				overrides.DockerImage = "some-docker-image"
 
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{
 						Name: "some-app",
 						Path: "/some/path",
@@ -116,14 +116,14 @@ var _ = Describe("HandleDockerImageOverride", func() {
 			BeforeEach(func() {
 				overrides.DockerImage = "some-docker-image"
 
-				originalManifest.Applications = []manifestparser.Application{
+				originalManifest.Applications = []manifestparser.Agent{
 					{},
 					{},
 				}
 			})
 
 			It("returns an error", func() {
-				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 			})
 		})
 	})

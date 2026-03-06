@@ -44,7 +44,7 @@ var _ = Describe("update Command", func() {
 		fakeConfig.BinaryNameReturns(binaryName)
 
 		domainName = "some-domain.com"
-		appName = "super-app"
+		appName = "super-agent"
 		appProtocol = "http2"
 		orgGUID = "some-org-guid"
 		spaceGUID = "some-space-guid"
@@ -58,7 +58,7 @@ var _ = Describe("update Command", func() {
 				SharedActor: fakeSharedActor,
 				Actor:       fakeActor,
 			},
-			RequiredArgs: flag.AppDomain{App: appName, Domain: domainName},
+			RequiredArgs: flag.AgentDomain{App: appName, Domain: domainName},
 			AppProtocol:  appProtocol,
 			Hostname:     hostname,
 			Path:         flag.V7RoutePath{Path: path},
@@ -139,18 +139,18 @@ var _ = Describe("update Command", func() {
 				)
 			})
 
-			When("getting the app errors", func() {
+			When("getting the agent errors", func() {
 				BeforeEach(func() {
 					fakeActor.GetApplicationByNameAndSpaceReturns(
-						resources.Application{},
-						v7action.Warnings{"get-app-warnings"},
-						errors.New("get-app-error"),
+						resources.Agent{},
+						v7action.Warnings{"get-agent-warnings"},
+						errors.New("get-agent-error"),
 					)
 				})
 				It("returns the error and displays warnings", func() {
 					Expect(testUI.Err).To(Say("get-domain-warnings"))
-					Expect(testUI.Err).To(Say("get-app-warnings"))
-					Expect(executeErr).To(MatchError(errors.New("get-app-error")))
+					Expect(testUI.Err).To(Say("get-agent-warnings"))
+					Expect(executeErr).To(MatchError(errors.New("get-agent-error")))
 
 					Expect(fakeActor.GetDomainByNameCallCount()).To(Equal(1))
 					Expect(fakeActor.GetDomainByNameArgsForCall(0)).To(Equal(domainName))
@@ -168,11 +168,11 @@ var _ = Describe("update Command", func() {
 				})
 			})
 
-			When("getting the app succeeds", func() {
+			When("getting the agent succeeds", func() {
 				BeforeEach(func() {
 					fakeActor.GetApplicationByNameAndSpaceReturns(
-						resources.Application{GUID: "app-guid", Name: appName},
-						v7action.Warnings{"get-app-warnings"},
+						resources.Agent{GUID: "agent-guid", Name: appName},
+						v7action.Warnings{"get-agent-warnings"},
 						nil,
 					)
 				})
@@ -188,7 +188,7 @@ var _ = Describe("update Command", func() {
 
 					It("returns the error and displays warnings", func() {
 						Expect(testUI.Err).To(Say("get-domain-warnings"))
-						Expect(testUI.Err).To(Say("get-app-warnings"))
+						Expect(testUI.Err).To(Say("get-agent-warnings"))
 						Expect(testUI.Err).To(Say("get-route-warnings"))
 						Expect(executeErr).To(MatchError(errors.New("get-route-error")))
 
@@ -282,7 +282,7 @@ var _ = Describe("update Command", func() {
 							Expect(fakeActor.GetRouteDestinationByAppGUIDCallCount()).To(Equal(1))
 							actualRoute, actualAppGUID := fakeActor.GetRouteDestinationByAppGUIDArgsForCall(0)
 							Expect(actualRoute.GUID).To(Equal("route-guid"))
-							Expect(actualAppGUID).To(Equal("app-guid"))
+							Expect(actualAppGUID).To(Equal("agent-guid"))
 
 							Expect(fakeActor.UpdateDestinationCallCount()).To(Equal(0))
 						})
@@ -293,7 +293,7 @@ var _ = Describe("update Command", func() {
 								resources.RouteDestination{
 									GUID: "route-dst-guid",
 									App: resources.RouteDestinationApp{
-										GUID: "existing-app-guid",
+										GUID: "existing-agent-guid",
 									},
 								},
 								nil,
@@ -322,7 +322,7 @@ var _ = Describe("update Command", func() {
 							Expect(fakeActor.GetRouteDestinationByAppGUIDCallCount()).To(Equal(1))
 							actualRoute, actualAppGUID := fakeActor.GetRouteDestinationByAppGUIDArgsForCall(0)
 							Expect(actualRoute.GUID).To(Equal("route-guid"))
-							Expect(actualAppGUID).To(Equal("app-guid"))
+							Expect(actualAppGUID).To(Equal("agent-guid"))
 							Expect(fakeActor.UpdateDestinationCallCount()).To(Equal(1))
 						})
 					})
@@ -335,7 +335,7 @@ var _ = Describe("update Command", func() {
 									resources.RouteDestination{
 										GUID: "route-dst-guid",
 										App: resources.RouteDestinationApp{
-											GUID: "existing-app-guid",
+											GUID: "existing-agent-guid",
 										},
 									},
 									nil,
@@ -344,7 +344,7 @@ var _ = Describe("update Command", func() {
 
 							It("returns the error and displays warnings", func() {
 								Expect(testUI.Err).To(Say("get-domain-warnings"))
-								Expect(testUI.Err).To(Say("get-app-warnings"))
+								Expect(testUI.Err).To(Say("get-agent-warnings"))
 								Expect(testUI.Err).To(Say("get-route-warnings"))
 								Expect(testUI.Err).To(Say("update-dest-warnings"))
 								Expect(executeErr).To(MatchError(errors.New("map-route-error")))

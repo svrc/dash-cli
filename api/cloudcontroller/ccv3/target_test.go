@@ -20,7 +20,7 @@ var _ = Describe("Target", func() {
 	)
 
 	BeforeEach(func() {
-		client = NewClient(Config{AppName: "CF CLI API V3 Target Test", AppVersion: "Unknown"})
+		client = NewClient(Config{AgentName: "CF CLI API V3 Target Test", AppVersion: "Unknown"})
 	})
 
 	Describe("TargetCF", func() {
@@ -81,7 +81,7 @@ var _ = Describe("Target", func() {
 				}
 
 				client = NewClient(Config{
-					AppName:    "CF CLI API Target Test",
+					AgentName:  "CF CLI API Target Test",
 					AppVersion: "Unknown",
 					Wrappers:   []ConnectionWrapper{fakeWrapper1, fakeWrapper2},
 				})

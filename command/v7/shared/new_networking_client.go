@@ -30,7 +30,7 @@ func NewNetworkingClient(apiURL string, config command.Config, uaaClient *uaa.Cl
 	wrappers = append(wrappers, wrapper.NewRetryRequest(config.RequestRetryCount()))
 
 	return cfnetv1.NewClient(cfnetv1.Config{
-		AppName:           config.BinaryName(),
+		AgentName:         config.BinaryName(),
 		AppVersion:        config.BinaryVersion(),
 		DialTimeout:       config.DialTimeout(),
 		SkipSSLValidation: config.SkipSSLValidation(),

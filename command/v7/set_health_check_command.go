@@ -8,10 +8,10 @@ type SetHealthCheckCommand struct {
 	BaseCommand
 
 	RequiredArgs      flag.SetHealthCheckArgs `positional-args:"yes"`
-	HTTPEndpoint      string                  `long:"endpoint" default:"/" description:"Path on the app"`
+	HTTPEndpoint      string                  `long:"endpoint" default:"/" description:"Path on the agent"`
 	InvocationTimeout flag.PositiveInteger    `long:"invocation-timeout" description:"Time (in seconds) that controls individual health check invocations"`
-	ProcessType       string                  `long:"process" default:"web" description:"App process to update"`
-	usage             interface{}             `usage:"CF_NAME set-health-check APP_NAME (process | port | http [--endpoint PATH]) [--process PROCESS] [--invocation-timeout INVOCATION_TIMEOUT]\n\nEXAMPLES:\n   cf set-health-check worker-app process --process worker\n   cf set-health-check my-web-app http --endpoint /foo\n   cf set-health-check my-web-app http --invocation-timeout 10"`
+	ProcessType       string                  `long:"process" default:"web" description:"Agent process to update"`
+	usage             interface{}             `usage:"CF_NAME set-health-check AGENT_NAME (process | port | http [--endpoint PATH]) [--process PROCESS] [--invocation-timeout INVOCATION_TIMEOUT]\n\nEXAMPLES:\n   cf set-health-check worker-agent process --process worker\n   cf set-health-check my-web-agent http --endpoint /foo\n   cf set-health-check my-web-agent http --invocation-timeout 10"`
 }
 
 func (cmd SetHealthCheckCommand) Execute(args []string) error {
@@ -25,8 +25,8 @@ func (cmd SetHealthCheckCommand) Execute(args []string) error {
 		return err
 	}
 
-	cmd.UI.DisplayTextWithFlavor("Updating health check type for app {{.AppName}} process {{.ProcessType}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
-		"AppName":     cmd.RequiredArgs.AppName,
+	cmd.UI.DisplayTextWithFlavor("Updating health check type for agent {{.AgentName}} process {{.ProcessType}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
+		"AgentName":   cmd.RequiredArgs.AgentName,
 		"ProcessType": cmd.ProcessType,
 		"OrgName":     cmd.Config.TargetedOrganization().Name,
 		"SpaceName":   cmd.Config.TargetedSpace().Name,
@@ -35,7 +35,7 @@ func (cmd SetHealthCheckCommand) Execute(args []string) error {
 	cmd.UI.DisplayNewline()
 
 	app, warnings, err := cmd.Actor.SetApplicationProcessHealthCheckTypeByNameAndSpace(
-		cmd.RequiredArgs.AppName,
+		cmd.RequiredArgs.AgentName,
 		cmd.Config.TargetedSpace().GUID,
 		cmd.RequiredArgs.HealthCheck.Type,
 		cmd.HTTPEndpoint,
@@ -51,7 +51,7 @@ func (cmd SetHealthCheckCommand) Execute(args []string) error {
 	cmd.UI.DisplayOK()
 
 	if app.Started() {
-		cmd.UI.DisplayText("TIP: An app restart is required for the change to take effect.")
+		cmd.UI.DisplayText("TIP: An agent restart is required for the change to take effect.")
 	}
 
 	return nil

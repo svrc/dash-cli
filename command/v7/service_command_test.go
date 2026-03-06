@@ -194,8 +194,8 @@ var _ = Describe("service command", func() {
 				Say(`\s+started:\s+%s\n`, lastOperationStartTime),
 				Say(`\s+updated:\s+%s\n`, lastOperationUpdatedTime),
 				Say(`\n`),
-				Say(`Showing bound apps:\n`),
-				Say(`There are no bound apps for this service instance\.\n`),
+				Say(`Showing bound agents:\n`),
+				Say(`There are no bound agents for this service instance\.\n`),
 			))
 
 			Expect(testUI.Err).To(SatisfyAll(
@@ -244,8 +244,8 @@ var _ = Describe("service command", func() {
 					Say(`Showing status of last operation:\n`),
 					Say(`There is no last operation available for this service instance\.\n`),
 					Say(`\n`),
-					Say(`Showing bound apps:\n`),
-					Say(`There are no bound apps for this service instance\.\n`),
+					Say(`Showing bound agents:\n`),
+					Say(`There are no bound agents for this service instance\.\n`),
 				))
 
 				Expect(testUI.Err).To(SatisfyAll(
@@ -255,7 +255,7 @@ var _ = Describe("service command", func() {
 			})
 		})
 
-		When("there are bound apps", func() {
+		When("there are bound agents", func() {
 			BeforeEach(func() {
 				fakeActor.GetServiceInstanceDetailsReturns(
 					v7action.ServiceInstanceDetails{
@@ -269,9 +269,9 @@ var _ = Describe("service command", func() {
 						},
 						BoundApps: []resources.ServiceCredentialBinding{
 							{
-								Name:    "named-binding",
-								AppName: "app-1",
-								GUID:    "guid-1",
+								Name:      "named-binding",
+								AgentName: "agent-1",
+								GUID:      "guid-1",
 								LastOperation: resources.LastOperation{
 									Type:        resources.CreateOperation,
 									State:       resources.OperationSucceeded,
@@ -280,8 +280,8 @@ var _ = Describe("service command", func() {
 								CreatedAt: "created-at-1",
 							},
 							{
-								AppName: "app-2",
-								GUID:    "guid-2",
+								AgentName: "agent-2",
+								GUID:      "guid-2",
 								LastOperation: resources.LastOperation{
 									Type:        resources.UpdateOperation,
 									State:       resources.OperationFailed,
@@ -296,12 +296,12 @@ var _ = Describe("service command", func() {
 				)
 			})
 
-			It("prints the bound apps table", func() {
+			It("prints the bound agents table", func() {
 				Expect(testUI.Out).To(SatisfyAll(
-					Say(`Showing bound apps:\n`),
+					Say(`Showing bound agents:\n`),
 					Say(`   name\s+binding name\s+status\s+message\s+guid\s+created_at\n`),
-					Say(`   app-1\s+named-binding\s+create succeeded\s+great\s+guid-1\s+created-at-1\n`),
-					Say(`   app-2\s+update failed\s+sorry\s+guid-2\s+created-at-2\n`),
+					Say(`   agent-1\s+named-binding\s+create succeeded\s+great\s+guid-1\s+created-at-1\n`),
+					Say(`   agent-2\s+update failed\s+sorry\s+guid-2\s+created-at-2\n`),
 				))
 			})
 		})
@@ -389,8 +389,8 @@ var _ = Describe("service command", func() {
 				Say(`started:\s+%s\n`, lastOperationStartTime),
 				Say(`updated:\s+%s\n`, lastOperationUpdatedTime),
 				Say(`\n`),
-				Say(`Showing bound apps:`),
-				Say(`There are no bound apps for this service instance\.\n`),
+				Say(`Showing bound agents:`),
+				Say(`There are no bound agents for this service instance\.\n`),
 				Say(`\n`),
 				Say(`Showing sharing info:`),
 				Say(`Shared with spaces:\n`),
@@ -673,7 +673,7 @@ var _ = Describe("service command", func() {
 			})
 		})
 
-		Context("bound apps", func() {
+		Context("bound agents", func() {
 			BeforeEach(func() {
 				fakeActor.GetServiceInstanceDetailsReturns(
 					v7action.ServiceInstanceDetails{
@@ -706,9 +706,9 @@ var _ = Describe("service command", func() {
 						},
 						BoundApps: []resources.ServiceCredentialBinding{
 							{
-								Name:    "named-binding",
-								AppName: "app-1",
-								GUID:    "guid-1",
+								Name:      "named-binding",
+								AgentName: "agent-1",
+								GUID:      "guid-1",
 								LastOperation: resources.LastOperation{
 									Type:        resources.CreateOperation,
 									State:       resources.OperationSucceeded,
@@ -717,8 +717,8 @@ var _ = Describe("service command", func() {
 								CreatedAt: "created-at-1",
 							},
 							{
-								AppName: "app-2",
-								GUID:    "guid-2",
+								AgentName: "agent-2",
+								GUID:      "guid-2",
 								LastOperation: resources.LastOperation{
 									Type:        resources.UpdateOperation,
 									State:       resources.OperationFailed,
@@ -727,9 +727,9 @@ var _ = Describe("service command", func() {
 								CreatedAt: "created-at-2",
 							},
 							{
-								Name:    "named-binding",
-								AppName: "app-1",
-								GUID:    "guid-3",
+								Name:      "named-binding",
+								AgentName: "agent-1",
+								GUID:      "guid-3",
 								LastOperation: resources.LastOperation{
 									Type:        resources.CreateOperation,
 									State:       resources.OperationSucceeded,
@@ -744,13 +744,13 @@ var _ = Describe("service command", func() {
 				)
 			})
 
-			It("prints the bound apps table", func() {
+			It("prints the bound agents table", func() {
 				Expect(testUI.Out).To(SatisfyAll(
-					Say(`Showing bound apps:\n`),
+					Say(`Showing bound agents:\n`),
 					Say(`name\s+binding name\s+status\s+message\s+guid\s+created_at\n`),
-					Say(`app-1\s+named-binding\s+create succeeded\s+great\s+guid-3\s+created-at-2\n`),
-					Say(`app-1\s+named-binding\s+create succeeded\s+great\s+guid-1\s+created-at-1\n`),
-					Say(`app-2\s+update failed\s+sorry\s+guid-2\s+created-at-2\n`),
+					Say(`agent-1\s+named-binding\s+create succeeded\s+great\s+guid-3\s+created-at-2\n`),
+					Say(`agent-1\s+named-binding\s+create succeeded\s+great\s+guid-1\s+created-at-1\n`),
+					Say(`agent-2\s+update failed\s+sorry\s+guid-2\s+created-at-2\n`),
 				))
 			})
 		})

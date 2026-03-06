@@ -32,7 +32,7 @@ var _ = Describe("rollback command", func() {
 				Expect(session).To(Say("NAME:"))
 				Expect(session).To(Say("rollback - Rollback to the specified revision of an app"))
 				Expect(session).To(Say("USAGE:"))
-				Expect(session).To(Say(`cf rollback APP_NAME \[--version VERSION\]`))
+				Expect(session).To(Say(`cf rollback AGENT_NAME \[--version VERSION\]`))
 				Expect(session).To(Say("OPTIONS:"))
 				Expect(session).To(Say(`-f\s+Force rollback without confirmation`))
 				Expect(session).To(Say("--instance-steps"))

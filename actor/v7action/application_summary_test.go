@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 
+	"code.cloudfoundry.org/clock"
 	. "code.dash.sh/cli/v9/actor/v7action"
 	"code.dash.sh/cli/v9/actor/v7action/v7actionfakes"
 	"code.dash.sh/cli/v9/api/cloudcontroller/ccerror"
@@ -11,7 +12,6 @@ import (
 	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
 	"code.dash.sh/cli/v9/resources"
 	"code.dash.sh/cli/v9/types"
-	"code.cloudfoundry.org/clock"
 
 	"code.dash.sh/cli/v9/actor/actionerror"
 
@@ -19,7 +19,7 @@ import (
 	. "github.com/onsi/gomega"
 )
 
-var _ = Describe("Application Summary Actions", func() {
+var _ = Describe("Agent Summary Actions", func() {
 	var (
 		actor                     *Actor
 		fakeCloudControllerClient *v7actionfakes.FakeCloudControllerClient
@@ -30,16 +30,16 @@ var _ = Describe("Application Summary Actions", func() {
 		actor = NewActor(fakeCloudControllerClient, nil, nil, nil, nil, clock.NewClock())
 	})
 
-	Describe("ApplicationSummary", func() {
+	Describe("AgentSummary", func() {
 		DescribeTable("GetIsolationSegmentName",
-			func(summary ApplicationSummary, isoName string, exists bool) {
+			func(summary AgentSummary, isoName string, exists bool) {
 				name, ok := summary.GetIsolationSegmentName()
 				Expect(ok).To(Equal(exists))
 				Expect(name).To(Equal(isoName))
 			},
 
 			Entry("when the there are application instances and the isolationSegmentName is set",
-				ApplicationSummary{
+				AgentSummary{
 					ProcessSummaries: ProcessSummaries{
 						ProcessSummary{
 							InstanceDetails: []ProcessInstance{
@@ -53,7 +53,7 @@ var _ = Describe("Application Summary Actions", func() {
 			),
 
 			Entry("when the there are application instances and the isolationSegmentName is blank",
-				ApplicationSummary{
+				AgentSummary{
 					ProcessSummaries: ProcessSummaries{
 						ProcessSummary{InstanceDetails: []ProcessInstance{{}}},
 					},
@@ -62,8 +62,8 @@ var _ = Describe("Application Summary Actions", func() {
 				false,
 			),
 
-			Entry("when the there are no application instances", ApplicationSummary{ProcessSummaries: ProcessSummaries{{}}}, "", false),
-			Entry("when the there are no processes", ApplicationSummary{}, "", false),
+			Entry("when the there are no application instances", AgentSummary{ProcessSummaries: ProcessSummaries{{}}}, "", false),
+			Entry("when the there are no processes", AgentSummary{}, "", false),
 		)
 	})
 
@@ -73,7 +73,7 @@ var _ = Describe("Application Summary Actions", func() {
 			labelSelector string
 			omitStats     bool
 
-			summaries  []ApplicationSummary
+			summaries  []AgentSummary
 			warnings   Warnings
 			executeErr error
 		)
@@ -91,7 +91,7 @@ var _ = Describe("Application Summary Actions", func() {
 		When("getting the application is successful", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							Name:  "some-app-name",
 							GUID:  "some-app-guid",
@@ -188,9 +188,9 @@ var _ = Describe("Application Summary Actions", func() {
 			It("returns the summary and warnings with droplet information", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 
-				Expect(summaries).To(Equal([]ApplicationSummary{
+				Expect(summaries).To(Equal([]AgentSummary{
 					{
-						Application: resources.Application{
+						Agent: resources.Agent{
 							Name:  "some-app-name",
 							GUID:  "some-app-guid",
 							State: constant.ApplicationStarted,
@@ -302,9 +302,9 @@ var _ = Describe("Application Summary Actions", func() {
 			})
 			When("there is long list of app guids", func() {
 				BeforeEach(func() {
-					lotsOfApps := []resources.Application{}
+					lotsOfApps := []resources.Agent{}
 					for i := 0; i < 600; i++ {
-						lotsOfApps = append(lotsOfApps, resources.Application{
+						lotsOfApps = append(lotsOfApps, resources.Agent{
 							Name:  "some-app-name",
 							GUID:  fmt.Sprintf("some-app-guid-%d", i),
 							State: constant.ApplicationStarted,
@@ -347,7 +347,7 @@ var _ = Describe("Application Summary Actions", func() {
 		When("getting the application fails", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							Name:  "some-app-name",
 							GUID:  "some-app-guid",
@@ -370,7 +370,7 @@ var _ = Describe("Application Summary Actions", func() {
 				omitStats = true
 
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							Name:  "some-app-name",
 							GUID:  "some-app-guid",
@@ -406,7 +406,7 @@ var _ = Describe("Application Summary Actions", func() {
 
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							Name:  "some-app-name",
 							GUID:  "some-app-guid",
@@ -437,9 +437,9 @@ var _ = Describe("Application Summary Actions", func() {
 			It("does not fail and has empty ProcessSummaries & Routes", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 
-				Expect(summaries).To(Equal([]ApplicationSummary{
+				Expect(summaries).To(Equal([]AgentSummary{
 					{
-						Application: resources.Application{
+						Agent: resources.Agent{
 							Name:  "some-app-name",
 							GUID:  "some-app-guid",
 							State: constant.ApplicationStarted,
@@ -459,7 +459,7 @@ var _ = Describe("Application Summary Actions", func() {
 			spaceGUID            string
 			withObfuscatedValues bool
 
-			summary    DetailedApplicationSummary
+			summary    DetailedAgentSummary
 			warnings   Warnings
 			executeErr error
 		)
@@ -477,7 +477,7 @@ var _ = Describe("Application Summary Actions", func() {
 		When("getting the application is successful", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							Name:  "some-app-name",
 							GUID:  "some-app-guid",
@@ -723,9 +723,9 @@ var _ = Describe("Application Summary Actions", func() {
 
 						It("returns the summary and warnings with droplet information", func() {
 							Expect(executeErr).ToNot(HaveOccurred())
-							Expect(summary).To(Equal(DetailedApplicationSummary{
-								ApplicationSummary: ApplicationSummary{
-									Application: resources.Application{
+							Expect(summary).To(Equal(DetailedAgentSummary{
+								AgentSummary: AgentSummary{
+									Agent: resources.Agent{
 										Name:  "some-app-name",
 										GUID:  "some-app-guid",
 										State: constant.ApplicationStarted,
@@ -867,9 +867,9 @@ var _ = Describe("Application Summary Actions", func() {
 
 					It("returns the summary and warnings without droplet information", func() {
 						Expect(executeErr).ToNot(HaveOccurred())
-						Expect(summary).To(Equal(DetailedApplicationSummary{
-							ApplicationSummary: ApplicationSummary{
-								Application: resources.Application{
+						Expect(summary).To(Equal(DetailedAgentSummary{
+							AgentSummary: AgentSummary{
+								Agent: resources.Agent{
 									Name:  "some-app-name",
 									GUID:  "some-app-guid",
 									State: constant.ApplicationStarted,
@@ -1013,14 +1013,14 @@ var _ = Describe("Application Summary Actions", func() {
 		When("no applications are returned", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{},
+					[]resources.Agent{},
 					ccv3.Warnings{"get-apps-warning"},
 					nil,
 				)
 			})
 
 			It("returns an error and warnings", func() {
-				Expect(executeErr).To(MatchError(actionerror.ApplicationNotFoundError{Name: appName}))
+				Expect(executeErr).To(MatchError(actionerror.AgentNotFoundError{Name: appName}))
 				Expect(warnings).To(ConsistOf("get-apps-warning"))
 			})
 		})
@@ -1028,7 +1028,7 @@ var _ = Describe("Application Summary Actions", func() {
 		When("getting the application fails", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationsReturns(
-					[]resources.Application{
+					[]resources.Agent{
 						{
 							Name:  "some-app-name",
 							GUID:  "some-app-guid",

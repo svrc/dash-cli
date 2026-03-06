@@ -36,7 +36,7 @@ var _ = Describe("droplets command", func() {
 				Eventually(session).Should(Say("NAME:"))
 				Eventually(session).Should(Say("droplets - List droplets of an app"))
 				Eventually(session).Should(Say("USAGE:"))
-				Eventually(session).Should(Say("cf droplets APP_NAME"))
+				Eventually(session).Should(Say("cf droplets AGENT_NAME"))
 				Eventually(session).Should(Say("SEE ALSO:"))
 				Eventually(session).Should(Say("app, create-package, packages, push, set-droplet"))
 

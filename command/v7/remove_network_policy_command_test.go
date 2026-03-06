@@ -39,8 +39,8 @@ var _ = Describe("remove-network-policy Command", func() {
 		fakeNetworkPolicyActor = new(v7fakes.FakeRemoveNetworkPolicyActor)
 		fakeActor = new(v7fakes.FakeActor)
 
-		srcApp = "some-app"
-		destApp = "some-other-app"
+		srcApp = "some-agent"
+		destApp = "some-other-agent"
 		protocol = "tcp"
 
 		cmd = RemoveNetworkPolicyCommand{
@@ -90,7 +90,7 @@ var _ = Describe("remove-network-policy Command", func() {
 		})
 
 		It("outputs flavor text", func() {
-			Expect(testUI.Out).To(Say(`Removing network policy from app %s to app %s in org some-org / space some-space as some-user\.\.\.`, srcApp, destApp))
+			Expect(testUI.Out).To(Say(`Removing network policy from agent %s to agent %s in org some-org / space some-space as some-user\.\.\.`, srcApp, destApp))
 		})
 
 		When("the policy deletion is successful", func() {
@@ -105,14 +105,14 @@ var _ = Describe("remove-network-policy Command", func() {
 				Expect(fakeNetworkPolicyActor.RemoveNetworkPolicyCallCount()).To(Equal(1))
 				passedSrcSpaceGuid, passedSrcAppName, passedDestSpaceGuid, passedDestAppName, passedProtocol, passedStartPort, passedEndPort := fakeNetworkPolicyActor.RemoveNetworkPolicyArgsForCall(0)
 				Expect(passedSrcSpaceGuid).To(Equal("some-space-guid"))
-				Expect(passedSrcAppName).To(Equal("some-app"))
+				Expect(passedSrcAppName).To(Equal("some-agent"))
 				Expect(passedDestSpaceGuid).To(Equal("some-space-guid"))
-				Expect(passedDestAppName).To(Equal("some-other-app"))
+				Expect(passedDestAppName).To(Equal("some-other-agent"))
 				Expect(passedProtocol).To(Equal("tcp"))
 				Expect(passedStartPort).To(Equal(8080))
 				Expect(passedEndPort).To(Equal(8081))
 
-				Expect(testUI.Out).To(Say(`Removing network policy from app %s to app %s in org some-org / space some-space as some-user\.\.\.`, srcApp, destApp))
+				Expect(testUI.Out).To(Say(`Removing network policy from agent %s to agent %s in org some-org / space some-space as some-user\.\.\.`, srcApp, destApp))
 				Expect(testUI.Err).To(Say("some-warning-1"))
 				Expect(testUI.Err).To(Say("some-warning-2"))
 				Expect(testUI.Out).To(Say("OK"))
@@ -132,14 +132,14 @@ var _ = Describe("remove-network-policy Command", func() {
 				Expect(fakeNetworkPolicyActor.RemoveNetworkPolicyCallCount()).To(Equal(1))
 				passedSrcSpaceGuid, passedSrcAppName, passedDestSpaceGuid, passedDestAppName, passedProtocol, passedStartPort, passedEndPort := fakeNetworkPolicyActor.RemoveNetworkPolicyArgsForCall(0)
 				Expect(passedSrcSpaceGuid).To(Equal("some-space-guid"))
-				Expect(passedSrcAppName).To(Equal("some-app"))
+				Expect(passedSrcAppName).To(Equal("some-agent"))
 				Expect(passedDestSpaceGuid).To(Equal("some-dest-guid"))
-				Expect(passedDestAppName).To(Equal("some-other-app"))
+				Expect(passedDestAppName).To(Equal("some-other-agent"))
 				Expect(passedProtocol).To(Equal("tcp"))
 				Expect(passedStartPort).To(Equal(8080))
 				Expect(passedEndPort).To(Equal(8081))
 
-				Expect(testUI.Out).To(Say(`Removing network policy from app %s in org some-org / space some-space to app %s in org dest-org / space dest-space as some-user\.\.\.`, srcApp, destApp))
+				Expect(testUI.Out).To(Say(`Removing network policy from agent %s in org some-org / space some-space to agent %s in org dest-org / space dest-space as some-user\.\.\.`, srcApp, destApp))
 				Expect(testUI.Err).To(Say("some-warning-1"))
 				Expect(testUI.Err).To(Say("some-warning-2"))
 				Expect(testUI.Out).To(Say("OK"))
@@ -158,14 +158,14 @@ var _ = Describe("remove-network-policy Command", func() {
 				Expect(fakeActor.GetOrganizationByNameCallCount()).To(Equal(0))
 				passedSrcSpaceGuid, passedSrcAppName, passedDestSpaceGuid, passedDestAppName, passedProtocol, passedStartPort, passedEndPort := fakeNetworkPolicyActor.RemoveNetworkPolicyArgsForCall(0)
 				Expect(passedSrcSpaceGuid).To(Equal("some-space-guid"))
-				Expect(passedSrcAppName).To(Equal("some-app"))
+				Expect(passedSrcAppName).To(Equal("some-agent"))
 				Expect(passedDestSpaceGuid).To(Equal("some-dest-guid"))
-				Expect(passedDestAppName).To(Equal("some-other-app"))
+				Expect(passedDestAppName).To(Equal("some-other-agent"))
 				Expect(passedProtocol).To(Equal("tcp"))
 				Expect(passedStartPort).To(Equal(8080))
 				Expect(passedEndPort).To(Equal(8081))
 
-				Expect(testUI.Out).To(Say(`Removing network policy from app %s in org some-org / space some-space to app %s in org some-org / space dest-space as some-user\.\.\.`, srcApp, destApp))
+				Expect(testUI.Out).To(Say(`Removing network policy from agent %s in org some-org / space some-space to agent %s in org some-org / space dest-space as some-user\.\.\.`, srcApp, destApp))
 				Expect(testUI.Out).To(Say("OK"))
 			})
 		})
@@ -232,14 +232,14 @@ var _ = Describe("remove-network-policy Command", func() {
 				Expect(fakeNetworkPolicyActor.RemoveNetworkPolicyCallCount()).To(Equal(1))
 				passedSrcSpaceGuid, passedSrcAppName, passedDestSpaceGuid, passedDestAppName, passedProtocol, passedStartPort, passedEndPort := fakeNetworkPolicyActor.RemoveNetworkPolicyArgsForCall(0)
 				Expect(passedSrcSpaceGuid).To(Equal("some-space-guid"))
-				Expect(passedSrcAppName).To(Equal("some-app"))
+				Expect(passedSrcAppName).To(Equal("some-agent"))
 				Expect(passedDestSpaceGuid).To(Equal("some-space-guid"))
-				Expect(passedDestAppName).To(Equal("some-other-app"))
+				Expect(passedDestAppName).To(Equal("some-other-agent"))
 				Expect(passedProtocol).To(Equal("tcp"))
 				Expect(passedStartPort).To(Equal(8080))
 				Expect(passedEndPort).To(Equal(8081))
 
-				Expect(testUI.Out).To(Say(`Removing network policy from app %s to app %s in org some-org / space some-space as some-user\.\.\.`, srcApp, destApp))
+				Expect(testUI.Out).To(Say(`Removing network policy from agent %s to agent %s in org some-org / space some-space as some-user\.\.\.`, srcApp, destApp))
 				Expect(testUI.Err).To(Say("some-warning-1"))
 				Expect(testUI.Err).To(Say("some-warning-2"))
 				Expect(testUI.Out).To(Say("Policy does not exist."))
@@ -249,13 +249,13 @@ var _ = Describe("remove-network-policy Command", func() {
 
 		When("the policy deletion is not successful", func() {
 			BeforeEach(func() {
-				fakeNetworkPolicyActor.RemoveNetworkPolicyReturns(cfnetworkingaction.Warnings{"some-warning-1", "some-warning-2"}, actionerror.ApplicationNotFoundError{Name: srcApp})
+				fakeNetworkPolicyActor.RemoveNetworkPolicyReturns(cfnetworkingaction.Warnings{"some-warning-1", "some-warning-2"}, actionerror.AgentNotFoundError{Name: srcApp})
 			})
 
 			It("does not display OK", func() {
-				Expect(executeErr).To(MatchError(actionerror.ApplicationNotFoundError{Name: srcApp}))
+				Expect(executeErr).To(MatchError(actionerror.AgentNotFoundError{Name: srcApp}))
 
-				Expect(testUI.Out).To(Say(`Removing network policy from app %s to app %s in org some-org / space some-space as some-user\.\.\.`, srcApp, destApp))
+				Expect(testUI.Out).To(Say(`Removing network policy from agent %s to agent %s in org some-org / space some-space as some-user\.\.\.`, srcApp, destApp))
 				Expect(testUI.Err).To(Say("some-warning-1"))
 				Expect(testUI.Err).To(Say("some-warning-2"))
 				Expect(testUI.Out).ToNot(Say("OK"))

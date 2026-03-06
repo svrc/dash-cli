@@ -444,7 +444,7 @@ var _ = Describe("Push Actor", func() {
 			It("displays error", func() {
 				errs := actor.ValidateAppParams(apps)
 				Expect(errs).To(HaveLen(1))
-				Expect(errs[0].Error()).To(Equal("Application my-app must not be configured with both 'buildpack' and 'docker'"))
+				Expect(errs[0].Error()).To(Equal("Agent my-app must not be configured with both 'buildpack' and 'docker'"))
 			})
 		})
 
@@ -464,7 +464,7 @@ var _ = Describe("Push Actor", func() {
 			It("displays error", func() {
 				errs := actor.ValidateAppParams(apps)
 				Expect(errs).To(HaveLen(1))
-				Expect(errs[0].Error()).To(Equal("Application my-app must not be configured with both 'docker' and 'path'"))
+				Expect(errs[0].Error()).To(Equal("Agent my-app must not be configured with both 'docker' and 'path'"))
 			})
 		})
 
@@ -494,7 +494,7 @@ var _ = Describe("Push Actor", func() {
 				It("returns an error", func() {
 					errs := actor.ValidateAppParams(apps)
 					Expect(errs).To(HaveLen(1))
-					Expect(errs[0].Error()).To(Equal("Application my-app must not be configured with both 'routes' and 'host'/'hosts'"))
+					Expect(errs[0].Error()).To(Equal("Agent my-app must not be configured with both 'routes' and 'host'/'hosts'"))
 				})
 			})
 
@@ -506,7 +506,7 @@ var _ = Describe("Push Actor", func() {
 				It("returns an error", func() {
 					errs := actor.ValidateAppParams(apps)
 					Expect(errs).To(HaveLen(1))
-					Expect(errs[0].Error()).To(Equal("Application my-app must not be configured with both 'routes' and 'domain'/'domains'"))
+					Expect(errs[0].Error()).To(Equal("Agent my-app must not be configured with both 'routes' and 'domain'/'domains'"))
 				})
 			})
 
@@ -519,7 +519,7 @@ var _ = Describe("Push Actor", func() {
 				It("returns an error", func() {
 					errs := actor.ValidateAppParams(apps)
 					Expect(errs).To(HaveLen(1))
-					Expect(errs[0].Error()).To(Equal("Application my-app must not be configured with both 'routes' and 'no-hostname'"))
+					Expect(errs[0].Error()).To(Equal("Agent my-app must not be configured with both 'routes' and 'no-hostname'"))
 				})
 			})
 
@@ -539,7 +539,7 @@ var _ = Describe("Push Actor", func() {
 	Describe("MapManifestRoute", func() {
 		It("passes arguments to route actor", func() {
 			appName := "app-name"
-			app := models.Application{
+			app := models.Agent{
 				ApplicationFields: models.ApplicationFields{
 					Name: appName,
 					GUID: "app-guid",

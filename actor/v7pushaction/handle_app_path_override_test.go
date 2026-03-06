@@ -59,7 +59,7 @@ var _ = Describe("HandleAppPathOverride", func() {
 		When("there are multiple apps in the manifest", func() {
 			BeforeEach(func() {
 				parsedManifest = manifestparser.Manifest{
-					Applications: []manifestparser.Application{
+					Applications: []manifestparser.Agent{
 						{},
 						{},
 					},
@@ -67,14 +67,14 @@ var _ = Describe("HandleAppPathOverride", func() {
 			})
 
 			It("returns an error", func() {
-				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAppsError{}))
+				Expect(executeErr).To(MatchError(translatableerror.CommandLineArgsWithMultipleAgentsError{}))
 			})
 		})
 
 		When("there is a single app in the manifest", func() {
 			BeforeEach(func() {
 				parsedManifest = manifestparser.Manifest{
-					Applications: []manifestparser.Application{
+					Applications: []manifestparser.Agent{
 						{
 							Path: "some-path",
 						},
@@ -125,7 +125,7 @@ var _ = Describe("HandleAppPathOverride", func() {
 	When("the path flag override is not set", func() {
 		BeforeEach(func() {
 			parsedManifest = manifestparser.Manifest{
-				Applications: []manifestparser.Application{
+				Applications: []manifestparser.Agent{
 					{},
 				},
 			}
@@ -140,7 +140,7 @@ var _ = Describe("HandleAppPathOverride", func() {
 	When("the manifest contains an invalid path", func() {
 		BeforeEach(func() {
 			parsedManifest = manifestparser.Manifest{
-				Applications: []manifestparser.Application{
+				Applications: []manifestparser.Agent{
 					{
 						Path: "some-nonexistent-path",
 					},
@@ -159,7 +159,7 @@ var _ = Describe("HandleAppPathOverride", func() {
 		BeforeEach(func() {
 			flagOverrides.ProvidedAppPath = "/some/path"
 
-			parsedManifest.Applications = []manifestparser.Application{
+			parsedManifest.Applications = []manifestparser.Agent{
 				{
 					Name:   "some-app",
 					Docker: &manifestparser.Docker{},

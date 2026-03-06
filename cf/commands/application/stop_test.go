@@ -22,7 +22,7 @@ import (
 var _ = Describe("stop command", func() {
 	var (
 		ui                  *testterm.FakeUI
-		app                 models.Application
+		app                 models.Agent
 		appRepo             *applicationsfakes.FakeRepository
 		requirementsFactory *requirementsfakes.FakeFactory
 		config              coreconfig.Repository
@@ -63,7 +63,7 @@ var _ = Describe("stop command", func() {
 			requirementsFactory.NewLoginRequirementReturns(requirements.Passing{})
 			requirementsFactory.NewTargetedSpaceRequirementReturns(requirements.Passing{})
 
-			app = models.Application{}
+			app = models.Agent{}
 			app.Name = "my-app"
 			app.GUID = "my-app-guid"
 			app.State = "started"
@@ -96,7 +96,7 @@ var _ = Describe("stop command", func() {
 		})
 
 		It("warns the user when stopping the app fails", func() {
-			appRepo.UpdateReturns(models.Application{}, errors.New("Error updating app."))
+			appRepo.UpdateReturns(models.Agent{}, errors.New("Error updating app."))
 			runCommand("my-app")
 
 			Expect(ui.Outputs()).To(ContainSubstrings(

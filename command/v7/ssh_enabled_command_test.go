@@ -44,8 +44,8 @@ var _ = Describe("ssh-enabled Command", func() {
 			},
 		}
 
-		appName = "some-app"
-		cmd.RequiredArgs.AppName = appName
+		appName = "some-agent"
+		cmd.RequiredArgs.AgentName = appName
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
@@ -71,7 +71,7 @@ var _ = Describe("ssh-enabled Command", func() {
 			})
 
 			It("prints appropriate output", func() {
-				Expect(testUI.Out).To(Say(`ssh support is enabled for app '%s'\.`, appName))
+				Expect(testUI.Out).To(Say(`ssh support is enabled for agent '%s'\.`, appName))
 				Expect(testUI.Err).To(Say("warning-1"))
 			})
 		})
@@ -89,7 +89,7 @@ var _ = Describe("ssh-enabled Command", func() {
 			})
 
 			It("prints appropriate output", func() {
-				Expect(testUI.Out).To(Say(`ssh support is disabled for app '%s'\.`, appName))
+				Expect(testUI.Out).To(Say(`ssh support is disabled for agent '%s'\.`, appName))
 				Expect(testUI.Out).To(Say("Disabled globally"))
 				Expect(testUI.Err).To(Say("warning-1"))
 			})

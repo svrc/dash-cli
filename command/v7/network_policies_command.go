@@ -20,10 +20,10 @@ type NetworkPoliciesActor interface {
 type NetworkPoliciesCommand struct {
 	BaseCommand
 
-	SourceApp string `long:"source" required:"false" description:"Source app to filter results by"`
+	SourceApp string `long:"source" required:"false" description:"Source agent to filter results by"`
 
 	usage           interface{} `usage:"CF_NAME network-policies [--source SOURCE_APP]"`
-	relatedCommands interface{} `related_commands:"add-network-policy, apps, remove-network-policy"`
+	relatedCommands interface{} `related_commands:"add-network-policy, agents, remove-network-policy"`
 
 	NetworkingActor NetworkPoliciesActor
 }
@@ -60,7 +60,7 @@ func (cmd NetworkPoliciesCommand) Execute(args []string) error {
 	var warnings cfnetworkingaction.Warnings
 
 	if cmd.SourceApp != "" {
-		cmd.UI.DisplayTextWithFlavor("Listing network policies of app {{.SrcAppName}} in org {{.Org}} / space {{.Space}} as {{.User}}...", map[string]interface{}{
+		cmd.UI.DisplayTextWithFlavor("Listing network policies of agent {{.SrcAppName}} in org {{.Org}} / space {{.Space}} as {{.User}}...", map[string]interface{}{
 			"SrcAppName": cmd.SourceApp,
 			"Org":        cmd.Config.TargetedOrganization().Name,
 			"Space":      cmd.Config.TargetedSpace().Name,

@@ -69,14 +69,14 @@ var _ = Describe("disable-ssh command", func() {
 
 	Describe("disable-ssh", func() {
 		var (
-			app models.Application
+			app models.Agent
 		)
 
 		BeforeEach(func() {
 			requirementsFactory.NewLoginRequirementReturns(requirements.Passing{})
 			requirementsFactory.NewTargetedSpaceRequirementReturns(requirements.Passing{})
 
-			app = models.Application{}
+			app = models.Agent{}
 			app.Name = "my-app"
 			app.GUID = "my-app-guid"
 			app.EnableSSH = true
@@ -104,7 +104,7 @@ var _ = Describe("disable-ssh command", func() {
 		Context("Updating enable_ssh when not already set to false", func() {
 			Context("Update successfully", func() {
 				BeforeEach(func() {
-					app = models.Application{}
+					app = models.Agent{}
 					app.Name = "my-app"
 					app.GUID = "my-app-guid"
 					app.EnableSSH = false
@@ -126,7 +126,7 @@ var _ = Describe("disable-ssh command", func() {
 
 			Context("Update fails", func() {
 				It("notifies user of any api error", func() {
-					appRepo.UpdateReturns(models.Application{}, errors.New("Error updating app."))
+					appRepo.UpdateReturns(models.Agent{}, errors.New("Error updating app."))
 					runCommand("my-app")
 
 					Expect(appRepo.UpdateCallCount()).To(Equal(1))
@@ -138,7 +138,7 @@ var _ = Describe("disable-ssh command", func() {
 				})
 
 				It("notifies user when updated result is not in the desired state", func() {
-					app = models.Application{}
+					app = models.Agent{}
 					app.Name = "my-app"
 					app.GUID = "my-app-guid"
 					app.EnableSSH = true

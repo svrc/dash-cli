@@ -41,8 +41,8 @@ var _ = Describe("add-network-policy Command", func() {
 		fakeNetworkingActor = new(v7fakes.FakeNetworkingActor)
 		fakeActor = new(v7fakes.FakeActor)
 
-		srcApp = "some-app"
-		destApp = "some-other-app"
+		srcApp = "some-agent"
+		destApp = "some-other-agent"
 		protocol = "tcp"
 		org = ""
 		space = ""
@@ -133,14 +133,14 @@ var _ = Describe("add-network-policy Command", func() {
 					Expect(fakeNetworkingActor.AddNetworkPolicyCallCount()).To(Equal(1))
 					passedSrcSpaceGuid, passedSrcAppName, passedDestSpaceGuid, passedDestAppName, passedProtocol, passedStartPort, passedEndPort := fakeNetworkingActor.AddNetworkPolicyArgsForCall(0)
 					Expect(passedSrcSpaceGuid).To(Equal("some-space-guid"))
-					Expect(passedSrcAppName).To(Equal("some-app"))
+					Expect(passedSrcAppName).To(Equal("some-agent"))
 					Expect(passedDestSpaceGuid).To(Equal("some-space-guid"))
-					Expect(passedDestAppName).To(Equal("some-other-app"))
+					Expect(passedDestAppName).To(Equal("some-other-agent"))
 					Expect(passedProtocol).To(Equal("tcp"))
 					Expect(passedStartPort).To(Equal(8080))
 					Expect(passedEndPort).To(Equal(8081))
 
-					Expect(testUI.Out).To(Say(`Adding network policy from app %s to app %s in org some-org / space some-space as some-user\.\.\.`, srcApp, destApp))
+					Expect(testUI.Out).To(Say(`Adding network policy from agent %s to agent %s in org some-org / space some-space as some-user\.\.\.`, srcApp, destApp))
 					Expect(testUI.Err).To(Say("some-warning-1"))
 					Expect(testUI.Err).To(Say("some-warning-2"))
 					Expect(testUI.Out).To(Say("OK"))
@@ -149,13 +149,13 @@ var _ = Describe("add-network-policy Command", func() {
 
 			When("the policy creation is not successful", func() {
 				BeforeEach(func() {
-					fakeNetworkingActor.AddNetworkPolicyReturns(cfnetworkingaction.Warnings{"some-warning-1", "some-warning-2"}, actionerror.ApplicationNotFoundError{Name: srcApp})
+					fakeNetworkingActor.AddNetworkPolicyReturns(cfnetworkingaction.Warnings{"some-warning-1", "some-warning-2"}, actionerror.AgentNotFoundError{Name: srcApp})
 				})
 
 				It("does not display OK when an error occurs", func() {
-					Expect(executeErr).To(MatchError(actionerror.ApplicationNotFoundError{Name: srcApp}))
+					Expect(executeErr).To(MatchError(actionerror.AgentNotFoundError{Name: srcApp}))
 
-					Expect(testUI.Out).To(Say(`Adding network policy from app %s to app %s in org some-org / space some-space as some-user\.\.\.`, srcApp, destApp))
+					Expect(testUI.Out).To(Say(`Adding network policy from agent %s to agent %s in org some-org / space some-space as some-user\.\.\.`, srcApp, destApp))
 					Expect(testUI.Err).To(Say("some-warning-1"))
 					Expect(testUI.Err).To(Say("some-warning-2"))
 					Expect(testUI.Out).ToNot(Say("OK"))
@@ -245,7 +245,7 @@ var _ = Describe("add-network-policy Command", func() {
 				Expect(passedSrcSpaceGuid).To(Equal("some-space-guid"))
 				Expect(passedDestSpaceGuid).To(Equal("some-other-space-guid"))
 
-				Expect(testUI.Out).To(Say(`Adding network policy from app %s in org some-org / space some-space to app %s in org some-org / space hamdinger as some-user\.\.\.`, srcApp, destApp))
+				Expect(testUI.Out).To(Say(`Adding network policy from agent %s in org some-org / space some-space to agent %s in org some-org / space hamdinger as some-user\.\.\.`, srcApp, destApp))
 				Expect(testUI.Out).To(Say("OK"))
 			})
 
@@ -255,7 +255,7 @@ var _ = Describe("add-network-policy Command", func() {
 			})
 		})
 
-		When("a destination org and space is specified for destination app", func() {
+		When("a destination org and space is specified for destination agent", func() {
 			BeforeEach(func() {
 				cmd.DestinationOrg = "bananarama"
 				cmd.DestinationSpace = "hamdinger"
@@ -271,7 +271,7 @@ var _ = Describe("add-network-policy Command", func() {
 				Expect(passedSrcSpaceGuid).To(Equal("some-space-guid"))
 				Expect(passedDestSpaceGuid).To(Equal("some-other-space-guid"))
 
-				Expect(testUI.Out).To(Say(`Adding network policy from app %s in org some-org / space some-space to app %s in org bananarama / space hamdinger as some-user\.\.\.`, srcApp, destApp))
+				Expect(testUI.Out).To(Say(`Adding network policy from agent %s in org some-org / space some-space to agent %s in org bananarama / space hamdinger as some-user\.\.\.`, srcApp, destApp))
 				Expect(testUI.Err).To(Say("some-org-warning-1"))
 				Expect(testUI.Err).To(Say("some-org-warning-2"))
 				Expect(testUI.Err).To(Say("some-space-warning-1"))

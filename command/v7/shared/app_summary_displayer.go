@@ -15,17 +15,17 @@ import (
 	log "github.com/sirupsen/logrus"
 )
 
-type AppSummaryDisplayer struct {
+type AgentSummaryDisplayer struct {
 	UI command.UI
 }
 
-func NewAppSummaryDisplayer(ui command.UI) *AppSummaryDisplayer {
-	return &AppSummaryDisplayer{
+func NewAppSummaryDisplayer(ui command.UI) *AgentSummaryDisplayer {
+	return &AgentSummaryDisplayer{
 		UI: ui,
 	}
 }
 
-func (display AppSummaryDisplayer) AppDisplay(summary v7action.DetailedApplicationSummary, displayStartCommand bool) {
+func (display AgentSummaryDisplayer) AppDisplay(summary v7action.DetailedAgentSummary, displayStartCommand bool) {
 	var isoRow []string
 	var keyValueTable [][]string
 	if name, exists := summary.GetIsolationSegmentName(); exists {
@@ -33,7 +33,7 @@ func (display AppSummaryDisplayer) AppDisplay(summary v7action.DetailedApplicati
 	}
 
 	keyValueTable = [][]string{
-		{display.UI.TranslateText("name:"), summary.Application.Name},
+		{display.UI.TranslateText("name:"), summary.Agent.Name},
 		{display.UI.TranslateText("requested state:"), strings.ToLower(string(summary.State))},
 		isoRow,
 		{display.UI.TranslateText("routes:"), routeSummary(summary.Routes)},
@@ -87,7 +87,7 @@ func formatRoutable(b *bool) string {
 	return fmt.Sprintf("%t", *b)
 }
 
-func (display AppSummaryDisplayer) displayAppInstancesTable(processSummary v7action.ProcessSummary) {
+func (display AgentSummaryDisplayer) displayAppInstancesTable(processSummary v7action.ProcessSummary) {
 	table := [][]string{
 		{
 			"",
@@ -128,7 +128,7 @@ func (display AppSummaryDisplayer) displayAppInstancesTable(processSummary v7act
 	display.UI.DisplayInstancesTableForApp(table)
 }
 
-func (display AppSummaryDisplayer) displayProcessTable(summary v7action.DetailedApplicationSummary, displayStartCommand bool) {
+func (display AgentSummaryDisplayer) displayProcessTable(summary v7action.DetailedAgentSummary, displayStartCommand bool) {
 	for _, process := range summary.ProcessSummaries {
 		display.UI.DisplayNewline()
 
@@ -185,12 +185,12 @@ func (display AppSummaryDisplayer) displayProcessTable(summary v7action.Detailed
 
 		if summary.Deployment.Strategy == constant.DeploymentStrategyCanary && summary.Deployment.StatusReason == constant.DeploymentStatusReasonPaused {
 			display.UI.DisplayNewline()
-			display.UI.DisplayText(fmt.Sprintf("Please run `cf continue-deployment %s` to promote the canary deployment, or `cf cancel-deployment %s` to rollback to the previous version.", summary.Application.Name, summary.Application.Name))
+			display.UI.DisplayText(fmt.Sprintf("Please run `cf continue-deployment %s` to promote the canary deployment, or `cf cancel-deployment %s` to rollback to the previous version.", summary.Agent.Name, summary.Agent.Name))
 		}
 	}
 }
 
-func (display AppSummaryDisplayer) getDeploymentStatusText(summary v7action.DetailedApplicationSummary) string {
+func (display AgentSummaryDisplayer) getDeploymentStatusText(summary v7action.DetailedAgentSummary) string {
 	var lastStatusChangeTime = display.getLastStatusChangeTime(summary)
 	if lastStatusChangeTime != "" {
 		return fmt.Sprintf("Active deployment with status %s (since %s)",
@@ -202,7 +202,7 @@ func (display AppSummaryDisplayer) getDeploymentStatusText(summary v7action.Deta
 	}
 }
 
-func (display AppSummaryDisplayer) getCreatedTime(summary v7action.DetailedApplicationSummary) string {
+func (display AgentSummaryDisplayer) getCreatedTime(summary v7action.DetailedAgentSummary) string {
 	if summary.CurrentDroplet.CreatedAt != "" {
 		timestamp, err := time.Parse(time.RFC3339, summary.CurrentDroplet.CreatedAt)
 		if err != nil {
@@ -215,7 +215,7 @@ func (display AppSummaryDisplayer) getCreatedTime(summary v7action.DetailedAppli
 	return ""
 }
 
-func (display AppSummaryDisplayer) getLastStatusChangeTime(summary v7action.DetailedApplicationSummary) string {
+func (display AgentSummaryDisplayer) getLastStatusChangeTime(summary v7action.DetailedAgentSummary) string {
 	if summary.Deployment.LastStatusChange != "" {
 		timestamp, err := time.Parse(time.RFC3339, summary.Deployment.LastStatusChange)
 		if err != nil {
@@ -228,11 +228,11 @@ func (display AppSummaryDisplayer) getLastStatusChangeTime(summary v7action.Deta
 	return ""
 }
 
-func (AppSummaryDisplayer) appInstanceDate(input time.Time) string {
+func (AgentSummaryDisplayer) appInstanceDate(input time.Time) string {
 	return input.UTC().Format(time.RFC3339)
 }
 
-func (display AppSummaryDisplayer) displayBuildpackTable(buildpacks []resources.DropletBuildpack) {
+func (display AgentSummaryDisplayer) displayBuildpackTable(buildpacks []resources.DropletBuildpack) {
 	if len(buildpacks) > 0 {
 		var keyValueTable = [][]string{
 			{

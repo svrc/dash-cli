@@ -24,7 +24,7 @@ var _ = Describe("restart-app-instance", func() {
 		config              coreconfig.Repository
 		appInstancesRepo    *appinstancesfakes.FakeAppInstancesRepository
 		requirementsFactory *requirementsfakes.FakeFactory
-		application         models.Application
+		application         models.Agent
 		deps                commandregistry.Dependency
 	)
 
@@ -37,7 +37,7 @@ var _ = Describe("restart-app-instance", func() {
 		requirementsFactory.NewLoginRequirementReturns(requirements.Passing{})
 		requirementsFactory.NewTargetedSpaceRequirementReturns(requirements.Passing{})
 
-		application = models.Application{}
+		application = models.Agent{}
 		application.Name = "my-app"
 		application.GUID = "my-app-guid"
 		application.InstanceCount = 1

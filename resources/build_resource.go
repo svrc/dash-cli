@@ -25,7 +25,7 @@ type Build struct {
 	State constant.BuildState
 }
 
-// MarshalJSON converts a Build into a Cloud Controller Application.
+// MarshalJSON converts a Build into a Cloud Controller Agent.
 func (b Build) MarshalJSON() ([]byte, error) {
 	var ccBuild struct {
 		Package struct {

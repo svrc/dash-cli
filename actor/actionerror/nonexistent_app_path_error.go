@@ -7,5 +7,5 @@ type NonexistentAppPathError struct {
 }
 
 func (e NonexistentAppPathError) Error() string {
-	return fmt.Sprint("app path not found:", e.Path)
+	return fmt.Sprint("agent path not found:", e.Path)
 }

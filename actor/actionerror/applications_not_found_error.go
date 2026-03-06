@@ -6,5 +6,5 @@ type ApplicationsNotFoundError struct {
 }
 
 func (e ApplicationsNotFoundError) Error() string {
-	return "One or more applications were not found."
+	return "One or more agents were not found."
 }

@@ -19,15 +19,15 @@ type FakeDEAApplicationRequirement struct {
 	executeReturnsOnCall map[int]struct {
 		result1 error
 	}
-	GetApplicationStub        func() models.Application
+	GetApplicationStub        func() models.Agent
 	getApplicationMutex       sync.RWMutex
 	getApplicationArgsForCall []struct {
 	}
 	getApplicationReturns struct {
-		result1 models.Application
+		result1 models.Agent
 	}
 	getApplicationReturnsOnCall map[int]struct {
-		result1 models.Application
+		result1 models.Agent
 	}
 	invocations      map[string][][]interface{}
 	invocationsMutex sync.RWMutex
@@ -86,7 +86,7 @@ func (fake *FakeDEAApplicationRequirement) ExecuteReturnsOnCall(i int, result1 e
 	}{result1}
 }
 
-func (fake *FakeDEAApplicationRequirement) GetApplication() models.Application {
+func (fake *FakeDEAApplicationRequirement) GetApplication() models.Agent {
 	fake.getApplicationMutex.Lock()
 	ret, specificReturn := fake.getApplicationReturnsOnCall[len(fake.getApplicationArgsForCall)]
 	fake.getApplicationArgsForCall = append(fake.getApplicationArgsForCall, struct {
@@ -110,32 +110,32 @@ func (fake *FakeDEAApplicationRequirement) GetApplicationCallCount() int {
 	return len(fake.getApplicationArgsForCall)
 }
 
-func (fake *FakeDEAApplicationRequirement) GetApplicationCalls(stub func() models.Application) {
+func (fake *FakeDEAApplicationRequirement) GetApplicationCalls(stub func() models.Agent) {
 	fake.getApplicationMutex.Lock()
 	defer fake.getApplicationMutex.Unlock()
 	fake.GetApplicationStub = stub
 }
 
-func (fake *FakeDEAApplicationRequirement) GetApplicationReturns(result1 models.Application) {
+func (fake *FakeDEAApplicationRequirement) GetApplicationReturns(result1 models.Agent) {
 	fake.getApplicationMutex.Lock()
 	defer fake.getApplicationMutex.Unlock()
 	fake.GetApplicationStub = nil
 	fake.getApplicationReturns = struct {
-		result1 models.Application
+		result1 models.Agent
 	}{result1}
 }
 
-func (fake *FakeDEAApplicationRequirement) GetApplicationReturnsOnCall(i int, result1 models.Application) {
+func (fake *FakeDEAApplicationRequirement) GetApplicationReturnsOnCall(i int, result1 models.Agent) {
 	fake.getApplicationMutex.Lock()
 	defer fake.getApplicationMutex.Unlock()
 	fake.GetApplicationStub = nil
 	if fake.getApplicationReturnsOnCall == nil {
 		fake.getApplicationReturnsOnCall = make(map[int]struct {
-			result1 models.Application
+			result1 models.Agent
 		})
 	}
 	fake.getApplicationReturnsOnCall[i] = struct {
-		result1 models.Application
+		result1 models.Agent
 	}{result1}
 }
 

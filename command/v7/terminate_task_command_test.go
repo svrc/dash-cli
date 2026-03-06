@@ -44,7 +44,7 @@ var _ = Describe("terminate-task Command", func() {
 			},
 		}
 
-		cmd.RequiredArgs.AppName = "some-app-name"
+		cmd.RequiredArgs.AgentName = "some-agent-name"
 		cmd.RequiredArgs.SequenceID = "1"
 
 		binaryName = "faceman"
@@ -119,11 +119,11 @@ var _ = Describe("terminate-task Command", func() {
 					nil)
 			})
 
-			When("provided a valid application name and task sequence ID", func() {
+			When("provided a valid agent name and task sequence ID", func() {
 				BeforeEach(func() {
 					fakeActor.GetApplicationByNameAndSpaceReturns(
-						resources.Application{GUID: "some-app-guid"},
-						v7action.Warnings{"get-application-warning"},
+						resources.Agent{GUID: "some-agent-guid"},
+						v7action.Warnings{"get-agent-warning"},
 						nil)
 					fakeActor.GetTaskBySequenceIDAndApplicationReturns(
 						resources.Task{GUID: "some-task-guid"},
@@ -140,21 +140,21 @@ var _ = Describe("terminate-task Command", func() {
 
 					Expect(fakeActor.GetApplicationByNameAndSpaceCallCount()).To(Equal(1))
 					appName, spaceGUID := fakeActor.GetApplicationByNameAndSpaceArgsForCall(0)
-					Expect(appName).To(Equal("some-app-name"))
+					Expect(appName).To(Equal("some-agent-name"))
 					Expect(spaceGUID).To(Equal("some-space-guid"))
 
 					Expect(fakeActor.GetTaskBySequenceIDAndApplicationCallCount()).To(Equal(1))
 					sequenceID, applicationGUID := fakeActor.GetTaskBySequenceIDAndApplicationArgsForCall(0)
 					Expect(sequenceID).To(Equal(1))
-					Expect(applicationGUID).To(Equal("some-app-guid"))
+					Expect(applicationGUID).To(Equal("some-agent-guid"))
 
 					Expect(fakeActor.TerminateTaskCallCount()).To(Equal(1))
 					taskGUID := fakeActor.TerminateTaskArgsForCall(0)
 					Expect(taskGUID).To(Equal("some-task-guid"))
 
-					Expect(testUI.Err).To(Say("get-application-warning"))
+					Expect(testUI.Err).To(Say("get-agent-warning"))
 					Expect(testUI.Err).To(Say("get-task-warning"))
-					Expect(testUI.Out).To(Say("Terminating task 1 of app some-app-name in org some-org / space some-space as some-user..."))
+					Expect(testUI.Out).To(Say("Terminating task 1 of agent some-agent-name in org some-org / space some-space as some-user..."))
 					Expect(testUI.Err).To(Say("terminate-task-warning"))
 					Expect(testUI.Out).To(Say("OK"))
 				})
@@ -172,10 +172,10 @@ var _ = Describe("terminate-task Command", func() {
 						returnedErr = ccerror.RequestError{Err: expectedErr}
 					})
 
-					When("getting the app returns the error", func() {
+					When("getting the agent returns the error", func() {
 						BeforeEach(func() {
 							fakeActor.GetApplicationByNameAndSpaceReturns(
-								resources.Application{GUID: "some-app-guid"},
+								resources.Agent{GUID: "some-agent-guid"},
 								nil,
 								returnedErr)
 						})
@@ -188,7 +188,7 @@ var _ = Describe("terminate-task Command", func() {
 					When("getting the task returns the error", func() {
 						BeforeEach(func() {
 							fakeActor.GetApplicationByNameAndSpaceReturns(
-								resources.Application{GUID: "some-app-guid"},
+								resources.Agent{GUID: "some-agent-guid"},
 								nil,
 								nil)
 							fakeActor.GetTaskBySequenceIDAndApplicationReturns(
@@ -205,7 +205,7 @@ var _ = Describe("terminate-task Command", func() {
 					When("terminating the task returns the error", func() {
 						BeforeEach(func() {
 							fakeActor.GetApplicationByNameAndSpaceReturns(
-								resources.Application{GUID: "some-app-guid"},
+								resources.Agent{GUID: "some-agent-guid"},
 								nil,
 								nil)
 							fakeActor.GetTaskBySequenceIDAndApplicationReturns(
@@ -231,26 +231,26 @@ var _ = Describe("terminate-task Command", func() {
 						expectedErr = errors.New("bananapants")
 					})
 
-					When("getting the app returns the error", func() {
+					When("getting the agent returns the error", func() {
 						BeforeEach(func() {
 							fakeActor.GetApplicationByNameAndSpaceReturns(
-								resources.Application{GUID: "some-app-guid"},
-								v7action.Warnings{"get-application-warning-1", "get-application-warning-2"},
+								resources.Agent{GUID: "some-agent-guid"},
+								v7action.Warnings{"get-agent-warning-1", "get-agent-warning-2"},
 								expectedErr)
 						})
 
 						It("return the error and outputs all warnings", func() {
 							Expect(executeErr).To(MatchError(expectedErr))
 
-							Expect(testUI.Err).To(Say("get-application-warning-1"))
-							Expect(testUI.Err).To(Say("get-application-warning-2"))
+							Expect(testUI.Err).To(Say("get-agent-warning-1"))
+							Expect(testUI.Err).To(Say("get-agent-warning-2"))
 						})
 					})
 
 					When("getting the task returns the error", func() {
 						BeforeEach(func() {
 							fakeActor.GetApplicationByNameAndSpaceReturns(
-								resources.Application{GUID: "some-app-guid"},
+								resources.Agent{GUID: "some-agent-guid"},
 								nil,
 								nil)
 							fakeActor.GetTaskBySequenceIDAndApplicationReturns(
@@ -270,7 +270,7 @@ var _ = Describe("terminate-task Command", func() {
 					When("terminating the task returns the error", func() {
 						BeforeEach(func() {
 							fakeActor.GetApplicationByNameAndSpaceReturns(
-								resources.Application{GUID: "some-app-guid"},
+								resources.Agent{GUID: "some-agent-guid"},
 								nil,
 								nil)
 							fakeActor.GetTaskBySequenceIDAndApplicationReturns(

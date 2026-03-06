@@ -22,7 +22,7 @@ type ManifestDiffDisplayer struct {
 func redactEnvVarsInRawManifest(rawManifest []byte) ([]byte, error) {
 	var manifestDataStructure struct {
 		Version      int             `yaml:"version,omitempty"`
-		Applications []yaml.MapSlice `yaml:"applications"`
+		Applications []yaml.MapSlice `yaml:"agents"`
 	}
 
 	if err := yaml.Unmarshal(rawManifest, &manifestDataStructure); err != nil {

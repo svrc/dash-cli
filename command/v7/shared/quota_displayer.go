@@ -33,7 +33,7 @@ func (displayer QuotaDisplayer) DisplayQuotasTable(quotas []resources.Quota, emp
 	}
 
 	var keyValueTable = [][]string{
-		{"name", "total memory", "instance memory", "routes", "service instances", "paid service plans", "app instances", "route ports", "log volume per second"},
+		{"name", "total memory", "instance memory", "routes", "service instances", "paid service plans", "agent instances", "route ports", "log volume per second"},
 	}
 
 	for _, quota := range quotas {
@@ -60,7 +60,7 @@ func (displayer QuotaDisplayer) DisplaySingleQuota(quota resources.Quota) {
 		{displayer.ui.TranslateText("routes:"), displayer.presentQuotaValue(*quota.Routes.TotalRoutes)},
 		{displayer.ui.TranslateText("service instances:"), displayer.presentQuotaValue(*quota.Services.TotalServiceInstances)},
 		{displayer.ui.TranslateText("paid service plans:"), displayer.presentBooleanValue(*quota.Services.PaidServicePlans)},
-		{displayer.ui.TranslateText("app instances:"), displayer.presentQuotaValue(*quota.Apps.TotalAppInstances)},
+		{displayer.ui.TranslateText("agent instances:"), displayer.presentQuotaValue(*quota.Apps.TotalAppInstances)},
 		{displayer.ui.TranslateText("route ports:"), displayer.presentQuotaValue(*quota.Routes.TotalReservedPorts)},
 		{displayer.ui.TranslateText("log volume per second:"), displayer.presentQuotaBytesValue(*quota.Apps.TotalLogVolume)},
 	}

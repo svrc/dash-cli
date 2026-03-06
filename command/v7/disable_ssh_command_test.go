@@ -44,7 +44,7 @@ var _ = Describe("disable-ssh Command", func() {
 			},
 		}
 
-		cmd.RequiredArgs.AppName = "some-app"
+		cmd.RequiredArgs.AgentName = "some-agent"
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
@@ -75,12 +75,12 @@ var _ = Describe("disable-ssh Command", func() {
 		When("no errors occur", func() {
 			BeforeEach(func() {
 				fakeDisableSSHActor.GetApplicationByNameAndSpaceReturns(
-					resources.Application{Name: "some-app", GUID: "some-app-guid"},
-					v7action.Warnings{"some-get-app-warnings"},
+					resources.Agent{Name: "some-agent", GUID: "some-agent-guid"},
+					v7action.Warnings{"some-get-agent-warnings"},
 					nil,
 				)
 				fakeDisableSSHActor.GetAppFeatureReturns(
-					resources.ApplicationFeature{Enabled: true, Name: "ssh"},
+					resources.AgentFeature{Enabled: true, Name: "ssh"},
 					v7action.Warnings{"some-feature-warnings"},
 					nil,
 				)
@@ -90,50 +90,50 @@ var _ = Describe("disable-ssh Command", func() {
 				)
 			})
 
-			It("disables ssh on the app", func() {
+			It("disables ssh on the agent", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 
 				Expect(fakeDisableSSHActor.GetApplicationByNameAndSpaceCallCount()).To(Equal(1))
 
 				appName, spaceGUID := fakeDisableSSHActor.GetApplicationByNameAndSpaceArgsForCall(0)
-				Expect(appName).To(Equal(cmd.RequiredArgs.AppName))
+				Expect(appName).To(Equal(cmd.RequiredArgs.AgentName))
 				Expect(spaceGUID).To(Equal(cmd.Config.TargetedSpace().GUID))
 
 				Expect(fakeDisableSSHActor.GetAppFeatureCallCount()).To(Equal(1))
 
 				appGUID, featureName := fakeDisableSSHActor.GetAppFeatureArgsForCall(0)
-				Expect(appGUID).To(Equal("some-app-guid"))
+				Expect(appGUID).To(Equal("some-agent-guid"))
 				Expect(featureName).To(Equal("ssh"))
 
 				Expect(fakeDisableSSHActor.UpdateAppFeatureCallCount()).To(Equal(1))
 				app, enabled, featureName := fakeDisableSSHActor.UpdateAppFeatureArgsForCall(0)
-				Expect(app.Name).To(Equal("some-app"))
+				Expect(app.Name).To(Equal("some-agent"))
 				Expect(enabled).To(Equal(false))
 				Expect(featureName).To(Equal("ssh"))
 
-				Expect(testUI.Err).To(Say("some-get-app-warnings"))
+				Expect(testUI.Err).To(Say("some-get-agent-warnings"))
 				Expect(testUI.Err).To(Say("some-feature-warnings"))
 				Expect(testUI.Err).To(Say("some-update-ssh-warnings"))
-				Expect(testUI.Out).To(Say(`Disabling ssh support for app %s as %s\.\.\.`, appName, currentUserName))
+				Expect(testUI.Out).To(Say(`Disabling ssh support for agent %s as %s\.\.\.`, appName, currentUserName))
 				Expect(testUI.Out).To(Say("OK"))
 			})
 		})
 
-		When("app ssh is already disabled", func() {
+		When("agent ssh is already disabled", func() {
 			BeforeEach(func() {
 				fakeDisableSSHActor.UpdateAppFeatureReturns(
-					v7action.Warnings{"ssh support for app 'some-app' is already disabled.", "some-other-warnings"},
+					v7action.Warnings{"ssh support for agent 'some-agent' is already disabled.", "some-other-warnings"},
 					nil,
 				)
 				fakeDisableSSHActor.GetAppFeatureReturns(
-					resources.ApplicationFeature{Enabled: false, Name: "ssh"},
+					resources.AgentFeature{Enabled: false, Name: "ssh"},
 					v7action.Warnings{},
 					nil,
 				)
 			})
 
-			It("shows the app ssh is already disabled", func() {
-				Expect(testUI.Out).To(Say("ssh support for app 'some-app' is already disabled."))
+			It("shows the agent ssh is already disabled", func() {
+				Expect(testUI.Out).To(Say("ssh support for agent 'some-agent' is already disabled."))
 				Expect(testUI.Out).To(Say("OK"))
 			})
 		})
@@ -144,9 +144,9 @@ var _ = Describe("disable-ssh Command", func() {
 					var returnedErr error
 
 					BeforeEach(func() {
-						returnedErr = actionerror.ApplicationNotFoundError{Name: "some-app"}
+						returnedErr = actionerror.AgentNotFoundError{Name: "some-agent"}
 						fakeDisableSSHActor.GetApplicationByNameAndSpaceReturns(
-							resources.Application{},
+							resources.Agent{},
 							nil,
 							returnedErr)
 					})
@@ -162,7 +162,7 @@ var _ = Describe("disable-ssh Command", func() {
 				returnedErr := errors.New("some-error")
 				BeforeEach(func() {
 					fakeDisableSSHActor.GetAppFeatureReturns(
-						resources.ApplicationFeature{},
+						resources.AgentFeature{},
 						nil,
 						returnedErr,
 					)
@@ -180,7 +180,7 @@ var _ = Describe("disable-ssh Command", func() {
 				BeforeEach(func() {
 					returnedErr = errors.New("some-error")
 					fakeDisableSSHActor.GetApplicationByNameAndSpaceReturns(
-						resources.Application{Name: "some-app"},
+						resources.Agent{Name: "some-agent"},
 						v7action.Warnings{"some-warning"},
 						nil,
 					)

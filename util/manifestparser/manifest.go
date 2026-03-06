@@ -1,9 +1,9 @@
 package manifestparser
 
 type Manifest struct {
-	Applications   []Application `yaml:"applications"`
-	Version        int           `yaml:"version,omitempty"`
-	PathToManifest string        `yaml:"-"`
+	Applications   []Agent `yaml:"applications"`
+	Version        int     `yaml:"version,omitempty"`
+	PathToManifest string  `yaml:"-"`
 }
 
 func (m Manifest) AppNames() []string {
@@ -27,7 +27,7 @@ func (m Manifest) ContainsPrivateDockerImages() bool {
 	return false
 }
 
-func (m Manifest) GetFirstApp() *Application {
+func (m Manifest) GetFirstApp() *Agent {
 	return &m.Applications[0]
 }
 

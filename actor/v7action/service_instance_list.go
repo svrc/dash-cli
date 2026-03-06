@@ -132,7 +132,7 @@ func buildBoundAppsLookup(bindings []resources.ServiceCredentialBinding, spaceGU
 			bk := bindingKey{appGUID: binding.AppGUID, serviceInstanceGUID: binding.ServiceInstanceGUID}
 			// Prevent duplicate app names for the same service instance in case of duplicate bindings
 			if _, exists := seenBindingKeys[bk]; !exists {
-				appsBoundLookup[binding.ServiceInstanceGUID] = append(appsBoundLookup[binding.ServiceInstanceGUID], binding.AppName)
+				appsBoundLookup[binding.ServiceInstanceGUID] = append(appsBoundLookup[binding.ServiceInstanceGUID], binding.AgentName)
 				seenBindingKeys[bk] = struct{}{}
 			}
 		}

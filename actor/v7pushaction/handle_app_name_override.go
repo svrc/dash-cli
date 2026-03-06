@@ -11,12 +11,12 @@ func HandleAppNameOverride(manifest manifestparser.Manifest, overrides FlagOverr
 		return manifest, errors.New("Found an application with no name specified.")
 	}
 
-	if overrides.AppName != "" {
-		newApps := make([]manifestparser.Application, 1)
+	if overrides.AgentName != "" {
+		newApps := make([]manifestparser.Agent, 1)
 
 		foundApp := false
 		for _, app := range manifest.Applications {
-			if app.Name == overrides.AppName {
+			if app.Name == overrides.AgentName {
 				newApps[0] = app
 				foundApp = true
 				break
@@ -25,16 +25,16 @@ func HandleAppNameOverride(manifest manifestparser.Manifest, overrides FlagOverr
 
 		if !foundApp {
 			if len(manifest.Applications) == 1 {
-				manifest.Applications[0].Name = overrides.AppName
+				manifest.Applications[0].Name = overrides.AgentName
 				return manifest, nil
 			}
 
-			return manifest, manifestparser.AppNotInManifestError{Name: overrides.AppName}
+			return manifest, manifestparser.AppNotInManifestError{Name: overrides.AgentName}
 		}
 
 		manifest.Applications = newApps
 	} else if manifest.HasAppWithNoName() {
-		return manifest, translatableerror.AppNameOrManifestRequiredError{}
+		return manifest, translatableerror.AgentNameOrManifestRequiredError{}
 	}
 
 	return manifest, nil

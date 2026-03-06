@@ -19,9 +19,9 @@ import (
 	. "github.com/onsi/gomega/gbytes"
 )
 
-var _ = Describe("create-app-manifest Command", func() {
+var _ = Describe("create-agent-manifest Command", func() {
 	var (
-		cmd             CreateAppManifestCommand
+		cmd             CreateAgentManifestCommand
 		testUI          *ui.UI
 		fakeConfig      *commandfakes.FakeConfig
 		fakeSharedActor *commandfakes.FakeSharedActor
@@ -36,7 +36,7 @@ var _ = Describe("create-app-manifest Command", func() {
 		fakeSharedActor = new(commandfakes.FakeSharedActor)
 		fakeActor = new(v7fakes.FakeActor)
 
-		cmd = CreateAppManifestCommand{
+		cmd = CreateAgentManifestCommand{
 			BaseCommand: BaseCommand{
 				UI:          testUI,
 				Config:      fakeConfig,
@@ -45,7 +45,7 @@ var _ = Describe("create-app-manifest Command", func() {
 			},
 		}
 
-		cmd.RequiredArgs.AppName = "some-app"
+		cmd.RequiredArgs.AgentName = "some-agent"
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
@@ -89,7 +89,7 @@ var _ = Describe("create-app-manifest Command", func() {
 			})
 
 			It("returns the error, prints warnings", func() {
-				Expect(testUI.Out).To(Say("Creating an app manifest from current settings of app some-app in org some-org / space some-space as some-user..."))
+				Expect(testUI.Out).To(Say("Creating an agent manifest from current settings of agent some-agent in org some-org / space some-space as some-user..."))
 				Expect(testUI.Err).To(Say("some-warning"))
 				Expect(executeErr).To(MatchError("some-error"))
 			})
@@ -102,7 +102,7 @@ var _ = Describe("create-app-manifest Command", func() {
 
 			BeforeEach(func() {
 				var err error
-				tempDir, err = os.MkdirTemp("", "create-app-manifest-unit")
+				tempDir, err = os.MkdirTemp("", "create-agent-manifest-unit")
 				Expect(err).ToNot(HaveOccurred())
 				cmd.PWD = tempDir
 
@@ -115,12 +115,12 @@ var _ = Describe("create-app-manifest Command", func() {
 				Expect(os.RemoveAll(tempDir)).ToNot(HaveOccurred())
 			})
 
-			It("creates application manifest in current directory as <app-name>-manifest.yml", func() {
+			It("creates agent manifest in current directory as <agent-name>-manifest.yml", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 
 				Expect(fakeActor.GetRawApplicationManifestByNameAndSpaceCallCount()).To(Equal(1))
 				appArg, spaceArg := fakeActor.GetRawApplicationManifestByNameAndSpaceArgsForCall(0)
-				Expect(appArg).To(Equal("some-app"))
+				Expect(appArg).To(Equal("some-agent"))
 				Expect(spaceArg).To(Equal("some-space-guid"))
 
 				fileContents, err := os.ReadFile(pathToYAMLFile)
@@ -129,7 +129,7 @@ var _ = Describe("create-app-manifest Command", func() {
 			})
 
 			It("displays the file it created and returns no errors", func() {
-				Expect(testUI.Out).To(Say("Creating an app manifest from current settings of app some-app in org some-org / space some-space as some-user..."))
+				Expect(testUI.Out).To(Say("Creating an agent manifest from current settings of agent some-agent in org some-org / space some-space as some-user..."))
 				Expect(testUI.Err).To(Say("some-warning"))
 				Expect(testUI.Out).To(Say("Manifest file created successfully at %s", regexp.QuoteMeta(filepath.Join(tempDir, "some-app_manifest.yml"))))
 				Expect(testUI.Out).To(Say("OK"))
@@ -144,8 +144,8 @@ var _ = Describe("create-app-manifest Command", func() {
 					cmd.FilePath = flag.Path(flagPath)
 				})
 
-				It("creates application manifest at the specified location", func() {
-					Expect(testUI.Out).To(Say("Creating an app manifest from current settings of app some-app in org some-org / space some-space as some-user..."))
+				It("creates agent manifest at the specified location", func() {
+					Expect(testUI.Out).To(Say("Creating an agent manifest from current settings of agent some-agent in org some-org / space some-space as some-user..."))
 					Expect(testUI.Err).To(Say("some-warning"))
 					Expect(testUI.Out).To(Say("Manifest file created successfully at %s", regexp.QuoteMeta(flagPath)))
 					Expect(testUI.Out).To(Say("OK"))
@@ -153,7 +153,7 @@ var _ = Describe("create-app-manifest Command", func() {
 
 					Expect(fakeActor.GetRawApplicationManifestByNameAndSpaceCallCount()).To(Equal(1))
 					appArg, spaceArg := fakeActor.GetRawApplicationManifestByNameAndSpaceArgsForCall(0)
-					Expect(appArg).To(Equal("some-app"))
+					Expect(appArg).To(Equal("some-agent"))
 					Expect(spaceArg).To(Equal("some-space-guid"))
 
 					fileContents, err := os.ReadFile(flagPath)

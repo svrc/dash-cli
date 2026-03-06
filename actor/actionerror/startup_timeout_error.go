@@ -9,5 +9,5 @@ type StartupTimeoutError struct {
 }
 
 func (e StartupTimeoutError) Error() string {
-	return fmt.Sprintf("Timed out waiting for application '%s' to start", e.Name)
+	return fmt.Sprintf("Timed out waiting for agent '%s' to start", e.Name)
 }

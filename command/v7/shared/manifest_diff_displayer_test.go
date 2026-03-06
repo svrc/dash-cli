@@ -48,7 +48,7 @@ var _ = Describe("ManifestDiffDisplayer", func() {
 				diff = resources.ManifestDiff{}
 				rawManifest = []byte(`---
 version: 1
-applications:
+agents:
 - name: app1
   buildpacks:
   - ruby_buildpack
@@ -94,7 +94,7 @@ applications:
 			It("outputs the manifest without + or -", func() {
 				Expect(testUI.Out).To(Say(`---
   version: 1
-  applications:
+  agents:
   - name: app1
     buildpacks:
     - ruby_buildpack
@@ -142,21 +142,21 @@ applications:
 			When("adding a string value", func() {
 				BeforeEach(func() {
 					rawManifest = []byte(`---
-applications:
+agents:
 - name: dora
   env:
     a: b
     r: m`)
 					diff = resources.ManifestDiff{
 						Diffs: []resources.Diff{
-							{Op: resources.AddOperation, Path: "/applications/0/env/r", Value: "m"},
+							{Op: resources.AddOperation, Path: "/agents/0/env/r", Value: "m"},
 						},
 					}
 				})
 
 				It("outputs a diff indicating addition for a single line", func() {
 					Expect(testUI.Out).To(Say(`  ---
-  applications:
+  agents:
   - name: dora
     env:
       a: b
@@ -166,13 +166,13 @@ applications:
 			When("adding a map value within an array", func() {
 				BeforeEach(func() {
 					rawManifest = []byte(`---
-applications:
+agents:
 - name: dora
   env:
     a: b`)
 					diff = resources.ManifestDiff{
 						Diffs: []resources.Diff{
-							{Op: resources.AddOperation, Path: "/applications/0", Value: map[string]interface{}{
+							{Op: resources.AddOperation, Path: "/agents/0", Value: map[string]interface{}{
 								"name": "dora",
 								"env": map[string]interface{}{
 									"a": "b",
@@ -184,7 +184,7 @@ applications:
 
 				It("outputs a diff indicating addition of a map type", func() {
 					Expect(testUI.Out).To(Say(`  ---
-  applications:
+  agents:
 \+ - env:
 \+     a: b
 \+   name: dora`))
@@ -194,13 +194,13 @@ applications:
 			When("adding a map value within a map", func() {
 				BeforeEach(func() {
 					rawManifest = []byte(`---
-applications:
+agents:
 - name: dora
   env:
     a: b`)
 					diff = resources.ManifestDiff{
 						Diffs: []resources.Diff{
-							{Op: resources.AddOperation, Path: "/applications/0/env", Value: map[string]interface{}{
+							{Op: resources.AddOperation, Path: "/agents/0/env", Value: map[string]interface{}{
 								"a": "b",
 							}},
 						},
@@ -209,7 +209,7 @@ applications:
 
 				It("outputs a diff indicating addition of a map type", func() {
 					Expect(testUI.Out).To(Say(`  ---
-  applications:
+  agents:
   - name: dora
 \+   env:
 \+     a: b`))
@@ -219,7 +219,7 @@ applications:
 			When("adding an array value", func() {
 				BeforeEach(func() {
 					rawManifest = []byte(`---
-applications:
+agents:
 - name: dora
   env:
     r: m
@@ -230,7 +230,7 @@ applications:
 						Diffs: []resources.Diff{
 							{
 								Op:   resources.AddOperation,
-								Path: "/applications/0/routes",
+								Path: "/agents/0/routes",
 								Value: []map[string]interface{}{
 									{
 										"route": "route1.cli.fun",
@@ -247,7 +247,7 @@ applications:
 				When("each element of the array is a map value", func() {
 					It("outputs a diff indicating addition for each map type", func() {
 						Expect(testUI.Out).To(Say(`  ---
-  applications:
+  agents:
   - name: dora
     env:
       r: m
@@ -261,20 +261,20 @@ applications:
 			When("remove", func() {
 				BeforeEach(func() {
 					rawManifest = []byte(`---
-applications:
+agents:
 - name: dora
   env:
     r: m`)
 					diff = resources.ManifestDiff{
 						Diffs: []resources.Diff{
-							{Op: resources.RemoveOperation, Path: "/applications/0/env/a", Was: "b"},
+							{Op: resources.RemoveOperation, Path: "/agents/0/env/a", Was: "b"},
 						},
 					}
 				})
 
 				It("outputs correctly formatted diff with key removed", func() {
 					Expect(testUI.Out).To(Say(`  ---
-  applications:
+  agents:
   - name: dora
     env:
       r: m
@@ -285,21 +285,21 @@ applications:
 			When("replace", func() {
 				BeforeEach(func() {
 					rawManifest = []byte(`---
-applications:
+agents:
 - name: dora
   env:
     a: c
     r: m`)
 					diff = resources.ManifestDiff{
 						Diffs: []resources.Diff{
-							{Op: resources.ReplaceOperation, Path: "/applications/0/env/a", Was: "b", Value: "c"},
+							{Op: resources.ReplaceOperation, Path: "/agents/0/env/a", Was: "b", Value: "c"},
 						},
 					}
 				})
 
 				It("outputs correctly formatted diff", func() {
 					Expect(testUI.Out).To(Say(`---
-  applications:
+  agents:
   - name: dora
     env:
 -     a: b
@@ -314,7 +314,7 @@ applications:
 			BeforeEach(func() {
 				diff = resources.ManifestDiff{
 					Diffs: []resources.Diff{
-						{Op: resources.ReplaceOperation, Path: "/applications/0/env/a", Was: "b", Value: "c"},
+						{Op: resources.ReplaceOperation, Path: "/agents/0/env/a", Was: "b", Value: "c"},
 					},
 				}
 				rawManifest = []byte(`not-real-yaml!`)
@@ -359,7 +359,7 @@ applications:
 					diff = resources.ManifestDiff{}
 					rawManifest = []byte(`---
 version: 1
-applications:
+agents:
 - name: app1
   buildpacks:
   - ruby_buildpack
@@ -407,7 +407,7 @@ applications:
 				It("outputs the manifest without + or -", func() {
 					Expect(testUI.Out).To(Say(`---
   version: 1
-  applications:
+  agents:
   - name: app1
     buildpacks:
     - ruby_buildpack
@@ -457,21 +457,21 @@ applications:
 				When("adding a string value", func() {
 					BeforeEach(func() {
 						rawManifest = []byte(`---
-applications:
+agents:
 - name: dora
   env:
     a: b
     r: m`)
 						diff = resources.ManifestDiff{
 							Diffs: []resources.Diff{
-								{Op: resources.AddOperation, Path: "/applications/0/env/r", Value: "m"},
+								{Op: resources.AddOperation, Path: "/agents/0/env/r", Value: "m"},
 							},
 						}
 					})
 
 					It("outputs a diff indicating addition for a single line", func() {
 						Expect(testUI.Out).To(Say(`  ---
-  applications:
+  agents:
   - name: dora
     env:
       a: <redacted>
@@ -481,14 +481,14 @@ applications:
 				When("adding a map value within an array", func() {
 					BeforeEach(func() {
 						rawManifest = []byte(`---
-applications:
+agents:
 - name: dora
 `)
 						diff = resources.ManifestDiff{
 							Diffs: []resources.Diff{
 								{
 									Op:    resources.AddOperation,
-									Path:  "/applications/0",
+									Path:  "/agents/0",
 									Was:   nil,
 									Value: map[string]interface{}{"env": map[string]interface{}{"a": "b"}},
 								},
@@ -498,7 +498,7 @@ applications:
 
 					It("outputs a diff indicating addition of a map type", func() {
 						Expect(testUI.Out).To(Say(`  ---
-  applications:
+  agents:
 \+ - env:
 \+     a: <redacted>
 `))
@@ -508,13 +508,13 @@ applications:
 				When("adding a map value within a map", func() {
 					BeforeEach(func() {
 						rawManifest = []byte(`---
-applications:
+agents:
 - name: dora
   env:
     a: b`)
 						diff = resources.ManifestDiff{
 							Diffs: []resources.Diff{
-								{Op: resources.AddOperation, Path: "/applications/0/env", Value: map[string]interface{}{
+								{Op: resources.AddOperation, Path: "/agents/0/env", Value: map[string]interface{}{
 									"a": "b",
 								}},
 							},
@@ -523,7 +523,7 @@ applications:
 
 					It("outputs a diff indicating addition of a map type", func() {
 						Expect(testUI.Out).To(Say(`  ---
-  applications:
+  agents:
   - name: dora
 \+   env:
 \+     a: <redacted>`))
@@ -533,7 +533,7 @@ applications:
 				When("adding an array value", func() {
 					BeforeEach(func() {
 						rawManifest = []byte(`---
-applications:
+agents:
 - name: dora
   env:
     r: m
@@ -544,7 +544,7 @@ applications:
 							Diffs: []resources.Diff{
 								{
 									Op:   resources.AddOperation,
-									Path: "/applications/0/routes",
+									Path: "/agents/0/routes",
 									Value: []map[string]interface{}{
 										{
 											"route": "route1.cli.fun",
@@ -561,7 +561,7 @@ applications:
 					When("each element of the array is a map value", func() {
 						It("outputs a diff indicating addition for each map type", func() {
 							Expect(testUI.Out).To(Say(`  ---
-  applications:
+  agents:
   - name: dora
     env:
       r: <redacted>
@@ -575,7 +575,7 @@ applications:
 				When("adding cnb-credentials", func() {
 					BeforeEach(func() {
 						rawManifest = []byte(`---
-applications:
+agents:
 - name: dora
   lifecycle: cnb
   cnb-credentials:
@@ -584,7 +584,7 @@ applications:
 							Diffs: []resources.Diff{
 								{
 									Op:   resources.AddOperation,
-									Path: "/applications/0/cnb-credentials",
+									Path: "/agents/0/cnb-credentials",
 									Value: []map[string]interface{}{
 										{
 											"foo": "Bar",
@@ -597,7 +597,7 @@ applications:
 
 					It("redacts output", func() {
 						Expect(testUI.Out).To(Say(`  ---
-  applications:
+  agents:
   - name: dora
     lifecycle: cnb
 \+   cnb-credentials: '\[PRIVATE DATA HIDDEN\]'`))
@@ -607,20 +607,20 @@ applications:
 				When("remove", func() {
 					BeforeEach(func() {
 						rawManifest = []byte(`---
-applications:
+agents:
 - name: dora
   env:
     r: m`)
 						diff = resources.ManifestDiff{
 							Diffs: []resources.Diff{
-								{Op: resources.RemoveOperation, Path: "/applications/0/env/a", Was: "b"},
+								{Op: resources.RemoveOperation, Path: "/agents/0/env/a", Was: "b"},
 							},
 						}
 					})
 
 					It("outputs correctly formatted diff with key removed", func() {
 						Expect(testUI.Out).To(Say(`  ---
-  applications:
+  agents:
   - name: dora
     env:
       r: <redacted>
@@ -631,21 +631,21 @@ applications:
 				When("replace", func() {
 					BeforeEach(func() {
 						rawManifest = []byte(`---
-applications:
+agents:
 - name: dora
   env:
     a: c
     r: m`)
 						diff = resources.ManifestDiff{
 							Diffs: []resources.Diff{
-								{Op: resources.ReplaceOperation, Path: "/applications/0/env/a", Was: "b", Value: "c"},
+								{Op: resources.ReplaceOperation, Path: "/agents/0/env/a", Was: "b", Value: "c"},
 							},
 						}
 					})
 
 					It("outputs correctly formatted diff", func() {
 						Expect(testUI.Out).To(Say(`---
-  applications:
+  agents:
   - name: dora
     env:
 -     a: <redacted>
@@ -660,7 +660,7 @@ applications:
 				BeforeEach(func() {
 					diff = resources.ManifestDiff{
 						Diffs: []resources.Diff{
-							{Op: resources.ReplaceOperation, Path: "/applications/0/env/a", Was: "b", Value: "c"},
+							{Op: resources.ReplaceOperation, Path: "/agents/0/env/a", Was: "b", Value: "c"},
 						},
 					}
 					rawManifest = []byte(`not-real-yaml!`)

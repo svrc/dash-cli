@@ -1,35 +1,35 @@
 package v7
 
 import (
-    "strconv"
-    "strings"
+	"strconv"
+	"strings"
 
-    "code.dash.sh/cli/v9/actor/actionerror"
+	"code.dash.sh/cli/v9/actor/actionerror"
 	"code.dash.sh/cli/v9/actor/v7action"
 	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
-    "code.dash.sh/cli/v9/api/cloudcontroller/ccversion"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccversion"
 	"code.dash.sh/cli/v9/api/logcache"
 	"code.dash.sh/cli/v9/command"
 	"code.dash.sh/cli/v9/command/flag"
 	"code.dash.sh/cli/v9/command/translatableerror"
 	"code.dash.sh/cli/v9/command/v7/shared"
-    "code.dash.sh/cli/v9/resources"
+	"code.dash.sh/cli/v9/resources"
 )
 
 type RestageCommand struct {
 	BaseCommand
 
-	RequiredArgs        flag.AppName            `positional-args:"yes"`
+	RequiredArgs        flag.AgentName          `positional-args:"yes"`
 	InstanceSteps       string                  `long:"instance-steps" description:"An array of percentage steps to deploy when using deployment strategy canary. (e.g. 20,40,60)"`
 	MaxInFlight         *int                    `long:"max-in-flight" description:"Defines the maximum number of instances that will be actively being restaged. Only applies when --strategy flag is specified."`
 	NoWait              bool                    `long:"no-wait" description:"Exit when the first instance of the web process is healthy"`
 	Strategy            flag.DeploymentStrategy `long:"strategy" description:"Deployment strategy can be canary, rolling or null."`
-	usage               interface{}             `usage:"CF_NAME restage APP_NAME\n\n   This command will cause downtime unless you use '--strategy' flag.\n\nEXAMPLES:\n   CF_NAME restage APP_NAME\n   CF_NAME restage APP_NAME --strategy rolling\n   CF_NAME restage APP_NAME --strategy canary --no-wait"`
+	usage               interface{}             `usage:"CF_NAME restage AGENT_NAME\n\n   This command will cause downtime unless you use '--strategy' flag.\n\nEXAMPLES:\n   CF_NAME restage AGENT_NAME\n   CF_NAME restage AGENT_NAME --strategy rolling\n   CF_NAME restage AGENT_NAME --strategy canary --no-wait"`
 	relatedCommands     interface{}             `related_commands:"restart"`
 	envCFStagingTimeout interface{}             `environmentName:"DASH_STAGING_TIMEOUT" environmentDescription:"Max wait time for staging, in minutes" environmentDefault:"15"`
-	envCFStartupTimeout interface{}             `environmentName:"DASH_STARTUP_TIMEOUT" environmentDescription:"Max wait time for app instance startup, in minutes" environmentDefault:"5"`
+	envCFStartupTimeout interface{}             `environmentName:"DASH_STARTUP_TIMEOUT" environmentDescription:"Max wait time for agent instance startup, in minutes" environmentDefault:"5"`
 
-	Stager shared.AppStager
+	Stager shared.AgentStager
 }
 
 func (cmd *RestageCommand) Setup(config command.Config, ui command.UI) error {
@@ -65,19 +65,19 @@ func (cmd RestageCommand) Execute(args []string) error {
 	}
 
 	if len(cmd.Strategy.Name) <= 0 {
-		cmd.UI.DisplayWarning("This action will cause app downtime.")
+		cmd.UI.DisplayWarning("This action will cause agent downtime.")
 	}
 
 	cmd.UI.DisplayNewline()
-	cmd.UI.DisplayTextWithFlavor("Restaging app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
-		"AppName":   cmd.RequiredArgs.AppName,
+	cmd.UI.DisplayTextWithFlavor("Restaging agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
+		"AgentName": cmd.RequiredArgs.AgentName,
 		"OrgName":   cmd.Config.TargetedOrganization().Name,
 		"SpaceName": cmd.Config.TargetedSpace().Name,
 		"Username":  user.Name,
 	})
 	cmd.UI.DisplayNewline()
 
-	app, warnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AppName, cmd.Config.TargetedSpace().GUID)
+	app, warnings, err := cmd.Actor.GetApplicationByNameAndSpace(cmd.RequiredArgs.AgentName, cmd.Config.TargetedSpace().GUID)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		return err
@@ -86,10 +86,10 @@ func (cmd RestageCommand) Execute(args []string) error {
 	pkg, warnings, err := cmd.Actor.GetNewestReadyPackageForApplication(app)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
-		return mapErr(cmd.Config, cmd.RequiredArgs.AppName, err)
+		return mapErr(cmd.Config, cmd.RequiredArgs.AgentName, err)
 	}
 
-	opts := shared.AppStartOpts{
+	opts := shared.AgentStartOpts{
 		AppAction: constant.ApplicationRestarting,
 		NoWait:    cmd.NoWait,
 		Strategy:  cmd.Strategy.Name,
@@ -113,7 +113,7 @@ func (cmd RestageCommand) Execute(args []string) error {
 
 	err = cmd.Stager.StageAndStart(app, cmd.Config.TargetedSpace(), cmd.Config.TargetedOrganization(), pkg.GUID, opts)
 	if err != nil {
-		return mapErr(cmd.Config, cmd.RequiredArgs.AppName, err)
+		return mapErr(cmd.Config, cmd.RequiredArgs.AgentName, err)
 	}
 
 	return nil
@@ -141,23 +141,23 @@ func (cmd RestageCommand) ValidateFlags() error {
 func mapErr(config command.Config, appName string, err error) error {
 	switch err.(type) {
 	case actionerror.AllInstancesCrashedError:
-		return translatableerror.ApplicationUnableToStartError{
-			AppName:    appName,
+		return translatableerror.AgentUnableToStartError{
+			AgentName:  appName,
 			BinaryName: config.BinaryName(),
 		}
 	case actionerror.StartupTimeoutError:
 		return translatableerror.StartupTimeoutError{
-			AppName:    appName,
+			AgentName:  appName,
 			BinaryName: config.BinaryName(),
 		}
-	case actionerror.StagingFailedNoAppDetectedError:
-		return translatableerror.StagingFailedNoAppDetectedError{
+	case actionerror.StagingFailedNoAgentDetectedError:
+		return translatableerror.StagingFailedNoAgentDetectedError{
 			Message:    err.Error(),
 			BinaryName: config.BinaryName(),
 		}
 	case actionerror.NoEligiblePackagesError:
 		return translatableerror.NoEligiblePackagesError{
-			AppName:    appName,
+			AgentName:  appName,
 			BinaryName: config.BinaryName(),
 		}
 	}

@@ -18,7 +18,7 @@ import (
 
 var _ = Describe("unbind-service command", func() {
 	var (
-		app                 models.Application
+		app                 models.Agent
 		ui                  *testterm.FakeUI
 		config              coreconfig.Repository
 		serviceInstance     models.ServiceInstance
@@ -38,7 +38,7 @@ var _ = Describe("unbind-service command", func() {
 		ui = new(testterm.FakeUI)
 		serviceBindingRepo = new(apifakes.FakeServiceBindingRepository)
 
-		app = models.Application{
+		app = models.Agent{
 			ApplicationFields: models.ApplicationFields{
 				Name: "my-app",
 				GUID: "my-app-guid",

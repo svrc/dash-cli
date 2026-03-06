@@ -655,7 +655,7 @@ var _ = Describe("Space", func() {
 
 			org        resources.Organization
 			ccv3Spaces []resources.Space
-			apps       []resources.Application
+			apps       []resources.Agent
 		)
 
 		JustBeforeEach(func() {
@@ -673,7 +673,7 @@ var _ = Describe("Space", func() {
 			}
 			fakeCloudControllerClient.GetSpacesReturns(ccv3Spaces, ccv3.IncludedResources{}, ccv3.Warnings{"get-space-warning"}, nil)
 
-			apps = []resources.Application{
+			apps = []resources.Agent{
 				{
 					Name: "some-app-name-B",
 					GUID: "some-app-guid-B",
@@ -755,7 +755,7 @@ var _ = Describe("Space", func() {
 			When("getting app info fails", func() {
 				BeforeEach(func() {
 					fakeCloudControllerClient.GetApplicationsReturns(
-						[]resources.Application{},
+						[]resources.Agent{},
 						ccv3.Warnings{"get-apps-warning"},
 						errors.New("get-app-error"),
 					)

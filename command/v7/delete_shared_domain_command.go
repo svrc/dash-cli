@@ -27,7 +27,7 @@ func (cmd DeleteSharedDomainCommand) Execute(args []string) error {
 		return err
 	}
 	cmd.UI.DisplayText("This action impacts all orgs using this domain.")
-	cmd.UI.DisplayText("Deleting the domain will remove associated routes which will make apps with this domain, in any org, unreachable.")
+	cmd.UI.DisplayText("Deleting the domain will remove associated routes which will make agents with this domain, in any org, unreachable.")
 
 	if !cmd.Force {
 		response, promptErr := cmd.UI.DisplayBoolPrompt(false, "Really delete the shared domain {{.DomainName}}?", map[string]interface{}{

@@ -7,9 +7,9 @@ import (
 type SSHEnabledCommand struct {
 	BaseCommand
 
-	RequiredArgs    flag.AppName `positional-args:"yes"`
-	usage           interface{}  `usage:"CF_NAME ssh-enabled APP_NAME"`
-	relatedCommands interface{}  `related_commands:"enable-ssh, space-ssh-allowed, ssh"`
+	RequiredArgs    flag.AgentName `positional-args:"yes"`
+	usage           interface{}    `usage:"CF_NAME ssh-enabled AGENT_NAME"`
+	relatedCommands interface{}    `related_commands:"enable-ssh, space-ssh-allowed, ssh"`
 }
 
 func (cmd *SSHEnabledCommand) Execute(args []string) error {
@@ -18,19 +18,19 @@ func (cmd *SSHEnabledCommand) Execute(args []string) error {
 		return err
 	}
 
-	ccv3SSHEnabled, warnings, err := cmd.Actor.GetSSHEnabledByAppName(cmd.RequiredArgs.AppName, cmd.Config.TargetedSpace().GUID)
+	ccv3SSHEnabled, warnings, err := cmd.Actor.GetSSHEnabledByAppName(cmd.RequiredArgs.AgentName, cmd.Config.TargetedSpace().GUID)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		return err
 	}
 
 	if ccv3SSHEnabled.Enabled {
-		cmd.UI.DisplayTextWithFlavor("ssh support is enabled for app '{{.AppName}}'.", map[string]interface{}{
-			"AppName": cmd.RequiredArgs.AppName,
+		cmd.UI.DisplayTextWithFlavor("ssh support is enabled for agent '{{.AgentName}}'.", map[string]interface{}{
+			"AgentName": cmd.RequiredArgs.AgentName,
 		})
 	} else {
-		cmd.UI.DisplayTextWithFlavor("ssh support is disabled for app '{{.AppName}}'.", map[string]interface{}{
-			"AppName": cmd.RequiredArgs.AppName,
+		cmd.UI.DisplayTextWithFlavor("ssh support is disabled for agent '{{.AgentName}}'.", map[string]interface{}{
+			"AgentName": cmd.RequiredArgs.AgentName,
 		})
 		cmd.UI.DisplayText(ccv3SSHEnabled.Reason)
 	}

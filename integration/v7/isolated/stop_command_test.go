@@ -36,7 +36,7 @@ var _ = Describe("stop command", func() {
 				Eventually(session).Should(Say("NAME:"))
 				Eventually(session).Should(Say("stop - Stop an app"))
 				Eventually(session).Should(Say("USAGE:"))
-				Eventually(session).Should(Say("cf stop APP_NAME"))
+				Eventually(session).Should(Say("cf stop AGENT_NAME"))
 				Eventually(session).Should(Say("ALIAS:"))
 				Eventually(session).Should(Say("sp"))
 				Eventually(session).Should(Say("SEE ALSO:"))

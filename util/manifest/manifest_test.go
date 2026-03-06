@@ -24,7 +24,7 @@ var _ = Describe("Manifest", func() {
 			pathToManifest   string
 			pathsToVarsFiles []string
 			vars             []template.VarKV
-			apps             []Application
+			apps             []Agent
 			executeErr       error
 		)
 
@@ -116,7 +116,7 @@ applications:
 					Expect(executeErr).ToNot(HaveOccurred())
 					Expect(apps).To(HaveLen(7))
 
-					Expect(apps[0]).To(Equal(Application{
+					Expect(apps[0]).To(Equal(Agent{
 						Name: "app-1",
 						Buildpack: types.FilteredString{
 							IsSet: true,
@@ -147,7 +147,7 @@ applications:
 						HealthCheckTimeout: 120,
 					}))
 
-					Expect(apps[1]).To(Equal(Application{
+					Expect(apps[1]).To(Equal(Agent{
 						Name: "app-2",
 						Buildpack: types.FilteredString{
 							IsSet: true,
@@ -169,7 +169,7 @@ applications:
 						Services: []string{"service_1", "service_2"},
 					}))
 
-					Expect(apps[2]).To(Equal(Application{
+					Expect(apps[2]).To(Equal(Agent{
 						Name: "app-3",
 						EnvironmentVariables: map[string]string{
 							"env_1": "foo",
@@ -180,7 +180,7 @@ applications:
 						NoRoute: true,
 					}))
 
-					Expect(apps[3]).To(Equal(Application{
+					Expect(apps[3]).To(Equal(Agent{
 						Name: "app-4",
 						Buildpack: types.FilteredString{
 							IsSet: true,
@@ -201,7 +201,7 @@ applications:
 					Expect(apps[5].DeprecatedHosts).ToNot(BeNil())
 					Expect(apps[5].DeprecatedNoHostname).ToNot(BeNil())
 
-					Expect(apps[6]).To(Equal(Application{
+					Expect(apps[6]).To(Equal(Agent{
 						Name:        "app-7",
 						Routes:      []string{"hello.com", "bleep.blah.com"},
 						RandomRoute: true,
@@ -550,7 +550,7 @@ applications:
 
 	Describe("WriteApplicationManifest", func() {
 		var (
-			application Application
+			application Agent
 			tmpDir      string
 			filePath    string
 
@@ -574,7 +574,7 @@ applications:
 
 		When("all app properties are provided", func() {
 			BeforeEach(func() {
-				application = Application{
+				application = Agent{
 					Name: "app-1",
 					Buildpack: types.FilteredString{
 						IsSet: true,
@@ -656,7 +656,7 @@ applications:
 
 		When("some properties are not provided", func() {
 			BeforeEach(func() {
-				application = Application{
+				application = Agent{
 					Name: "app-1",
 				}
 			})
@@ -682,7 +682,7 @@ applications:
 				filePath = "./manifest.yml"
 				Expect(os.Chdir(tmpDir)).To(Succeed())
 
-				application = Application{
+				application = Agent{
 					Name: "app-1",
 				}
 			})
@@ -705,7 +705,7 @@ applications:
 			BeforeEach(func() {
 				err := os.WriteFile(filePath, []byte(`{}`), 0644)
 				Expect(err).ToNot(HaveOccurred())
-				application = Application{
+				application = Agent{
 					Name: "app-1",
 				}
 			})

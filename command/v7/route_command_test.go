@@ -66,7 +66,7 @@ var _ = Describe("route Command", func() {
 			nil,
 		)
 		fakeActor.GetApplicationMapForRouteReturns(
-			map[string]resources.Application{"app-guid": {GUID: "app-guid", Name: "app-name"}},
+			map[string]resources.Agent{"agent-guid": {GUID: "agent-guid", Name: "agent-name"}},
 			v7action.Warnings{"get-route-warnings"},
 			nil,
 		)
@@ -156,7 +156,7 @@ var _ = Describe("route Command", func() {
 		})
 	})
 
-	Describe("getting the apps", func() {
+	Describe("getting the agents", func() {
 		It("calls GetApplicationMapForRoute and displaying warnings", func() {
 			Expect(testUI.Err).To(Say("route-warning"))
 
@@ -165,18 +165,18 @@ var _ = Describe("route Command", func() {
 			Expect(route.GUID).To(Equal("route-guid"))
 		})
 
-		When("getting the Application mapping errors", func() {
+		When("getting the Agent mapping errors", func() {
 			BeforeEach(func() {
 				fakeActor.GetApplicationMapForRouteReturns(
-					map[string]resources.Application{},
-					v7action.Warnings{"get-app-map-warnings"},
-					errors.New("get-app-map-error"),
+					map[string]resources.Agent{},
+					v7action.Warnings{"get-agent-map-warnings"},
+					errors.New("get-agent-map-error"),
 				)
 			})
 
 			It("returns the error and displays warnings", func() {
-				Expect(testUI.Err).To(Say("get-app-map-warnings"))
-				Expect(executeErr).To(MatchError(errors.New("get-app-map-error")))
+				Expect(testUI.Err).To(Say("get-agent-map-warnings"))
+				Expect(executeErr).To(MatchError(errors.New("get-agent-map-error")))
 			})
 		})
 	})
@@ -206,12 +206,12 @@ var _ = Describe("route Command", func() {
 				nil,
 			)
 
-			appA := resources.Application{GUID: "abc", Name: "app-name"}
-			appB := resources.Application{GUID: "123", Name: "other-app-name"}
+			appA := resources.Agent{GUID: "abc", Name: "agent-name"}
+			appB := resources.Agent{GUID: "123", Name: "other-agent-name"}
 
 			fakeActor.GetApplicationMapForRouteReturns(
-				map[string]resources.Application{"abc": appA, "123": appB},
-				v7action.Warnings{"get-apps-error"},
+				map[string]resources.Agent{"abc": appA, "123": appB},
+				v7action.Warnings{"get-agents-error"},
 				nil,
 			)
 		})
@@ -227,9 +227,9 @@ var _ = Describe("route Command", func() {
 			Expect(testUI.Out).To(Say(`options:\s+{loadbalancing=%s}`, *options["loadbalancing"]))
 			Expect(testUI.Out).To(Say(`\n`))
 			Expect(testUI.Out).To(Say(`Destinations:`))
-			Expect(testUI.Out).To(Say(`\s+app\s+process\s+port\s+app-protocol`))
-			Expect(testUI.Out).To(Say(`\s+app-name\s+web\s+8080\s+http1`))
-			Expect(testUI.Out).To(Say(`\s+other-app-name\s+web\s+1337\s+http2`))
+			Expect(testUI.Out).To(Say(`\s+agent\s+process\s+port\s+agent-protocol`))
+			Expect(testUI.Out).To(Say(`\s+agent-name\s+web\s+8080\s+http1`))
+			Expect(testUI.Out).To(Say(`\s+other-agent-name\s+web\s+1337\s+http2`))
 
 			Expect(fakeActor.GetRouteByAttributesCallCount()).To(Equal(1))
 			givenDomain, givenHostname, givenPath, givenPort := fakeActor.GetRouteByAttributesArgsForCall(0)

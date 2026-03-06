@@ -1,18 +1,18 @@
 package v7
 
 import (
-    "strconv"
-    "strings"
+	"strconv"
+	"strings"
 
-    "code.dash.sh/cli/v9/actor/v7action"
+	"code.dash.sh/cli/v9/actor/v7action"
 	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
-    "code.dash.sh/cli/v9/api/cloudcontroller/ccversion"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccversion"
 	"code.dash.sh/cli/v9/api/logcache"
 	"code.dash.sh/cli/v9/command"
 	"code.dash.sh/cli/v9/command/flag"
 	"code.dash.sh/cli/v9/command/translatableerror"
 	"code.dash.sh/cli/v9/command/v7/shared"
-    "code.dash.sh/cli/v9/resources"
+	"code.dash.sh/cli/v9/resources"
 	"code.dash.sh/cli/v9/util/configv3"
 )
 
@@ -24,15 +24,15 @@ type CopySourceCommand struct {
 	InstanceSteps       string                  `long:"instance-steps" description:"An array of percentage steps to deploy when using deployment strategy canary. (e.g. 20,40,60)"`
 	MaxInFlight         *int                    `long:"max-in-flight" description:"Defines the maximum number of instances that will be actively being started. Only applies when --strategy flag is specified."`
 	NoWait              bool                    `long:"no-wait" description:"Exit when the first instance of the web process is healthy"`
-	NoRestart           bool                    `long:"no-restart" description:"Do not restage the destination application"`
-	Organization        string                  `short:"o" long:"organization" description:"Org that contains the destination application"`
-	Space               string                  `short:"s" long:"space" description:"Space that contains the destination application"`
+	NoRestart           bool                    `long:"no-restart" description:"Do not restage the destination agent"`
+	Organization        string                  `short:"o" long:"organization" description:"Org that contains the destination agent"`
+	Space               string                  `short:"s" long:"space" description:"Space that contains the destination agent"`
 	Strategy            flag.DeploymentStrategy `long:"strategy" description:"Deployment strategy can be canary, rolling or null"`
-	relatedCommands     interface{}             `related_commands:"apps, push, restage, restart, target"`
+	relatedCommands     interface{}             `related_commands:"agents, push, restage, restart, target"`
 	envCFStagingTimeout interface{}             `environmentName:"DASH_STAGING_TIMEOUT" environmentDescription:"Max wait time for staging, in minutes" environmentDefault:"15"`
-	envCFStartupTimeout interface{}             `environmentName:"DASH_STARTUP_TIMEOUT" environmentDescription:"Max wait time for app instance startup, in minutes" environmentDefault:"5"`
+	envCFStartupTimeout interface{}             `environmentName:"DASH_STARTUP_TIMEOUT" environmentDescription:"Max wait time for agent instance startup, in minutes" environmentDefault:"5"`
 
-	Stager shared.AppStager
+	Stager shared.AgentStager
 }
 
 func (cmd *CopySourceCommand) ValidateFlags() error {
@@ -120,7 +120,7 @@ func (cmd CopySourceCommand) Execute(args []string) error {
 	}
 
 	cmd.UI.DisplayTextWithFlavor(
-		"Copying source from app {{.SourceApp}} to target app {{.TargetApp}} in org {{.Org}} / space {{.Space}} as {{.UserName}}...",
+		"Copying source from agent {{.SourceApp}} to target agent {{.TargetApp}} in org {{.Org}} / space {{.Space}} as {{.UserName}}...",
 		map[string]interface{}{
 			"SourceApp": cmd.RequiredArgs.SourceAppName,
 			"TargetApp": cmd.RequiredArgs.TargetAppName,
@@ -176,7 +176,7 @@ func (cmd CopySourceCommand) Execute(args []string) error {
 
 	if !cmd.NoRestart {
 		cmd.UI.DisplayTextWithFlavor(
-			"Staging app {{.TargetApp}} in org {{.TargetOrg}} / space {{.TargetSpace}} as {{.UserName}}...",
+			"Staging agent {{.TargetApp}} in org {{.TargetOrg}} / space {{.TargetSpace}} as {{.UserName}}...",
 			map[string]interface{}{
 				"TargetApp":   cmd.RequiredArgs.TargetAppName,
 				"TargetOrg":   targetOrgName,
@@ -186,7 +186,7 @@ func (cmd CopySourceCommand) Execute(args []string) error {
 		)
 		cmd.UI.DisplayNewline()
 
-		opts := shared.AppStartOpts{
+		opts := shared.AgentStartOpts{
 			AppAction: constant.ApplicationRestarting,
 			NoWait:    cmd.NoWait,
 			Strategy:  cmd.Strategy.Name,

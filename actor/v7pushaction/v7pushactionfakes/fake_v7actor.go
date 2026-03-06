@@ -27,19 +27,19 @@ type FakeV7Actor struct {
 		result2 v7action.Warnings
 		result3 error
 	}
-	CreateApplicationInSpaceStub        func(resources.Application, string) (resources.Application, v7action.Warnings, error)
+	CreateApplicationInSpaceStub        func(resources.Agent, string) (resources.Agent, v7action.Warnings, error)
 	createApplicationInSpaceMutex       sync.RWMutex
 	createApplicationInSpaceArgsForCall []struct {
-		arg1 resources.Application
+		arg1 resources.Agent
 		arg2 string
 	}
 	createApplicationInSpaceReturns struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 v7action.Warnings
 		result3 error
 	}
 	createApplicationInSpaceReturnsOnCall map[int]struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 v7action.Warnings
 		result3 error
 	}
@@ -109,19 +109,19 @@ type FakeV7Actor struct {
 		result2 v7action.Warnings
 		result3 error
 	}
-	GetApplicationByNameAndSpaceStub        func(string, string) (resources.Application, v7action.Warnings, error)
+	GetApplicationByNameAndSpaceStub        func(string, string) (resources.Agent, v7action.Warnings, error)
 	getApplicationByNameAndSpaceMutex       sync.RWMutex
 	getApplicationByNameAndSpaceArgsForCall []struct {
 		arg1 string
 		arg2 string
 	}
 	getApplicationByNameAndSpaceReturns struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 v7action.Warnings
 		result3 error
 	}
 	getApplicationByNameAndSpaceReturnsOnCall map[int]struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 v7action.Warnings
 		result3 error
 	}
@@ -156,19 +156,19 @@ type FakeV7Actor struct {
 		result2 v7action.Warnings
 		result3 error
 	}
-	GetApplicationsByNamesAndSpaceStub        func([]string, string) ([]resources.Application, v7action.Warnings, error)
+	GetApplicationsByNamesAndSpaceStub        func([]string, string) ([]resources.Agent, v7action.Warnings, error)
 	getApplicationsByNamesAndSpaceMutex       sync.RWMutex
 	getApplicationsByNamesAndSpaceArgsForCall []struct {
 		arg1 []string
 		arg2 string
 	}
 	getApplicationsByNamesAndSpaceReturns struct {
-		result1 []resources.Application
+		result1 []resources.Agent
 		result2 v7action.Warnings
 		result3 error
 	}
 	getApplicationsByNamesAndSpaceReturnsOnCall map[int]struct {
-		result1 []resources.Application
+		result1 []resources.Agent
 		result2 v7action.Warnings
 		result3 error
 	}
@@ -281,10 +281,10 @@ type FakeV7Actor struct {
 		result2 v7action.Warnings
 		result3 error
 	}
-	PollStartStub        func(resources.Application, bool, func(string)) (v7action.Warnings, error)
+	PollStartStub        func(resources.Agent, bool, func(string)) (v7action.Warnings, error)
 	pollStartMutex       sync.RWMutex
 	pollStartArgsForCall []struct {
-		arg1 resources.Application
+		arg1 resources.Agent
 		arg2 bool
 		arg3 func(string)
 	}
@@ -296,10 +296,10 @@ type FakeV7Actor struct {
 		result1 v7action.Warnings
 		result2 error
 	}
-	PollStartForDeploymentStub        func(resources.Application, string, bool, func(string)) (v7action.Warnings, error)
+	PollStartForDeploymentStub        func(resources.Agent, string, bool, func(string)) (v7action.Warnings, error)
 	pollStartForDeploymentMutex       sync.RWMutex
 	pollStartForDeploymentArgsForCall []struct {
-		arg1 resources.Application
+		arg1 resources.Agent
 		arg2 string
 		arg3 bool
 		arg4 func(string)
@@ -439,18 +439,18 @@ type FakeV7Actor struct {
 		result1 v7action.Warnings
 		result2 error
 	}
-	UpdateApplicationStub        func(resources.Application) (resources.Application, v7action.Warnings, error)
+	UpdateApplicationStub        func(resources.Agent) (resources.Agent, v7action.Warnings, error)
 	updateApplicationMutex       sync.RWMutex
 	updateApplicationArgsForCall []struct {
-		arg1 resources.Application
+		arg1 resources.Agent
 	}
 	updateApplicationReturns struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 v7action.Warnings
 		result3 error
 	}
 	updateApplicationReturnsOnCall map[int]struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 v7action.Warnings
 		result3 error
 	}
@@ -590,11 +590,11 @@ func (fake *FakeV7Actor) CreateApplicationDropletReturnsOnCall(i int, result1 re
 	}{result1, result2, result3}
 }
 
-func (fake *FakeV7Actor) CreateApplicationInSpace(arg1 resources.Application, arg2 string) (resources.Application, v7action.Warnings, error) {
+func (fake *FakeV7Actor) CreateApplicationInSpace(arg1 resources.Agent, arg2 string) (resources.Agent, v7action.Warnings, error) {
 	fake.createApplicationInSpaceMutex.Lock()
 	ret, specificReturn := fake.createApplicationInSpaceReturnsOnCall[len(fake.createApplicationInSpaceArgsForCall)]
 	fake.createApplicationInSpaceArgsForCall = append(fake.createApplicationInSpaceArgsForCall, struct {
-		arg1 resources.Application
+		arg1 resources.Agent
 		arg2 string
 	}{arg1, arg2})
 	stub := fake.CreateApplicationInSpaceStub
@@ -616,43 +616,43 @@ func (fake *FakeV7Actor) CreateApplicationInSpaceCallCount() int {
 	return len(fake.createApplicationInSpaceArgsForCall)
 }
 
-func (fake *FakeV7Actor) CreateApplicationInSpaceCalls(stub func(resources.Application, string) (resources.Application, v7action.Warnings, error)) {
+func (fake *FakeV7Actor) CreateApplicationInSpaceCalls(stub func(resources.Agent, string) (resources.Agent, v7action.Warnings, error)) {
 	fake.createApplicationInSpaceMutex.Lock()
 	defer fake.createApplicationInSpaceMutex.Unlock()
 	fake.CreateApplicationInSpaceStub = stub
 }
 
-func (fake *FakeV7Actor) CreateApplicationInSpaceArgsForCall(i int) (resources.Application, string) {
+func (fake *FakeV7Actor) CreateApplicationInSpaceArgsForCall(i int) (resources.Agent, string) {
 	fake.createApplicationInSpaceMutex.RLock()
 	defer fake.createApplicationInSpaceMutex.RUnlock()
 	argsForCall := fake.createApplicationInSpaceArgsForCall[i]
 	return argsForCall.arg1, argsForCall.arg2
 }
 
-func (fake *FakeV7Actor) CreateApplicationInSpaceReturns(result1 resources.Application, result2 v7action.Warnings, result3 error) {
+func (fake *FakeV7Actor) CreateApplicationInSpaceReturns(result1 resources.Agent, result2 v7action.Warnings, result3 error) {
 	fake.createApplicationInSpaceMutex.Lock()
 	defer fake.createApplicationInSpaceMutex.Unlock()
 	fake.CreateApplicationInSpaceStub = nil
 	fake.createApplicationInSpaceReturns = struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 v7action.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeV7Actor) CreateApplicationInSpaceReturnsOnCall(i int, result1 resources.Application, result2 v7action.Warnings, result3 error) {
+func (fake *FakeV7Actor) CreateApplicationInSpaceReturnsOnCall(i int, result1 resources.Agent, result2 v7action.Warnings, result3 error) {
 	fake.createApplicationInSpaceMutex.Lock()
 	defer fake.createApplicationInSpaceMutex.Unlock()
 	fake.CreateApplicationInSpaceStub = nil
 	if fake.createApplicationInSpaceReturnsOnCall == nil {
 		fake.createApplicationInSpaceReturnsOnCall = make(map[int]struct {
-			result1 resources.Application
+			result1 resources.Agent
 			result2 v7action.Warnings
 			result3 error
 		})
 	}
 	fake.createApplicationInSpaceReturnsOnCall[i] = struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 v7action.Warnings
 		result3 error
 	}{result1, result2, result3}
@@ -932,7 +932,7 @@ func (fake *FakeV7Actor) CreateRouteReturnsOnCall(i int, result1 resources.Route
 	}{result1, result2, result3}
 }
 
-func (fake *FakeV7Actor) GetApplicationByNameAndSpace(arg1 string, arg2 string) (resources.Application, v7action.Warnings, error) {
+func (fake *FakeV7Actor) GetApplicationByNameAndSpace(arg1 string, arg2 string) (resources.Agent, v7action.Warnings, error) {
 	fake.getApplicationByNameAndSpaceMutex.Lock()
 	ret, specificReturn := fake.getApplicationByNameAndSpaceReturnsOnCall[len(fake.getApplicationByNameAndSpaceArgsForCall)]
 	fake.getApplicationByNameAndSpaceArgsForCall = append(fake.getApplicationByNameAndSpaceArgsForCall, struct {
@@ -958,7 +958,7 @@ func (fake *FakeV7Actor) GetApplicationByNameAndSpaceCallCount() int {
 	return len(fake.getApplicationByNameAndSpaceArgsForCall)
 }
 
-func (fake *FakeV7Actor) GetApplicationByNameAndSpaceCalls(stub func(string, string) (resources.Application, v7action.Warnings, error)) {
+func (fake *FakeV7Actor) GetApplicationByNameAndSpaceCalls(stub func(string, string) (resources.Agent, v7action.Warnings, error)) {
 	fake.getApplicationByNameAndSpaceMutex.Lock()
 	defer fake.getApplicationByNameAndSpaceMutex.Unlock()
 	fake.GetApplicationByNameAndSpaceStub = stub
@@ -971,30 +971,30 @@ func (fake *FakeV7Actor) GetApplicationByNameAndSpaceArgsForCall(i int) (string,
 	return argsForCall.arg1, argsForCall.arg2
 }
 
-func (fake *FakeV7Actor) GetApplicationByNameAndSpaceReturns(result1 resources.Application, result2 v7action.Warnings, result3 error) {
+func (fake *FakeV7Actor) GetApplicationByNameAndSpaceReturns(result1 resources.Agent, result2 v7action.Warnings, result3 error) {
 	fake.getApplicationByNameAndSpaceMutex.Lock()
 	defer fake.getApplicationByNameAndSpaceMutex.Unlock()
 	fake.GetApplicationByNameAndSpaceStub = nil
 	fake.getApplicationByNameAndSpaceReturns = struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 v7action.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeV7Actor) GetApplicationByNameAndSpaceReturnsOnCall(i int, result1 resources.Application, result2 v7action.Warnings, result3 error) {
+func (fake *FakeV7Actor) GetApplicationByNameAndSpaceReturnsOnCall(i int, result1 resources.Agent, result2 v7action.Warnings, result3 error) {
 	fake.getApplicationByNameAndSpaceMutex.Lock()
 	defer fake.getApplicationByNameAndSpaceMutex.Unlock()
 	fake.GetApplicationByNameAndSpaceStub = nil
 	if fake.getApplicationByNameAndSpaceReturnsOnCall == nil {
 		fake.getApplicationByNameAndSpaceReturnsOnCall = make(map[int]struct {
-			result1 resources.Application
+			result1 resources.Agent
 			result2 v7action.Warnings
 			result3 error
 		})
 	}
 	fake.getApplicationByNameAndSpaceReturnsOnCall[i] = struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 v7action.Warnings
 		result3 error
 	}{result1, result2, result3}
@@ -1135,7 +1135,7 @@ func (fake *FakeV7Actor) GetApplicationRoutesReturnsOnCall(i int, result1 []reso
 	}{result1, result2, result3}
 }
 
-func (fake *FakeV7Actor) GetApplicationsByNamesAndSpace(arg1 []string, arg2 string) ([]resources.Application, v7action.Warnings, error) {
+func (fake *FakeV7Actor) GetApplicationsByNamesAndSpace(arg1 []string, arg2 string) ([]resources.Agent, v7action.Warnings, error) {
 	var arg1Copy []string
 	if arg1 != nil {
 		arg1Copy = make([]string, len(arg1))
@@ -1166,7 +1166,7 @@ func (fake *FakeV7Actor) GetApplicationsByNamesAndSpaceCallCount() int {
 	return len(fake.getApplicationsByNamesAndSpaceArgsForCall)
 }
 
-func (fake *FakeV7Actor) GetApplicationsByNamesAndSpaceCalls(stub func([]string, string) ([]resources.Application, v7action.Warnings, error)) {
+func (fake *FakeV7Actor) GetApplicationsByNamesAndSpaceCalls(stub func([]string, string) ([]resources.Agent, v7action.Warnings, error)) {
 	fake.getApplicationsByNamesAndSpaceMutex.Lock()
 	defer fake.getApplicationsByNamesAndSpaceMutex.Unlock()
 	fake.GetApplicationsByNamesAndSpaceStub = stub
@@ -1179,30 +1179,30 @@ func (fake *FakeV7Actor) GetApplicationsByNamesAndSpaceArgsForCall(i int) ([]str
 	return argsForCall.arg1, argsForCall.arg2
 }
 
-func (fake *FakeV7Actor) GetApplicationsByNamesAndSpaceReturns(result1 []resources.Application, result2 v7action.Warnings, result3 error) {
+func (fake *FakeV7Actor) GetApplicationsByNamesAndSpaceReturns(result1 []resources.Agent, result2 v7action.Warnings, result3 error) {
 	fake.getApplicationsByNamesAndSpaceMutex.Lock()
 	defer fake.getApplicationsByNamesAndSpaceMutex.Unlock()
 	fake.GetApplicationsByNamesAndSpaceStub = nil
 	fake.getApplicationsByNamesAndSpaceReturns = struct {
-		result1 []resources.Application
+		result1 []resources.Agent
 		result2 v7action.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeV7Actor) GetApplicationsByNamesAndSpaceReturnsOnCall(i int, result1 []resources.Application, result2 v7action.Warnings, result3 error) {
+func (fake *FakeV7Actor) GetApplicationsByNamesAndSpaceReturnsOnCall(i int, result1 []resources.Agent, result2 v7action.Warnings, result3 error) {
 	fake.getApplicationsByNamesAndSpaceMutex.Lock()
 	defer fake.getApplicationsByNamesAndSpaceMutex.Unlock()
 	fake.GetApplicationsByNamesAndSpaceStub = nil
 	if fake.getApplicationsByNamesAndSpaceReturnsOnCall == nil {
 		fake.getApplicationsByNamesAndSpaceReturnsOnCall = make(map[int]struct {
-			result1 []resources.Application
+			result1 []resources.Agent
 			result2 v7action.Warnings
 			result3 error
 		})
 	}
 	fake.getApplicationsByNamesAndSpaceReturnsOnCall[i] = struct {
-		result1 []resources.Application
+		result1 []resources.Agent
 		result2 v7action.Warnings
 		result3 error
 	}{result1, result2, result3}
@@ -1679,11 +1679,11 @@ func (fake *FakeV7Actor) PollPackageReturnsOnCall(i int, result1 resources.Packa
 	}{result1, result2, result3}
 }
 
-func (fake *FakeV7Actor) PollStart(arg1 resources.Application, arg2 bool, arg3 func(string)) (v7action.Warnings, error) {
+func (fake *FakeV7Actor) PollStart(arg1 resources.Agent, arg2 bool, arg3 func(string)) (v7action.Warnings, error) {
 	fake.pollStartMutex.Lock()
 	ret, specificReturn := fake.pollStartReturnsOnCall[len(fake.pollStartArgsForCall)]
 	fake.pollStartArgsForCall = append(fake.pollStartArgsForCall, struct {
-		arg1 resources.Application
+		arg1 resources.Agent
 		arg2 bool
 		arg3 func(string)
 	}{arg1, arg2, arg3})
@@ -1706,13 +1706,13 @@ func (fake *FakeV7Actor) PollStartCallCount() int {
 	return len(fake.pollStartArgsForCall)
 }
 
-func (fake *FakeV7Actor) PollStartCalls(stub func(resources.Application, bool, func(string)) (v7action.Warnings, error)) {
+func (fake *FakeV7Actor) PollStartCalls(stub func(resources.Agent, bool, func(string)) (v7action.Warnings, error)) {
 	fake.pollStartMutex.Lock()
 	defer fake.pollStartMutex.Unlock()
 	fake.PollStartStub = stub
 }
 
-func (fake *FakeV7Actor) PollStartArgsForCall(i int) (resources.Application, bool, func(string)) {
+func (fake *FakeV7Actor) PollStartArgsForCall(i int) (resources.Agent, bool, func(string)) {
 	fake.pollStartMutex.RLock()
 	defer fake.pollStartMutex.RUnlock()
 	argsForCall := fake.pollStartArgsForCall[i]
@@ -1745,11 +1745,11 @@ func (fake *FakeV7Actor) PollStartReturnsOnCall(i int, result1 v7action.Warnings
 	}{result1, result2}
 }
 
-func (fake *FakeV7Actor) PollStartForDeployment(arg1 resources.Application, arg2 string, arg3 bool, arg4 func(string)) (v7action.Warnings, error) {
+func (fake *FakeV7Actor) PollStartForDeployment(arg1 resources.Agent, arg2 string, arg3 bool, arg4 func(string)) (v7action.Warnings, error) {
 	fake.pollStartForDeploymentMutex.Lock()
 	ret, specificReturn := fake.pollStartForDeploymentReturnsOnCall[len(fake.pollStartForDeploymentArgsForCall)]
 	fake.pollStartForDeploymentArgsForCall = append(fake.pollStartForDeploymentArgsForCall, struct {
-		arg1 resources.Application
+		arg1 resources.Agent
 		arg2 string
 		arg3 bool
 		arg4 func(string)
@@ -1773,13 +1773,13 @@ func (fake *FakeV7Actor) PollStartForDeploymentCallCount() int {
 	return len(fake.pollStartForDeploymentArgsForCall)
 }
 
-func (fake *FakeV7Actor) PollStartForDeploymentCalls(stub func(resources.Application, string, bool, func(string)) (v7action.Warnings, error)) {
+func (fake *FakeV7Actor) PollStartForDeploymentCalls(stub func(resources.Agent, string, bool, func(string)) (v7action.Warnings, error)) {
 	fake.pollStartForDeploymentMutex.Lock()
 	defer fake.pollStartForDeploymentMutex.Unlock()
 	fake.PollStartForDeploymentStub = stub
 }
 
-func (fake *FakeV7Actor) PollStartForDeploymentArgsForCall(i int) (resources.Application, string, bool, func(string)) {
+func (fake *FakeV7Actor) PollStartForDeploymentArgsForCall(i int) (resources.Agent, string, bool, func(string)) {
 	fake.pollStartForDeploymentMutex.RLock()
 	defer fake.pollStartForDeploymentMutex.RUnlock()
 	argsForCall := fake.pollStartForDeploymentArgsForCall[i]
@@ -2415,11 +2415,11 @@ func (fake *FakeV7Actor) UnmapRouteReturnsOnCall(i int, result1 v7action.Warning
 	}{result1, result2}
 }
 
-func (fake *FakeV7Actor) UpdateApplication(arg1 resources.Application) (resources.Application, v7action.Warnings, error) {
+func (fake *FakeV7Actor) UpdateApplication(arg1 resources.Agent) (resources.Agent, v7action.Warnings, error) {
 	fake.updateApplicationMutex.Lock()
 	ret, specificReturn := fake.updateApplicationReturnsOnCall[len(fake.updateApplicationArgsForCall)]
 	fake.updateApplicationArgsForCall = append(fake.updateApplicationArgsForCall, struct {
-		arg1 resources.Application
+		arg1 resources.Agent
 	}{arg1})
 	stub := fake.UpdateApplicationStub
 	fakeReturns := fake.updateApplicationReturns
@@ -2440,43 +2440,43 @@ func (fake *FakeV7Actor) UpdateApplicationCallCount() int {
 	return len(fake.updateApplicationArgsForCall)
 }
 
-func (fake *FakeV7Actor) UpdateApplicationCalls(stub func(resources.Application) (resources.Application, v7action.Warnings, error)) {
+func (fake *FakeV7Actor) UpdateApplicationCalls(stub func(resources.Agent) (resources.Agent, v7action.Warnings, error)) {
 	fake.updateApplicationMutex.Lock()
 	defer fake.updateApplicationMutex.Unlock()
 	fake.UpdateApplicationStub = stub
 }
 
-func (fake *FakeV7Actor) UpdateApplicationArgsForCall(i int) resources.Application {
+func (fake *FakeV7Actor) UpdateApplicationArgsForCall(i int) resources.Agent {
 	fake.updateApplicationMutex.RLock()
 	defer fake.updateApplicationMutex.RUnlock()
 	argsForCall := fake.updateApplicationArgsForCall[i]
 	return argsForCall.arg1
 }
 
-func (fake *FakeV7Actor) UpdateApplicationReturns(result1 resources.Application, result2 v7action.Warnings, result3 error) {
+func (fake *FakeV7Actor) UpdateApplicationReturns(result1 resources.Agent, result2 v7action.Warnings, result3 error) {
 	fake.updateApplicationMutex.Lock()
 	defer fake.updateApplicationMutex.Unlock()
 	fake.UpdateApplicationStub = nil
 	fake.updateApplicationReturns = struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 v7action.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeV7Actor) UpdateApplicationReturnsOnCall(i int, result1 resources.Application, result2 v7action.Warnings, result3 error) {
+func (fake *FakeV7Actor) UpdateApplicationReturnsOnCall(i int, result1 resources.Agent, result2 v7action.Warnings, result3 error) {
 	fake.updateApplicationMutex.Lock()
 	defer fake.updateApplicationMutex.Unlock()
 	fake.UpdateApplicationStub = nil
 	if fake.updateApplicationReturnsOnCall == nil {
 		fake.updateApplicationReturnsOnCall = make(map[int]struct {
-			result1 resources.Application
+			result1 resources.Agent
 			result2 v7action.Warnings
 			result3 error
 		})
 	}
 	fake.updateApplicationReturnsOnCall[i] = struct {
-		result1 resources.Application
+		result1 resources.Agent
 		result2 v7action.Warnings
 		result3 error
 	}{result1, result2, result3}

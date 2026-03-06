@@ -363,7 +363,7 @@ func uploadBodyMatcher(zipChecks func(zipReader *zip.Reader)) func(*http.Request
 		Expect(len(request.MultipartForm.File)).To(Equal(1), "Wrong number of files")
 
 		fileHeaders, ok := request.MultipartForm.File["application"]
-		Expect(ok).To(BeTrue(), "Application file part not present")
+		Expect(ok).To(BeTrue(), "Agent file part not present")
 		Expect(len(fileHeaders)).To(Equal(1), "Wrong number of files")
 
 		applicationFile := fileHeaders[0]

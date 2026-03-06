@@ -123,7 +123,7 @@ func (cmd *ListApps) Execute(c flags.FlagContext) error {
 	return nil
 }
 
-func (cmd *ListApps) populatePluginModel(apps []models.Application) {
+func (cmd *ListApps) populatePluginModel(apps []models.Agent) {
 	for _, app := range apps {
 		appModel := plugin_models.GetAppsModel{}
 		appModel.Name = app.Name

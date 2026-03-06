@@ -18,7 +18,7 @@ type RevisionsActor interface {
 
 type RevisionsCommand struct {
 	RequiredArgs flag.EnvironmentArgs `positional-args:"yes"`
-	usage        interface{}          `usage:"CF_NAME revisions APP_NAME"`
+	usage        interface{}          `usage:"CF_NAME revisions AGENT_NAME"`
 
 	BaseCommand
 	relatedCommands interface{} `related_commands:"revision, rollback"`
@@ -35,9 +35,9 @@ func (cmd RevisionsCommand) Execute(_ []string) error {
 		return err
 	}
 
-	appName := cmd.RequiredArgs.AppName
-	cmd.UI.DisplayTextWithFlavor("Getting revisions for app {{.AppName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
-		"AppName":   appName,
+	appName := cmd.RequiredArgs.AgentName
+	cmd.UI.DisplayTextWithFlavor("Getting revisions for agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
+		"AgentName": appName,
 		"OrgName":   cmd.Config.TargetedOrganization().Name,
 		"SpaceName": cmd.Config.TargetedSpace().Name,
 		"Username":  user.Name,
@@ -57,15 +57,15 @@ func (cmd RevisionsCommand) Execute(_ []string) error {
 	}
 
 	if !revisionsFeature.Enabled {
-		cmd.UI.DisplayWarning("Warning: Revisions for app '{{.AppName}}' are disabled. Updates to the app will not create new revisions.",
+		cmd.UI.DisplayWarning("Warning: Revisions for agent '{{.AgentName}}' are disabled. Updates to the agent will not create new revisions.",
 			map[string]interface{}{
-				"AppName": appName,
+				"AgentName": appName,
 			})
 	}
 
 	if app.Stopped() {
 		cmd.UI.DisplayNewline()
-		cmd.UI.DisplayText(fmt.Sprintf("Info: this app is in a stopped state. It is not possible to determine which revision is currently deployed."))
+		cmd.UI.DisplayText(fmt.Sprintf("Info: this agent is in a stopped state. It is not possible to determine which revision is currently deployed."))
 	}
 
 	cmd.UI.DisplayNewline()
@@ -91,7 +91,7 @@ func (cmd RevisionsCommand) Execute(_ []string) error {
 	}
 
 	if len(revisionsDeployed) > 1 {
-		cmd.UI.DisplayText("Info: this app is in the middle of a rolling deployment. More than one revision is deployed.")
+		cmd.UI.DisplayText("Info: this agent is in the middle of a rolling deployment. More than one revision is deployed.")
 		cmd.UI.DisplayNewline()
 	}
 
@@ -114,7 +114,7 @@ func (cmd RevisionsCommand) Execute(_ []string) error {
 	}
 
 	if len(revisionsDeployed) > 1 {
-		cmd.UI.DisplayText("Info: this app is in the middle of a deployment. More than one revision is deployed.")
+		cmd.UI.DisplayText("Info: this agent is in the middle of a deployment. More than one revision is deployed.")
 		cmd.UI.DisplayNewline()
 	}
 

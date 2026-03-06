@@ -9,9 +9,9 @@ func (actor Actor) StopApplication(pushPlan PushPlan, eventStream chan<- *PushEv
 	var warnings v7action.Warnings
 	var err error
 
-	log.Info("Stopping Application")
+	log.Info("Stopping Agent")
 	eventStream <- &PushEvent{Plan: pushPlan, Event: StoppingApplication}
-	warnings, err = actor.V7Actor.StopApplication(pushPlan.Application.GUID)
+	warnings, err = actor.V7Actor.StopApplication(pushPlan.Agent.GUID)
 	if err != nil {
 		return pushPlan, Warnings(warnings), err
 	}

@@ -299,7 +299,7 @@ applications:
 	Describe("MarshalManifest", func() {
 		It("marshals the manifest", func() {
 			manifest := Manifest{
-				Applications: []Application{
+				Applications: []Agent{
 					{
 						Name: "app-1",
 						Processes: []Process{

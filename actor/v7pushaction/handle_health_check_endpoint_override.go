@@ -10,7 +10,7 @@ func HandleHealthCheckEndpointOverride(manifest manifestparser.Manifest, overrid
 	if overrides.HealthCheckEndpoint != "" {
 
 		if manifest.ContainsMultipleApps() {
-			return manifest, translatableerror.CommandLineArgsWithMultipleAppsError{}
+			return manifest, translatableerror.CommandLineArgsWithMultipleAgentsError{}
 		}
 
 		var healthCheckType constant.HealthCheckType

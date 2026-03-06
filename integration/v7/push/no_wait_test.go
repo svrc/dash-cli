@@ -93,7 +93,7 @@ var _ = Describe("push with --no-wait", func() {
 				Eventually(session).Should(Say(`Waiting for app %s to start\.\.\.`, appName))
 				Eventually(session).Should(Say(`FAILED`))
 				Eventually(session.Err).Should(Say(`Start app timeout`))
-				Eventually(session.Err).Should(Say(`TIP: Application must be listening on the right port\. Instead of hard coding the port, use the \$PORT environment variable\.`))
+				Eventually(session.Err).Should(Say(`TIP: Agent must be listening on the right port\. Instead of hard coding the port, use the \$PORT environment variable\.`))
 				Eventually(session.Err).Should(Say(`Use 'cf logs %s --recent' for more information`, appName))
 				Eventually(session).Should(Exit(1))
 			})

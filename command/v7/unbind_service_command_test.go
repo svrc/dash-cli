@@ -29,7 +29,7 @@ var _ = Describe("unbind-service Command", func() {
 	const (
 		fakeUserName            = "fake-user-name"
 		fakeServiceInstanceName = "fake-service-instance-name"
-		fakeAppName             = "fake-app-name"
+		fakeAppName             = "fake-agent-name"
 		fakeOrgName             = "fake-org-name"
 		fakeSpaceName           = "fake-space-name"
 		fakeSpaceGUID           = "fake-space-guid"
@@ -94,7 +94,7 @@ var _ = Describe("unbind-service Command", func() {
 			Expect(fakeActor.ListServiceAppBindingsArgsForCall(0)).To(Equal(v7action.ListServiceAppBindingParams{
 				SpaceGUID:           fakeSpaceGUID,
 				ServiceInstanceName: fakeServiceInstanceName,
-				AppName:             fakeAppName,
+				AgentName:           fakeAppName,
 			}))
 
 			Expect(fakeActor.DeleteServiceAppBindingCallCount()).To(Equal(1))
@@ -114,7 +114,7 @@ var _ = Describe("unbind-service Command", func() {
 			))
 
 			Expect(testUI.Out).To(Say(
-				`Unbinding app %s from service %s in org %s / space %s as %s\.\.\.\n`,
+				`Unbinding agent %s from service %s in org %s / space %s as %s\.\.\.\n`,
 				fakeAppName,
 				fakeServiceInstanceName,
 				fakeOrgName,

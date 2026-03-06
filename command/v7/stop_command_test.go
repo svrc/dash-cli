@@ -38,10 +38,10 @@ var _ = Describe("stop Command", func() {
 
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
-		app = "some-app"
+		app = "some-agent"
 
 		cmd = v7.StopCommand{
-			RequiredArgs: flag.AppName{AppName: app},
+			RequiredArgs: flag.AgentName{AgentName: app},
 
 			BaseCommand: v7.BaseCommand{
 				UI:          testUI,
@@ -98,14 +98,14 @@ var _ = Describe("stop Command", func() {
 				GUID: "some-space-guid",
 			})
 			fakeActor.GetCurrentUserReturns(configv3.User{Name: "steve"}, nil)
-			fakeActor.GetApplicationByNameAndSpaceReturns(resources.Application{GUID: "some-app-guid", State: constant.ApplicationStarted}, v7action.Warnings{"get-warning-1", "get-warning-2"}, nil)
+			fakeActor.GetApplicationByNameAndSpaceReturns(resources.Agent{GUID: "some-agent-guid", State: constant.ApplicationStarted}, v7action.Warnings{"get-warning-1", "get-warning-2"}, nil)
 			fakeActor.StopApplicationReturns(v7action.Warnings{"stop-warning-1", "stop-warning-2"}, nil)
 		})
 
-		It("says that the app was stopped and outputs warnings", func() {
+		It("says that the agent was stopped and outputs warnings", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 
-			Expect(testUI.Out).To(Say(`Stopping app some-app in org some-org / space some-space as steve\.\.\.`))
+			Expect(testUI.Out).To(Say(`Stopping agent some-agent in org some-org / space some-space as steve\.\.\.`))
 
 			Expect(testUI.Err).To(Say("get-warning-1"))
 			Expect(testUI.Err).To(Say("get-warning-2"))
@@ -115,11 +115,11 @@ var _ = Describe("stop Command", func() {
 
 			Expect(fakeActor.StopApplicationCallCount()).To(Equal(1))
 			appGUID := fakeActor.StopApplicationArgsForCall(0)
-			Expect(appGUID).To(Equal("some-app-guid"))
+			Expect(appGUID).To(Equal("some-agent-guid"))
 		})
 	})
 
-	When("the get app call returns a ApplicationNotFoundError", func() {
+	When("the get agent call returns a AgentNotFoundError", func() {
 		var expectedErr error
 
 		BeforeEach(func() {
@@ -130,12 +130,12 @@ var _ = Describe("stop Command", func() {
 				Name: "some-space",
 			})
 			fakeActor.GetCurrentUserReturns(configv3.User{Name: "steve"}, nil)
-			expectedErr = actionerror.ApplicationNotFoundError{Name: app}
-			fakeActor.GetApplicationByNameAndSpaceReturns(resources.Application{State: constant.ApplicationStarted}, v7action.Warnings{"get-warning-1", "get-warning-2"}, expectedErr)
+			expectedErr = actionerror.AgentNotFoundError{Name: app}
+			fakeActor.GetApplicationByNameAndSpaceReturns(resources.Agent{State: constant.ApplicationStarted}, v7action.Warnings{"get-warning-1", "get-warning-2"}, expectedErr)
 		})
 
-		It("says that the app failed to stop", func() {
-			Expect(executeErr).To(Equal(actionerror.ApplicationNotFoundError{Name: app}))
+		It("says that the agent failed to stop", func() {
+			Expect(executeErr).To(Equal(actionerror.AgentNotFoundError{Name: app}))
 			Expect(testUI.Out).ToNot(Say("Stopping"))
 
 			Expect(testUI.Err).To(Say("get-warning-1"))
@@ -143,7 +143,7 @@ var _ = Describe("stop Command", func() {
 		})
 	})
 
-	When("the stop app call returns a ApplicationNotFoundError (someone else deleted app after we fetched summary)", func() {
+	When("the stop agent call returns a AgentNotFoundError (someone else deleted agent after we fetched summary)", func() {
 		var expectedErr error
 
 		BeforeEach(func() {
@@ -154,14 +154,14 @@ var _ = Describe("stop Command", func() {
 				Name: "some-space",
 			})
 			fakeActor.GetCurrentUserReturns(configv3.User{Name: "steve"}, nil)
-			fakeActor.GetApplicationByNameAndSpaceReturns(resources.Application{State: constant.ApplicationStarted}, v7action.Warnings{"get-warning-1", "get-warning-2"}, nil)
-			expectedErr = actionerror.ApplicationNotFoundError{Name: app}
+			fakeActor.GetApplicationByNameAndSpaceReturns(resources.Agent{State: constant.ApplicationStarted}, v7action.Warnings{"get-warning-1", "get-warning-2"}, nil)
+			expectedErr = actionerror.AgentNotFoundError{Name: app}
 			fakeActor.StopApplicationReturns(v7action.Warnings{"stop-warning-1", "stop-warning-2"}, expectedErr)
 		})
 
-		It("says that the app failed to stop", func() {
-			Expect(executeErr).To(Equal(actionerror.ApplicationNotFoundError{Name: app}))
-			Expect(testUI.Out).To(Say(`Stopping app some-app in org some-org / space some-space as steve\.\.\.`))
+		It("says that the agent failed to stop", func() {
+			Expect(executeErr).To(Equal(actionerror.AgentNotFoundError{Name: app}))
+			Expect(testUI.Out).To(Say(`Stopping agent some-agent in org some-org / space some-space as steve\.\.\.`))
 
 			Expect(testUI.Err).To(Say("get-warning-1"))
 			Expect(testUI.Err).To(Say("get-warning-2"))
@@ -170,7 +170,7 @@ var _ = Describe("stop Command", func() {
 		})
 	})
 
-	When("the app is already stopped", func() {
+	When("the agent is already stopped", func() {
 		BeforeEach(func() {
 			fakeConfig.TargetedOrganizationReturns(configv3.Organization{
 				Name: "some-org",
@@ -179,13 +179,13 @@ var _ = Describe("stop Command", func() {
 				Name: "some-space",
 			})
 			fakeActor.GetCurrentUserReturns(configv3.User{Name: "steve"}, nil)
-			fakeActor.GetApplicationByNameAndSpaceReturns(resources.Application{State: constant.ApplicationStopped}, v7action.Warnings{"get-warning-1", "get-warning-2"}, nil)
+			fakeActor.GetApplicationByNameAndSpaceReturns(resources.Agent{State: constant.ApplicationStopped}, v7action.Warnings{"get-warning-1", "get-warning-2"}, nil)
 		})
 
-		It("says that the app failed to stop", func() {
+		It("says that the agent failed to stop", func() {
 			Expect(executeErr).ToNot(HaveOccurred())
 			Expect(testUI.Out).ToNot(Say("Stopping"))
-			Expect(testUI.Out).To(Say(`App some-app is already stopped\.`))
+			Expect(testUI.Out).To(Say(`Agent some-agent is already stopped\.`))
 			Expect(testUI.Out).To(Say("OK"))
 
 			Expect(testUI.Err).To(Say("get-warning-1"))
@@ -195,7 +195,7 @@ var _ = Describe("stop Command", func() {
 		})
 	})
 
-	When("the get application returns an unknown error", func() {
+	When("the get agent returns an unknown error", func() {
 		var expectedErr error
 
 		BeforeEach(func() {
@@ -207,10 +207,10 @@ var _ = Describe("stop Command", func() {
 			})
 			fakeActor.GetCurrentUserReturns(configv3.User{Name: "steve"}, nil)
 			expectedErr = errors.New("some-error")
-			fakeActor.GetApplicationByNameAndSpaceReturns(resources.Application{State: constant.ApplicationStarted}, v7action.Warnings{"get-warning-1", "get-warning-2"}, expectedErr)
+			fakeActor.GetApplicationByNameAndSpaceReturns(resources.Agent{State: constant.ApplicationStarted}, v7action.Warnings{"get-warning-1", "get-warning-2"}, expectedErr)
 		})
 
-		It("says that the app failed to stop", func() {
+		It("says that the agent failed to stop", func() {
 			Expect(executeErr).To(Equal(expectedErr))
 			Expect(testUI.Out).ToNot(Say("Stopping"))
 
@@ -221,7 +221,7 @@ var _ = Describe("stop Command", func() {
 		})
 	})
 
-	When("the stop application returns an unknown error", func() {
+	When("the stop agent returns an unknown error", func() {
 		var expectedErr error
 
 		BeforeEach(func() {
@@ -232,14 +232,14 @@ var _ = Describe("stop Command", func() {
 				Name: "some-space",
 			})
 			fakeActor.GetCurrentUserReturns(configv3.User{Name: "steve"}, nil)
-			fakeActor.GetApplicationByNameAndSpaceReturns(resources.Application{State: constant.ApplicationStarted}, v7action.Warnings{"get-warning-1", "get-warning-2"}, nil)
+			fakeActor.GetApplicationByNameAndSpaceReturns(resources.Agent{State: constant.ApplicationStarted}, v7action.Warnings{"get-warning-1", "get-warning-2"}, nil)
 			expectedErr = errors.New("some-error")
 			fakeActor.StopApplicationReturns(v7action.Warnings{"stop-warning-1", "stop-warning-2"}, expectedErr)
 		})
 
-		It("says that the app failed to stop", func() {
+		It("says that the agent failed to stop", func() {
 			Expect(executeErr).To(Equal(expectedErr))
-			Expect(testUI.Out).To(Say(`Stopping app some-app in org some-org / space some-space as steve\.\.\.`))
+			Expect(testUI.Out).To(Say(`Stopping agent some-agent in org some-org / space some-space as steve\.\.\.`))
 
 			Expect(testUI.Err).To(Say("get-warning-1"))
 			Expect(testUI.Err).To(Say("get-warning-2"))

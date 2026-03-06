@@ -32,8 +32,8 @@ var _ = Describe("copy-source Command", func() {
 		binaryName    string
 		userName      string
 		executeErr    error
-		sourceApp     resources.Application
-		targetApp     resources.Application
+		sourceApp     resources.Agent
+		targetApp     resources.Agent
 		actorError    error
 		targetPackage resources.Package
 	)
@@ -47,13 +47,13 @@ var _ = Describe("copy-source Command", func() {
 
 		binaryName = "faceman"
 		userName = "banana"
-		sourceApp = resources.Application{
-			Name: "source-app-name",
-			GUID: "source-app-guid",
+		sourceApp = resources.Agent{
+			Name: "source-agent-name",
+			GUID: "source-agent-guid",
 		}
-		targetApp = resources.Application{
-			Name: "target-app-name",
-			GUID: "target-app-guid",
+		targetApp = resources.Agent{
+			Name: "target-agent-name",
+			GUID: "target-agent-guid",
 		}
 		targetPackage = resources.Package{
 			GUID: "target-package-guid",
@@ -86,8 +86,8 @@ var _ = Describe("copy-source Command", func() {
 			nil,
 		)
 
-		fakeActor.GetApplicationByNameAndSpaceReturnsOnCall(0, sourceApp, v7action.Warnings{"get-source-app-warning"}, nil)
-		fakeActor.GetApplicationByNameAndSpaceReturnsOnCall(1, targetApp, v7action.Warnings{"get-target-app-warning"}, nil)
+		fakeActor.GetApplicationByNameAndSpaceReturnsOnCall(0, sourceApp, v7action.Warnings{"get-source-agent-warning"}, nil)
+		fakeActor.GetApplicationByNameAndSpaceReturnsOnCall(1, targetApp, v7action.Warnings{"get-target-agent-warning"}, nil)
 		fakeActor.CopyPackageReturns(targetPackage, v7action.Warnings{"copy-package-warning"}, nil)
 
 	})
@@ -174,7 +174,7 @@ var _ = Describe("copy-source Command", func() {
 
 		It("uses the provided org and space", func() {
 			Expect(testUI.Out).To(Say(
-				"Copying source from app %s to target app %s in org %s / space %s as %s...",
+				"Copying source from agent %s to target agent %s in org %s / space %s as %s...",
 				sourceApp.Name,
 				targetApp.Name,
 				"destination-org",
@@ -202,7 +202,7 @@ var _ = Describe("copy-source Command", func() {
 
 		It("uses the provided org and space", func() {
 			Expect(testUI.Out).To(Say(
-				"Copying source from app %s to target app %s in org %s / space %s as %s...",
+				"Copying source from agent %s to target agent %s in org %s / space %s as %s...",
 				sourceApp.Name,
 				targetApp.Name,
 				fakeConfig.TargetedOrganization().Name,
@@ -214,7 +214,7 @@ var _ = Describe("copy-source Command", func() {
 
 	It("displays a message about copying the source", func() {
 		Expect(testUI.Out).To(Say(
-			"Copying source from app %s to target app %s in org %s / space %s as %s...",
+			"Copying source from agent %s to target agent %s in org %s / space %s as %s...",
 			sourceApp.Name,
 			targetApp.Name,
 			fakeConfig.TargetedOrganization().Name,
@@ -223,41 +223,41 @@ var _ = Describe("copy-source Command", func() {
 		))
 	})
 
-	It("retrieves the source app", func() {
+	It("retrieves the source agent", func() {
 		Expect(fakeActor.GetApplicationByNameAndSpaceCallCount()).To(Equal(2))
 		givenAppName, givenSpaceGUID := fakeActor.GetApplicationByNameAndSpaceArgsForCall(0)
 		Expect(givenAppName).To(Equal(sourceApp.Name))
 		Expect(givenSpaceGUID).To(Equal("some-space-guid"))
 
-		Expect(testUI.Err).To(Say("get-source-app-warning"))
+		Expect(testUI.Err).To(Say("get-source-agent-warning"))
 	})
 
-	When("retrieving the source app fails", func() {
+	When("retrieving the source agent fails", func() {
 		BeforeEach(func() {
-			fakeActor.GetApplicationByNameAndSpaceReturnsOnCall(0, resources.Application{}, v7action.Warnings{"get-source-app-warning"}, errors.New("get-source-app-error"))
+			fakeActor.GetApplicationByNameAndSpaceReturnsOnCall(0, resources.Agent{}, v7action.Warnings{"get-source-agent-warning"}, errors.New("get-source-agent-error"))
 		})
 
 		It("returns an error", func() {
-			Expect(executeErr).To(MatchError("get-source-app-error"))
+			Expect(executeErr).To(MatchError("get-source-agent-error"))
 		})
 	})
 
-	It("retrieves the target app", func() {
+	It("retrieves the target agent", func() {
 		Expect(fakeActor.GetApplicationByNameAndSpaceCallCount()).To(Equal(2))
 		givenAppName, givenSpaceGUID := fakeActor.GetApplicationByNameAndSpaceArgsForCall(1)
 		Expect(givenAppName).To(Equal(targetApp.Name))
 		Expect(givenSpaceGUID).To(Equal("some-space-guid"))
 
-		Expect(testUI.Err).To(Say("get-target-app-warning"))
+		Expect(testUI.Err).To(Say("get-target-agent-warning"))
 	})
 
-	When("retrieving the target app fails", func() {
+	When("retrieving the target agent fails", func() {
 		BeforeEach(func() {
-			fakeActor.GetApplicationByNameAndSpaceReturnsOnCall(1, resources.Application{}, v7action.Warnings{"get-target-app-warning"}, errors.New("get-target-app-error"))
+			fakeActor.GetApplicationByNameAndSpaceReturnsOnCall(1, resources.Agent{}, v7action.Warnings{"get-target-agent-warning"}, errors.New("get-target-agent-error"))
 		})
 
 		It("returns an error", func() {
-			Expect(executeErr).To(MatchError("get-target-app-error"))
+			Expect(executeErr).To(MatchError("get-target-agent-error"))
 		})
 	})
 
@@ -290,7 +290,7 @@ var _ = Describe("copy-source Command", func() {
 			cmd.MaxInFlight = &maxInFlight
 		})
 
-		It("stages and starts the app with the appropriate strategy", func() {
+		It("stages and starts the agent with the appropriate strategy", func() {
 			Expect(fakeAppStager.StageAndStartCallCount()).To(Equal(1))
 			returnedApp, spaceForApp, orgForApp, pkgGUID, opts := fakeAppStager.StageAndStartArgsForCall(0)
 			Expect(returnedApp).To(Equal(targetApp))
@@ -313,7 +313,7 @@ var _ = Describe("copy-source Command", func() {
 			cmd.MaxInFlight = &maxInFlight
 		})
 
-		It("stages and starts the app with the appropriate strategy", func() {
+		It("stages and starts the agent with the appropriate strategy", func() {
 			Expect(fakeAppStager.StageAndStartCallCount()).To(Equal(1))
 			returnedApp, spaceForApp, orgForApp, pkgGUID, opts := fakeAppStager.StageAndStartArgsForCall(0)
 			Expect(returnedApp).To(Equal(targetApp))
@@ -333,7 +333,7 @@ var _ = Describe("copy-source Command", func() {
 				fakeConfig.APIVersionReturns("3.999.0")
 			})
 
-			It("starts the new app", func() {
+			It("starts the new agent", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(fakeAppStager.StageAndStartCallCount()).To(Equal(1))
 
@@ -354,7 +354,7 @@ var _ = Describe("copy-source Command", func() {
 			cmd.NoWait = true
 		})
 
-		It("stages and starts the app with the appropriate strategy", func() {
+		It("stages and starts the agent with the appropriate strategy", func() {
 			Expect(fakeAppStager.StageAndStartCallCount()).To(Equal(1))
 			returnedApp, spaceForApp, orgForApp, pkgGUID, opts := fakeAppStager.StageAndStartArgsForCall(0)
 			Expect(returnedApp).To(Equal(targetApp))
@@ -367,7 +367,7 @@ var _ = Describe("copy-source Command", func() {
 		})
 	})
 
-	It("stages and starts the target app", func() {
+	It("stages and starts the target agent", func() {
 		Expect(fakeAppStager.StageAndStartCallCount()).To(Equal(1))
 		returnedApp, spaceForApp, orgForApp, pkgGUID, opts := fakeAppStager.StageAndStartArgsForCall(0)
 		Expect(returnedApp).To(Equal(targetApp))
@@ -379,7 +379,7 @@ var _ = Describe("copy-source Command", func() {
 		Expect(opts.AppAction).To(Equal(constant.ApplicationRestarting))
 	})
 
-	When("staging and starting the app fails", func() {
+	When("staging and starting the agent fails", func() {
 		BeforeEach(func() {
 			fakeAppStager.StageAndStartReturns(errors.New("stage-and-start-error"))
 		})
@@ -393,7 +393,7 @@ var _ = Describe("copy-source Command", func() {
 		BeforeEach(func() {
 			cmd.NoRestart = true
 		})
-		It("succeeds but does not restart the app", func() {
+		It("succeeds but does not restart the agent", func() {
 			Expect(executeErr).To(Not(HaveOccurred()))
 			Expect(fakeAppStager.StageAndStartCallCount()).To(Equal(0))
 		})
