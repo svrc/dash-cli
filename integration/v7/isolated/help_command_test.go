@@ -26,7 +26,7 @@ var _ = Describe("help command", func() {
 			session, err := Start(cmd, GinkgoWriter, GinkgoWriter)
 			Expect(err).NotTo(HaveOccurred())
 
-			Eventually(session).Should(Say("Cloud Foundry command line tool"))
+			Eventually(session).Should(Say("DASH command line tool"))
 			Eventually(session).Should(Say(`\[global options\] command \[arguments...\] \[command options\]`))
 			Eventually(session).Should(Say("Before getting started:"))
 			Eventually(session).Should(Say(`  config\s+login,l\s+target,t`))

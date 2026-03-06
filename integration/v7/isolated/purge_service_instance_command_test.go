@@ -15,12 +15,12 @@ var _ = Describe("purge-service-instance command", func() {
 	Describe("help", func() {
 		matchHelpMessage := SatisfyAll(
 			Say(`NAME:\n`),
-			Say(`\s+%s - Recursively remove a service instance and child objects from Cloud Foundry database without making requests to a service broker\n`, command),
+			Say(`\s+%s - Recursively remove a service instance and child objects from DASH database without making requests to a service broker\n`, command),
 			Say(`\n`),
 			Say(`USAGE:\n`),
 			Say(`\s+cf purge-service-instance SERVICE_INSTANCE \[-f\]\n`),
 			Say(`\n`),
-			Say(`WARNING: This operation assumes that the service broker responsible for this service instance is no longer available or is not responding with a 200 or 410, and the service instance has been deleted, leaving orphan records in Cloud Foundry's database. All knowledge of the service instance will be removed from Cloud Foundry, including service bindings and service keys.\n`),
+			Say(`WARNING: This operation assumes that the service broker responsible for this service instance is no longer available or is not responding with a 200 or 410, and the service instance has been deleted, leaving orphan records in DASH's database. All knowledge of the service instance will be removed from DASH, including service bindings and service keys.\n`),
 			Say(`\n`),
 			Say(`OPTIONS:\n`),
 			Say(`\s+--force, -f\s+Force deletion without confirmation\n`),

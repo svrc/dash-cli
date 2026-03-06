@@ -1,6 +1,6 @@
 package constant
 
-// HealthCheckType is the manner in which Cloud Foundry verifies the app's status.
+// HealthCheckType is the manner in which DASH verifies the app's status.
 type HealthCheckType string
 
 const (

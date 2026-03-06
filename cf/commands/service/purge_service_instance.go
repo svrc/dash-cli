@@ -27,7 +27,7 @@ func (cmd *PurgeServiceInstance) MetaData() commandregistry.CommandMetadata {
 
 	return commandregistry.CommandMetadata{
 		Name:        "purge-service-instance",
-		Description: T("Recursively remove a service instance and child objects from Cloud Foundry database without making requests to a service broker"),
+		Description: T("Recursively remove a service instance and child objects from DASH database without making requests to a service broker"),
 		Usage: []string{
 			T("CF_NAME purge-service-instance SERVICE_INSTANCE"),
 			"\n\n",
@@ -57,7 +57,7 @@ func (cmd *PurgeServiceInstance) SetDependency(deps commandregistry.Dependency, 
 }
 
 func (cmd *PurgeServiceInstance) scaryWarningMessage() string {
-	return T(`WARNING: This operation assumes that the service broker responsible for this service instance is no longer available or is not responding with a 200 or 410, and the service instance has been deleted, leaving orphan records in Cloud Foundry's database. All knowledge of the service instance will be removed from Cloud Foundry, including service bindings and service keys.`)
+	return T(`WARNING: This operation assumes that the service broker responsible for this service instance is no longer available or is not responding with a 200 or 410, and the service instance has been deleted, leaving orphan records in DASH's database. All knowledge of the service instance will be removed from DASH, including service bindings and service keys.`)
 }
 
 func (cmd *PurgeServiceInstance) Execute(c flags.FlagContext) error {
@@ -76,7 +76,7 @@ func (cmd *PurgeServiceInstance) Execute(c flags.FlagContext) error {
 	force := c.Bool("f")
 	if !force {
 		cmd.ui.Warn(cmd.scaryWarningMessage())
-		confirmed := cmd.ui.Confirm(T("Really purge service instance {{.InstanceName}} from Cloud Foundry?",
+		confirmed := cmd.ui.Confirm(T("Really purge service instance {{.InstanceName}} from DASH?",
 			map[string]interface{}{"InstanceName": instanceName},
 		))
 

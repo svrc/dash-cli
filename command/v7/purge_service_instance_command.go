@@ -7,7 +7,7 @@ import (
 	"code.dash.sh/cli/v9/command/flag"
 )
 
-const purgeServiceInstanceWarning = "WARNING: This operation assumes that the service broker responsible for this service instance is no longer available or is not responding with a 200 or 410, and the service instance has been deleted, leaving orphan records in Cloud Foundry's database. All knowledge of the service instance will be removed from Cloud Foundry, including service bindings and service keys."
+const purgeServiceInstanceWarning = "WARNING: This operation assumes that the service broker responsible for this service instance is no longer available or is not responding with a 200 or 410, and the service instance has been deleted, leaving orphan records in DASH's database. All knowledge of the service instance will be removed from DASH, including service bindings and service keys."
 
 type PurgeServiceInstanceCommand struct {
 	BaseCommand
@@ -90,7 +90,7 @@ func (cmd PurgeServiceInstanceCommand) displayPrompt() (bool, error) {
 	cmd.UI.DisplayNewline()
 	delete, err := cmd.UI.DisplayBoolPrompt(
 		false,
-		"Really purge service instance {{.ServiceInstanceName}} from Cloud Foundry?",
+		"Really purge service instance {{.ServiceInstanceName}} from DASH?",
 		cmd.serviceInstanceName(),
 	)
 	if err != nil {

@@ -7,7 +7,7 @@ type MinimumCLIVersionNotMetError struct {
 }
 
 func (e MinimumCLIVersionNotMetError) Error() string {
-	return "Cloud Foundry API version {{.APIVersion}} requires CLI version {{.MinCLIVersion}}. You are currently on version {{.BinaryVersion}}. To upgrade your CLI, please visit: https://github.com/cloudfoundry/cli#downloads"
+	return "DASH API version {{.APIVersion}} requires CLI version {{.MinCLIVersion}}. You are currently on version {{.BinaryVersion}}. To upgrade your CLI, please visit: https://dash.sh/cli#downloads"
 }
 
 func (e MinimumCLIVersionNotMetError) Translate(translate func(string, ...interface{}) string) string {

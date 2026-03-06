@@ -30,7 +30,7 @@ func (cmd *PurgeServiceOffering) MetaData() commandregistry.CommandMetadata {
 
 	return commandregistry.CommandMetadata{
 		Name:        "purge-service-offering",
-		Description: T("Recursively remove a service and child objects from Cloud Foundry database without making requests to a service broker"),
+		Description: T("Recursively remove a service and child objects from DASH database without making requests to a service broker"),
 		Usage: []string{
 			T("CF_NAME purge-service-offering SERVICE [-p PROVIDER]"),
 			"\n\n",
@@ -64,7 +64,7 @@ func (cmd *PurgeServiceOffering) SetDependency(deps commandregistry.Dependency, 
 }
 
 func scaryWarningMessage() string {
-	return T(`WARNING: This operation assumes that the service broker responsible for this service offering is no longer available, and all service instances have been deleted, leaving orphan records in Cloud Foundry's database. All knowledge of the service will be removed from Cloud Foundry, including service instances and service bindings. No attempt will be made to contact the service broker; running this command without destroying the service broker will cause orphan service instances. After running this command you may want to run either delete-service-auth-token or delete-service-broker to complete the cleanup.`)
+	return T(`WARNING: This operation assumes that the service broker responsible for this service offering is no longer available, and all service instances have been deleted, leaving orphan records in DASH's database. All knowledge of the service will be removed from DASH, including service instances and service bindings. No attempt will be made to contact the service broker; running this command without destroying the service broker will cause orphan service instances. After running this command you may want to run either delete-service-auth-token or delete-service-broker to complete the cleanup.`)
 }
 
 func (cmd *PurgeServiceOffering) Execute(c flags.FlagContext) error {
@@ -96,7 +96,7 @@ func (cmd *PurgeServiceOffering) Execute(c flags.FlagContext) error {
 	confirmed := c.Bool("f")
 	if !confirmed {
 		cmd.ui.Warn(scaryWarningMessage())
-		confirmed = cmd.ui.Confirm(T("Really purge service offering {{.OfferingName}} from Cloud Foundry?",
+		confirmed = cmd.ui.Confirm(T("Really purge service offering {{.OfferingName}} from DASH?",
 			map[string]interface{}{"OfferingName": serviceName},
 		))
 	}

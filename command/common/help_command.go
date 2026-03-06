@@ -73,7 +73,7 @@ func (cmd HelpCommand) displayHelpPreamble() {
 	cmd.UI.DisplayText(sharedaction.AllCommandsIndent+"{{.CommandName}} - {{.CommandDescription}}",
 		map[string]interface{}{
 			"CommandName":        cmd.Config.BinaryName(),
-			"CommandDescription": cmd.UI.TranslateText("A command line tool to interact with Cloud Foundry"),
+			"CommandDescription": cmd.UI.TranslateText("A command line tool to interact with DASH"),
 		})
 	cmd.UI.DisplayNewline()
 
@@ -146,7 +146,7 @@ func (cmd HelpCommand) displayCommonCommands() {
 			"CommandName":    cmd.Config.BinaryName(),
 			"VersionCommand": cmd.UI.TranslateText("version"),
 			"Version":        cmd.Config.BinaryVersion(),
-			"CLI":            cmd.UI.TranslateText("Cloud Foundry command line tool"),
+			"CLI":            cmd.UI.TranslateText("DASH command line tool"),
 		})
 	cmd.UI.DisplayText("{{.Usage}} {{.CommandName}} {{.CommandUsage}}",
 		map[string]interface{}{

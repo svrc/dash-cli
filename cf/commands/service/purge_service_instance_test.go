@@ -129,7 +129,7 @@ var _ = Describe("PurgeServiceInstance", func() {
 				ui.Inputs = []string{"n"}
 				cmd.Execute(flagContext)
 				Eventually(func() []string { return ui.Prompts }).Should(ContainSubstrings(
-					[]string{"Really purge service instance service-instance-name from Cloud Foundry?"},
+					[]string{"Really purge service instance service-instance-name from DASH?"},
 				))
 			})
 
@@ -155,7 +155,7 @@ var _ = Describe("PurgeServiceInstance", func() {
 
 				It("does not ask the user if they would like to proceed", func() {
 					Expect(ui.Prompts).NotTo(ContainSubstrings(
-						[]string{"Really purge service instance service-instance-name from Cloud Foundry?"},
+						[]string{"Really purge service instance service-instance-name from DASH?"},
 					))
 				})
 

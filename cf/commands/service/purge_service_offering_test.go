@@ -135,7 +135,7 @@ var _ = Describe("PurgeServiceOffering", func() {
 			It("asks the user to confirm", func() {
 				Expect(runCLIErr).NotTo(HaveOccurred())
 				Expect(ui.Outputs()).To(ContainSubstrings([]string{"WARNING"}))
-				Expect(ui.Prompts).To(ContainSubstrings([]string{"Really purge service offering service-name from Cloud Foundry?"}))
+				Expect(ui.Prompts).To(ContainSubstrings([]string{"Really purge service offering service-name from DASH?"}))
 			})
 
 			Context("when the user confirms", func() {
@@ -257,7 +257,7 @@ var _ = Describe("PurgeServiceOffering", func() {
 				It("asks the user to confirm", func() {
 					Expect(runCLIErr).NotTo(HaveOccurred())
 					Expect(ui.Outputs()).To(ContainSubstrings([]string{"WARNING"}))
-					Expect(ui.Prompts).To(ContainSubstrings([]string{"Really purge service offering service-name from Cloud Foundry?"}))
+					Expect(ui.Prompts).To(ContainSubstrings([]string{"Really purge service offering service-name from DASH?"}))
 				})
 
 				Context("when the user confirms", func() {

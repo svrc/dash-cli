@@ -63,7 +63,7 @@ func (cmd *MigrateServiceInstances) SetDependency(deps commandregistry.Dependenc
 }
 
 func migrateServiceInstanceWarning() string {
-	return T("WARNING: This operation is internal to Cloud Foundry; service brokers will not be contacted and resources for service instances will not be altered. The primary use case for this operation is to replace a service broker which implements the v1 Service Broker API with a broker which implements the v2 API by remapping service instances from v1 plans to v2 plans.  We recommend making the v1 plan private or shutting down the v1 broker to prevent additional instances from being created. Once service instances have been migrated, the v1 services and plans can be removed from Cloud Foundry.")
+	return T("WARNING: This operation is internal to DASH; service brokers will not be contacted and resources for service instances will not be altered. The primary use case for this operation is to replace a service broker which implements the v1 Service Broker API with a broker which implements the v2 API by remapping service instances from v1 plans to v2 plans.  We recommend making the v1 plan private or shutting down the v1 broker to prevent additional instances from being created. Once service instances have been migrated, the v1 services and plans can be removed from DASH.")
 }
 
 func (cmd *MigrateServiceInstances) Execute(c flags.FlagContext) error {

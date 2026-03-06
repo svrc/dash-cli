@@ -461,7 +461,7 @@ var _ = Describe("service command", func() {
 						Expect(testUI.Out).To(SatisfyAll(
 							Say(`Showing sharing info:\n`),
 							Say(`\n`),
-							Say(`The "service_instance_sharing" feature flag is disabled for this Cloud Foundry platform.\n`),
+							Say(`The "service_instance_sharing" feature flag is disabled for this DASH platform.\n`),
 							Say(`\n`),
 						))
 					})
@@ -483,7 +483,7 @@ var _ = Describe("service command", func() {
 
 					It("does not display a warning", func() {
 						Expect(testUI.Out).NotTo(
-							Say(`The "service_instance_sharing" feature flag is disabled for this Cloud Foundry platform.`),
+							Say(`The "service_instance_sharing" feature flag is disabled for this DASH platform.`),
 						)
 					})
 				})
@@ -574,7 +574,7 @@ var _ = Describe("service command", func() {
 				It("doesn't display any sharing warning", func() {
 					Expect(testUI.Out).NotTo(SatisfyAny(
 						Say(`This service instance is currently shared.`),
-						Say(`The "service_instance_sharing" feature flag is disabled for this Cloud Foundry platform.`),
+						Say(`The "service_instance_sharing" feature flag is disabled for this DASH platform.`),
 						Say(`Service instance sharing is disabled for this service offering.`),
 					))
 				})

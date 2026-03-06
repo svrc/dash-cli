@@ -22,7 +22,7 @@ func WarnIfCLIVersionBelowAPIDefinedMinimum(config Config, apiVersion string, ui
 	}
 
 	if isOutdated {
-		ui.DisplayWarning("Cloud Foundry API version {{.APIVersion}} requires CLI version {{.MinCLIVersion}}. You are currently on version {{.BinaryVersion}}. To upgrade your CLI, please visit: https://github.com/cloudfoundry/cli#downloads",
+		ui.DisplayWarning("DASH API version {{.APIVersion}} requires CLI version {{.MinCLIVersion}}. You are currently on version {{.BinaryVersion}}. To upgrade your CLI, please visit: https://dash.sh/cli#downloads",
 			map[string]interface{}{
 				"APIVersion":    apiVersion,
 				"MinCLIVersion": minVer,
@@ -42,7 +42,7 @@ func WarnIfAPIVersionBelowSupportedMinimum(apiVersion string, ui UI) error {
 	if isOutdated {
 		ui.DisplayWarning("Your CF API version ({{.APIVersion}}) is no longer supported. "+
 			"Upgrade to a newer version of the API (minimum version {{.MinSupportedVersion}}). Please refer to "+
-			"https://github.com/cloudfoundry/cli/wiki/Versioning-Policy#cf-cli-minimum-supported-version",
+			"https://dash.sh/cli/versioning-policy",
 			map[string]interface{}{
 				"APIVersion":          apiVersion,
 				"MinSupportedVersion": ccversion.MinSupportedV2ClientVersion,

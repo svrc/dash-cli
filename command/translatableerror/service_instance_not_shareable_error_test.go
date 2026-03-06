@@ -21,7 +21,7 @@ var _ = Describe("ServiceInstanceNotShareableError", func() {
 			})
 
 			It("returns the appropriate string", func() {
-				Expect(serviceInstanceNotShareableErr.Error()).To(Equal(`The "service_instance_sharing" feature flag is disabled for this Cloud Foundry platform. Also, service instance sharing is disabled for this service.`))
+				Expect(serviceInstanceNotShareableErr.Error()).To(Equal(`The "service_instance_sharing" feature flag is disabled for this DASH platform. Also, service instance sharing is disabled for this service.`))
 			})
 		})
 
@@ -43,7 +43,7 @@ var _ = Describe("ServiceInstanceNotShareableError", func() {
 			})
 
 			It("returns the appropriate string", func() {
-				Expect(serviceInstanceNotShareableErr.Error()).To(Equal(`The "service_instance_sharing" feature flag is disabled for this Cloud Foundry platform.`))
+				Expect(serviceInstanceNotShareableErr.Error()).To(Equal(`The "service_instance_sharing" feature flag is disabled for this DASH platform.`))
 			})
 		})
 

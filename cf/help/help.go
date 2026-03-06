@@ -103,7 +103,7 @@ func newAppPresenter() appPresenter {
 	}
 
 	presenter.Name = os.Args[0]
-	presenter.Usage = T("A command line tool to interact with Cloud Foundry")
+	presenter.Usage = T("A command line tool to interact with DASH")
 	presenter.Version = version.VersionString()
 	presenter.Commands = []groupedCommands{
 		{

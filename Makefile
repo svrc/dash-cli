@@ -32,7 +32,7 @@ GOFLAGS := -mod=mod
 
 all: lint test build
 
-build: out/cf ## Compile and build a new `cf` binary
+build: out/dash ## Compile and build a new `dash` binary
 
 check-target-env:
 ifndef CF_INT_API
@@ -42,8 +42,8 @@ ifndef CF_INT_PASSWORD
 	$(error CF_INT_PASSWORD is undefined)
 endif
 
-clean: ## Just remove all cf* files from the `out` directory
-	rm -f $(wildcard out/cf*)
+clean: ## Just remove all dash* files from the `out` directory
+	rm -f $(wildcard out/dash*)
 
 clear: clean  ## Make everyone happy
 
@@ -91,16 +91,16 @@ integration-versioned-experimental: build install-test-deps integration-cleanup 
 	$(ginkgo_int) -nodes $(NODES) integration/v7/experimental
 
 ig: integration-global
-integration-global: build integration-cleanup integration-shared-global integration-global-versioned ## Run all unparallelizable integration tests that make cross-cutting changes to their test CF foundation
+integration-global: build integration-cleanup integration-shared-global integration-global-versioned ## Run all unparallelizable integration tests that make cross-cutting changes to their test DASH landing
 
 isg: integration-shared-global
 integration-global-shared: integration-shared-global
-integration-shared-global: build install-test-deps integration-cleanup ## Serially run integration tests that make cross-cutting changes to their test CF foundation and are shared between v6 and v7
+integration-shared-global: build install-test-deps integration-cleanup ## Serially run integration tests that make cross-cutting changes to their test DASH landing and are shared between v6 and v7
 	$(ginkgo_int) integration/shared/global
 
 ivg: integration-versioned-global
 integration-global-versioned: integration-versioned-global
-integration-versioned-global: build install-test-deps integration-cleanup ## Serially run integration tests that make cross-cutting changes to their test CF foundation and are specific to your CLI version
+integration-versioned-global: build install-test-deps integration-cleanup ## Serially run integration tests that make cross-cutting changes to their test DASH landing and are specific to your CLI version
 	$(ginkgo_int) integration/v7/global
 
 ii: integration-isolated
@@ -158,48 +158,48 @@ lint: format ## Runs all linters and formatters
 # TODO: version specific tagging for all these builds
 # Build dynamic binary for Darwin
 ifeq ($(UNAME_S),Darwin)
-out/cf: $(GOSRC)
-	go build -ldflags "$(LD_FLAGS)" -o out/cf .
+out/dash: $(GOSRC)
+	go build -ldflags "$(LD_FLAGS)" -o out/dash .
 else
-out/cf: $(GOSRC)
+out/dash: $(GOSRC)
 	CGO_ENABLED=0 go build \
 		$(REQUIRED_FOR_STATIC_BINARY) \
-		-ldflags "$(LD_FLAGS_LINUX)" -o out/cf .
+		-ldflags "$(LD_FLAGS_LINUX)" -o out/dash .
 endif
 
-out/cf-cli_linux_i686: $(GOSRC)
+out/dash-cli_linux_i686: $(GOSRC)
 	CGO_ENABLED=0 GOARCH=386 GOOS=linux go build \
 							$(REQUIRED_FOR_STATIC_BINARY) \
-							-ldflags "$(LD_FLAGS_LINUX)" -o out/cf-cli_linux_i686 .
+							-ldflags "$(LD_FLAGS_LINUX)" -o out/dash-cli_linux_i686 .
 
-out/cf-cli_linux_x86-64: $(GOSRC)
+out/dash-cli_linux_x86-64: $(GOSRC)
 	CGO_ENABLED=0 GOARCH=amd64 GOOS=linux go build \
 							$(REQUIRED_FOR_STATIC_BINARY) \
-							-ldflags "$(LD_FLAGS_LINUX)" -o out/cf-cli_linux_x86-64 .
+							-ldflags "$(LD_FLAGS_LINUX)" -o out/dash-cli_linux_x86-64 .
 							
-out/cf-cli_linux_arm64: $(GOSRC)
+out/dash-cli_linux_arm64: $(GOSRC)
 	CGO_ENABLED=0 GOARCH=arm64 GOOS=linux go build \
 							$(REQUIRED_FOR_STATIC_BINARY) \
-							-ldflags "$(LD_FLAGS_LINUX)" -o out/cf-cli_linux_arm64 .
+							-ldflags "$(LD_FLAGS_LINUX)" -o out/dash-cli_linux_arm64 .
 
-out/cf-cli_osx: $(GOSRC)
+out/dash-cli_osx: $(GOSRC)
 	GOARCH=amd64 GOOS=darwin go build \
-				 -a -ldflags "$(LD_FLAGS)" -o out/cf-cli_osx .
+				 -a -ldflags "$(LD_FLAGS)" -o out/dash-cli_osx .
 
-out/cf-cli_osx_arm: $(GOSRC)
+out/dash-cli_osx_arm: $(GOSRC)
 	GOARCH=arm64 GOOS=darwin go build \
-				 -a -ldflags "$(LD_FLAGS)" -o out/cf-cli_osx_arm .
+				 -a -ldflags "$(LD_FLAGS)" -o out/dash-cli_osx_arm .
 
-out/cf-cli_win32.exe: $(GOSRC) rsrc.syso
-	GOARCH=386 GOOS=windows go build -tags="forceposix" -o out/cf-cli_win32.exe -ldflags "$(LD_FLAGS)" .
+out/dash-cli_win32.exe: $(GOSRC) rsrc.syso
+	GOARCH=386 GOOS=windows go build -tags="forceposix" -o out/dash-cli_win32.exe -ldflags "$(LD_FLAGS)" .
 	rm rsrc.syso
 
-out/cf-cli_winx64.exe: $(GOSRC) rsrc.syso
-	GOARCH=amd64 GOOS=windows go build -tags="forceposix" -o out/cf-cli_winx64.exe -ldflags "$(LD_FLAGS)" .
+out/dash-cli_winx64.exe: $(GOSRC) rsrc.syso
+	GOARCH=amd64 GOOS=windows go build -tags="forceposix" -o out/dash-cli_winx64.exe -ldflags "$(LD_FLAGS)" .
 	rm rsrc.syso
 
 rsrc.syso:
-	rsrc -ico cf.ico -o rsrc.syso
+	rsrc -ico dash.ico -o rsrc.syso
 
 test: units ## (synonym for units)
 

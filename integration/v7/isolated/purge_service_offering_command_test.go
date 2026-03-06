@@ -13,10 +13,10 @@ var _ = Describe("purge-service-offering command", func() {
 	Describe("help", func() {
 		matchHelpMessage := SatisfyAll(
 			Say("NAME:"),
-			Say("purge-service-offering - Recursively remove a service offering and child objects from Cloud Foundry database without making requests to a service broker"),
+			Say("purge-service-offering - Recursively remove a service offering and child objects from DASH database without making requests to a service broker"),
 			Say("USAGE:"),
 			Say(`cf purge-service-offering SERVICE_OFFERING \[-b BROKER\] \[-f\]`),
-			Say("WARNING: This operation assumes that the service broker responsible for this service offering is no longer available, and all service instances have been deleted, leaving orphan records in Cloud Foundry's database\\. All knowledge of the service offering will be removed from Cloud Foundry, including service instances and service bindings\\. No attempt will be made to contact the service broker; running this command without destroying the service broker will cause orphan service instances\\. After running this command you may want to run either delete-service-auth-token or delete-service-broker to complete the cleanup\\."),
+			Say("WARNING: This operation assumes that the service broker responsible for this service offering is no longer available, and all service instances have been deleted, leaving orphan records in DASH's database\\. All knowledge of the service offering will be removed from DASH, including service instances and service bindings\\. No attempt will be made to contact the service broker; running this command without destroying the service broker will cause orphan service instances\\. After running this command you may want to run either delete-service-auth-token or delete-service-broker to complete the cleanup\\."),
 			Say("OPTIONS:"),
 			Say("-b\\s+Purge a service offering from a particular service broker. Required when service offering name is ambiguous"),
 			Say("-f\\s+Force deletion without confirmation"),

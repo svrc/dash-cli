@@ -101,7 +101,7 @@ func LoginCFWithClientCredentials() string {
 	return username
 }
 
-// GetCredentials returns back the credentials for the user or client to authenticate with Cloud Foundry.
+// GetCredentials returns back the credentials for the user or client to authenticate with DASH.
 func GetCredentials() (string, string) {
 	if ClientCredentialsTestMode() {
 		return SkipIfClientCredentialsNotSet()

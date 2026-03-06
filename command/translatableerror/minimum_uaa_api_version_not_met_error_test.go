@@ -15,7 +15,7 @@ var _ = Describe("MinimumUAAAPIVersionNotMetError", func() {
 					Command: "--some-flag",
 				}
 
-				Expect(err.Error()).To(Equal("{{.Command}} requires UAA API version {{.MinimumVersion}} or higher. Update your Cloud Foundry instance."))
+				Expect(err.Error()).To(Equal("{{.Command}} requires UAA API version {{.MinimumVersion}} or higher. Update your DASH instance."))
 			})
 		})
 
@@ -23,7 +23,7 @@ var _ = Describe("MinimumUAAAPIVersionNotMetError", func() {
 			It("returns a template with the value of the CurrentVersion field", func() {
 				err := MinimumUAAAPIVersionNotMetError{}
 
-				Expect(err.Error()).To(Equal("This command requires UAA API version {{.MinimumVersion}} or higher. Update your Cloud Foundry instance."))
+				Expect(err.Error()).To(Equal("This command requires UAA API version {{.MinimumVersion}} or higher. Update your DASH instance."))
 			})
 		})
 
@@ -31,7 +31,7 @@ var _ = Describe("MinimumUAAAPIVersionNotMetError", func() {
 			It("returns a template without Command or CurrentVersion values", func() {
 				err := MinimumUAAAPIVersionNotMetError{}
 
-				Expect(err.Error()).To(Equal("This command requires UAA API version {{.MinimumVersion}} or higher. Update your Cloud Foundry instance."))
+				Expect(err.Error()).To(Equal("This command requires UAA API version {{.MinimumVersion}} or higher. Update your DASH instance."))
 			})
 		})
 	})

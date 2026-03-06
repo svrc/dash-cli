@@ -173,7 +173,7 @@ func (cmd ServiceCommand) displaySharingInfo(serviceInstanceWithDetails v7action
 
 	if serviceInstanceWithDetails.SharedStatus.FeatureFlagIsDisabled || serviceInstanceWithDetails.SharedStatus.OfferingDisablesSharing {
 		if serviceInstanceWithDetails.SharedStatus.FeatureFlagIsDisabled {
-			cmd.UI.DisplayText(indent + `The "service_instance_sharing" feature flag is disabled for this Cloud Foundry platform.`)
+			cmd.UI.DisplayText(indent + `The "service_instance_sharing" feature flag is disabled for this DASH platform.`)
 		}
 
 		if serviceInstanceWithDetails.SharedStatus.OfferingDisablesSharing {

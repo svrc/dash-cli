@@ -49,7 +49,7 @@ var _ = Describe("version checks", func() {
 
 				It("displays a recommendation to update the CLI version", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
-					Expect(testUI.Err).To(Say("Cloud Foundry API version %s requires CLI version %s. You are currently on version %s. To upgrade your CLI, please visit: https://github.com/cloudfoundry/cli#downloads", apiVersion, minCLIVersion, binaryVersion))
+					Expect(testUI.Err).To(Say("DASH API version %s requires CLI version %s. You are currently on version %s. To upgrade your CLI, please visit: https://dash.sh/cli#downloads", apiVersion, minCLIVersion, binaryVersion))
 				})
 			})
 		})
@@ -65,7 +65,7 @@ var _ = Describe("version checks", func() {
 
 			It("does not display a recommendation to update the CLI version", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
-				Expect(testUI.Err).NotTo(Say("Cloud Foundry API version %s requires CLI version %s. You are currently on version %s. To upgrade your CLI, please visit: https://github.com/cloudfoundry/cli#downloads", apiVersion, minCLIVersion, binaryVersion))
+				Expect(testUI.Err).NotTo(Say("DASH API version %s requires CLI version %s. You are currently on version %s. To upgrade your CLI, please visit: https://dash.sh/cli#downloads", apiVersion, minCLIVersion, binaryVersion))
 			})
 		})
 
@@ -79,7 +79,7 @@ var _ = Describe("version checks", func() {
 
 			It("does not recommend to update the CLI version", func() {
 				Expect(executeErr).To(MatchError("No Major.Minor.Patch elements found"))
-				Expect(testUI.Err).NotTo(Say("Cloud Foundry API version %s requires CLI version %s. You are currently on version %s. To upgrade your CLI, please visit: https://github.com/cloudfoundry/cli#downloads", apiVersion, minCLIVersion, binaryVersion))
+				Expect(testUI.Err).NotTo(Say("DASH API version %s requires CLI version %s. You are currently on version %s. To upgrade your CLI, please visit: https://dash.sh/cli#downloads", apiVersion, minCLIVersion, binaryVersion))
 			})
 		})
 
@@ -94,7 +94,7 @@ var _ = Describe("version checks", func() {
 
 			It("parses the versions successfully and recommends to update the CLI version", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
-				Expect(testUI.Err).To(Say("Cloud Foundry API version %s requires CLI version %s. You are currently on version %s. To upgrade your CLI, please visit: https://github.com/cloudfoundry/cli#downloads", apiVersion, minCLIVersion, binaryVersion))
+				Expect(testUI.Err).To(Say("DASH API version %s requires CLI version %s. You are currently on version %s. To upgrade your CLI, please visit: https://dash.sh/cli#downloads", apiVersion, minCLIVersion, binaryVersion))
 			})
 		})
 
@@ -154,7 +154,7 @@ var _ = Describe("version checks", func() {
 						Expect(err).ToNot(HaveOccurred())
 						warning := regexp.QuoteMeta("Your CF API version (%s) is no longer supported. " +
 							"Upgrade to a newer version of the API (minimum version %s). Please refer to " +
-							"https://github.com/cloudfoundry/cli/wiki/Versioning-Policy#cf-cli-minimum-supported-version")
+							"https://dash.sh/cli/versioning-policy")
 						Expect(testUI.Err).To(Say(warning, apiVersion, min))
 					})
 				})

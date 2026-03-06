@@ -11,9 +11,9 @@ type ServiceInstanceNotShareableError struct {
 func (e ServiceInstanceNotShareableError) Error() string {
 	switch {
 	case !e.FeatureFlagEnabled && !e.ServiceBrokerSharingEnabled:
-		return `The "service_instance_sharing" feature flag is disabled for this Cloud Foundry platform. Also, service instance sharing is disabled for this service.`
+		return `The "service_instance_sharing" feature flag is disabled for this DASH platform. Also, service instance sharing is disabled for this service.`
 	case !e.FeatureFlagEnabled && e.ServiceBrokerSharingEnabled:
-		return `The "service_instance_sharing" feature flag is disabled for this Cloud Foundry platform.`
+		return `The "service_instance_sharing" feature flag is disabled for this DASH platform.`
 	case e.FeatureFlagEnabled && !e.ServiceBrokerSharingEnabled:
 		return "Service instance sharing is disabled for this service."
 	}

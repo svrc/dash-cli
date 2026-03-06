@@ -15,7 +15,7 @@ var _ = Describe("MinimumCLIVersionNotMetError", func() {
 					BinaryVersion: "1.2.3",
 				}
 
-				Expect(err.Error()).To(Equal("Cloud Foundry API version {{.APIVersion}} requires CLI version {{.MinCLIVersion}}. You are currently on version {{.BinaryVersion}}. To upgrade your CLI, please visit: https://github.com/cloudfoundry/cli#downloads"))
+				Expect(err.Error()).To(Equal("DASH API version {{.APIVersion}} requires CLI version {{.MinCLIVersion}}. You are currently on version {{.BinaryVersion}}. To upgrade your CLI, please visit: https://dash.sh/cli#downloads"))
 			})
 		})
 	})

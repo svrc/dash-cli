@@ -420,10 +420,10 @@ var _ = Describe("UI", func() {
 				ui.NotifyUpdateIfNeeded(config)
 			})
 
-			Expect(output).To(ContainSubstrings([]string{"Cloud Foundry API version",
+			Expect(output).To(ContainSubstrings([]string{"DASH API version",
 				"requires CLI version 6.0.0",
 				"You are currently on version 5.0.0",
-				"To upgrade your CLI, please visit: https://github.com/cloudfoundry/cli#downloads",
+				"To upgrade your CLI, please visit: https://dash.sh/cli#downloads",
 			}))
 		})
 

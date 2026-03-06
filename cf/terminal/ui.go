@@ -303,7 +303,7 @@ func (u *UITable) Print() error {
 func (ui *terminalUI) NotifyUpdateIfNeeded(config coreconfig.Reader) {
 	if !config.IsMinCLIVersion(config.CLIVersion()) {
 		ui.Say("")
-		ui.Say(T("Cloud Foundry API version {{.APIVer}} requires CLI version {{.CLIMin}}.  You are currently on version {{.CLIVer}}. To upgrade your CLI, please visit: https://github.com/cloudfoundry/cli#downloads",
+		ui.Say(T("DASH API version {{.APIVer}} requires CLI version {{.CLIMin}}.  You are currently on version {{.CLIVer}}. To upgrade your CLI, please visit: https://dash.sh/cli#downloads",
 			map[string]interface{}{
 				"APIVer": config.APIVersion(),
 				"CLIMin": config.MinCLIVersion(),

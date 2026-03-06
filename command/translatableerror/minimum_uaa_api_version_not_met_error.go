@@ -7,10 +7,10 @@ type MinimumUAAAPIVersionNotMetError struct {
 
 func (e MinimumUAAAPIVersionNotMetError) Error() string {
 	if e.Command != "" {
-		return "{{.Command}} requires UAA API version {{.MinimumVersion}} or higher. Update your Cloud Foundry instance."
+		return "{{.Command}} requires UAA API version {{.MinimumVersion}} or higher. Update your DASH instance."
 	}
 
-	return "This command requires UAA API version {{.MinimumVersion}} or higher. Update your Cloud Foundry instance."
+	return "This command requires UAA API version {{.MinimumVersion}} or higher. Update your DASH instance."
 }
 
 func (e MinimumUAAAPIVersionNotMetError) Translate(translate func(string, ...interface{}) string) string {
