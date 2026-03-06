@@ -62,7 +62,7 @@ jobs:
     env:
       VERSION_MAJOR: 8
     outputs:
-      aws-s3-bucket:       "v${{ steps.bump-version.outputs.version-major }}-cf-cli-releases"
+      aws-s3-bucket:       "v${{ steps.bump-version.outputs.version-major }}-dash-cli-releases"
 
       version-build: ${{ steps.bump-version.outputs.version-build }}
       version-major: ${{ env.VERSION_MAJOR }}
@@ -105,8 +105,8 @@ jobs:
       run: |
         new_tag="v${{ steps.bump-version.outputs.version-build }}"
         echo "new version is $new_tag"
-        git config user.name "cf-cli-eng"
-        git config user.email "cf-cli-eng@pivotal.io"
+        git config user.name "dash-cli-eng"
+        git config user.email "dash-cli-eng@dash.sh"
         git tag -am "Bump cli version ${new_tag}" ${new_tag}
         git push origin $new_tag
 
@@ -132,6 +132,7 @@ jobs:
     - name: Checkout cli-ci
       uses: actions/checkout@v6
       with:
+        # TODO(dash): Update to DASH cli-ci repository
         repository: cloudfoundry/cli-ci.git
         path: cli-ci
         ref: main
@@ -164,16 +165,16 @@ jobs:
       env: 
         CF_BUILD_VERSION: ${VERSION_BUILD}
       run: |
-        make out/cf-cli_linux_i686
-        make out/cf-cli_linux_x86-64
-        make out/cf-cli_linux_arm64
+        make out/dash-cli_linux_i686
+        make out/dash-cli_linux_x86-64
+        make out/dash-cli_linux_arm64
 
     - name: Store Linux Binaries
       uses: actions/upload-artifact@v7
       with:
         if-no-files-found: error
-        name: cf-cli-linux-binaries
-        path: out/cf-cli_linux*
+        name: dash-cli-linux-binaries
+        path: out/dash-cli_linux*
 
     - name: Build RedHat Packages
       env:
@@ -195,42 +196,42 @@ jobs:
         echo "Build 32-bit RedHat package"
         (
           pushd cli-ci/ci/installers/rpm
-          cp $root/out/cf-cli_linux_i686 cf${VERSION_MAJOR}
+          cp $root/out/dash-cli_linux_i686 dash${VERSION_MAJOR}
           cp ../../license/NOTICE .
           cp ../../license/LICENSE-WITH-3RD-PARTY-LICENSES LICENSE
-          cp ../completion/cf${VERSION_MAJOR} cf${VERSION_MAJOR}.bash
-          echo "Version: ${RPM_VERSION}" > cf-cli.spec
-          cat cf${VERSION_MAJOR}-cli.spec.template >> cf-cli.spec
-          rpmbuild --target i386 --define "_topdir $(pwd)/build" -bb cf-cli.spec
-          mv build/RPMS/i386/cf${VERSION_MAJOR}-cli*.rpm $root/packaged/cf${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_i686.rpm
+          cp ../completion/dash${VERSION_MAJOR} dash${VERSION_MAJOR}.bash
+          echo "Version: ${RPM_VERSION}" > dash-cli.spec
+          cat dash${VERSION_MAJOR}-cli.spec.template >> dash-cli.spec
+          rpmbuild --target i386 --define "_topdir $(pwd)/build" -bb dash-cli.spec
+          mv build/RPMS/i386/dash${VERSION_MAJOR}-cli*.rpm $root/packaged/dash${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_i686.rpm
           popd
         )
 
         echo "Build 64-bit RedHat package"
         (
           pushd cli-ci/ci/installers/rpm
-          cp $root/out/cf-cli_linux_x86-64 cf${VERSION_MAJOR}
+          cp $root/out/dash-cli_linux_x86-64 dash${VERSION_MAJOR}
           cp ../../license/NOTICE .
           cp ../../license/LICENSE-WITH-3RD-PARTY-LICENSES LICENSE
-          cp ../completion/cf${VERSION_MAJOR} cf${VERSION_MAJOR}.bash
-          echo "Version: ${RPM_VERSION}" > cf-cli.spec
-          cat cf${VERSION_MAJOR}-cli.spec.template >> cf-cli.spec
-          rpmbuild --target x86_64 --define "_topdir $(pwd)/build" -bb cf-cli.spec
-          mv build/RPMS/x86_64/cf${VERSION_MAJOR}-cli*.rpm $root/packaged/cf${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_x86-64.rpm
+          cp ../completion/dash${VERSION_MAJOR} dash${VERSION_MAJOR}.bash
+          echo "Version: ${RPM_VERSION}" > dash-cli.spec
+          cat dash${VERSION_MAJOR}-cli.spec.template >> dash-cli.spec
+          rpmbuild --target x86_64 --define "_topdir $(pwd)/build" -bb dash-cli.spec
+          mv build/RPMS/x86_64/dash${VERSION_MAJOR}-cli*.rpm $root/packaged/dash${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_x86-64.rpm
           popd
         )
 
         echo "Build arm64 RedHat package"
         (
           pushd cli-ci/ci/installers/rpm
-          cp $root/out/cf-cli_linux_arm64 cf${VERSION_MAJOR}
+          cp $root/out/dash-cli_linux_arm64 dash${VERSION_MAJOR}
           cp ../../license/NOTICE .
           cp ../../license/LICENSE-WITH-3RD-PARTY-LICENSES LICENSE
-          cp ../completion/cf${VERSION_MAJOR} cf${VERSION_MAJOR}.bash
-          echo "Version: ${RPM_VERSION}" > cf-cli.spec
-          cat cf${VERSION_MAJOR}-cli.spec.template >> cf-cli.spec
-          rpmbuild --target aarch64 --define "_topdir $(pwd)/build" -bb cf-cli.spec
-          mv build/RPMS/aarch64/cf${VERSION_MAJOR}-cli*.rpm $root/packaged/cf${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_aarch64.rpm
+          cp ../completion/dash${VERSION_MAJOR} dash${VERSION_MAJOR}.bash
+          echo "Version: ${RPM_VERSION}" > dash-cli.spec
+          cat dash${VERSION_MAJOR}-cli.spec.template >> dash-cli.spec
+          rpmbuild --target aarch64 --define "_topdir $(pwd)/build" -bb dash-cli.spec
+          mv build/RPMS/aarch64/dash${VERSION_MAJOR}-cli*.rpm $root/packaged/dash${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_aarch64.rpm
           popd
         )
 
@@ -263,7 +264,7 @@ jobs:
           -sbo %{__signature_filename} --digest-algo sha256 %{__plaintext_filename}
         EOF
 
-        cp packaged/cf*.rpm   signed-redhat-installer/
+        cp packaged/dash*.rpm   signed-redhat-installer/
 
         #TODO: consider to add --key-id
         #TODO: DEV shim
@@ -277,7 +278,7 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         if-no-files-found: error
-        name: cf-cli-linux-rpm-packages
+        name: dash-cli-linux-rpm-packages
         path: signed-redhat-installer/*.rpm
 
     - name: Build Debian Packages
@@ -294,74 +295,74 @@ jobs:
 
         echo "Build 32-bit Debian package"
         (
-          SIZE="$(BLOCKSIZE=1000 du $root/out/cf-cli_linux_i686 | cut -f 1)"
+          SIZE="$(BLOCKSIZE=1000 du $root/out/dash-cli_linux_i686 | cut -f 1)"
           pushd cli-ci/ci/installers/deb
-            mkdir -p cf/usr/bin cf/usr/share/doc/cf${VERSION_MAJOR}-cli/ cf/DEBIAN cf/usr/share/bash-completion/completions
-            cp copyright_preamble cf/DEBIAN/copyright
-            sed 's/^$/ ./' $root/LICENSE >> cf/DEBIAN/copyright
-            cat copyright_comment_header >> cf/DEBIAN/copyright
-            sed 's/^$/ ./' ../../license/3RD-PARTY-LICENSES >> cf/DEBIAN/copyright
-            cp cf/DEBIAN/copyright cf/usr/share/doc/cf${VERSION_MAJOR}-cli/copyright
-            cp ../../license/NOTICE cf/usr/share/doc/cf${VERSION_MAJOR}-cli
-            cp ../../license/LICENSE-WITH-3RD-PARTY-LICENSES cf/usr/share/doc/cf${VERSION_MAJOR}-cli/LICENSE
-            cp control_v${VERSION_MAJOR}.template cf/DEBIAN/control
-            echo "Installed-Size: ${SIZE}" >> cf/DEBIAN/control
-            echo "Version: ${VERSION_BUILD}" >> cf/DEBIAN/control
-            echo "Architecture: i386" >> cf/DEBIAN/control
-            cp ../completion/cf${VERSION_MAJOR} cf/usr/share/bash-completion/completions/cf${VERSION_MAJOR}
-            cp $root/out/cf-cli_linux_i686 cf/usr/bin/cf${VERSION_MAJOR}
-            ln -frs cf/usr/bin/cf${VERSION_MAJOR} cf/usr/bin/cf
-            fakeroot dpkg-deb -Zxz --build cf cf${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_i686.deb
-            mv cf${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_i686.deb $root/packaged-deb
-            rm -rf cf
+            mkdir -p dash/usr/bin dash/usr/share/doc/dash${VERSION_MAJOR}-cli/ dash/DEBIAN dash/usr/share/bash-completion/completions
+            cp copyright_preamble dash/DEBIAN/copyright
+            sed 's/^$/ ./' $root/LICENSE >> dash/DEBIAN/copyright
+            cat copyright_comment_header >> dash/DEBIAN/copyright
+            sed 's/^$/ ./' ../../license/3RD-PARTY-LICENSES >> dash/DEBIAN/copyright
+            cp dash/DEBIAN/copyright dash/usr/share/doc/dash${VERSION_MAJOR}-cli/copyright
+            cp ../../license/NOTICE dash/usr/share/doc/dash${VERSION_MAJOR}-cli
+            cp ../../license/LICENSE-WITH-3RD-PARTY-LICENSES dash/usr/share/doc/dash${VERSION_MAJOR}-cli/LICENSE
+            cp control_v${VERSION_MAJOR}.template dash/DEBIAN/control
+            echo "Installed-Size: ${SIZE}" >> dash/DEBIAN/control
+            echo "Version: ${VERSION_BUILD}" >> dash/DEBIAN/control
+            echo "Architecture: i386" >> dash/DEBIAN/control
+            cp ../completion/dash${VERSION_MAJOR} dash/usr/share/bash-completion/completions/dash${VERSION_MAJOR}
+            cp $root/out/dash-cli_linux_i686 dash/usr/bin/dash${VERSION_MAJOR}
+            ln -frs dash/usr/bin/dash${VERSION_MAJOR} dash/usr/bin/dash
+            fakeroot dpkg-deb -Zxz --build dash dash${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_i686.deb
+            mv dash${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_i686.deb $root/packaged-deb
+            rm -rf dash
           popd
         )
 
         echo "Build x86 64-bit Debian package"
         (
-          SIZE="$(BLOCKSIZE=1000 du $root/out/cf-cli_linux_x86-64 | cut -f 1)"
+          SIZE="$(BLOCKSIZE=1000 du $root/out/dash-cli_linux_x86-64 | cut -f 1)"
           pushd cli-ci/ci/installers/deb
-            mkdir -p cf/usr/bin cf/usr/share/doc/cf${VERSION_MAJOR}-cli/ cf/DEBIAN cf/usr/share/bash-completion/completions
-            cp copyright_preamble cf/DEBIAN/copyright
-            sed 's/^$/ ./' $root/LICENSE >> cf/DEBIAN/copyright
-            cat copyright_comment_header >> cf/DEBIAN/copyright
-            sed 's/^$/ ./' ../../license/3RD-PARTY-LICENSES >> cf/DEBIAN/copyright
-            cp cf/DEBIAN/copyright cf/usr/share/doc/cf${VERSION_MAJOR}-cli/copyright
-            cp ../../license/NOTICE cf/usr/share/doc/cf${VERSION_MAJOR}-cli
-            cp ../../license/LICENSE-WITH-3RD-PARTY-LICENSES cf/usr/share/doc/cf${VERSION_MAJOR}-cli/LICENSE
-            cp control_v${VERSION_MAJOR}.template cf/DEBIAN/control
-            echo "Installed-Size: ${SIZE}" >> cf/DEBIAN/control
-            echo "Version: ${VERSION_BUILD}" >> cf/DEBIAN/control
-            echo "Architecture: amd64" >> cf/DEBIAN/control
-            cp ../completion/cf${VERSION_MAJOR} cf/usr/share/bash-completion/completions/cf${VERSION_MAJOR}
-            cp $root/out/cf-cli_linux_x86-64 cf/usr/bin/cf${VERSION_MAJOR}
-            ln -frs cf/usr/bin/cf${VERSION_MAJOR} cf/usr/bin/cf
-            fakeroot dpkg-deb -Zxz --build cf cf${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_x86-64.deb
-            mv cf${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_x86-64.deb $root/packaged-deb
+            mkdir -p dash/usr/bin dash/usr/share/doc/dash${VERSION_MAJOR}-cli/ dash/DEBIAN dash/usr/share/bash-completion/completions
+            cp copyright_preamble dash/DEBIAN/copyright
+            sed 's/^$/ ./' $root/LICENSE >> dash/DEBIAN/copyright
+            cat copyright_comment_header >> dash/DEBIAN/copyright
+            sed 's/^$/ ./' ../../license/3RD-PARTY-LICENSES >> dash/DEBIAN/copyright
+            cp dash/DEBIAN/copyright dash/usr/share/doc/dash${VERSION_MAJOR}-cli/copyright
+            cp ../../license/NOTICE dash/usr/share/doc/dash${VERSION_MAJOR}-cli
+            cp ../../license/LICENSE-WITH-3RD-PARTY-LICENSES dash/usr/share/doc/dash${VERSION_MAJOR}-cli/LICENSE
+            cp control_v${VERSION_MAJOR}.template dash/DEBIAN/control
+            echo "Installed-Size: ${SIZE}" >> dash/DEBIAN/control
+            echo "Version: ${VERSION_BUILD}" >> dash/DEBIAN/control
+            echo "Architecture: amd64" >> dash/DEBIAN/control
+            cp ../completion/dash${VERSION_MAJOR} dash/usr/share/bash-completion/completions/dash${VERSION_MAJOR}
+            cp $root/out/dash-cli_linux_x86-64 dash/usr/bin/dash${VERSION_MAJOR}
+            ln -frs dash/usr/bin/dash${VERSION_MAJOR} dash/usr/bin/dash
+            fakeroot dpkg-deb -Zxz --build dash dash${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_x86-64.deb
+            mv dash${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_x86-64.deb $root/packaged-deb
           popd
         )
 
         echo "Build ARM 64-bit Debian package"
         (
-          SIZE="$(BLOCKSIZE=1000 du $root/out/cf-cli_linux_arm64 | cut -f 1)"
+          SIZE="$(BLOCKSIZE=1000 du $root/out/dash-cli_linux_arm64 | cut -f 1)"
           pushd cli-ci/ci/installers/deb
-            mkdir -p cf/usr/bin cf/usr/share/doc/cf${VERSION_MAJOR}-cli/ cf/DEBIAN cf/usr/share/bash-completion/completions
-            cp copyright_preamble cf/DEBIAN/copyright
-            sed 's/^$/ ./' $root/LICENSE >> cf/DEBIAN/copyright
-            cat copyright_comment_header >> cf/DEBIAN/copyright
-            sed 's/^$/ ./' ../../license/3RD-PARTY-LICENSES >> cf/DEBIAN/copyright
-            cp cf/DEBIAN/copyright cf/usr/share/doc/cf${VERSION_MAJOR}-cli/copyright
-            cp ../../license/NOTICE cf/usr/share/doc/cf${VERSION_MAJOR}-cli
-            cp ../../license/LICENSE-WITH-3RD-PARTY-LICENSES cf/usr/share/doc/cf${VERSION_MAJOR}-cli/LICENSE
-            cp control_v${VERSION_MAJOR}.template cf/DEBIAN/control
-            echo "Installed-Size: ${SIZE}" >> cf/DEBIAN/control
-            echo "Version: ${VERSION_BUILD}" >> cf/DEBIAN/control
-            echo "Architecture: arm64" >> cf/DEBIAN/control
-            cp ../completion/cf${VERSION_MAJOR} cf/usr/share/bash-completion/completions/cf${VERSION_MAJOR}
-            cp $root/out/cf-cli_linux_arm64 cf/usr/bin/cf${VERSION_MAJOR}
-            ln -frs cf/usr/bin/cf${VERSION_MAJOR} cf/usr/bin/cf
-            fakeroot dpkg-deb -Zxz --build cf cf${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_arm64.deb
-            mv cf${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_arm64.deb $root/packaged-deb
+            mkdir -p dash/usr/bin dash/usr/share/doc/dash${VERSION_MAJOR}-cli/ dash/DEBIAN dash/usr/share/bash-completion/completions
+            cp copyright_preamble dash/DEBIAN/copyright
+            sed 's/^$/ ./' $root/LICENSE >> dash/DEBIAN/copyright
+            cat copyright_comment_header >> dash/DEBIAN/copyright
+            sed 's/^$/ ./' ../../license/3RD-PARTY-LICENSES >> dash/DEBIAN/copyright
+            cp dash/DEBIAN/copyright dash/usr/share/doc/dash${VERSION_MAJOR}-cli/copyright
+            cp ../../license/NOTICE dash/usr/share/doc/dash${VERSION_MAJOR}-cli
+            cp ../../license/LICENSE-WITH-3RD-PARTY-LICENSES dash/usr/share/doc/dash${VERSION_MAJOR}-cli/LICENSE
+            cp control_v${VERSION_MAJOR}.template dash/DEBIAN/control
+            echo "Installed-Size: ${SIZE}" >> dash/DEBIAN/control
+            echo "Version: ${VERSION_BUILD}" >> dash/DEBIAN/control
+            echo "Architecture: arm64" >> dash/DEBIAN/control
+            cp ../completion/dash${VERSION_MAJOR} dash/usr/share/bash-completion/completions/dash${VERSION_MAJOR}
+            cp $root/out/dash-cli_linux_arm64 dash/usr/bin/dash${VERSION_MAJOR}
+            ln -frs dash/usr/bin/dash${VERSION_MAJOR} dash/usr/bin/dash
+            fakeroot dpkg-deb -Zxz --build dash dash${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_arm64.deb
+            mv dash${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_arm64.deb $root/packaged-deb
           popd
         )
 
@@ -378,7 +379,7 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         if-no-files-found: error
-        name: cf-cli-linux-deb-packages
+        name: dash-cli-linux-deb-packages
         path: packaged-deb/*.deb
 
   build-macos:
@@ -401,6 +402,7 @@ jobs:
     - name: Checkout cli-ci
       uses: actions/checkout@v6
       with:
+        # TODO(dash): Update to DASH cli-ci repository
         repository: cloudfoundry/cli-ci.git
         path: cli-ci
         ref: main
@@ -461,15 +463,15 @@ jobs:
       env: 
         CF_BUILD_VERSION: ${VERSION_BUILD}
       run: |
-        make out/cf-cli_osx
-        make out/cf-cli_macosarm
+        make out/dash-cli_osx
+        make out/dash-cli_macosarm
 
     - name: Store macOS Binaries
       uses: actions/upload-artifact@v7
       with:
         if-no-files-found: error
-        name: cf-cli-macos-binaries
-        path: out/cf-cli*
+        name: dash-cli-macos-binaries
+        path: out/dash-cli*
 
     - name: Build macOS x86 Installer
       run: |
@@ -482,27 +484,27 @@ jobs:
 
         echo "Building OS X installer"
         (
-        SIZE="$(BLOCKSIZE=1000 du $root/out/cf-cli_osx | cut -f 1)"
+        SIZE="$(BLOCKSIZE=1000 du $root/out/dash-cli_osx | cut -f 1)"
 
         pushd cli-ci/ci/installers/osx_v${VERSION_MAJOR}
           sed -i -e "s/VERSION/${VERSION_BUILD}/g" Distribution
           sed -i -e "s/SIZE/${SIZE}/g" Distribution
-          mkdir -p cf-cli/usr/local/bin cf-cli/usr/local/share/doc/cf${VERSION_MAJOR}-cli
+          mkdir -p dash-cli/usr/local/bin dash-cli/usr/local/share/doc/dash${VERSION_MAJOR}-cli
 
-          cp $root/out/cf-cli_osx cf-cli/usr/local/bin/cf${VERSION_MAJOR}
-          gln -frs cf-cli/usr/local/bin/cf${VERSION_MAJOR} cf-cli/usr/local/bin/cf
-          cp ../../license/NOTICE cf-cli/usr/local/share/doc/cf${VERSION_MAJOR}-cli
-          cp ../../license/LICENSE-WITH-3RD-PARTY-LICENSES cf-cli/usr/local/share/doc/cf${VERSION_MAJOR}-cli/LICENSE
-          chmod -R go-w cf-cli
-          pushd cf-cli
+          cp $root/out/dash-cli_osx dash-cli/usr/local/bin/dash${VERSION_MAJOR}
+          gln -frs dash-cli/usr/local/bin/dash${VERSION_MAJOR} dash-cli/usr/local/bin/dash
+          cp ../../license/NOTICE dash-cli/usr/local/share/doc/dash${VERSION_MAJOR}-cli
+          cp ../../license/LICENSE-WITH-3RD-PARTY-LICENSES dash-cli/usr/local/share/doc/dash${VERSION_MAJOR}-cli/LICENSE
+          chmod -R go-w dash-cli
+          pushd dash-cli
             find usr | cpio -o --format=odc | gzip -c > ../Payload
           popd
 
-          $root/bomutils/build/bin/ls4mkbom cf-cli | sed 's/1000\/1000/0\/80/' > bom_list
+          $root/bomutils/build/bin/ls4mkbom dash-cli | sed 's/1000\/1000/0\/80/' > bom_list
           mkbom -i bom_list Bom
-          mv Bom Payload com.cloudfoundry.cf${VERSION_MAJOR}-cli.pkg
-          xar -c --compression none -f cf${VERSION_MAJOR}-cli-installer_osx.pkg com.cloudfoundry.cf${VERSION_MAJOR}-cli.pkg Distribution
-          mv cf${VERSION_MAJOR}-cli-installer_osx.pkg $root/packaged/cf${VERSION_MAJOR}-cli-installer_osx.pkg
+          mv Bom Payload com.dash.dash${VERSION_MAJOR}-cli.pkg
+          xar -c --compression none -f dash${VERSION_MAJOR}-cli-installer_osx.pkg com.dash.dash${VERSION_MAJOR}-cli.pkg Distribution
+          mv dash${VERSION_MAJOR}-cli-installer_osx.pkg $root/packaged/dash${VERSION_MAJOR}-cli-installer_osx.pkg
         popd
         )
 
@@ -517,27 +519,27 @@ jobs:
 
         echo "Build macOS ARM Installer"
         (
-        SIZE="$(BLOCKSIZE=1000 du $root/out/cf-cli_macosarm | cut -f 1)"
+        SIZE="$(BLOCKSIZE=1000 du $root/out/dash-cli_macosarm | cut -f 1)"
 
         pushd cli-ci/ci/installers/osx_v${VERSION_MAJOR}
           sed -i -e "s/VERSION/${VERSION_BUILD}/g" Distribution
           sed -i -e "s/SIZE/${SIZE}/g" Distribution
-          mkdir -p cf-cli/usr/local/bin cf-cli/usr/local/share/doc/cf${VERSION_MAJOR}-cli
+          mkdir -p dash-cli/usr/local/bin dash-cli/usr/local/share/doc/dash${VERSION_MAJOR}-cli
 
-          cp $root/out/cf-cli_macosarm cf-cli/usr/local/bin/cf${VERSION_MAJOR}
-          gln -frs cf-cli/usr/local/bin/cf${VERSION_MAJOR} cf-cli/usr/local/bin/cf
-          cp ../../license/NOTICE cf-cli/usr/local/share/doc/cf${VERSION_MAJOR}-cli
-          cp ../../license/LICENSE-WITH-3RD-PARTY-LICENSES cf-cli/usr/local/share/doc/cf${VERSION_MAJOR}-cli/LICENSE
-          chmod -R go-w cf-cli
-          pushd cf-cli
+          cp $root/out/dash-cli_macosarm dash-cli/usr/local/bin/dash${VERSION_MAJOR}
+          gln -frs dash-cli/usr/local/bin/dash${VERSION_MAJOR} dash-cli/usr/local/bin/dash
+          cp ../../license/NOTICE dash-cli/usr/local/share/doc/dash${VERSION_MAJOR}-cli
+          cp ../../license/LICENSE-WITH-3RD-PARTY-LICENSES dash-cli/usr/local/share/doc/dash${VERSION_MAJOR}-cli/LICENSE
+          chmod -R go-w dash-cli
+          pushd dash-cli
             find usr | cpio -o --format=odc | gzip -c > ../Payload
           popd
 
-          $root/bomutils/build/bin/ls4mkbom cf-cli | sed 's/1000\/1000/0\/80/' > bom_list
+          $root/bomutils/build/bin/ls4mkbom dash-cli | sed 's/1000\/1000/0\/80/' > bom_list
           mkbom -i bom_list Bom
-          mv Bom Payload com.cloudfoundry.cf${VERSION_MAJOR}-cli.pkg
-          xar -c --compression none -f cf${VERSION_MAJOR}-cli-installer_macosarm.pkg com.cloudfoundry.cf${VERSION_MAJOR}-cli.pkg Distribution
-          mv cf${VERSION_MAJOR}-cli-installer_macosarm.pkg $root/packaged/cf${VERSION_MAJOR}-cli-installer_macosarm.pkg
+          mv Bom Payload com.dash.dash${VERSION_MAJOR}-cli.pkg
+          xar -c --compression none -f dash${VERSION_MAJOR}-cli-installer_macosarm.pkg com.dash.dash${VERSION_MAJOR}-cli.pkg Distribution
+          mv dash${VERSION_MAJOR}-cli-installer_macosarm.pkg $root/packaged/dash${VERSION_MAJOR}-cli-installer_macosarm.pkg
         popd
         )
 
@@ -594,21 +596,21 @@ jobs:
         # cp \
         productsign --timestamp \
           --sign "$SIGNING_KEY_MAC_ID" \
-          "$root/packaged/cf${VERSION_MAJOR}-cli-installer_osx.pkg" \
-          "signed-macos-installer/cf${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_osx.pkg"
+          "$root/packaged/dash${VERSION_MAJOR}-cli-installer_osx.pkg" \
+          "signed-macos-installer/dash${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_osx.pkg"
 
         #TODO: DEV shim
         # cp \
         productsign --timestamp \
           --sign "$SIGNING_KEY_MAC_ID" \
-          "$root/packaged/cf${VERSION_MAJOR}-cli-installer_macosarm.pkg" \
-          "signed-macos-installer/cf${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_macosarm.pkg"
+          "$root/packaged/dash${VERSION_MAJOR}-cli-installer_macosarm.pkg" \
+          "signed-macos-installer/dash${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_macosarm.pkg"
 
     - name: Store macOS Signed Packages
       uses: actions/upload-artifact@v7
       with:
         if-no-files-found: error
-        name: cf-cli-macos-packages
+        name: dash-cli-macos-packages
         path: signed-macos-installer/*.pkg
 
 
@@ -638,14 +640,14 @@ jobs:
           choco install --no-progress --limit-output -y make
           go install github.com/akavel/rsrc@v0.10.2
 
-      - name: Build CF CLI for Windows
+      - name: Build DASH CLI for Windows
         env: 
           CF_BUILD_VERSION: ${VERSION_BUILD}
         run: |
           Get-Command make
           Get-Item Makefile
-          make out/cf-cli_win32.exe
-          make out/cf-cli_winx64.exe
+          make out/dash-cli_win32.exe
+          make out/dash-cli_winx64.exe
 
       - name: Set up certificate
         run: |
@@ -677,25 +679,25 @@ jobs:
       - name: Sign Windows binaries
         run: |
           smctl healthcheck --all
-          smctl sign --fingerprint ${{ secrets.SIGNING_KEY_WINDOWS_DIGICERT_CERT_FINGERPRINT }} --tool signtool --input out\cf-cli_win32.exe
-          smctl sign --fingerprint ${{ secrets.SIGNING_KEY_WINDOWS_DIGICERT_CERT_FINGERPRINT }} --tool signtool --input out\cf-cli_winx64.exe
+          smctl sign --fingerprint ${{ secrets.SIGNING_KEY_WINDOWS_DIGICERT_CERT_FINGERPRINT }} --tool signtool --input out\dash-cli_win32.exe
+          smctl sign --fingerprint ${{ secrets.SIGNING_KEY_WINDOWS_DIGICERT_CERT_FINGERPRINT }} --tool signtool --input out\dash-cli_winx64.exe
 
       - name: View binary signatures
         run: |
-          Get-AuthenticodeSignature -Verbose -ErrorAction Stop .\out\cf-cli_win32.exe
-          Get-AuthenticodeSignature -Verbose -ErrorAction Stop .\out\cf-cli_winx64.exe
+          Get-AuthenticodeSignature -Verbose -ErrorAction Stop .\out\dash-cli_win32.exe
+          Get-AuthenticodeSignature -Verbose -ErrorAction Stop .\out\dash-cli_winx64.exe
 
       - name: Make symlinks
         run: |
-          New-Item -ItemType SymbolicLink -Target .\out\cf-cli_win32.exe -Path .\out\cf-cli_win32-link.exe
-          New-Item -ItemType SymbolicLink -Target .\out\cf-cli_winx64.exe -Path .\out\cf-cli_winx64-link.exe
+          New-Item -ItemType SymbolicLink -Target .\out\dash-cli_win32.exe -Path .\out\dash-cli_win32-link.exe
+          New-Item -ItemType SymbolicLink -Target .\out\dash-cli_winx64.exe -Path .\out\dash-cli_winx64-link.exe
 
       - name: Save signed binaries as a GitHub Action Artifact
         uses: actions/upload-artifact@v7
         with:
-          name: cf-cli-windows-binaries
+          name: dash-cli-windows-binaries
           if-no-files-found: error
-          path: out/cf-cli_win*.exe
+          path: out/dash-cli_win*.exe
 
       - name: Install innosetup
         run: .\.github\win\install-innosetup.ps1
@@ -703,19 +705,19 @@ jobs:
       - name: Run innosetup
         run: |
           mkdir "${env:RUNNER_TEMP}\winx64"
-          .\.github\win\run-innosetup.ps1 -InnoSetupConfig ".github\win\windows-installer-v${env:VERSION_MAJOR}-x64.iss" -CfBinary "out\cf-cli_winx64.exe" -InstallerOutput "${env:RUNNER_TEMP}\winx64\cf${env:VERSION_MAJOR}_installer.exe"
+          .\.github\win\run-innosetup.ps1 -InnoSetupConfig ".github\win\windows-installer-v${env:VERSION_MAJOR}-x64.iss" -DashBinary "out\dash-cli_winx64.exe" -InstallerOutput "${env:RUNNER_TEMP}\winx64\dash${env:VERSION_MAJOR}_installer.exe"
           mkdir "${env:RUNNER_TEMP}\win32"
-          .\.github\win\run-innosetup.ps1 -InnoSetupConfig ".github\win\windows-installer-v${env:VERSION_MAJOR}-x86.iss" -CfBinary "out\cf-cli_win32.exe" -InstallerOutput "${env:RUNNER_TEMP}\win32\cf${env:VERSION_MAJOR}_installer.exe"
+          .\.github\win\run-innosetup.ps1 -InnoSetupConfig ".github\win\windows-installer-v${env:VERSION_MAJOR}-x86.iss" -DashBinary "out\dash-cli_win32.exe" -InstallerOutput "${env:RUNNER_TEMP}\win32\dash${env:VERSION_MAJOR}_installer.exe"
 
       - name: Sign Windows installers
         run: |
-          smctl sign --fingerprint ${{ secrets.SIGNING_KEY_WINDOWS_DIGICERT_CERT_FINGERPRINT }} --tool signtool --input "${env:RUNNER_TEMP}\win32\cf${env:VERSION_MAJOR}_installer.exe"
-          smctl sign --fingerprint ${{ secrets.SIGNING_KEY_WINDOWS_DIGICERT_CERT_FINGERPRINT }} --tool signtool --input "${env:RUNNER_TEMP}\winx64\cf${env:VERSION_MAJOR}_installer.exe"
+          smctl sign --fingerprint ${{ secrets.SIGNING_KEY_WINDOWS_DIGICERT_CERT_FINGERPRINT }} --tool signtool --input "${env:RUNNER_TEMP}\win32\dash${env:VERSION_MAJOR}_installer.exe"
+          smctl sign --fingerprint ${{ secrets.SIGNING_KEY_WINDOWS_DIGICERT_CERT_FINGERPRINT }} --tool signtool --input "${env:RUNNER_TEMP}\winx64\dash${env:VERSION_MAJOR}_installer.exe"
 
       - name: View installer signature
         run: |
-          Get-AuthenticodeSignature -Verbose -ErrorAction Stop "${env:RUNNER_TEMP}\win32\cf${env:VERSION_MAJOR}_installer.exe"
-          Get-AuthenticodeSignature -Verbose -ErrorAction Stop "${env:RUNNER_TEMP}\winx64\cf${env:VERSION_MAJOR}_installer.exe"
+          Get-AuthenticodeSignature -Verbose -ErrorAction Stop "${env:RUNNER_TEMP}\win32\dash${env:VERSION_MAJOR}_installer.exe"
+          Get-AuthenticodeSignature -Verbose -ErrorAction Stop "${env:RUNNER_TEMP}\winx64\dash${env:VERSION_MAJOR}_installer.exe"
 
       - name: Arrange files for upload
         # note the -Path flag takes comma-delimited args
@@ -726,11 +728,11 @@ jobs:
       - name: Zip Windows artifact
         run: |
           pushd "${env:RUNNER_TEMP}\win32"
-            $installer_zip_filename="${env:RUNNER_TEMP}\cf${env:VERSION_MAJOR}-cli-installer_${env:VERSION_BUILD}_win32.zip"
+            $installer_zip_filename="${env:RUNNER_TEMP}\dash${env:VERSION_MAJOR}-cli-installer_${env:VERSION_BUILD}_win32.zip"
             Compress-Archive -DestinationPath "$installer_zip_filename" -Path *
           popd
           pushd "${env:RUNNER_TEMP}\winx64"
-            $installer_zip_filename="${env:RUNNER_TEMP}\cf${env:VERSION_MAJOR}-cli-installer_${env:VERSION_BUILD}_winx64.zip"
+            $installer_zip_filename="${env:RUNNER_TEMP}\dash${env:VERSION_MAJOR}-cli-installer_${env:VERSION_BUILD}_winx64.zip"
             Compress-Archive -DestinationPath "$installer_zip_filename" -Path *
           popd
           Get-ChildItem "${env:RUNNER_TEMP}"
@@ -738,9 +740,9 @@ jobs:
       - name: Save installer and dist files as a GitHub Action Artifact
         uses: actions/upload-artifact@v7
         with:
-          name: cf-cli-windows-packages
+          name: dash-cli-windows-packages
           if-no-files-found: error
-          path: ${{ runner.temp }}/cf${{ needs.setup.outputs.version-major }}-cli-installer*win*.zip
+          path: ${{ runner.temp }}/dash${{ needs.setup.outputs.version-major }}-cli-installer*win*.zip
 
 #################################
 ######## Release Section ########
@@ -784,59 +786,59 @@ jobs:
         }
 
         prepare_artifacts() {
-            chmod +x cf${VERSION_MAJOR}
-            ln -s cf${VERSION_MAJOR} cf
+            chmod +x dash${VERSION_MAJOR}
+            ln -s dash${VERSION_MAJOR} dash
             prepare_legal
         }
 
         prepare_win_artifacts() {
-            cp cf${VERSION_MAJOR}.exe cf.exe
+            cp dash${VERSION_MAJOR}.exe dash.exe
             prepare_legal
         }
 
         pushd signed
           mkdir linux_i686 linux_x86-64 linux_arm64
-          mv cf-cli-linux-binaries/cf-cli_linux_i686 linux_i686/cf${VERSION_MAJOR}
-          mv cf-cli-linux-binaries/cf-cli_linux_x86-64 linux_x86-64/cf${VERSION_MAJOR}
-          mv cf-cli-linux-binaries/cf-cli_linux_arm64 linux_arm64/cf${VERSION_MAJOR}
+          mv dash-cli-linux-binaries/dash-cli_linux_i686 linux_i686/dash${VERSION_MAJOR}
+          mv dash-cli-linux-binaries/dash-cli_linux_x86-64 linux_x86-64/dash${VERSION_MAJOR}
+          mv dash-cli-linux-binaries/dash-cli_linux_arm64 linux_arm64/dash${VERSION_MAJOR}
           pushd linux_i686
             prepare_artifacts
-            tar -cvzf cf${VERSION_MAJOR}-cli_${VERSION_BUILD}_linux_i686.tgz *
+            tar -cvzf dash${VERSION_MAJOR}-cli_${VERSION_BUILD}_linux_i686.tgz *
           popd
           pushd linux_x86-64
             prepare_artifacts
-            tar -cvzf cf${VERSION_MAJOR}-cli_${VERSION_BUILD}_linux_x86-64.tgz *
+            tar -cvzf dash${VERSION_MAJOR}-cli_${VERSION_BUILD}_linux_x86-64.tgz *
           popd
           pushd linux_arm64
             prepare_artifacts
-            tar -cvzf cf${VERSION_MAJOR}-cli_${VERSION_BUILD}_linux_arm64.tgz *
+            tar -cvzf dash${VERSION_MAJOR}-cli_${VERSION_BUILD}_linux_arm64.tgz *
           popd
 
           mkdir osx
-          mv cf-cli-macos-binaries/cf-cli_osx osx/cf${VERSION_MAJOR}
+          mv dash-cli-macos-binaries/dash-cli_osx osx/dash${VERSION_MAJOR}
           pushd osx
             prepare_artifacts
-            tar -cvzf cf${VERSION_MAJOR}-cli_${VERSION_BUILD}_osx.tgz *
+            tar -cvzf dash${VERSION_MAJOR}-cli_${VERSION_BUILD}_osx.tgz *
           popd
           mkdir macosarm
-          mv cf-cli-macos-binaries/cf-cli_macosarm macosarm/cf${VERSION_MAJOR}
+          mv dash-cli-macos-binaries/dash-cli_macosarm macosarm/dash${VERSION_MAJOR}
           pushd macosarm
             prepare_artifacts
-            tar -cvzf cf${VERSION_MAJOR}-cli_${VERSION_BUILD}_macosarm.tgz *
+            tar -cvzf dash${VERSION_MAJOR}-cli_${VERSION_BUILD}_macosarm.tgz *
           popd
 
           mkdir win32 winx64
-          mv cf-cli-windows-binaries/cf-cli_win32.exe win32/cf${VERSION_MAJOR}.exe
-          mv cf-cli-windows-binaries/cf-cli_winx64.exe winx64/cf${VERSION_MAJOR}.exe
+          mv dash-cli-windows-binaries/dash-cli_win32.exe win32/dash${VERSION_MAJOR}.exe
+          mv dash-cli-windows-binaries/dash-cli_winx64.exe winx64/dash${VERSION_MAJOR}.exe
           pushd win32
             prepare_win_artifacts
             # -y flag avoids the default behavior of dereferencing the link, so we archive the symlink as-is
-            zip -y cf${VERSION_MAJOR}-cli_${VERSION_BUILD}_win32.zip *
+            zip -y dash${VERSION_MAJOR}-cli_${VERSION_BUILD}_win32.zip *
           popd
           pushd winx64
             prepare_win_artifacts
             # -y flag avoids the default behavior of dereferencing the link, so we archive the symlink as-is
-            zip -y cf${VERSION_MAJOR}-cli_${VERSION_BUILD}_winx64.zip *
+            zip -y dash${VERSION_MAJOR}-cli_${VERSION_BUILD}_winx64.zip *
           popd
         popd
 
@@ -844,10 +846,10 @@ jobs:
       run: |
         mkdir upload
         cp -v -t upload  \
-          signed/cf-cli-linux-rpm-packages/cf*rpm \
-          signed/cf-cli-linux-deb-packages/cf*deb \
-          signed/cf-cli-macos-packages/cf*pkg \
-          signed/cf-cli-windows-packages/cf*zip \
+          signed/dash-cli-linux-rpm-packages/dash*rpm \
+          signed/dash-cli-linux-deb-packages/dash*deb \
+          signed/dash-cli-macos-packages/dash*pkg \
+          signed/dash-cli-windows-packages/dash*zip \
           signed/linux_i686/*tgz \
           signed/linux_x86-64/*tgz \
           signed/linux_arm64/*tgz \
@@ -878,10 +880,10 @@ jobs:
         role-duration-seconds: 1200
 
     - name: Upload installers to CLAW S3 bucket
-      run: aws s3 sync upload "s3://v${VERSION_MAJOR}-cf-cli-releases/releases/v${VERSION_BUILD}/"
+      run: aws s3 sync upload "s3://v${VERSION_MAJOR}-dash-cli-releases/releases/v${VERSION_BUILD}/"
 
     - name: list S3 for human verification
-      run: aws s3 ls "s3://v${VERSION_MAJOR}-cf-cli-releases/releases/v${VERSION_BUILD}/"
+      run: aws s3 ls "s3://v${VERSION_MAJOR}-dash-cli-releases/releases/v${VERSION_BUILD}/"
 
   test-rpm-package:
     name: Test RPM Artifacts
@@ -896,7 +898,7 @@ jobs:
     - name: Download Signed Linux Packages
       uses: actions/download-artifact@v8
       with:
-        name: cf-cli-linux-rpm-packages
+        name: dash-cli-linux-rpm-packages
 
     - name: Display structure of downloaded files
       run: ls -R
@@ -923,7 +925,7 @@ jobs:
     - name: Download Signed Linux Packages
       uses: actions/download-artifact@v8
       with:
-        name: cf-cli-linux-deb-packages
+        name: dash-cli-linux-deb-packages
 
     - name: Display structure and verify
       env:
@@ -951,7 +953,7 @@ jobs:
     - name: Download Signed macOS Packages
       uses: actions/download-artifact@v8
       with:
-        name: cf-cli-macos-packages
+        name: dash-cli-macos-packages
 
     - name: Inspect macOS packages
       run: |
@@ -975,17 +977,17 @@ jobs:
     - name: Download Signed Windows Binaries
       uses: actions/download-artifact@v8
       with:
-        name: cf-cli-windows-binaries
+        name: dash-cli-windows-binaries
 
     - name: Inspect Windows packages
       run: |
-        Get-AuthenticodeSignature -Verbose -ErrorAction Stop .\cf-cli_win32.exe
-        Get-AuthenticodeSignature -Verbose -ErrorAction Stop .\cf-cli_winx64.exe
+        Get-AuthenticodeSignature -Verbose -ErrorAction Stop .\dash-cli_win32.exe
+        Get-AuthenticodeSignature -Verbose -ErrorAction Stop .\dash-cli_winx64.exe
 
     - name: Download Signed Windows Binaries
       uses: actions/download-artifact@v8
       with:
-        name: cf-cli-windows-packages
+        name: dash-cli-windows-packages
 
     - name: Inspect Windows files
       run: |
@@ -993,11 +995,11 @@ jobs:
 
     - name: View installer signature
       run: |
-        Expand-Archive -DestinationPath winx64 -Path cf${env:VERSION_MAJOR}-cli-installer_*_winx64.zip
-        Expand-Archive -DestinationPath win32  -Path cf${env:VERSION_MAJOR}-cli-installer_*_win32.zip
+        Expand-Archive -DestinationPath winx64 -Path dash${env:VERSION_MAJOR}-cli-installer_*_winx64.zip
+        Expand-Archive -DestinationPath win32  -Path dash${env:VERSION_MAJOR}-cli-installer_*_win32.zip
 
-        Get-AuthenticodeSignature -Verbose -ErrorAction Stop ".\winx64\cf${env:VERSION_MAJOR}_installer.exe"
-        Get-AuthenticodeSignature -Verbose -ErrorAction Stop ".\win32\cf${env:VERSION_MAJOR}_installer.exe"
+        Get-AuthenticodeSignature -Verbose -ErrorAction Stop ".\winx64\dash${env:VERSION_MAJOR}_installer.exe"
+        Get-AuthenticodeSignature -Verbose -ErrorAction Stop ".\win32\dash${env:VERSION_MAJOR}_installer.exe"
 
   github-release-draft:
     name: Create GitHub Release Draft
@@ -1037,10 +1039,10 @@ jobs:
         fail_on_unmatched_files: true
         generate_release_notes: true
         files: |
-          ${{ env.ARTIFACTS_DIR }}/cf-cli-linux-rpm-packages/cf*rpm 
-          ${{ env.ARTIFACTS_DIR }}/cf-cli-linux-deb-packages/cf*deb
-          ${{ env.ARTIFACTS_DIR }}/cf-cli-macos-packages/cf*pkg
-          ${{ env.ARTIFACTS_DIR }}/cf-cli-windows-packages/cf*zip
+          ${{ env.ARTIFACTS_DIR }}/dash-cli-linux-rpm-packages/dash*rpm 
+          ${{ env.ARTIFACTS_DIR }}/dash-cli-linux-deb-packages/dash*deb
+          ${{ env.ARTIFACTS_DIR }}/dash-cli-macos-packages/dash*pkg
+          ${{ env.ARTIFACTS_DIR }}/dash-cli-windows-packages/dash*zip
           ${{ env.ARTIFACTS_DIR }}/linux_i686/*tgz
           ${{ env.ARTIFACTS_DIR }}/linux_x86-64/*tgz
           ${{ env.ARTIFACTS_DIR }}/linux_arm64/*tgz
@@ -1080,9 +1082,9 @@ jobs:
             git add claw-variables.yml
 
             if ! [ -z "$(git status --porcelain)"]; then
-              git config user.name cf-cli-eng
-              git config user.email cf-cli-eng@pivotal.io
-              git commit -m "Add CF CLI ${VERSION_BUILD}"
+              git config user.name dash-cli-eng
+              git config user.email dash-cli-eng@dash.sh
+              git commit -m "Add DASH CLI ${VERSION_BUILD}"
             else
                 echo "no new version to commit"
             fi

@@ -1,12 +1,12 @@
-Thank you for contributing to the CF CLI! Please read the following:
+Thank you for contributing to the DASH CLI! Please read the following:
 
 
-* Please make sure you have implemented changes in line with the [contributing guidelines](https://github.com/cloudfoundry/cli/blob/main/.github/CONTRIBUTING.md)
+* Please make sure you have implemented changes in line with the [contributing guidelines](https://github.com/dash-sh/cli/blob/main/.github/CONTRIBUTING.md)
 * We're not allowed to accept any PRs without a signed CLA, no matter how small.
 If your contribution falls under a company CLA but your membership is not public, expect delays while we confirm.
 * All new code requires tests to protect against regressions.
-* Contributions must be made against the appropriate branch. See the [contributing guidelines](https://github.com/cloudfoundry/cli/blob/main/.github/CONTRIBUTING.md)
-* Contributions must conform to our [style guide](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide). Please reach out to us if you have questions.
+* Contributions must be made against the appropriate branch. See the [contributing guidelines](https://github.com/dash-sh/cli/blob/main/.github/CONTRIBUTING.md)
+* Contributions must conform to our [style guide](https://github.com/dash-sh/cli/wiki/CLI-Product-Specific-Style-Guide). Please reach out to us if you have questions.
 
 
 #### Note: Please create separate PR for every branch (main and v8) as needed.

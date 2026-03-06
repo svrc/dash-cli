@@ -27,7 +27,9 @@ jobs:
     steps:
     - name: Set CLAW URL
       id: set-claw-url
-      run: echo "claw-url=https://packages.cloudfoundry.org" >> "${GITHUB_OUTPUT}"
+      run: |
+        # TODO(dash): Update to DASH package repository URL
+        echo "claw-url=https://packages.cloudfoundry.org" >> "${GITHUB_OUTPUT}"
 
     - name: Checkout cli
       uses: actions/checkout@v6
@@ -73,6 +75,7 @@ jobs:
     - name: Checkout cli-ci
       uses: actions/checkout@v6
       with:
+        # TODO(dash): Update to DASH cli-ci repository
         repository: cloudfoundry/cli-ci.git
         ref: main
         path: cli-ci
@@ -80,6 +83,7 @@ jobs:
     - name: Checkout homebrew-tap
       uses: actions/checkout@v6
       with:
+        # TODO(dash): Update to DASH homebrew tap repository
         repository: cloudfoundry/homebrew-tap
         ref: master
         path: homebrew-tap
@@ -88,46 +92,46 @@ jobs:
     - name: Setup
       run: >
         mkdir
-        cf-cli-osx-tarball
-        cf-cli-macosarm-tarball
-        cf-cli-linux-tarball
+        dash-cli-osx-tarball
+        dash-cli-macosarm-tarball
+        dash-cli-linux-tarball
 
     - name: Calculate checksums
       run: |
         set -x
 
         curl -L "${CLAW_URL}/stable?release=macosx64-binary&version=${VERSION_BUILD}&source=github-rel" \
-          > cf-cli-osx-tarball/cf-cli_osx.tgz
+          > dash-cli-osx-tarball/dash-cli_osx.tgz
 
         curl -L "${CLAW_URL}/stable?release=macosarm-binary&version=${VERSION_BUILD}&source=github-rel" \
-          > cf-cli-macosarm-tarball/cf-cli_macosarm.tgz
+          > dash-cli-macosarm-tarball/dash-cli_macosarm.tgz
 
         curl -L "${CLAW_URL}/stable?release=linux64-binary&version=${VERSION_BUILD}&source=github-rel" \
-          > cf-cli-linux-tarball/cf-cli_linux64.tgz
+          > dash-cli-linux-tarball/dash-cli_linux64.tgz
 
         curl -L "${CLAW_URL}/stable?release=linuxarm64-binary&version=${VERSION_BUILD}&source=github-rel" \
-          > cf-cli-linux-tarball/cf-cli_linuxarm64.tgz
+          > dash-cli-linux-tarball/dash-cli_linuxarm64.tgz
 
         # Because CLAW always returns 200 we have to check if we got archive
-        file cf-cli-osx-tarball/cf-cli_osx.tgz | grep -q gzip || exit 1
-        file cf-cli-macosarm-tarball/cf-cli_macosarm.tgz | grep -q gzip || exit 1
-        file cf-cli-linux-tarball/cf-cli_linux64.tgz | grep -q gzip || exit 1
-        file cf-cli-linux-tarball/cf-cli_linuxarm64.tgz | grep -q gzip || exit 1
+        file dash-cli-osx-tarball/dash-cli_osx.tgz | grep -q gzip || exit 1
+        file dash-cli-macosarm-tarball/dash-cli_macosarm.tgz | grep -q gzip || exit 1
+        file dash-cli-linux-tarball/dash-cli_linux64.tgz | grep -q gzip || exit 1
+        file dash-cli-linux-tarball/dash-cli_linuxarm64.tgz | grep -q gzip || exit 1
 
-        pushd cf-cli-osx-tarball
-          CLI_OSX_SHA256=$(shasum -a 256 cf-cli_osx.tgz | cut -d ' ' -f 1)
+        pushd dash-cli-osx-tarball
+          CLI_OSX_SHA256=$(shasum -a 256 dash-cli_osx.tgz | cut -d ' ' -f 1)
         popd
 
-        pushd cf-cli-macosarm-tarball
-          CLI_MACOSARM_SHA256=$(shasum -a 256 cf-cli_macosarm.tgz | cut -d ' ' -f 1)
+        pushd dash-cli-macosarm-tarball
+          CLI_MACOSARM_SHA256=$(shasum -a 256 dash-cli_macosarm.tgz | cut -d ' ' -f 1)
         popd
 
-        pushd cf-cli-linux-tarball
-          CLI_LINUX_64_SHA256=$(shasum -a 256 cf-cli_linux64.tgz | cut -d ' ' -f 1)
+        pushd dash-cli-linux-tarball
+          CLI_LINUX_64_SHA256=$(shasum -a 256 dash-cli_linux64.tgz | cut -d ' ' -f 1)
         popd
 
-        pushd cf-cli-linux-tarball
-          CLI_LINUX_ARM64_SHA256=$(shasum -a 256 cf-cli_linuxarm64.tgz | cut -d ' ' -f 1)
+        pushd dash-cli-linux-tarball
+          CLI_LINUX_ARM64_SHA256=$(shasum -a 256 dash-cli_linuxarm64.tgz | cut -d ' ' -f 1)
         popd
 
         echo "CLI_OSX_SHA256=${CLI_OSX_SHA256}"           >> "${GITHUB_ENV}"
@@ -140,10 +144,10 @@ jobs:
         set -ex
 
         pushd homebrew-tap
-          cat <<EOF > cf-cli@${VERSION_MAJOR}.rb
-        class CfCliAT${VERSION_MAJOR} < Formula
-          desc     "Cloud Foundry CLI"
-          homepage "https://code.cloudfoundry.org/cli"
+          cat <<EOF > dash-cli@${VERSION_MAJOR}.rb
+        class DashCliAT${VERSION_MAJOR} < Formula
+          desc     "DASH CLI"
+          homepage "https://code.dash.sh/cli"
           version  "${VERSION_BUILD}"
 
           if OS.mac?
@@ -160,17 +164,17 @@ jobs:
           end
 
           def install
-            bin.install "cf${VERSION_MAJOR}"
-            bin.install_symlink "cf${VERSION_MAJOR}" => "cf"
-            (bash_completion/"cf${VERSION_MAJOR}-cli").write <<-completion
-        $(cat ../cli-ci/ci/installers/completion/cf${VERSION_MAJOR})
+            bin.install "dash${VERSION_MAJOR}"
+            bin.install_symlink "dash${VERSION_MAJOR}" => "dash"
+            (bash_completion/"dash${VERSION_MAJOR}-cli").write <<-completion
+        $(cat ../cli-ci/ci/installers/completion/dash${VERSION_MAJOR})
             completion
             doc.install "LICENSE"
             doc.install "NOTICE"
           end
 
           test do
-            system "#{bin}/cf${VERSION_MAJOR}"
+            system "#{bin}/dash${VERSION_MAJOR}"
           end
         end
         EOF
@@ -180,20 +184,20 @@ jobs:
     - name: Commit new homebrew formula
       run: |
         pushd homebrew-tap
-          git add cf-cli@${VERSION_MAJOR}.rb
+          git add dash-cli@${VERSION_MAJOR}.rb
 
           if ! [ -z "$(git status --porcelain)"]; then
-            git config user.name cf-cli-eng
-            git config user.email cf-cli-eng@pivotal.io
-            git commit -m "Release CF CLI ${VERSION_BUILD}"
+            git config user.name dash-cli-eng
+            git config user.email dash-cli-eng@dash.sh
+            git commit -m "Release DASH CLI ${VERSION_BUILD}"
           else
               echo "no new version to commit"
           fi
 
           git push
 
-          echo "::group::cf-cli@${VERSION_MAJOR}.rb"
-          cat cf-cli@${VERSION_MAJOR}.rb
+          echo "::group::dash-cli@${VERSION_MAJOR}.rb"
+          cat dash-cli@${VERSION_MAJOR}.rb
           echo "::endgroup::"
 
           echo "::group::git show"
@@ -214,22 +218,22 @@ jobs:
       VERSION_MAJOR: ${{ needs.setup.outputs.version-major }}
     steps:
 
-    - name: Install CF CLI via Homebrew
+    - name: Install DASH CLI via Homebrew
       run: |
         set -evx
 
-        brew install cloudfoundry/tap/cf-cli@${VERSION_MAJOR}
-        installed_cf_version=$(cf${VERSION_MAJOR} version)
+        brew install cloudfoundry/tap/dash-cli@${VERSION_MAJOR}
+        installed_dash_version=$(dash${VERSION_MAJOR} version)
 
-        cf_location=$(which cf)
+        dash_location=$(which dash)
 
-        echo $cf_location
-        echo $installed_cf_version
+        echo $dash_location
+        echo $installed_dash_version
         echo ${VERSION_BUILD}
 
-        codesign --verify $cf_location || echo ---
+        codesign --verify $dash_location || echo ---
 
-        cf -v | grep "${VERSION_BUILD}"
+        dash -v | grep "${VERSION_BUILD}"
 
   update-deb:
     name: Update Debian Repository
@@ -283,16 +287,16 @@ jobs:
     - name: Download New Debian Packages From CLAW
       run: |
         mkdir installers
-        curl -L "${CLAW_URL}/stable?release=debian32&version=${VERSION_BUILD}&source=github-rel" > installers/cf${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_i686.deb
-        curl -L "${CLAW_URL}/stable?release=debian64&version=${VERSION_BUILD}&source=github-rel" > installers/cf${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_x86-64.deb
-        curl -L "${CLAW_URL}/stable?release=debianarm64&version=${VERSION_BUILD}&source=github-rel" > installers/cf${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_arm64.deb
+        curl -L "${CLAW_URL}/stable?release=debian32&version=${VERSION_BUILD}&source=github-rel" > installers/dash${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_i686.deb
+        curl -L "${CLAW_URL}/stable?release=debian64&version=${VERSION_BUILD}&source=github-rel" > installers/dash${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_x86-64.deb
+        curl -L "${CLAW_URL}/stable?release=debianarm64&version=${VERSION_BUILD}&source=github-rel" > installers/dash${VERSION_MAJOR}-cli-installer_${VERSION_BUILD}_arm64.deb
 
     - name: Update Debian Repository
       env:
         DEBIAN_FRONTEND:    noninteractive
         SIGNING_KEY_GPG_ID: ${{ secrets.SIGNING_KEY_GPG_ID }}
         AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        AWS_BUCKET_NAME: cf-cli-debian-repo
+        AWS_BUCKET_NAME: dash-cli-debian-repo
         AWS_DEFAULT_REGION: us-west-2
         AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         AWS_S3_ROLE_ARN: ${{ secrets.AWS_S3_ROLE_ARN }}
@@ -323,7 +327,7 @@ jobs:
       VERSION_MAJOR: ${{ needs.setup.outputs.version-major }}
     steps:
 
-    - name: Install CF CLI via apt
+    - name: Install DASH CLI via apt
       env:
         IMAGE: ${{ matrix.image }}
       run: |
@@ -336,20 +340,22 @@ jobs:
         apt update
         apt install -y wget gnupg
 
-        wget -q -O - ${CLAW_URL}/debian/cli.cloudfoundry.org.key | gpg --dearmor -o /usr/share/keyrings/cloudfoundry-keyring.gpg
-        echo "deb [signed-by=/usr/share/keyrings/cloudfoundry-keyring.gpg] ${CLAW_URL}/debian stable main" | tee /etc/apt/sources.list.d/cloudfoundry-cli.list
+        # TODO(dash): Update to DASH package repository URL
+        wget -q -O - ${CLAW_URL}/debian/cli.cloudfoundry.org.key | gpg --dearmor -o /usr/share/keyrings/dash-keyring.gpg
+        # TODO(dash): Update to DASH package repository URL
+        echo "deb [signed-by=/usr/share/keyrings/dash-keyring.gpg] ${CLAW_URL}/debian stable main" | tee /etc/apt/sources.list.d/dash-cli.list
 
         apt update
-        apt install -y cf${VERSION_MAJOR}-cli
+        apt install -y dash${VERSION_MAJOR}-cli
 
-        which cf
+        which dash
 
         set -x
 
-        cf  -v
-        cf${VERSION_MAJOR} -v
+        dash  -v
+        dash${VERSION_MAJOR} -v
 
-        cf -v | grep "${VERSION_BUILD}"
+        dash -v | grep "${VERSION_BUILD}"
         EOC
 
   update-rpm:
@@ -376,7 +382,7 @@ jobs:
     #   with:
     #     args: >
     #       s3 cp --recursive
-    #       s3://cf-cli-rpm-repo/
+    #       s3://dash-cli-rpm-repo/
     #       backup
     # TODO: fix https://aws.amazon.com/premiumsupport/knowledge-center/s3-access-denied-listobjects-sync/
     #
@@ -388,7 +394,7 @@ jobs:
     #   uses: actions/upload-artifact@v7
     #   with:
     #     if-no-files-found: error
-    #     name: cf-cli-linux-rpm-repodata-backup
+    #     name: dash-cli-linux-rpm-repodata-backup
     #     path: backup
 
     - name: Install Linux Packages
@@ -417,13 +423,13 @@ jobs:
         role-duration-seconds: 1200
 
     - name: Download V8 RPMs
-      run: aws s3 sync --exclude "*" --include "releases/*/*installer*.rpm" s3://v8-cf-cli-releases .
+      run: aws s3 sync --exclude "*" --include "releases/*/*installer*.rpm" s3://v8-dash-cli-releases .
 
     - name: Download V7 RPMs
-      run: aws s3 sync --exclude "*" --include "releases/*/*installer*.rpm" s3://v7-cf-cli-releases .
+      run: aws s3 sync --exclude "*" --include "releases/*/*installer*.rpm" s3://v7-dash-cli-releases .
 
     - name: Download V6 RPMs
-      run: aws s3 sync --exclude "*" --include "releases/*/*installer*.rpm" s3://cf-cli-releases .
+      run: aws s3 sync --exclude "*" --include "releases/*/*installer*.rpm" s3://dash-cli-releases .
 
     - name: Sign repo
       run: createrepo_c --checksum=sha .
@@ -435,11 +441,11 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         if-no-files-found: error
-        name: cf-cli-linux-rpm-repodata
+        name: dash-cli-linux-rpm-repodata
         path: repodata
 
     - name: Upload RPM repodata
-      run: aws s3 sync --delete repodata s3://cf-cli-rpm-repo/repodata
+      run: aws s3 sync --delete repodata s3://dash-cli-rpm-repo/repodata
 
   test-rpm-repo:
     name: Test RPM Repository
@@ -455,21 +461,21 @@ jobs:
       VERSION_MAJOR: ${{ needs.setup.outputs.version-major }}
     steps:
 
-    - name: Configure Custom CF Repository
+    - name: Configure Custom DASH Repository
       run: |
-        curl -sL -o /etc/yum.repos.d/cloudfoundry-cli.repo  \
-        ${CLAW_URL}/fedora/cloudfoundry-cli.repo
+        curl -sL -o /etc/yum.repos.d/dash-cli.repo  \
+        ${CLAW_URL}/fedora/dash-cli.repo
 
-    - name: Install cf cli package
-      run: dnf install -y cf${VERSION_MAJOR}-cli
+    - name: Install dash cli package
+      run: dnf install -y dash${VERSION_MAJOR}-cli
 
-    - name: Print CF CLI Versions
+    - name: Print DASH CLI Versions
       run: |
-        cf -v
-        cf${VERSION_MAJOR} -v
+        dash -v
+        dash${VERSION_MAJOR} -v
 
     - name: Test Version Match
-      run: cf -v | grep -q "${VERSION_BUILD}"
+      run: dash -v | grep -q "${VERSION_BUILD}"
 
   update-windows:
     name: Update Windows Chocolatey Package
@@ -494,7 +500,7 @@ jobs:
       - name: Calculate Checksums
         run: |
           foreach ($bit in @('32', '64')) {
-            $file="cf-cli_win${bit}.zip"
+            $file="dash-cli_win${bit}.zip"
             Invoke-WebRequest "${env:CLAW_URL}/stable?release=windows${bit}-exe&version=${env:VERSION_BUILD}&source=github-rel" `
               -OutFile $file
             
@@ -512,9 +518,9 @@ jobs:
           [System.Environment]::CurrentDirectory = (Get-Location).Path
 
           # Use WriteAllLines because it uses UTF8 without a BOM
-          $nuspec = (Get-Content -Encoding utf8 -Raw ./.github/win/choco/cloudfoundry-cli.nuspec.tmpl).
+          $nuspec = (Get-Content -Encoding utf8 -Raw ./.github/win/choco/dash-cli.nuspec.tmpl).
             Replace('${version}', $env:VERSION_BUILD)
-          [System.IO.File]::WriteAllLines('./cloudfoundry-cli.nuspec', $nuspec)
+          [System.IO.File]::WriteAllLines('./dash-cli.nuspec', $nuspec)
 
           New-Item -Path ./tools -ItemType Directory -Force | Out-Null
           (Get-Content -Encoding utf8 -Raw ./.github/win/choco/chocolateyinstall.ps1.tmpl).
@@ -526,7 +532,7 @@ jobs:
 
       - name: Create Chocolatey Package
         run: |         
-          choco pack ./cloudfoundry-cli.nuspec
+          choco pack ./dash-cli.nuspec
 
       - name: Push Chocolatey Package
         env:
@@ -534,7 +540,7 @@ jobs:
         run: |
           choco config set --name=defaultPushSource --value=https://push.chocolatey.org/
           choco setapikey --key $env:CHOCO_API_KEY --source https://push.chocolatey.org/
-          choco push "cloudfoundry-cli.$env:VERSION_BUILD.nupkg"
+          choco push "dash-cli.$env:VERSION_BUILD.nupkg"
 
   test-windows:
     name: Test Windows Chocolatey Package
@@ -550,21 +556,21 @@ jobs:
       VERSION_MAJOR: ${{ needs.setup.outputs.version-major }}
     steps:
 
-      - name: Install cf cli package
-        run: choco install cloudfoundry-cli --version $env:VERSION_BUILD
+      - name: Install dash cli package
+        run: choco install dash-cli --version $env:VERSION_BUILD
         
-      - name: Print Chocolatey CF CLI Versions
+      - name: Print Chocolatey DASH CLI Versions
         run: |
-          cd 'C:/ProgramData/chocolatey/lib/cloudfoundry-cli/tools'
-          ./cf -v
-          Invoke-Expression "./cf$env:VERSION_MAJOR -v"
+          cd 'C:/ProgramData/chocolatey/lib/dash-cli/tools'
+          ./dash -v
+          Invoke-Expression "./dash$env:VERSION_MAJOR -v"
   
       - name: Test Chocolatey Version Match
         run: |
-          cd 'C:/ProgramData/chocolatey/lib/cloudfoundry-cli/tools'
-          $found = (./cf -v | Select-String "$env:VERSION_BUILD")
+          cd 'C:/ProgramData/chocolatey/lib/dash-cli/tools'
+          $found = (./dash -v | Select-String "$env:VERSION_BUILD")
           if ($null -eq $found) {
-            Write-Error "CF CLI version $env:VERSION_BUILD was not found" -ErrorAction Stop
+            Write-Error "DASH CLI version $env:VERSION_BUILD was not found" -ErrorAction Stop
           }
 
 # vim: set sw=2 ts=2 sts=2 et tw=78 foldlevel=2 fdm=indent nospell:

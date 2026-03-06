@@ -94,7 +94,7 @@ jobs:
       - name: Save bbl state
         run: |
           env_name=${{ steps.setup-bbl-env.outputs.envName }}
-          gsutil -m cp -R -P ./$env_name gs://cf-cli-bosh-lites/
+          gsutil -m cp -R -P ./$env_name gs://dash-cli-bosh-lites/
 
       - name: Checkout cf-deployment
         uses: actions/checkout@v6
@@ -170,8 +170,7 @@ jobs:
             bbl down --no-confirm --gcp-service-account-key=key.json
 
             echo "Deleting bbl state directory"
-            if gsutil ls gs://cf-cli-bosh-lites | grep -q /${env_name}/; then
-              gsutil rm -R gs://cf-cli-bosh-lites/${env_name} 
+            if gsutil ls gs://dash-cli-bosh-lites | grep -q /${env_name}/; then
+              gsutil rm -R gs://dash-cli-bosh-lites/${env_name} 
             fi
           fi
-

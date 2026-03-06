@@ -80,7 +80,7 @@ Most commands should only make a **single call to an actor-layer method**. A com
 
 An exception to that rule is commands that perform multiple "steps." For example, `create-org` will first create an org, and then will assign the current user as an org manager in that org. These two discrete steps are both presented to the user, and they both display an `OK` on successful completion, so they should be two separate actor-layer calls.
 
-See the [style guide](https://github.com/cloudfoundry/cli/wiki/CF-CLI-Style-Guide) for guidelines on how to format command output.
+See the [style guide](https://github.com/dash-sh/cli/wiki/DASH-CLI-Style-Guide) for guidelines on how to format command output.
 
 ### Actor-layer rules & responsibilities
 

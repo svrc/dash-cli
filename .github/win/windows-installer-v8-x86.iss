@@ -1,12 +1,12 @@
 [Setup]
 ChangesEnvironment=yes
 AlwaysShowDirOnReadyPage=yes
-AppName=Cloud Foundry CLI
+AppName=DASH CLI
 AppVersion=VERSION
-AppVerName=Cloud Foundry CLI version VERSION
-AppPublisher=Cloud Foundry Foundation
+AppVerName=DASH CLI version VERSION
+AppPublisher=DASH
 PrivilegesRequired=none
-DefaultDirName={pf}\Cloud Foundry
+DefaultDirName={pf}\DASH
 SetupIconFile=cf.ico
 UninstallDisplayIcon={app}\cf.ico
 
@@ -17,14 +17,14 @@ Root: HKCU; Subkey: "Environment"; ValueType: expandsz; ValueName: "Path"; Value
 [Files]
 Source: LICENSE; DestDir: "{app}"
 Source: NOTICE; DestDir: "{app}"
-Source: cf8.exe; DestDir: "{app}"
+Source: dash8.exe; DestDir: "{app}"
 Source: cf.ico; DestDir: "{app}"
 
 [Run]
-Filename: "{cmd}"; Parameters: "/C mklink ""{app}\cf.exe"" ""{app}\cf8.exe"""
+Filename: "{cmd}"; Parameters: "/C mklink ""{app}\dash.exe"" ""{app}\dash8.exe"""
 
 [UninstallDelete]
-Type: files; Name: "{app}\cf.exe"
+Type: files; Name: "{app}\dash.exe"
 Type: dirifempty; Name: "{app}"
 
 [Code]

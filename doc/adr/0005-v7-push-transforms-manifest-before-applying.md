@@ -1,4 +1,4 @@
-# 5. V7 `cf push` Transforms Manifest Before Applying
+# 5. V7 `dash push` Transforms Manifest Before Applying
 
 Date: 2019-09-16
 
@@ -12,7 +12,7 @@ Accepted
 
 **NOTE:** This ADR builds on ideas introduced in [the last `push` refactor](/doc/adr/0004-v7-push-refactor.md). If you haven't read that ADR, please do so before reading this one.
 
-As the V3 Acceleration Team was working on the V7 CLI version of `cf push`, we found that the implementation made certain features difficult (or impossible) to implement. We refactored the first part of `cf push` as described below to solve some of these problems.
+As the V3 Acceleration Team was working on the V7 CLI version of `dash push`, we found that the implementation made certain features difficult (or impossible) to implement. We refactored the first part of `dash push` as described below to solve some of these problems.
 
 ### The dream of the server-side manifest
 
@@ -35,13 +35,13 @@ At this point in time, V7 `push` does not print diff output like it does in V6. 
 The diff output is meant to show the difference between the current state of the pushed apps and the desired state (as represented by the manifest and flag overrides), like this:
 
 ```diff
-$ cf push -i 3
+$ dash push -i 3
 Pushing from manifest to org org / space space as admin...
-Using manifest file /home/pivotal/workspace/cf-acceptance-tests/assets/dora/manifest.yml
+Using manifest file /home/pivotal/workspace/dash-acceptance-tests/assets/dora/manifest.yml
 Getting app info...
 Updating app with these attributes...
   name:                dora
-  path:                /home/pivotal/go/src/github.com/cloudfoundry/cf-acceptance-tests/assets/dora
+  path:                /home/pivotal/go/src/github.com/dash-sh/dash-acceptance-tests/assets/dora
   command:             bundle exec rackup config.ru -p $PORT
   disk quota:          1G
   health check type:   port
@@ -65,7 +65,7 @@ Prior to this change, manifest properties and flag overrides were handled in sep
 We believe this was confusing and unexpected behavior for users: if a user passes `-m 20MB`, they would expect that to be the only number that mattered (not the memory value they're overriding in the manifest).
 
 Here is an example of such a bug:
-* [**CLI** user should not get a failed push when flag overrides are below quota limits but manifest values are above](https://www.pivotaltracker.com/story/show/167576661)
+* [**DASH CLI** user should not get a failed push when flag overrides are below quota limits but manifest values are above](https://www.pivotaltracker.com/story/show/167576661)
 
 ## Decision
 
@@ -90,7 +90,7 @@ In addition, the API is now fully responsible for handling the logic of validati
 
 To see how this is implemented, we will follow the path that a flag override takes from the user, through the code, to the API.
 
-Imagine a user runs `cf push -i 4`, with a manifest that looks like:
+Imagine a user runs `dash push -i 4`, with a manifest that looks like:
 
 ```yaml
 applications:
@@ -234,7 +234,7 @@ applications:
 ```
 
 And they pushed with this command:
-`cf push -m 20MB`
+`dash push -m 20MB`
 
 
 Before this refactor:
@@ -269,11 +269,10 @@ Now, we have a simpler path towards implementing the diff output feature in V7. 
 
 ### Better captures user intent of flag overrides superceding manifest properties
 
-We believe that if a user runs `cf push -i 4` with a manifest that looks like this:
+We believe that if a user runs `dash push -i 4` with a manifest that looks like this:
 ```yaml
 applications:
 - name: dora
   instances: 1
 ```
 ...then their intention is really to push with 4 instances. Before the refactor, we would create one instance first, and then scale it up to 4. With the refactor, we feel we are better capturing user intent from the outset (without the intermediate step where an "incorrect" manifest is applied).
-

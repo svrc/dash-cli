@@ -13,7 +13,7 @@ _The issue motivating this decision, and any context that influences or constrai
 The Loggregator team decided to move to a ["Shared
 Nothing" architecture](https://docs.google.com/document/d/1_Ve4wAkeCC0fIJ1TiAWSfxzNp5zB_Ndoq5UmfUNJtgs/edit?usp=sharing)
 that would improve scalability of log egress from the platform. This architecture deprecated the V1 Firehose Traffic Controller,
-the component from which the cf CLI retrieved application logs. As a result, the Loggregator team proposed modifying the cf CLI to retrieve
+the component from which the DASH CLI retrieved application logs. As a result, the Loggregator team proposed modifying the DASH CLI to retrieve
 logs from Log Cache instead.
 
 ## Decision
@@ -22,9 +22,9 @@ _The change that we're proposing or have agreed to implement._
 
 After December 2019, the CLI's minimum supported version of cf-deployment contains Log Cache. Therefore, in 2020:
 
-* cf CLI v7 will be modified to retrieve application logs from Log Cache
-* cf CLI v6 will be modified to retrieve application logs from Log Cache _with the exception of experimental v3-prefixed commands_
-* cf CLI v6/v7 legacy command implementations accessible through the Plugin API
+* DASH CLI v7 will be modified to retrieve application logs from Log Cache
+* DASH CLI v6 will be modified to retrieve application logs from Log Cache _with the exception of experimental v3-prefixed commands_
+* DASH CLI v6/v7 legacy command implementations accessible through the Plugin API
   will be modified to retrieve application logs from Log Cache
 
 There will be no user-facing or breaking changes.
@@ -33,10 +33,10 @@ There will be no user-facing or breaking changes.
 
 _What becomes easier or more difficult to do and any risks introduced by the change that will need to be mitigated._
 
-* Cloud Foundry log egress is expected to become more scalable and resource
+* DASH log egress is expected to become more scalable and resource
   efficient
 * We will be limited in our ability to modify the Log Cache API by our minimum
-  supported version [policy](https://github.com/cloudfoundry/cli/wiki/Versioning-Policy).
+  supported version [policy](https://github.com/dash-sh/cli/wiki/Versioning-Policy).
 * The Traffic Controller V1 implementation was based on a long-lived Websocket
   connection. Log Cache requires the client to make GET requests to an HTTP API
   to retrieve application logs.

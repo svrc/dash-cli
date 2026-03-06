@@ -13,7 +13,7 @@ De-version in this context means to remove the concept of a version from most of
 
 In the v7 code base, and in the current (as of 8/19/2021) version of v8, there are many places in the code which reference either the CLI version, or the CAPI version (command/v6, command/v7, v3action, v7action, v2v3action, etc). This makes it harder to develop in especially for folks without the historical context on the versioning schemes of both the CLI.
 
-After [PR #2180](https://github.com/cloudfoundry/cli/pull/2180) we should be in a state where most of the v6 cruft should be gone, but we will still be left with several places in the code base where there is still mention of v7 in the v8 code base, below you can find a list of all of the places I can find along with suggestions for changing them.
+After [PR #2180](https://github.com/dash-sh/cli/pull/2180) we should be in a state where most of the v6 cruft should be gone, but we will still be left with several places in the code base where there is still mention of v7 in the v8 code base, below you can find a list of all of the places I can find along with suggestions for changing them.
 
 * command/common/command_list_v7* => refactor to command list
 * command/v7 => command/ (just maybe putting all the commands in the root command folder)
@@ -22,7 +22,7 @@ After [PR #2180](https://github.com/cloudfoundry/cli/pull/2180) we should be in 
 * integration/v7 => integration/tests
 * Makefile ivi (integration versioned isolated) command => change to ii (integration isolated)
 * Makefile integration versioned global (ivg) => see above
-* cf/ legacy directory => maybe rename it to something like legacy-cf, and put a README describing 
+* dash/ legacy directory => maybe rename it to something like legacy-dash, and put a README describing 
 
 ## Decision
 

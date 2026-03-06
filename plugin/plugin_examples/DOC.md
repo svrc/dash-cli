@@ -69,7 +69,7 @@ GetSpaces() ([]plugin_models.GetSpaces_Model, error)
 GetSpace(spaceName string) (plugin_models.GetSpace_Model, error)
 
 /******************************************************************
-options takes the optional argument used in the `cf org` command, see `cf org -h`
+options takes the optional argument used in the `dash org` command, see `dash org -h`
 ******************************************************************/
 GetOrgUsers(orgName string, options ...string) ([]plugin_models.GetOrgUsers_Model, error)
 
@@ -81,15 +81,15 @@ GetService(serviceInstance string) (plugin_models.GetService_Model, error)
 ```
 ---
 Models return from APIs
-- [Organization](https://github.com/cloudfoundry/cli/blob/main/plugin/models/get_current_org.go#L3)
-- [Space](https://github.com/cloudfoundry/cli/blob/main/plugin/models/get_current_space.go#L3)
-- [GetApp_Model](https://github.com/cloudfoundry/cli/blob/main/plugin/models/get_app.go#L5)
-- [GetApps_Model](https://github.com/cloudfoundry/cli/blob/main/plugin/models/get_apps.go#L3)
-- [GetOrgs_Model](https://github.com/cloudfoundry/cli/blob/main/plugin/models/get_orgs.go#L3)
-- [GetOrg_Model](https://github.com/cloudfoundry/cli/blob/main/plugin/models/get_org.go#L3)
-- [GetSpaces_Model](https://github.com/cloudfoundry/cli/blob/main/plugin/models/get_spaces.go#L3)
-- [GetSpace_Model](https://github.com/cloudfoundry/cli/blob/main/plugin/models/get_space.go#L3)
-- [GetOrgUsers_Model](https://github.com/cloudfoundry/cli/blob/main/plugin/models/get_org_users.go#L3)
-- [GetSpaceUsers_Model](https://github.com/cloudfoundry/cli/blob/main/plugin/models/get_space_users.go#L3)
-- [GetServices_Model](https://github.com/cloudfoundry/cli/blob/main/plugin/models/get_services.go#L3)
-- [GetService_Model](https://github.com/cloudfoundry/cli/blob/main/plugin/models/get_service.go#L3)
+- [Organization](https://github.com/dash-sh/cli/blob/main/plugin/models/get_current_org.go#L3)
+- [Space](https://github.com/dash-sh/cli/blob/main/plugin/models/get_current_space.go#L3)
+- [GetApp_Model](https://github.com/dash-sh/cli/blob/main/plugin/models/get_app.go#L5)
+- [GetApps_Model](https://github.com/dash-sh/cli/blob/main/plugin/models/get_apps.go#L3)
+- [GetOrgs_Model](https://github.com/dash-sh/cli/blob/main/plugin/models/get_orgs.go#L3)
+- [GetOrg_Model](https://github.com/dash-sh/cli/blob/main/plugin/models/get_org.go#L3)
+- [GetSpaces_Model](https://github.com/dash-sh/cli/blob/main/plugin/models/get_spaces.go#L3)
+- [GetSpace_Model](https://github.com/dash-sh/cli/blob/main/plugin/models/get_space.go#L3)
+- [GetOrgUsers_Model](https://github.com/dash-sh/cli/blob/main/plugin/models/get_org_users.go#L3)
+- [GetSpaceUsers_Model](https://github.com/dash-sh/cli/blob/main/plugin/models/get_space_users.go#L3)
+- [GetServices_Model](https://github.com/dash-sh/cli/blob/main/plugin/models/get_services.go#L3)
+- [GetService_Model](https://github.com/dash-sh/cli/blob/main/plugin/models/get_service.go#L3)

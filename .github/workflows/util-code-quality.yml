@@ -13,7 +13,7 @@ jobs:
   analyze:
     name: Analyze
     runs-on: ubuntu-latest
-    if: ${{ github.repository == 'cloudfoundry/cli' }}
+    if: ${{ github.repository == 'dash-sh/cli' }}
     permissions:
       actions: read
       contents: read

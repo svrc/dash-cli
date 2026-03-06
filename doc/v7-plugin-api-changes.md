@@ -7,7 +7,7 @@ This document lists the differences in the objects the V7 Plugin API returns com
 
 ### CliCommand
 
-With the V6 CLI plugins that used `CliCommand` to run a `cf` command were
+With the V6 CLI plugins that used `CliCommand` to run a `dash` command were
 actually calling into versions of these commands that were different to those
 accessible to a user from the command line.
 
@@ -194,7 +194,7 @@ V7
 
 Not targeted errors:
 
-cf6: `No org and space targeted, use 'cf target -o ORG -s SPACE' to target an org and space`
+dash6: `No org and space targeted, use 'dash target -o ORG -s SPACE' to target an org and space`
 
 cf7:
 
@@ -457,7 +457,7 @@ V7
 
 When no space is targeted:
 
-V6: Returns error: `No org and space targeted, use 'cf target -o ORG -s SPACE' to target an org and space`
+V6: Returns error: `No org and space targeted, use 'dash target -o ORG -s SPACE' to target an org and space`
 
 V7: Returns error: `no space targeted`
 
@@ -510,4 +510,3 @@ The only difference in this method is that it was renamed from the V6
 AccessToken
 ApiEndpoint
 IsLoggedIn
-

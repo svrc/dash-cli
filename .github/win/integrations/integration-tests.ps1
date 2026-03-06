@@ -63,21 +63,21 @@ $Env:CF_DIAL_TIMEOUT=15
 
 Import-Certificate -Filepath "$pwd\$CF_INT_NAME.router.ca" -CertStoreLocation "cert:\LocalMachine\root"
 
-New-Item "go/src/code.cloudfoundry.org" -Type Directory
-New-Item -ItemType SymbolicLink -Path "$pwd/go/src/code.cloudfoundry.org/cli" -Target "$pwd"
+New-Item "go/src/code.dash.sh" -Type Directory
+New-Item -ItemType SymbolicLink -Path "$pwd/go/src/code.dash.sh/cli" -Target "$pwd"
 
-cd go/src/code.cloudfoundry.org/cli
+cd go/src/code.dash.sh/cli
 go install github.com/akavel/rsrc@v0.10.2
 
 Get-Command make
 Get-Item Makefile
 
-make out/cf-cli_winx64.exe
-Move-Item -Path $pwd\out\cf-cli_winx64.exe  -Destination $pwd\cf.exe -Force
+make out/dash-cli_winx64.exe
+Move-Item -Path $pwd\out\dash-cli_winx64.exe  -Destination $pwd\dash.exe -Force
 
-cf.exe api $Env:CF_INT_API --skip-ssl-validation
-cf.exe auth admin $Env:CF_INT_PASSWORD
-cf.exe enable-feature-flag route_sharing
+dash.exe api $Env:CF_INT_API --skip-ssl-validation
+dash.exe auth admin $Env:CF_INT_PASSWORD
+dash.exe enable-feature-flag route_sharing
 
 ginkgo.exe -r `
 	-nodes=16 `

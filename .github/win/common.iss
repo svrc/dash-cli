@@ -57,19 +57,19 @@ function NextButtonClick(CurPageID: Integer): Boolean;
 begin
   if CurPageID = OptionPage.ID then
   begin
-    if (WizardDirValue <> ExpandConstant('{userappdata}\Cloud Foundry')) AND
-      (WizardDirValue <> ExpandConstant('{pf}\Cloud Foundry')) then
+    if (WizardDirValue <> ExpandConstant('{userappdata}\DASH')) AND
+      (WizardDirValue <> ExpandConstant('{pf}\DASH')) then
     begin
       Log('User has selected a custom install path. Will not override.')
     end
     else if OptionPage.Values[1] then
     begin
       // override the default installation to program files ({pf})
-      WizardForm.DirEdit.Text := ExpandConstant('{userappdata}\Cloud Foundry')
+      WizardForm.DirEdit.Text := ExpandConstant('{userappdata}\DASH')
     end
     else
     begin
-      WizardForm.DirEdit.Text := ExpandConstant('{pf}\Cloud Foundry');
+      WizardForm.DirEdit.Text := ExpandConstant('{pf}\DASH');
     end;
   end;
   Result := True;

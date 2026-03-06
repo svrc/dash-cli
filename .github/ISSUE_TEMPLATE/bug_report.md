@@ -7,8 +7,8 @@ about: Create a report to help us improve
 **Please fill out the issue checklist below and provide ALL the requested information.**
 
 - [ ] I reviewed open and closed github issues that may be related to my problem.
-- [ ] I tried updating to the latest version of the CF CLI to see if it fixed my problem.
-- [ ] I attempted to run the command with `CF_TRACE=1` to help debug the issue.
+- [ ] I tried updating to the latest version of the DASH CLI to see if it fixed my problem.
+- [ ] I attempted to run the command with `DASH_TRACE=1` to help debug the issue.
 - [ ] I am reporting a bug that others will be able to reproduce.
 
 **Describe the bug and the command you saw an issue with**
@@ -22,8 +22,8 @@ A clear and concise description of what you expected to happen.
 
 **Exact Steps To Reproduce**
 Steps to reproduce the behavior; include the exact CLI commands and verbose output:
-1. Run `cf ...`
-2. Bind a service `cf bind-service`
+1. Run `dash ...`
+2. Bind a service `dash bind-service`
 3. See error
 
 **Provide more context**
@@ -33,7 +33,6 @@ Steps to reproduce the behavior; include the exact CLI commands and verbose outp
 
 **Notes regarding V6 and V7 CLI support:** 
 - V6: **No longer maintained or released**
-  - Last supported version of CF Deployment: v13.4.0 (CAPI Release: 1.94.0 (APIs 2.149.0 and 3.84.0))
+  - Last supported version of DASH deployment: v13.4.0 (CAPI Release: 1.94.0 (APIs 2.149.0 and 3.84.0))
 - V7: **No longer maintained or released**
-  - Last supported version of CF Deployment: v13.5.0 (CAPI Release: 1.95.0 (APIs 2.150.0 and 3.85.0))
-
+  - Last supported version of DASH deployment: v13.5.0 (CAPI Release: 1.95.0 (APIs 2.150.0 and 3.85.0))

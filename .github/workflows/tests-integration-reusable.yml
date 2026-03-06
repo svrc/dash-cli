@@ -82,7 +82,7 @@ jobs:
 
     - name: Download file from GCS
       run: |
-        gsutil -m cp -R -P gs://cf-cli-bosh-lites/${ENV_NAME} . 
+        gsutil -m cp -R -P gs://dash-cli-bosh-lites/${ENV_NAME} . 
 
     - name: Run Integration Tests
       if: ${{ !inputs.run-with-client-creds }}
@@ -93,30 +93,30 @@ jobs:
 
         cd cli
         export CF_INT_PASSWORD="$(credhub get -n /bosh-${ENV_NAME}/cf/cf_admin_password | bosh interpolate --path /value -)"
-        export CF_INT_OIDC_USERNAME="admin-oidc"
+        export DASH_INT_OIDC_USERNAME="admin-oidc"
         export CF_INT_OIDC_PASSWORD=$(credhub get -n /bosh-${ENV_NAME}/cf/uaa_oidc_admin_password | bosh interpolate --path /value -)
         API_URL="api.${ENV_NAME}.app-runtime-interfaces.ci.cloudfoundry.org"
-        export CF_INT_API="https://$API_URL"
+        export DASH_INT_API="https://$API_URL"
         export CF_DIAL_TIMEOUT=15
         export CF_USERNAME=admin
         export GOPATH=$PWD/go
         export PATH="$GOPATH/bin:$PATH"
         export PATH="$PWD/out:$PATH"
-        export CF_INT_TEST_NAME="int"
+        export DASH_INT_TEST_NAME="int"
         export CF_PASSWORD=${CF_INT_PASSWORD}
 
         make build
           
-        cf api ${CF_INT_API} --skip-ssl-validation
-        cf auth
+        dash api ${DASH_INT_API} --skip-ssl-validation
+        dash auth
 
         make integration-tests-full-ci
 
     - name: Run Integration Tests with client credentials
       if: ${{ inputs.run-with-client-creds }}
       env:
-        CF_INT_CLIENT_ID: 'potato-face'
-        CF_INT_CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+        DASH_INT_CLIENT_ID: 'potato-face'
+        DASH_INT_CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
       run: |
         pushd ./${ENV_NAME}/bbl-state
           eval "$(bbl print-env --shell-type posix)"
@@ -124,21 +124,21 @@ jobs:
 
         cd cli
         export CF_INT_PASSWORD="$(credhub get -n /bosh-${ENV_NAME}/cf/cf_admin_password | bosh interpolate --path /value -)"
-        export CF_INT_OIDC_USERNAME="admin-oidc"
+        export DASH_INT_OIDC_USERNAME="admin-oidc"
         export CF_INT_OIDC_PASSWORD=$(credhub get -n /bosh-${ENV_NAME}/cf/uaa_oidc_admin_password | bosh interpolate --path /value -)
         API_URL="api.${ENV_NAME}.app-runtime-interfaces.ci.cloudfoundry.org"
-        export CF_INT_API="https://$API_URL"
+        export DASH_INT_API="https://$API_URL"
         export CF_DIAL_TIMEOUT=15
         export CF_USERNAME=admin
         export GOPATH=$PWD/go
         export PATH="$GOPATH/bin:$PATH"
         export PATH="$PWD/out:$PATH"
-        export CF_INT_TEST_NAME="cc"
+        export DASH_INT_TEST_NAME="cc"
         export CF_PASSWORD=${CF_INT_PASSWORD}
 
         make build
 
-        cf api ${CF_INT_API} --skip-ssl-validation
-        cf auth
+        dash api ${DASH_INT_API} --skip-ssl-validation
+        dash auth
 
         make integration-tests-ci-client-creds

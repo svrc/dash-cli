@@ -11,8 +11,8 @@ on:
         type: choice
         options:
           - all
-          - run-integration-tests-cf-env
-          - run-integration-tests-cf-env-with-client-creds
+          - run-integration-tests-dash-env
+          - run-integration-tests-dash-env-with-client-creds
       env-name:
         description: Pre-provisioned environment name to use in tests
         required: false
@@ -69,7 +69,7 @@ jobs:
       - name: Run Units
         run: make units
 
-  create-cf-env:
+  create-dash-env:
     name: Create bosh lite env
     needs:
       - get-sha
@@ -84,7 +84,7 @@ jobs:
     needs:
       - get-sha
       - units
-      - create-cf-env
+      - create-dash-env
     outputs:
       env-name: ${{ steps.set-name.outputs.env-name }}
     if: ${{ always() && github.actor != 'dependabot[bot]' }}
@@ -95,10 +95,10 @@ jobs:
           if [[ -n "${{ inputs.env-name }}" ]]; then
             echo "env-name=${{ inputs.env-name }}" >> $GITHUB_OUTPUT
           else
-            echo "env-name=${{ needs.create-cf-env.outputs.env-name }}" >> $GITHUB_OUTPUT
+            echo "env-name=${{ needs.create-dash-env.outputs.env-name }}" >> $GITHUB_OUTPUT
           fi
 
-  run-integration-tests-cf-env:
+  run-integration-tests-dash-env:
     name: Integration tests
     needs:
       - get-sha
@@ -107,7 +107,7 @@ jobs:
       always() && 
       needs.set-env-name.result == 'success' && 
       (github.event_name != 'workflow_dispatch' || inputs.workflow == 'all' || 
-       inputs.workflow == 'run-integration-tests-cf-env') }}
+       inputs.workflow == 'run-integration-tests-dash-env') }}
     uses: ./.github/workflows/tests-integration-reusable.yml
     with:
       name: Integration
@@ -116,18 +116,18 @@ jobs:
       run-with-client-creds: false
     secrets: inherit
 
-  run-integration-tests-cf-env-with-client-creds:
+  run-integration-tests-dash-env-with-client-creds:
     name: client creds
     needs:
       - get-sha
       - set-env-name
-      - run-integration-tests-cf-env
+      - run-integration-tests-dash-env
     if: ${{ 
       always() && 
       needs.set-env-name.result == 'success' && 
       (github.event_name != 'workflow_dispatch' || inputs.workflow == 'all' ||
-       inputs.workflow == 'run-integration-tests-cf-env-with-client-creds') &&
-      needs.run-integration-tests-cf-env.result != 'failure' }}
+       inputs.workflow == 'run-integration-tests-dash-env-with-client-creds') &&
+      needs.run-integration-tests-dash-env.result != 'failure' }}
     uses: ./.github/workflows/tests-integration-reusable.yml
     with:
       name: Integration client creds
@@ -141,8 +141,8 @@ jobs:
     if: ${{ always() && inputs.env-name == '' && needs.set-env-name.result == 'success' }}
     needs:
       - set-env-name
-      - run-integration-tests-cf-env
-      - run-integration-tests-cf-env-with-client-creds
+      - run-integration-tests-dash-env
+      - run-integration-tests-dash-env-with-client-creds
     uses: ./.github/workflows/delete-bosh-lite.yml
     with:
       env-name: ${{ needs.set-env-name.outputs.env-name }}

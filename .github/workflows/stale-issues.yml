@@ -19,7 +19,7 @@ jobs:
         with:
           stale-issue-message: 'This issue is stale because it has been open 30 days with no activity. Remove stale label or comment or this will be closed.'
           stale-pr-message: 'This PR is stale because it has been open 45 days with no activity. Remove stale label or comment or this will be closed.'
-          close-issue-message: 'Thank you for your submission. If you encounter this issue with the latest version of CF CLI, please open a new ticket with the necessary information as per our issue template.'
+          close-issue-message: 'Thank you for your submission. If you encounter this issue with the latest version of DASH CLI, please open a new ticket with the necessary information as per our issue template.'
           close-pr-message: 'Thank you for your submission. If your change is still relevant, please update and reopen it.'
           days-before-issue-stale: 30
           days-before-pr-stale: 30

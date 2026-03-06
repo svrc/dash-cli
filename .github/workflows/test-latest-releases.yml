@@ -19,6 +19,7 @@ on:
         description: Location of CLAW
         type: string
         required: true
+        # TODO(dash): Update to DASH package repository URL
         default: https://packages.cloudfoundry.org
 
 defaults:
@@ -35,22 +36,22 @@ jobs:
       VERSION_MAJOR: ${{ inputs.major-version }}
     steps:
 
-      - name: Install CF CLI via Homebrew
+      - name: Install DASH CLI via Homebrew
         run: |
           set -evx
           
-          brew install cloudfoundry/tap/cf-cli@${VERSION_MAJOR}
-          installed_cf_version=$(cf${VERSION_MAJOR} version)
+          brew install cloudfoundry/tap/dash-cli@${VERSION_MAJOR}
+          installed_dash_version=$(dash${VERSION_MAJOR} version)
           
-          cf_location=$(which cf)
+          dash_location=$(which dash)
           
-          echo $cf_location
-          echo $installed_cf_version
+          echo $dash_location
+          echo $installed_dash_version
           echo ${VERSION_BUILD}
           
-          codesign --verify $cf_location || echo ---
+          codesign --verify $dash_location || echo ---
           
-          cf -v | grep "${VERSION_BUILD}"
+          dash -v | grep "${VERSION_BUILD}"
 
   test-deb:
     name: Test Debian Repository
@@ -64,27 +65,29 @@ jobs:
       VERSION_MAJOR: ${{ inputs.major-version }}
     steps:
 
-      - name: Install CF CLI via apt
+      - name: Install DASH CLI via apt
         run: |
           set -o pipefail -e
           
           sudo apt update
           sudo apt install -y wget gnupg
           
+          # TODO(dash): Update to DASH package repository URL
           wget -q -O - ${CLAW_URL}/debian/cli.cloudfoundry.org.key | sudo apt-key add -
-          echo "deb ${CLAW_URL}/debian stable main" | sudo tee /etc/apt/sources.list.d/cloudfoundry-cli.list
+          # TODO(dash): Update to DASH package repository URL
+          echo "deb ${CLAW_URL}/debian stable main" | sudo tee /etc/apt/sources.list.d/dash-cli.list
           
           sudo apt update
-          sudo apt install -y cf${VERSION_MAJOR}-cli
+          sudo apt install -y dash${VERSION_MAJOR}-cli
           
-          which cf
+          which dash
           
           set -x
           
-          cf  -v
-          cf${VERSION_MAJOR} -v
+          dash  -v
+          dash${VERSION_MAJOR} -v
           
-          cf -v | grep "${VERSION_BUILD}"
+          dash -v | grep "${VERSION_BUILD}"
 
 
   test-rpm-repo:
@@ -98,21 +101,21 @@ jobs:
       VERSION_MAJOR: ${{ inputs.major-version }}
     steps:
 
-      - name: Configure Custom CF Repository
+      - name: Configure Custom DASH Repository
         run: |
-          curl -sL -o /etc/yum.repos.d/cloudfoundry-cli.repo  \
-          ${CLAW_URL}/fedora/cloudfoundry-cli.repo
+          curl -sL -o /etc/yum.repos.d/dash-cli.repo  \
+          ${CLAW_URL}/fedora/dash-cli.repo
 
-      - name: Install cf cli package
-        run: dnf install -y cf${VERSION_MAJOR}-cli
+      - name: Install dash cli package
+        run: dnf install -y dash${VERSION_MAJOR}-cli
 
-      - name: Print CF CLI Versions
+      - name: Print DASH CLI Versions
         run: |
-          cf -v
-          cf${VERSION_MAJOR} -v
+          dash -v
+          dash${VERSION_MAJOR} -v
 
       - name: Test Version Match
-        run: cf -v | grep -q "${VERSION_BUILD}"
+        run: dash -v | grep -q "${VERSION_BUILD}"
 
   test-windows:
     name: Test Windows Chocolatey Package
@@ -125,21 +128,21 @@ jobs:
       VERSION_MAJOR: ${{ inputs.major-version }}
     steps:
 
-      - name: Install cf cli package
-        run: choco install cloudfoundry-cli --version $env:VERSION_BUILD
+      - name: Install dash cli package
+        run: choco install dash-cli --version $env:VERSION_BUILD
 
-      - name: Print Chocolatey CF CLI Versions
+      - name: Print Chocolatey DASH CLI Versions
         run: |
-          cd 'C:/ProgramData/chocolatey/lib/cloudfoundry-cli/tools'
-          ./cf -v
-          Invoke-Expression "./cf$env:VERSION_MAJOR -v"
+          cd 'C:/ProgramData/chocolatey/lib/dash-cli/tools'
+          ./dash -v
+          Invoke-Expression "./dash$env:VERSION_MAJOR -v"
 
       - name: Test Chocolatey Version Match
         run: |
-          cd 'C:/ProgramData/chocolatey/lib/cloudfoundry-cli/tools'
-          $found = (./cf -v | Select-String "$env:VERSION_BUILD")
+          cd 'C:/ProgramData/chocolatey/lib/dash-cli/tools'
+          $found = (./dash -v | Select-String "$env:VERSION_BUILD")
           if ($null -eq $found) {
-            Write-Error "CF CLI version $env:VERSION_BUILD was not found" -ErrorAction Stop
+            Write-Error "DASH CLI version $env:VERSION_BUILD was not found" -ErrorAction Stop
           }
 
 

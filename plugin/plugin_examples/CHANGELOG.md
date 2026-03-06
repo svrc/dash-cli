@@ -1,4 +1,4 @@
-[Go here for documentation of the plugin API](https://github.com/cloudfoundry/cli/blob/main/plugin/plugin_examples/DOC.md)
+[Go here for documentation of the plugin API](https://github.com/dash-sh/cli/blob/main/plugin/plugin_examples/DOC.md)
 
 # Changes in v6.25.0
 - `GetApp` now returns `Path` and `Port` information.
@@ -7,11 +7,11 @@
 - API `LoggregatorEndpoint()` is deprecated and now always returns the empty string. Use `DopplerEndpoint()` instead to obtain logs.
 
 # Changes in v6.17.0
-- `-v` is now a global flag to enable verbose logging of API calls, equivalent to `CF_TRACE=true`. This means that the `-v` flag will no longer be passed to plugins.
+- `-v` is now a global flag to enable verbose logging of API calls, equivalent to `DASH_TRACE=true`. This means that the `-v` flag will no longer be passed to plugins.
 
 # Changes in v6.14.0
 - API `AccessToken()` now provides a refreshed o-auth token.
-- [Examples](https://github.com/cloudfoundry/cli/tree/main/plugin/plugin_examples#test-driven-development-tdd) on how to use fake `CliConnection` and test RPC server for TDD development.
+- [Examples](https://github.com/dash-sh/cli/tree/main/plugin/plugin_examples#test-driven-development-tdd) on how to use fake `CliConnection` and test RPC server for TDD development.
 - Fix Plugin API file descriptors leakage.
 - Fix bug where some CLI versions does not respect `PluginMetadata.MinCliVersion`.
 - The field `PackageUpdatedAt` returned by `GetApp()` API is now populated.
@@ -68,19 +68,19 @@ Added the following commands to cli_connection.go:
 - Plugins now have a hook-in that is called when the plugin is uninstalled, allowing cleanup of files.
 
 # Changes in v6.10.0
-[CF-Community Plugin Repository](https://github.com/cloudfoundry/cli-plugin-repo) introduced.
+[DASH Community Plugin Repository](https://github.com/dash-sh/cli-plugin-repo) introduced. (TODO: confirm final DASH plugin repository URL)
 - Plugin developers can submit any open-source plugins
 - Plugins in the community repo can be browsed and installed from the CLI
 
 # Changes in v6.9.0
-- Plugins can now have versions, i.e. 1.2.3, [code example](https://github.com/cloudfoundry/cli/blob/main/plugin/plugin_examples/basic_plugin.go)
-- `cf plugins` now displays plugin versions
-- `-h` and `--help` flags work with plugin commands. e.g. `cf <plugin-command> -h`. [code example](https://github.com/cloudfoundry/cli/blob/main/plugin/plugin_examples/echo.go)
-- Allow `cf help <plugin-command>`
+- Plugins can now have versions, i.e. 1.2.3, [code example](https://github.com/dash-sh/cli/blob/main/plugin/plugin_examples/basic_plugin.go)
+- `dash plugins` now displays plugin versions
+- `-h` and `--help` flags work with plugin commands. e.g. `dash <plugin-command> -h`. [code example](https://github.com/dash-sh/cli/blob/main/plugin/plugin_examples/echo.go)
+- Allow `dash help <plugin-command>`
 
 # Changes in v6.8.0
 - Plugin commands can now have aliases
-- Help text for plugins now listed in 'cf plugins'
+- Help text for plugins now listed in 'dash plugins'
 
 # Changes in v6.7.0
 - Plugins introduced

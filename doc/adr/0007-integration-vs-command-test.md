@@ -31,7 +31,7 @@ For example, the following behavior (from the `unbind-security-group`
 story) should be tested at the integration level because it describes
 output/functionality:
 
-> When `cf unbind-security-group` attempts to unbind a running security group
+> When `dash unbind-security-group` attempts to unbind a running security group
 > that is not bound to a space, it should return the following:
 >
 > ```

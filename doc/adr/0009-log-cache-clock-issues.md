@@ -10,7 +10,7 @@ Accepted
 
 _The issue motivating this decision, and any context that influences or constrains the decision._
 
-The CF CLI previously used the Traffic Controller to retrieve application logs.
+The DASH CLI previously used the Traffic Controller to retrieve application logs.
 This was implemented as a long-lived WebSocket connection where logs were
 streamed to the client.
 
@@ -30,7 +30,7 @@ There were two main questions we needed to answer:
    or incomplete. We would only want to show logs once they have "settled" (i.e.
    logs that have been in Log Cache long enough to converge).
 
-We also needed to answer a question regarding `cf logs --recent`:
+We also needed to answer a question regarding `dash logs --recent`:
 
 3. Do we want to define a range of "settled" logs to show, or do we want to show everything currently in the Log Cache?
 
@@ -42,7 +42,7 @@ _The change that we're proposing or have agreed to implement._
    Log Cache for the application and read from that point.
 2. To determine the newest log that will be shown: we will not show log envelopes where the
    timestamp is less than two seconds old.
-3. `cf logs --recent` will always show all logs currently in the Log Cache, regardless of whether they have "settled".
+3. `dash logs --recent` will always show all logs currently in the Log Cache, regardless of whether they have "settled".
 
 ### 1. Peeking at the latest log
 
@@ -83,9 +83,9 @@ to "settle" in a multiple Log Cache node landing.
 Note: an issue has been filed against the Log Cache client to increase the default
 walk delay: https://github.com/cloudfoundry/go-log-cache/issues/29
 
-### 3. `cf logs --recent` behavior
+### 3. `dash logs --recent` behavior
 
-We decided to implement `cf logs --recent` using a single request to Log Cache instead of a multiple pass
+We decided to implement `dash logs --recent` using a single request to Log Cache instead of a multiple pass
 `Walk` implementation. This has better performance but means that there is no `WalkDelay` (i.e. the latest
 logs returned by the request may not be "settled"). There were three options we considered to address this:
 
@@ -94,7 +94,7 @@ logs returned by the request may not be "settled"). There were three options we 
 3. Wait two seconds before showing all logs up to the point that the command was started.
 
 We decided to go with option 1. Option 2 would most likely break CATs and other automated tooling run against
-the `cf logs --recent` command due to the lag in logs appearing. Option 3 was a poor UX as it made the command
+the `dash logs --recent` command due to the lag in logs appearing. Option 3 was a poor UX as it made the command
 two seconds slower and would also be missing logs that were emitted after the command started.
 
 See this [comment](https://www.pivotaltracker.com/story/show/172152836/comments/213375953) for more information.
@@ -126,7 +126,7 @@ _What becomes easier or more difficult to do and any risks introduced by the cha
   reliable in this situation. An issue has been filed against the Log Cache
   client: https://github.com/cloudfoundry/go-log-cache/issues/28
 
-### `cf logs --recent` behavior
+### `dash logs --recent` behavior
 
 * The most recent logs returned by this command may not be "settled". There may be some
   discrepancies between the output of two consecutive runs of this command.

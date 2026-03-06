@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Do not remove this test for UTF-8: if “Ω” does not appear as greek uppercase omega letter enclosed in quotation
+  marks, you should use an editor that supports UTF-8, not this one.
+-->
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+    <metadata>
+        <id>dash-cli</id>
+        <title>DASH CLI</title>
+        <version>${version}</version>
+        <authors>DASH</authors>
+        <owners>DASH</owners>
+        <summary>Install official command line client for DASH.</summary>
+        <description>DASH CLI is the official command line client for DASH
+        </description>
+        <projectUrl>https://github.com/dash-sh/cli</projectUrl>
+        <tags>dash cli</tags>
+        <copyright>DASH</copyright>
+        <licenseUrl>https://raw.githubusercontent.com/dash-sh/cli/main/LICENSE</licenseUrl>
+        <requireLicenseAcceptance>false</requireLicenseAcceptance>
+        <iconUrl>https://raw.githubusercontent.com/dash-sh/cli/main/.github/win/cf.ico</iconUrl>
+        <packageSourceUrl>https://github.com/dash-sh/cli</packageSourceUrl>
+        <!-- TODO(dash): Update to DASH documentation URL -->
+        <docsUrl>https://docs.cloudfoundry.org/cf-cli/</docsUrl>
+        <bugTrackerUrl>https://github.com/dash-sh/cli/issues</bugTrackerUrl>
+        <releaseNotes>https://github.com/dash-sh/cli/releases</releaseNotes>
+    </metadata>
+    <files>
+        <file src="tools\*.*" target="tools"/>
+    </files>
+</package>
