@@ -3,10 +3,10 @@ package batcher_test
 import (
 	"fmt"
 
-	"code.cloudfoundry.org/cli/v9/cf/errors"
+	"code.dash.sh/cli/v9/cf/errors"
 
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccv3"
-	"code.cloudfoundry.org/cli/v9/util/batcher"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3"
+	"code.dash.sh/cli/v9/util/batcher"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

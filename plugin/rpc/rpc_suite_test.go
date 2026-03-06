@@ -1,7 +1,7 @@
 package rpc_test
 
 import (
-	"code.cloudfoundry.org/cli/v9/plugin/rpc"
+	"code.dash.sh/cli/v9/plugin/rpc"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 

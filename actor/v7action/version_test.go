@@ -1,8 +1,8 @@
 package v7action_test
 
 import (
-	. "code.cloudfoundry.org/cli/v9/actor/v7action"
-	"code.cloudfoundry.org/cli/v9/actor/v7action/v7actionfakes"
+	. "code.dash.sh/cli/v9/actor/v7action"
+	"code.dash.sh/cli/v9/actor/v7action/v7actionfakes"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

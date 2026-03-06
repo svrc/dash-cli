@@ -3,11 +3,11 @@ package brokerbuilder_test
 import (
 	"errors"
 
-	"code.cloudfoundry.org/cli/v9/cf/actors/brokerbuilder"
-	"code.cloudfoundry.org/cli/v9/cf/api/apifakes"
-	"code.cloudfoundry.org/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/actors/brokerbuilder"
+	"code.dash.sh/cli/v9/cf/api/apifakes"
+	"code.dash.sh/cli/v9/cf/models"
 
-	"code.cloudfoundry.org/cli/v9/cf/actors/servicebuilder/servicebuilderfakes"
+	"code.dash.sh/cli/v9/cf/actors/servicebuilder/servicebuilderfakes"
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"

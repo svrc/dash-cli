@@ -12,7 +12,7 @@ import (
 	"net/url"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/api/cfnetworking/networkerror"
+	"code.dash.sh/cli/v9/api/cfnetworking/networkerror"
 )
 
 // NetworkingConnection represents a connection to the Cloud Controller

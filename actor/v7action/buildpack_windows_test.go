@@ -11,8 +11,8 @@ import (
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 
-	. "code.cloudfoundry.org/cli/v9/actor/v7action"
-	"code.cloudfoundry.org/cli/v9/integration/helpers"
+	. "code.dash.sh/cli/v9/actor/v7action"
+	"code.dash.sh/cli/v9/integration/helpers"
 	"code.cloudfoundry.org/ykk"
 )
 

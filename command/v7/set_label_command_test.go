@@ -1,10 +1,10 @@
 package v7_test
 
 import (
-	"code.cloudfoundry.org/cli/v9/command/flag"
-	. "code.cloudfoundry.org/cli/v9/command/v7"
-	"code.cloudfoundry.org/cli/v9/command/v7/v7fakes"
-	"code.cloudfoundry.org/cli/v9/types"
+	"code.dash.sh/cli/v9/command/flag"
+	. "code.dash.sh/cli/v9/command/v7"
+	"code.dash.sh/cli/v9/command/v7/v7fakes"
+	"code.dash.sh/cli/v9/types"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

@@ -4,7 +4,7 @@ package pluginactionfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/actor/pluginaction"
+	"code.dash.sh/cli/v9/actor/pluginaction"
 )
 
 type FakePluginUninstaller struct {

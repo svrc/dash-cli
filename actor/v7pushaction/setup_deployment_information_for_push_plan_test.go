@@ -1,11 +1,11 @@
 package v7pushaction_test
 
 import (
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccv3/constant"
-    "code.cloudfoundry.org/cli/v9/cf/errors"
-    "code.cloudfoundry.org/cli/v9/types"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
+    "code.dash.sh/cli/v9/cf/errors"
+    "code.dash.sh/cli/v9/types"
 
-	. "code.cloudfoundry.org/cli/v9/actor/v7pushaction"
+	. "code.dash.sh/cli/v9/actor/v7pushaction"
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"

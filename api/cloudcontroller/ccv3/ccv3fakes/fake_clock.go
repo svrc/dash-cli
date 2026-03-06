@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccv3"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3"
 )
 
 type FakeClock struct {

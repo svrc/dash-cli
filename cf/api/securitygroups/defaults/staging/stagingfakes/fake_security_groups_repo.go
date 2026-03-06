@@ -4,8 +4,8 @@ package stagingfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/api/securitygroups/defaults/staging"
-	"code.cloudfoundry.org/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/api/securitygroups/defaults/staging"
+	"code.dash.sh/cli/v9/cf/models"
 )
 
 type FakeSecurityGroupsRepo struct {

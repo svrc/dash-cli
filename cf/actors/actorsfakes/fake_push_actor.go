@@ -5,9 +5,9 @@ import (
 	"os"
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/actors"
-	"code.cloudfoundry.org/cli/v9/cf/api/resources"
-	"code.cloudfoundry.org/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/actors"
+	"code.dash.sh/cli/v9/cf/api/resources"
+	"code.dash.sh/cli/v9/cf/models"
 )
 
 type FakePushActor struct {

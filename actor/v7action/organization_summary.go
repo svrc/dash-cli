@@ -3,7 +3,7 @@ package v7action
 import (
 	"sort"
 
-	"code.cloudfoundry.org/cli/v9/resources"
+	"code.dash.sh/cli/v9/resources"
 )
 
 type OrganizationSummary struct {

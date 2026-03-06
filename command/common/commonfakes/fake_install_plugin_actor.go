@@ -4,10 +4,10 @@ package commonfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/actor/pluginaction"
-	"code.cloudfoundry.org/cli/v9/api/plugin"
-	"code.cloudfoundry.org/cli/v9/command/common"
-	"code.cloudfoundry.org/cli/v9/util/configv3"
+	"code.dash.sh/cli/v9/actor/pluginaction"
+	"code.dash.sh/cli/v9/api/plugin"
+	"code.dash.sh/cli/v9/command/common"
+	"code.dash.sh/cli/v9/util/configv3"
 )
 
 type FakeInstallPluginActor struct {

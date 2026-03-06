@@ -3,7 +3,7 @@ package pluginconfig
 import (
 	"encoding/json"
 
-	"code.cloudfoundry.org/cli/v9/plugin"
+	"code.dash.sh/cli/v9/plugin"
 )
 
 type PluginData struct {

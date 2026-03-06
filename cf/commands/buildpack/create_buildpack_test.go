@@ -3,16 +3,16 @@ package buildpack_test
 import (
 	"fmt"
 
-	"code.cloudfoundry.org/cli/v9/cf"
-	"code.cloudfoundry.org/cli/v9/cf/api/apifakes"
-	"code.cloudfoundry.org/cli/v9/cf/errors"
-	"code.cloudfoundry.org/cli/v9/cf/requirements"
-	"code.cloudfoundry.org/cli/v9/cf/requirements/requirementsfakes"
-	testcmd "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/commands"
-	testterm "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/terminal"
+	"code.dash.sh/cli/v9/cf"
+	"code.dash.sh/cli/v9/cf/api/apifakes"
+	"code.dash.sh/cli/v9/cf/errors"
+	"code.dash.sh/cli/v9/cf/requirements"
+	"code.dash.sh/cli/v9/cf/requirements/requirementsfakes"
+	testcmd "code.dash.sh/cli/v9/cf/util/testhelpers/commands"
+	testterm "code.dash.sh/cli/v9/cf/util/testhelpers/terminal"
 
-	"code.cloudfoundry.org/cli/v9/cf/commandregistry"
-	. "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/matchers"
+	"code.dash.sh/cli/v9/cf/commandregistry"
+	. "code.dash.sh/cli/v9/cf/util/testhelpers/matchers"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

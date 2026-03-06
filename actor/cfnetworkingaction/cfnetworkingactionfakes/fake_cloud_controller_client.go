@@ -4,9 +4,9 @@ package cfnetworkingactionfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/actor/cfnetworkingaction"
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccv3"
-	"code.cloudfoundry.org/cli/v9/resources"
+	"code.dash.sh/cli/v9/actor/cfnetworkingaction"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3"
+	"code.dash.sh/cli/v9/resources"
 )
 
 type FakeCloudControllerClient struct {

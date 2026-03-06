@@ -1,11 +1,11 @@
 package plugin
 
 import (
-	"code.cloudfoundry.org/cli/v9/actor/actionerror"
-	"code.cloudfoundry.org/cli/v9/actor/pluginaction"
-	"code.cloudfoundry.org/cli/v9/command"
-	"code.cloudfoundry.org/cli/v9/command/flag"
-	"code.cloudfoundry.org/cli/v9/command/plugin/shared"
+	"code.dash.sh/cli/v9/actor/actionerror"
+	"code.dash.sh/cli/v9/actor/pluginaction"
+	"code.dash.sh/cli/v9/command"
+	"code.dash.sh/cli/v9/command/flag"
+	"code.dash.sh/cli/v9/command/plugin/shared"
 )
 
 //go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 . AddPluginRepoActor

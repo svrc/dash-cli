@@ -1,23 +1,23 @@
 package quota_test
 
 import (
-	"code.cloudfoundry.org/cli/v9/cf/api/quotas/quotasfakes"
-	"code.cloudfoundry.org/cli/v9/cf/api/resources"
-	"code.cloudfoundry.org/cli/v9/cf/commandregistry"
-	cmdsQuota "code.cloudfoundry.org/cli/v9/cf/commands/quota"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
-	"code.cloudfoundry.org/cli/v9/cf/errors"
-	testcmd "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/commands"
-	testconfig "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/configuration"
-	. "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/matchers"
-	testterm "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/terminal"
+	"code.dash.sh/cli/v9/cf/api/quotas/quotasfakes"
+	"code.dash.sh/cli/v9/cf/api/resources"
+	"code.dash.sh/cli/v9/cf/commandregistry"
+	cmdsQuota "code.dash.sh/cli/v9/cf/commands/quota"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
+	"code.dash.sh/cli/v9/cf/errors"
+	testcmd "code.dash.sh/cli/v9/cf/util/testhelpers/commands"
+	testconfig "code.dash.sh/cli/v9/cf/util/testhelpers/configuration"
+	. "code.dash.sh/cli/v9/cf/util/testhelpers/matchers"
+	testterm "code.dash.sh/cli/v9/cf/util/testhelpers/terminal"
 
 	"encoding/json"
 
-	"code.cloudfoundry.org/cli/v9/cf/flags"
-	"code.cloudfoundry.org/cli/v9/cf/models"
-	"code.cloudfoundry.org/cli/v9/cf/requirements"
-	"code.cloudfoundry.org/cli/v9/cf/requirements/requirementsfakes"
+	"code.dash.sh/cli/v9/cf/flags"
+	"code.dash.sh/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/requirements"
+	"code.dash.sh/cli/v9/cf/requirements/requirementsfakes"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

@@ -4,17 +4,17 @@ import (
 	"net/http"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/cf/api/environmentvariablegroups"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
-	"code.cloudfoundry.org/cli/v9/cf/models"
-	"code.cloudfoundry.org/cli/v9/cf/net"
+	"code.dash.sh/cli/v9/cf/api/environmentvariablegroups"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
+	"code.dash.sh/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/net"
 
-	"code.cloudfoundry.org/cli/v9/cf/terminal/terminalfakes"
-	testconfig "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/configuration"
+	"code.dash.sh/cli/v9/cf/terminal/terminalfakes"
+	testconfig "code.dash.sh/cli/v9/cf/util/testhelpers/configuration"
 
 	"github.com/onsi/gomega/ghttp"
 
-	"code.cloudfoundry.org/cli/v9/cf/trace/tracefakes"
+	"code.dash.sh/cli/v9/cf/trace/tracefakes"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/util/unique"
+	"code.dash.sh/cli/v9/util/unique"
 )
 
 type appender func(string)

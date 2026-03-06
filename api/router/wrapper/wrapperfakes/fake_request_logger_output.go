@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/api/router/wrapper"
+	"code.dash.sh/cli/v9/api/router/wrapper"
 )
 
 type FakeRequestLoggerOutput struct {

@@ -4,8 +4,8 @@ package appinstancesfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/api/appinstances"
-	"code.cloudfoundry.org/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/api/appinstances"
+	"code.dash.sh/cli/v9/cf/models"
 )
 
 type FakeRepository struct {

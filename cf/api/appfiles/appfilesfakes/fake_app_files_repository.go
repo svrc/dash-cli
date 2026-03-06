@@ -4,7 +4,7 @@ package appfilesfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/api/appfiles"
+	"code.dash.sh/cli/v9/cf/api/appfiles"
 )
 
 type FakeAppFilesRepository struct {

@@ -4,8 +4,8 @@ package cfnetworkingactionfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/actor/cfnetworkingaction"
-	"code.cloudfoundry.org/cli/v9/api/cfnetworking/cfnetv1"
+	"code.dash.sh/cli/v9/actor/cfnetworkingaction"
+	"code.dash.sh/cli/v9/api/cfnetworking/cfnetv1"
 )
 
 type FakeNetworkingClient struct {

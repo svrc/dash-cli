@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/command"
-	"code.cloudfoundry.org/cli/v9/resources"
+	"code.dash.sh/cli/v9/command"
+	"code.dash.sh/cli/v9/resources"
 	"gopkg.in/yaml.v2"
 )
 

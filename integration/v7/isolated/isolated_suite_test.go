@@ -3,7 +3,7 @@ package isolated
 import (
 	"testing"
 
-	"code.cloudfoundry.org/cli/v9/integration/helpers/commonisolated"
+	"code.dash.sh/cli/v9/integration/helpers/commonisolated"
 )
 
 const (

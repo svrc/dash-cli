@@ -1,6 +1,6 @@
 package flag
 
-import "code.cloudfoundry.org/cli/v9/types"
+import "code.dash.sh/cli/v9/types"
 
 type OptionalString types.OptionalString
 

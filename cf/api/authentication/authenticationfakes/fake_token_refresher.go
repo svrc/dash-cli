@@ -4,7 +4,7 @@ package authenticationfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/api/authentication"
+	"code.dash.sh/cli/v9/cf/api/authentication"
 )
 
 type FakeTokenRefresher struct {

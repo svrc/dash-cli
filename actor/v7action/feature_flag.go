@@ -1,9 +1,9 @@
 package v7action
 
 import (
-	"code.cloudfoundry.org/cli/v9/actor/actionerror"
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccerror"
-	"code.cloudfoundry.org/cli/v9/resources"
+	"code.dash.sh/cli/v9/actor/actionerror"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccerror"
+	"code.dash.sh/cli/v9/resources"
 )
 
 // GetFeatureFlagByName returns a featureFlag with the provided name.

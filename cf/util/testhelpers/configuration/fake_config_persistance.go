@@ -1,8 +1,8 @@
 package configuration
 
 import (
-	"code.cloudfoundry.org/cli/v9/cf/configuration"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
+	"code.dash.sh/cli/v9/cf/configuration"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
 )
 
 type FakePersistor struct {

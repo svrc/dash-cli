@@ -4,10 +4,10 @@ package v7fakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/actor/v7action"
-	"code.cloudfoundry.org/cli/v9/actor/v7pushaction"
-	v7 "code.cloudfoundry.org/cli/v9/command/v7"
-	"code.cloudfoundry.org/cli/v9/util/manifestparser"
+	"code.dash.sh/cli/v9/actor/v7action"
+	"code.dash.sh/cli/v9/actor/v7pushaction"
+	v7 "code.dash.sh/cli/v9/command/v7"
+	"code.dash.sh/cli/v9/util/manifestparser"
 )
 
 type FakePushActor struct {

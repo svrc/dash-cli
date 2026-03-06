@@ -5,7 +5,7 @@ import (
 	"io"
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/api/plugin"
+	"code.dash.sh/cli/v9/api/plugin"
 )
 
 type FakeProxyReader struct {

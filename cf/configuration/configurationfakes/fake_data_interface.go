@@ -4,7 +4,7 @@ package configurationfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/configuration"
+	"code.dash.sh/cli/v9/cf/configuration"
 )
 
 type FakeDataInterface struct {

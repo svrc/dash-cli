@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"code.cloudfoundry.org/cli/v9/actor/actionerror"
-	"code.cloudfoundry.org/cli/v9/api/uaa/internal"
+	"code.dash.sh/cli/v9/actor/actionerror"
+	"code.dash.sh/cli/v9/api/uaa/internal"
 )
 
 // User represents an UAA user account.

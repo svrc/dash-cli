@@ -4,9 +4,9 @@ package rpcserverfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/util/testhelpers/rpcserver"
-	"code.cloudfoundry.org/cli/v9/plugin"
-	plugin_models "code.cloudfoundry.org/cli/v9/plugin/models"
+	"code.dash.sh/cli/v9/cf/util/testhelpers/rpcserver"
+	"code.dash.sh/cli/v9/plugin"
+	plugin_models "code.dash.sh/cli/v9/plugin/models"
 )
 
 type FakeHandlers struct {

@@ -3,7 +3,7 @@ package wrapper
 import (
     "net/http"
 
-    "code.cloudfoundry.org/cli/v9/api/cfnetworking"
+    "code.dash.sh/cli/v9/api/cfnetworking"
 )
 
 // RetryRequest is a wrapper that retries failed requests if they contain a 5XX

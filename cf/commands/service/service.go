@@ -4,14 +4,14 @@ import (
 	"fmt"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/cf/api/applications"
-	"code.cloudfoundry.org/cli/v9/cf/commandregistry"
-	"code.cloudfoundry.org/cli/v9/cf/flags"
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
-	"code.cloudfoundry.org/cli/v9/cf/models"
-	"code.cloudfoundry.org/cli/v9/cf/requirements"
-	"code.cloudfoundry.org/cli/v9/cf/terminal"
-	"code.cloudfoundry.org/cli/v9/plugin/models"
+	"code.dash.sh/cli/v9/cf/api/applications"
+	"code.dash.sh/cli/v9/cf/commandregistry"
+	"code.dash.sh/cli/v9/cf/flags"
+	. "code.dash.sh/cli/v9/cf/i18n"
+	"code.dash.sh/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/requirements"
+	"code.dash.sh/cli/v9/cf/terminal"
+	"code.dash.sh/cli/v9/plugin/models"
 )
 
 type ShowService struct {

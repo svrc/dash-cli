@@ -1,11 +1,11 @@
 package v7
 
 import (
-    "code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccerror"
-	"code.cloudfoundry.org/cli/v9/command"
-	"code.cloudfoundry.org/cli/v9/command/flag"
-	"code.cloudfoundry.org/cli/v9/resources"
-	"code.cloudfoundry.org/cli/v9/types"
+    "code.dash.sh/cli/v9/api/cloudcontroller/ccerror"
+	"code.dash.sh/cli/v9/command"
+	"code.dash.sh/cli/v9/command/flag"
+	"code.dash.sh/cli/v9/resources"
+	"code.dash.sh/cli/v9/types"
 )
 
 type CreateUserProvidedServiceCommand struct {

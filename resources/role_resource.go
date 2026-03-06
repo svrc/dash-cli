@@ -3,8 +3,8 @@ package resources
 import (
 	"encoding/json"
 
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller"
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccv3/constant"
+	"code.dash.sh/cli/v9/api/cloudcontroller"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
 )
 
 // IncludedUsers represent a set of users included on an API response.

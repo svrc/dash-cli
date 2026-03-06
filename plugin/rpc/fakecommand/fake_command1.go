@@ -3,10 +3,10 @@ package fakecommand
 import (
 	"fmt"
 
-	"code.cloudfoundry.org/cli/v9/cf/commandregistry"
-	"code.cloudfoundry.org/cli/v9/cf/flags"
-	"code.cloudfoundry.org/cli/v9/cf/requirements"
-	"code.cloudfoundry.org/cli/v9/cf/terminal"
+	"code.dash.sh/cli/v9/cf/commandregistry"
+	"code.dash.sh/cli/v9/cf/flags"
+	"code.dash.sh/cli/v9/cf/requirements"
+	"code.dash.sh/cli/v9/cf/terminal"
 )
 
 type FakeCommand1 struct {

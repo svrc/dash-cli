@@ -11,13 +11,13 @@ import (
 
 	"path/filepath"
 
-	"code.cloudfoundry.org/cli/v9/cf/commandregistry"
-	"code.cloudfoundry.org/cli/v9/cf/configuration"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/confighelpers"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/pluginconfig"
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
-	"code.cloudfoundry.org/cli/v9/cf/terminal"
-	"code.cloudfoundry.org/cli/v9/version"
+	"code.dash.sh/cli/v9/cf/commandregistry"
+	"code.dash.sh/cli/v9/cf/configuration"
+	"code.dash.sh/cli/v9/cf/configuration/confighelpers"
+	"code.dash.sh/cli/v9/cf/configuration/pluginconfig"
+	. "code.dash.sh/cli/v9/cf/i18n"
+	"code.dash.sh/cli/v9/cf/terminal"
+	"code.dash.sh/cli/v9/version"
 )
 
 type appPresenter struct {

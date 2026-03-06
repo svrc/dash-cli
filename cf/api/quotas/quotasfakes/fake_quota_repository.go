@@ -4,8 +4,8 @@ package quotasfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/api/quotas"
-	"code.cloudfoundry.org/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/api/quotas"
+	"code.dash.sh/cli/v9/cf/models"
 )
 
 type FakeQuotaRepository struct {

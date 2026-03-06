@@ -18,8 +18,8 @@ import (
 	"syscall"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/cf/ssh/sigwinch"
-	"code.cloudfoundry.org/cli/v9/util/clissh/ssherror"
+	"code.dash.sh/cli/v9/cf/ssh/sigwinch"
+	"code.dash.sh/cli/v9/util/clissh/ssherror"
 	"github.com/moby/term"
 	log "github.com/sirupsen/logrus"
 	"golang.org/x/crypto/ssh"

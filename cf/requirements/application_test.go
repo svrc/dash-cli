@@ -1,10 +1,10 @@
 package requirements_test
 
 import (
-	"code.cloudfoundry.org/cli/v9/cf/api/applications/applicationsfakes"
-	"code.cloudfoundry.org/cli/v9/cf/errors"
-	"code.cloudfoundry.org/cli/v9/cf/models"
-	. "code.cloudfoundry.org/cli/v9/cf/requirements"
+	"code.dash.sh/cli/v9/cf/api/applications/applicationsfakes"
+	"code.dash.sh/cli/v9/cf/errors"
+	"code.dash.sh/cli/v9/cf/models"
+	. "code.dash.sh/cli/v9/cf/requirements"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

@@ -3,8 +3,8 @@ package resources
 import (
 	"encoding/json"
 
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller"
-	"code.cloudfoundry.org/cli/v9/types"
+	"code.dash.sh/cli/v9/api/cloudcontroller"
+	"code.dash.sh/cli/v9/types"
 )
 
 type EnvironmentVariables map[string]types.FilteredString

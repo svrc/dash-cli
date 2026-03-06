@@ -4,7 +4,7 @@ import (
 	"io"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/util/ui"
+	"code.dash.sh/cli/v9/util/ui"
 )
 
 // UI is the interface to STDOUT, STDERR, and STDIN.

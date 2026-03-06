@@ -6,10 +6,10 @@ import (
 	"sort"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/actor/actionerror"
-	"code.cloudfoundry.org/cli/v9/api/plugin"
-	"code.cloudfoundry.org/cli/v9/util/configv3"
-	"code.cloudfoundry.org/cli/v9/util/generic"
+	"code.dash.sh/cli/v9/actor/actionerror"
+	"code.dash.sh/cli/v9/api/plugin"
+	"code.dash.sh/cli/v9/util/configv3"
+	"code.dash.sh/cli/v9/util/generic"
 	"code.cloudfoundry.org/gofileutils/fileutils"
 )
 

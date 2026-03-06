@@ -3,9 +3,9 @@ package fakecommand
 import (
 	"errors"
 
-	"code.cloudfoundry.org/cli/v9/cf/commandregistry"
-	"code.cloudfoundry.org/cli/v9/cf/flags"
-	"code.cloudfoundry.org/cli/v9/cf/requirements"
+	"code.dash.sh/cli/v9/cf/commandregistry"
+	"code.dash.sh/cli/v9/cf/flags"
+	"code.dash.sh/cli/v9/cf/requirements"
 )
 
 var ErrFakeCommand4 = errors.New("ZOMG command errored")

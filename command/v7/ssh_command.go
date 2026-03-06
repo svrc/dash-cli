@@ -1,11 +1,11 @@
 package v7
 
 import (
-	"code.cloudfoundry.org/cli/v9/actor/sharedaction"
-	"code.cloudfoundry.org/cli/v9/command"
-	"code.cloudfoundry.org/cli/v9/command/flag"
-	"code.cloudfoundry.org/cli/v9/command/translatableerror"
-	"code.cloudfoundry.org/cli/v9/util/clissh"
+	"code.dash.sh/cli/v9/actor/sharedaction"
+	"code.dash.sh/cli/v9/command"
+	"code.dash.sh/cli/v9/command/flag"
+	"code.dash.sh/cli/v9/command/translatableerror"
+	"code.dash.sh/cli/v9/util/clissh"
 )
 
 //go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 . SharedSSHActor

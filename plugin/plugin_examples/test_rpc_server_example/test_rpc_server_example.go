@@ -10,8 +10,8 @@ import (
 	"os"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/cf/flags"
-	"code.cloudfoundry.org/cli/v9/plugin"
+	"code.dash.sh/cli/v9/cf/flags"
+	"code.dash.sh/cli/v9/plugin"
 )
 
 type DemoCmd struct{}

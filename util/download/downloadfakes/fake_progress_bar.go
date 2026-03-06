@@ -5,7 +5,7 @@ import (
 	"io"
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/util/download"
+	"code.dash.sh/cli/v9/util/download"
 	pb "gopkg.in/cheggaaa/pb.v1"
 )
 

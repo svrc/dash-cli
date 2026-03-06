@@ -7,9 +7,9 @@ import (
 	"net/url"
 	"syscall"
 
-	"code.cloudfoundry.org/cli/v9/cf/errors"
-	. "code.cloudfoundry.org/cli/v9/cf/net"
-	"code.cloudfoundry.org/cli/v9/cf/trace/tracefakes"
+	"code.dash.sh/cli/v9/cf/errors"
+	. "code.dash.sh/cli/v9/cf/net"
+	"code.dash.sh/cli/v9/cf/trace/tracefakes"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	"golang.org/x/net/websocket"

@@ -11,11 +11,11 @@ import (
 	"strings"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/actor/v7action/v7actionfakes"
-	"code.cloudfoundry.org/cli/v9/api/shared"
-	"code.cloudfoundry.org/cli/v9/api/shared/sharedfakes"
-	"code.cloudfoundry.org/cli/v9/command/commandfakes"
-	"code.cloudfoundry.org/cli/v9/integration/helpers"
+	"code.dash.sh/cli/v9/actor/v7action/v7actionfakes"
+	"code.dash.sh/cli/v9/api/shared"
+	"code.dash.sh/cli/v9/api/shared/sharedfakes"
+	"code.dash.sh/cli/v9/command/commandfakes"
+	"code.dash.sh/cli/v9/integration/helpers"
 
 	"github.com/SermoDigital/jose/crypto"
 	"github.com/SermoDigital/jose/jws"

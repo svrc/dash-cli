@@ -5,8 +5,8 @@ import (
 	"sync"
 
 	"code.cloudfoundry.org/cli-plugin-repo/web"
-	"code.cloudfoundry.org/cli/v9/cf/actors/pluginrepo"
-	"code.cloudfoundry.org/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/actors/pluginrepo"
+	"code.dash.sh/cli/v9/cf/models"
 )
 
 type FakePluginRepo struct {

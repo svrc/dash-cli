@@ -6,18 +6,18 @@ import (
 	"os"
 	"sort"
 
-	"code.cloudfoundry.org/cli/v9/cf/flags"
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
+	"code.dash.sh/cli/v9/cf/flags"
+	. "code.dash.sh/cli/v9/cf/i18n"
 
-	"code.cloudfoundry.org/cli/v9/cf/api"
-	"code.cloudfoundry.org/cli/v9/cf/api/appinstances"
-	"code.cloudfoundry.org/cli/v9/cf/api/stacks"
-	"code.cloudfoundry.org/cli/v9/cf/commandregistry"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
-	"code.cloudfoundry.org/cli/v9/cf/manifest"
-	"code.cloudfoundry.org/cli/v9/cf/models"
-	"code.cloudfoundry.org/cli/v9/cf/requirements"
-	"code.cloudfoundry.org/cli/v9/cf/terminal"
+	"code.dash.sh/cli/v9/cf/api"
+	"code.dash.sh/cli/v9/cf/api/appinstances"
+	"code.dash.sh/cli/v9/cf/api/stacks"
+	"code.dash.sh/cli/v9/cf/commandregistry"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
+	"code.dash.sh/cli/v9/cf/manifest"
+	"code.dash.sh/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/requirements"
+	"code.dash.sh/cli/v9/cf/terminal"
 )
 
 type CreateAppManifest struct {

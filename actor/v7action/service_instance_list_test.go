@@ -4,12 +4,12 @@ import (
 	"errors"
 	"fmt"
 
-	. "code.cloudfoundry.org/cli/v9/actor/v7action"
-	"code.cloudfoundry.org/cli/v9/actor/v7action/v7actionfakes"
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccv3"
-	"code.cloudfoundry.org/cli/v9/resources"
-	"code.cloudfoundry.org/cli/v9/types"
-	"code.cloudfoundry.org/cli/v9/util/batcher"
+	. "code.dash.sh/cli/v9/actor/v7action"
+	"code.dash.sh/cli/v9/actor/v7action/v7actionfakes"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3"
+	"code.dash.sh/cli/v9/resources"
+	"code.dash.sh/cli/v9/types"
+	"code.dash.sh/cli/v9/util/batcher"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

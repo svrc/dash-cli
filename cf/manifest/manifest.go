@@ -7,12 +7,12 @@ import (
 	"regexp"
 	"strconv"
 
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
+	. "code.dash.sh/cli/v9/cf/i18n"
 
-	"code.cloudfoundry.org/cli/v9/cf/formatters"
-	"code.cloudfoundry.org/cli/v9/cf/models"
-	"code.cloudfoundry.org/cli/v9/util/generic"
-	"code.cloudfoundry.org/cli/v9/util/randomword"
+	"code.dash.sh/cli/v9/cf/formatters"
+	"code.dash.sh/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/util/generic"
+	"code.dash.sh/cli/v9/util/randomword"
 )
 
 type Manifest struct {

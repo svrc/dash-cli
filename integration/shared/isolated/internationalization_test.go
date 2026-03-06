@@ -1,7 +1,7 @@
 package isolated
 
 import (
-	helpers "code.cloudfoundry.org/cli/v9/integration/helpers"
+	helpers "code.dash.sh/cli/v9/integration/helpers"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	. "github.com/onsi/gomega/gbytes"

@@ -4,8 +4,8 @@ package sshfakes
 import (
 	"sync"
 
-	sshCmd "code.cloudfoundry.org/cli/v9/cf/ssh"
-	"code.cloudfoundry.org/cli/v9/cf/ssh/options"
+	sshCmd "code.dash.sh/cli/v9/cf/ssh"
+	"code.dash.sh/cli/v9/cf/ssh/options"
 )
 
 type FakeSecureShell struct {

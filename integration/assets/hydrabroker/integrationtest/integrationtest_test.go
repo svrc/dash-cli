@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"code.cloudfoundry.org/cli/integration/assets/hydrabroker/app"
-	"code.cloudfoundry.org/cli/integration/assets/hydrabroker/config"
-	"code.cloudfoundry.org/cli/integration/assets/hydrabroker/resources"
+	"code.dash.sh/cli/integration/assets/hydrabroker/app"
+	"code.dash.sh/cli/integration/assets/hydrabroker/config"
+	"code.dash.sh/cli/integration/assets/hydrabroker/resources"
 	uuid2 "github.com/nu7hatch/gouuid"
 	. "github.com/onsi/ginkgo"
 	. "github.com/onsi/gomega"

@@ -1,12 +1,12 @@
 package requirements_test
 
 import (
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
-	. "code.cloudfoundry.org/cli/v9/cf/requirements"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
+	. "code.dash.sh/cli/v9/cf/requirements"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 
-	testconfig "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/configuration"
+	testconfig "code.dash.sh/cli/v9/cf/util/testhelpers/configuration"
 )
 
 var _ = Describe("LoginRequirement", func() {

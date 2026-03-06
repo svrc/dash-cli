@@ -1,6 +1,6 @@
 package batcher
 
-import "code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccv3"
+import "code.dash.sh/cli/v9/api/cloudcontroller/ccv3"
 
 const BatchSize = 200
 

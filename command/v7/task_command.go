@@ -3,8 +3,8 @@ package v7
 import (
 	"strconv"
 
-	"code.cloudfoundry.org/cli/v9/command/flag"
-	"code.cloudfoundry.org/cli/v9/util/ui"
+	"code.dash.sh/cli/v9/command/flag"
+	"code.dash.sh/cli/v9/util/ui"
 )
 
 type TaskCommand struct {

@@ -7,9 +7,9 @@ import (
 	"os"
 	"path/filepath"
 
-	"code.cloudfoundry.org/cli/v9/cf/errors"
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
-	"code.cloudfoundry.org/cli/v9/util/generic"
+	"code.dash.sh/cli/v9/cf/errors"
+	. "code.dash.sh/cli/v9/cf/i18n"
+	"code.dash.sh/cli/v9/util/generic"
 	"gopkg.in/yaml.v2"
 )
 

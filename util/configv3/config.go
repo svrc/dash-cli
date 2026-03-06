@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"strconv"
 
-	"code.cloudfoundry.org/cli/v9/version"
+	"code.dash.sh/cli/v9/version"
 )
 
 //go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 . UserConfig

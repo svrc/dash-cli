@@ -4,8 +4,8 @@ import (
 	"errors"
 	"fmt"
 
-	. "code.cloudfoundry.org/cli/v9/command/translatableerror"
-	"code.cloudfoundry.org/cli/v9/command/translatableerror/translatableerrorfakes"
+	. "code.dash.sh/cli/v9/command/translatableerror"
+	"code.dash.sh/cli/v9/command/translatableerror/translatableerrorfakes"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

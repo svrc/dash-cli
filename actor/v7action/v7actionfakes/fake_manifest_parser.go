@@ -4,7 +4,7 @@ package v7actionfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/actor/v7action"
+	"code.dash.sh/cli/v9/actor/v7action"
 )
 
 type FakeManifestParser struct {

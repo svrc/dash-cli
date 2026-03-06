@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"runtime"
 
-	"code.cloudfoundry.org/cli/v9/api/uaa/internal"
+	"code.dash.sh/cli/v9/api/uaa/internal"
 )
 
 // Client is the UAA client

@@ -4,7 +4,7 @@ package coreconfigfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
 )
 
 type FakeEndpointRepository struct {

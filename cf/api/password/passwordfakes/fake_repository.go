@@ -4,7 +4,7 @@ package passwordfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/api/password"
+	"code.dash.sh/cli/v9/cf/api/password"
 )
 
 type FakeRepository struct {

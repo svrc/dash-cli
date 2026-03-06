@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/util/trace"
+	"code.dash.sh/cli/v9/util/trace"
 )
 
 // EnvOverride represents all the environment variables read by the CF CLI

@@ -4,7 +4,7 @@ package errorsfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/errors"
+	"code.dash.sh/cli/v9/cf/errors"
 )
 
 type FakeHTTPError struct {

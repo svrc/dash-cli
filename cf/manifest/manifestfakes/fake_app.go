@@ -5,8 +5,8 @@ import (
 	"io"
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/manifest"
-	"code.cloudfoundry.org/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/manifest"
+	"code.dash.sh/cli/v9/cf/models"
 )
 
 type FakeApp struct {

@@ -4,7 +4,7 @@ import (
     "encoding/json"
     "net/http"
 
-    "code.cloudfoundry.org/cli/v9/api/cfnetworking/networkerror"
+    "code.dash.sh/cli/v9/api/cfnetworking/networkerror"
 )
 
 // errorWrapper is the wrapper that converts responses with 4xx and 5xx status

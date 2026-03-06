@@ -6,8 +6,8 @@ import (
 	"runtime"
 	"strings"
 
-	. "code.cloudfoundry.org/cli/v9/api/cloudcontroller"
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccerror"
+	. "code.dash.sh/cli/v9/api/cloudcontroller"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccerror"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	. "github.com/onsi/gomega/ghttp"

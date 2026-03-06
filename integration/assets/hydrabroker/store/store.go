@@ -1,7 +1,7 @@
 package store
 
 import (
-	"code.cloudfoundry.org/cli/integration/assets/hydrabroker/database"
+	"code.dash.sh/cli/integration/assets/hydrabroker/database"
 )
 
 type BrokerID database.ID

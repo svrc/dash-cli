@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/actor/actionerror"
-	"code.cloudfoundry.org/cli/v9/util/configv3"
+	"code.dash.sh/cli/v9/actor/actionerror"
+	"code.dash.sh/cli/v9/util/configv3"
 )
 
 func (actor Actor) AddPluginRepository(repoName string, repoURL string) error {

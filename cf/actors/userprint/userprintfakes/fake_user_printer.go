@@ -4,7 +4,7 @@ package userprintfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/actors/userprint"
+	"code.dash.sh/cli/v9/cf/actors/userprint"
 )
 
 type FakeUserPrinter struct {

@@ -1,6 +1,6 @@
 package resources
 
-import "code.cloudfoundry.org/cli/v9/types"
+import "code.dash.sh/cli/v9/types"
 
 type Metadata struct {
 	Annotations map[string]types.NullString `json:"annotations,omitempty"`

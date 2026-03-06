@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/net"
+	"code.dash.sh/cli/v9/cf/net"
 )
 
 type FakeRequestDumperInterface struct {

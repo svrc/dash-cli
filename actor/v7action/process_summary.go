@@ -5,8 +5,8 @@ import (
 	"sort"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccv3/constant"
-	"code.cloudfoundry.org/cli/v9/resources"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
+	"code.dash.sh/cli/v9/resources"
 	log "github.com/sirupsen/logrus"
 )
 

@@ -1,8 +1,8 @@
 package command
 
 import (
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccversion"
-	"code.cloudfoundry.org/cli/v9/version"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccversion"
+	"code.dash.sh/cli/v9/version"
 	"github.com/blang/semver/v4"
 )
 

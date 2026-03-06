@@ -1,6 +1,6 @@
 package apifakes
 
-import "code.cloudfoundry.org/cli/v9/cf/errors"
+import "code.dash.sh/cli/v9/cf/errors"
 
 type OldFakePasswordRepo struct {
 	Score          string

@@ -3,12 +3,12 @@ package v7_test
 import (
 	"errors"
 
-	"code.cloudfoundry.org/cli/v9/actor/actionerror"
-	"code.cloudfoundry.org/cli/v9/command/commandfakes"
-	"code.cloudfoundry.org/cli/v9/command/translatableerror"
-	v7 "code.cloudfoundry.org/cli/v9/command/v7"
-	"code.cloudfoundry.org/cli/v9/command/v7/v7fakes"
-	"code.cloudfoundry.org/cli/v9/util/configv3"
+	"code.dash.sh/cli/v9/actor/actionerror"
+	"code.dash.sh/cli/v9/command/commandfakes"
+	"code.dash.sh/cli/v9/command/translatableerror"
+	v7 "code.dash.sh/cli/v9/command/v7"
+	"code.dash.sh/cli/v9/command/v7/v7fakes"
+	"code.dash.sh/cli/v9/util/configv3"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

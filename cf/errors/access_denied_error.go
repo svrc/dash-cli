@@ -1,6 +1,6 @@
 package errors
 
-import . "code.cloudfoundry.org/cli/v9/cf/i18n"
+import . "code.dash.sh/cli/v9/cf/i18n"
 
 type AccessDeniedError struct {
 }

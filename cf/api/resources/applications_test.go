@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/cf/api/resources"
-	"code.cloudfoundry.org/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/api/resources"
+	"code.dash.sh/cli/v9/cf/models"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

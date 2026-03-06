@@ -3,7 +3,7 @@ package pluginconfig
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/configuration"
+	"code.dash.sh/cli/v9/cf/configuration"
 )
 
 //go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 . PluginConfiguration

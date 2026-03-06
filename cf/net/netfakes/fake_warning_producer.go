@@ -4,7 +4,7 @@ package netfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/net"
+	"code.dash.sh/cli/v9/cf/net"
 )
 
 type FakeWarningProducer struct {

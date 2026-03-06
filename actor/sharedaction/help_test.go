@@ -1,9 +1,9 @@
 package sharedaction_test
 
 import (
-	"code.cloudfoundry.org/cli/v9/actor/actionerror"
-	. "code.cloudfoundry.org/cli/v9/actor/sharedaction"
-	"code.cloudfoundry.org/cli/v9/actor/sharedaction/sharedactionfakes"
+	"code.dash.sh/cli/v9/actor/actionerror"
+	. "code.dash.sh/cli/v9/actor/sharedaction"
+	"code.dash.sh/cli/v9/actor/sharedaction/sharedactionfakes"
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"

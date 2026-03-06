@@ -6,8 +6,8 @@ import (
 	"sync"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/cf/formatters"
-	"code.cloudfoundry.org/cli/v9/cf/terminal"
+	"code.dash.sh/cli/v9/cf/formatters"
+	"code.dash.sh/cli/v9/cf/terminal"
 )
 
 type ProgressReader struct {

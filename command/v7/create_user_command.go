@@ -3,10 +3,10 @@ package v7
 import (
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccv3/constant"
-	"code.cloudfoundry.org/cli/v9/api/uaa"
-	"code.cloudfoundry.org/cli/v9/command/flag"
-	"code.cloudfoundry.org/cli/v9/command/translatableerror"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
+	"code.dash.sh/cli/v9/api/uaa"
+	"code.dash.sh/cli/v9/command/flag"
+	"code.dash.sh/cli/v9/command/translatableerror"
 )
 
 type CreateUserCommand struct {

@@ -3,9 +3,9 @@ package requirements_test
 import (
 	"errors"
 
-	"code.cloudfoundry.org/cli/v9/cf/api/spaces/spacesfakes"
-	"code.cloudfoundry.org/cli/v9/cf/models"
-	. "code.cloudfoundry.org/cli/v9/cf/requirements"
+	"code.dash.sh/cli/v9/cf/api/spaces/spacesfakes"
+	"code.dash.sh/cli/v9/cf/models"
+	. "code.dash.sh/cli/v9/cf/requirements"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

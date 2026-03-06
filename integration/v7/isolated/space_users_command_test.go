@@ -8,8 +8,8 @@ import (
 	. "github.com/onsi/gomega/gbytes"
 	. "github.com/onsi/gomega/gexec"
 
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccversion"
-	"code.cloudfoundry.org/cli/v9/integration/helpers"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccversion"
+	"code.dash.sh/cli/v9/integration/helpers"
 )
 
 var _ = Describe("space-users command", func() {

@@ -5,10 +5,10 @@ import (
 	"sort"
 	"strconv"
 
-	"code.cloudfoundry.org/cli/v9/actor/v7action"
-	"code.cloudfoundry.org/cli/v9/command/flag"
-	"code.cloudfoundry.org/cli/v9/resources"
-	"code.cloudfoundry.org/cli/v9/util/ui"
+	"code.dash.sh/cli/v9/actor/v7action"
+	"code.dash.sh/cli/v9/command/flag"
+	"code.dash.sh/cli/v9/resources"
+	"code.dash.sh/cli/v9/util/ui"
 )
 
 const indent = "   "

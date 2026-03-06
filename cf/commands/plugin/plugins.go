@@ -4,14 +4,14 @@ import (
 	"fmt"
 	"sort"
 
-	"code.cloudfoundry.org/cli/v9/cf/commandregistry"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/pluginconfig"
-	"code.cloudfoundry.org/cli/v9/cf/flags"
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
-	"code.cloudfoundry.org/cli/v9/cf/requirements"
-	"code.cloudfoundry.org/cli/v9/cf/terminal"
-	"code.cloudfoundry.org/cli/v9/util"
-	"code.cloudfoundry.org/cli/v9/util/sorting"
+	"code.dash.sh/cli/v9/cf/commandregistry"
+	"code.dash.sh/cli/v9/cf/configuration/pluginconfig"
+	"code.dash.sh/cli/v9/cf/flags"
+	. "code.dash.sh/cli/v9/cf/i18n"
+	"code.dash.sh/cli/v9/cf/requirements"
+	"code.dash.sh/cli/v9/cf/terminal"
+	"code.dash.sh/cli/v9/util"
+	"code.dash.sh/cli/v9/util/sorting"
 )
 
 type Plugins struct {

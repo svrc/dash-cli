@@ -6,12 +6,12 @@ import (
 	"net/http/httptest"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
-	"code.cloudfoundry.org/cli/v9/cf/errors"
-	. "code.cloudfoundry.org/cli/v9/cf/net"
-	"code.cloudfoundry.org/cli/v9/cf/terminal/terminalfakes"
-	"code.cloudfoundry.org/cli/v9/cf/trace/tracefakes"
-	testconfig "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/configuration"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
+	"code.dash.sh/cli/v9/cf/errors"
+	. "code.dash.sh/cli/v9/cf/net"
+	"code.dash.sh/cli/v9/cf/terminal/terminalfakes"
+	"code.dash.sh/cli/v9/cf/trace/tracefakes"
+	testconfig "code.dash.sh/cli/v9/cf/util/testhelpers/configuration"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

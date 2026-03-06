@@ -8,9 +8,9 @@ import (
 	"strings"
 
 	clipr "code.cloudfoundry.org/cli-plugin-repo/web"
-	"code.cloudfoundry.org/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/models"
 
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
+	. "code.dash.sh/cli/v9/cf/i18n"
 )
 
 //go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 . PluginRepo

@@ -4,7 +4,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"code.cloudfoundry.org/cli/v9/cf/util/testhelpers/pluginbuilder"
+	"code.dash.sh/cli/v9/cf/util/testhelpers/pluginbuilder"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

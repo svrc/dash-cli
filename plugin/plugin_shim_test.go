@@ -4,9 +4,9 @@ import (
 	"os/exec"
 	"path/filepath"
 
-	"code.cloudfoundry.org/cli/v9/cf/util/testhelpers/rpcserver"
-	"code.cloudfoundry.org/cli/v9/cf/util/testhelpers/rpcserver/rpcserverfakes"
-	"code.cloudfoundry.org/cli/v9/plugin"
+	"code.dash.sh/cli/v9/cf/util/testhelpers/rpcserver"
+	"code.dash.sh/cli/v9/cf/util/testhelpers/rpcserver/rpcserverfakes"
+	"code.dash.sh/cli/v9/plugin"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	"github.com/onsi/gomega/gbytes"

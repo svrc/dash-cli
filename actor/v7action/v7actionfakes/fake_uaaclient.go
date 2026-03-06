@@ -4,9 +4,9 @@ package v7actionfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/actor/v7action"
-	"code.cloudfoundry.org/cli/v9/api/uaa"
-	"code.cloudfoundry.org/cli/v9/api/uaa/constant"
+	"code.dash.sh/cli/v9/actor/v7action"
+	"code.dash.sh/cli/v9/api/uaa"
+	"code.dash.sh/cli/v9/api/uaa/constant"
 )
 
 type FakeUAAClient struct {

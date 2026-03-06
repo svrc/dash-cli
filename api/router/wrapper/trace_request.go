@@ -1,8 +1,8 @@
 package wrapper
 
 import (
-	"code.cloudfoundry.org/cli/v9/api/router"
-	"code.cloudfoundry.org/cli/v9/api/shared"
+	"code.dash.sh/cli/v9/api/router"
+	"code.dash.sh/cli/v9/api/shared"
 )
 
 // RoutingTraceHeaderRequest is a wrapper that adds b3 trace headers to requests.

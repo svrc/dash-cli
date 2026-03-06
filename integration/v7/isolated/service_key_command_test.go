@@ -1,12 +1,12 @@
 package isolated
 
 import (
-	"code.cloudfoundry.org/cli/v9/integration/helpers/servicebrokerstub"
+	"code.dash.sh/cli/v9/integration/helpers/servicebrokerstub"
 	. "github.com/onsi/gomega/gexec"
 
 	. "github.com/onsi/gomega/gbytes"
 
-	"code.cloudfoundry.org/cli/v9/integration/helpers"
+	"code.dash.sh/cli/v9/integration/helpers"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

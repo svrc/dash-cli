@@ -4,9 +4,9 @@ package apifakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/api"
-	"code.cloudfoundry.org/cli/v9/cf/api/resources"
-	"code.cloudfoundry.org/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/api"
+	"code.dash.sh/cli/v9/cf/api/resources"
+	"code.dash.sh/cli/v9/cf/models"
 )
 
 type FakeServiceRepository struct {

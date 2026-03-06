@@ -4,7 +4,7 @@ package translatableerrorfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/command/translatableerror"
+	"code.dash.sh/cli/v9/command/translatableerror"
 )
 
 type FakeTranslatableError struct {

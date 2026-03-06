@@ -4,9 +4,9 @@ package v7fakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/actor/v7action"
-	v7 "code.cloudfoundry.org/cli/v9/command/v7"
-	"code.cloudfoundry.org/cli/v9/resources"
+	"code.dash.sh/cli/v9/actor/v7action"
+	v7 "code.dash.sh/cli/v9/command/v7"
+	"code.dash.sh/cli/v9/resources"
 )
 
 type FakeRevisionsActor struct {

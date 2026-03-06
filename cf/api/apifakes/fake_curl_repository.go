@@ -4,7 +4,7 @@ package apifakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/api"
+	"code.dash.sh/cli/v9/cf/api"
 )
 
 type FakeCurlRepository struct {

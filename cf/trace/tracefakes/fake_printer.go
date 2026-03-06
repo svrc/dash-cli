@@ -4,7 +4,7 @@ package tracefakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/trace"
+	"code.dash.sh/cli/v9/cf/trace"
 )
 
 type FakePrinter struct {

@@ -5,7 +5,7 @@ import (
 	"log"
 	"testing"
 
-	. "code.cloudfoundry.org/cli/v9/api/cfnetworking/cfnetv1"
+	. "code.dash.sh/cli/v9/api/cfnetworking/cfnetv1"
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"

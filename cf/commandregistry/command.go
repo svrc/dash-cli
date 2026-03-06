@@ -1,8 +1,8 @@
 package commandregistry
 
 import (
-	"code.cloudfoundry.org/cli/v9/cf/flags"
-	"code.cloudfoundry.org/cli/v9/cf/requirements"
+	"code.dash.sh/cli/v9/cf/flags"
+	"code.dash.sh/cli/v9/cf/requirements"
 )
 
 //go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 . Command

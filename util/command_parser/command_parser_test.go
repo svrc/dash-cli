@@ -3,10 +3,10 @@ package command_parser_test
 import (
 	"io"
 
-	"code.cloudfoundry.org/cli/v9/command/common"
-	"code.cloudfoundry.org/cli/v9/util/command_parser"
-	"code.cloudfoundry.org/cli/v9/util/configv3"
-	"code.cloudfoundry.org/cli/v9/util/ui"
+	"code.dash.sh/cli/v9/command/common"
+	"code.dash.sh/cli/v9/util/command_parser"
+	"code.dash.sh/cli/v9/util/configv3"
+	"code.dash.sh/cli/v9/util/ui"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

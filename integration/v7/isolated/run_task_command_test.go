@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"path"
 
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccversion"
-	"code.cloudfoundry.org/cli/v9/integration/helpers"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccversion"
+	"code.dash.sh/cli/v9/integration/helpers"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	. "github.com/onsi/gomega/gbytes"

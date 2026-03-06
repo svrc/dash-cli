@@ -4,8 +4,8 @@ package cfnetv1fakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/api/cfnetworking"
-	"code.cloudfoundry.org/cli/v9/api/cfnetworking/cfnetv1"
+	"code.dash.sh/cli/v9/api/cfnetworking"
+	"code.dash.sh/cli/v9/api/cfnetworking/cfnetv1"
 )
 
 type FakeConnectionWrapper struct {

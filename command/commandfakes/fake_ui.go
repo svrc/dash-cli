@@ -6,8 +6,8 @@ import (
 	"sync"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/command"
-	"code.cloudfoundry.org/cli/v9/util/ui"
+	"code.dash.sh/cli/v9/command"
+	"code.dash.sh/cli/v9/util/ui"
 )
 
 type FakeUI struct {

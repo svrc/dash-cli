@@ -4,9 +4,9 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller"
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccv3/internal"
-	"code.cloudfoundry.org/cli/v9/resources"
+	"code.dash.sh/cli/v9/api/cloudcontroller"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/internal"
+	"code.dash.sh/cli/v9/resources"
 )
 
 type SharedOrgs struct {

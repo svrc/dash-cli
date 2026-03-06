@@ -4,8 +4,8 @@ package commonfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/actor/sharedaction"
-	"code.cloudfoundry.org/cli/v9/command/common"
+	"code.dash.sh/cli/v9/actor/sharedaction"
+	"code.dash.sh/cli/v9/command/common"
 )
 
 type FakeHelpActor struct {

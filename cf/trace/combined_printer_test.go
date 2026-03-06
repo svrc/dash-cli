@@ -1,9 +1,9 @@
 package trace_test
 
 import (
-	. "code.cloudfoundry.org/cli/v9/cf/trace"
+	. "code.dash.sh/cli/v9/cf/trace"
 
-	"code.cloudfoundry.org/cli/v9/cf/trace/tracefakes"
+	"code.dash.sh/cli/v9/cf/trace/tracefakes"
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"

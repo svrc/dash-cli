@@ -3,10 +3,10 @@ package requirements
 import (
 	"errors"
 
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
 	"github.com/blang/semver/v4"
 
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
+	. "code.dash.sh/cli/v9/cf/i18n"
 )
 
 type MinAPIVersionRequirement struct {

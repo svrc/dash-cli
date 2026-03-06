@@ -6,7 +6,7 @@ import (
 	"net/url"
 	"testing"
 
-	"code.cloudfoundry.org/cli/v9/api/router"
+	"code.dash.sh/cli/v9/api/router"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	. "github.com/onsi/gomega/ghttp"

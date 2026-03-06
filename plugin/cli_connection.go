@@ -8,7 +8,7 @@ import (
 	"os"
 	"time"
 
-	plugin_models "code.cloudfoundry.org/cli/v9/plugin/models"
+	plugin_models "code.dash.sh/cli/v9/plugin/models"
 )
 
 type cliConnection struct {

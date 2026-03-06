@@ -3,9 +3,9 @@ package logs_test
 import (
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/actor/sharedaction"
-	"code.cloudfoundry.org/cli/v9/cf/api/logs"
-	"code.cloudfoundry.org/cli/v9/cf/api/logs/logsfakes"
+	"code.dash.sh/cli/v9/actor/sharedaction"
+	"code.dash.sh/cli/v9/cf/api/logs"
+	"code.dash.sh/cli/v9/cf/api/logs/logsfakes"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

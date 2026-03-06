@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"sync"
 
-	. "code.cloudfoundry.org/cli/integration/assets/hydrabroker/database"
+	. "code.dash.sh/cli/integration/assets/hydrabroker/database"
 	. "github.com/onsi/ginkgo"
 	. "github.com/onsi/gomega"
 )

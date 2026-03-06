@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/api/uaa"
+	"code.dash.sh/cli/v9/api/uaa"
 )
 
 type FakeConfig struct {

@@ -5,7 +5,7 @@ import (
 	"io"
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/util/clissh"
+	"code.dash.sh/cli/v9/util/clissh"
 	"golang.org/x/crypto/ssh"
 )
 

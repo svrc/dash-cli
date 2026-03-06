@@ -5,12 +5,12 @@ import (
 	"fmt"
 	"os"
 
-	plugin_transition "code.cloudfoundry.org/cli/v9/plugin/transition"
-	"code.cloudfoundry.org/cli/v9/util/configv3"
-	"code.cloudfoundry.org/cli/v9/util/ui"
+	plugin_transition "code.dash.sh/cli/v9/plugin/transition"
+	"code.dash.sh/cli/v9/util/configv3"
+	"code.dash.sh/cli/v9/util/ui"
 
-	"code.cloudfoundry.org/cli/v9/command/common"
-	"code.cloudfoundry.org/cli/v9/command/translatableerror"
+	"code.dash.sh/cli/v9/command/common"
+	"code.dash.sh/cli/v9/command/translatableerror"
 )
 
 var ErrFailed = errors.New("command failed")

@@ -3,11 +3,11 @@ package v7
 import (
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/resources"
+	"code.dash.sh/cli/v9/resources"
 
-	"code.cloudfoundry.org/cli/v9/actor/v7action"
-	"code.cloudfoundry.org/cli/v9/types"
-	"code.cloudfoundry.org/cli/v9/util/ui"
+	"code.dash.sh/cli/v9/actor/v7action"
+	"code.dash.sh/cli/v9/types"
+	"code.dash.sh/cli/v9/util/ui"
 )
 
 type ServicesCommand struct {

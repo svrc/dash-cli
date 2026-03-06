@@ -4,7 +4,7 @@ import (
 	"errors"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/api/uaa/constant"
+	"code.dash.sh/cli/v9/api/uaa/constant"
 )
 
 type OauthTokenCommand struct {

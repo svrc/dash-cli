@@ -4,7 +4,7 @@ package cloudcontrollerfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller"
+	"code.dash.sh/cli/v9/api/cloudcontroller"
 )
 
 type FakeConnection struct {

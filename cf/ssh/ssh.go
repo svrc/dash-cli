@@ -19,10 +19,10 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
-	"code.cloudfoundry.org/cli/v9/cf/models"
-	"code.cloudfoundry.org/cli/v9/cf/ssh/options"
-	"code.cloudfoundry.org/cli/v9/cf/ssh/sigwinch"
-	"code.cloudfoundry.org/cli/v9/cf/ssh/terminal"
+	"code.dash.sh/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/ssh/options"
+	"code.dash.sh/cli/v9/cf/ssh/sigwinch"
+	"code.dash.sh/cli/v9/cf/ssh/terminal"
 	"github.com/moby/term"
 )
 

@@ -4,8 +4,8 @@ package featureflagsfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/api/featureflags"
-	"code.cloudfoundry.org/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/api/featureflags"
+	"code.dash.sh/cli/v9/cf/models"
 )
 
 type FakeFeatureFlagRepository struct {

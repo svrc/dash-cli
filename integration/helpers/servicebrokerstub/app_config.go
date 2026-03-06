@@ -7,8 +7,8 @@ import (
 	"io"
 	"net/http"
 
-	"code.cloudfoundry.org/cli/integration/assets/hydrabroker/config"
-	"code.cloudfoundry.org/cli/v9/integration/helpers"
+	"code.dash.sh/cli/integration/assets/hydrabroker/config"
+	"code.dash.sh/cli/v9/integration/helpers"
 	. "github.com/onsi/gomega"
 )
 

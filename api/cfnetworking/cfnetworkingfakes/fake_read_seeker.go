@@ -4,7 +4,7 @@ package cfnetworkingfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/api/cfnetworking"
+	"code.dash.sh/cli/v9/api/cfnetworking"
 )
 
 type FakeReadSeeker struct {

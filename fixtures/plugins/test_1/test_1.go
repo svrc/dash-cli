@@ -12,7 +12,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"code.cloudfoundry.org/cli/v9/plugin"
+	"code.dash.sh/cli/v9/plugin"
 )
 
 type Test1 struct {

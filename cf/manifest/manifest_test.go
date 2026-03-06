@@ -4,12 +4,12 @@ import (
 	"runtime"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/cf/manifest"
-	"code.cloudfoundry.org/cli/v9/util/generic"
+	"code.dash.sh/cli/v9/cf/manifest"
+	"code.dash.sh/cli/v9/util/generic"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 
-	. "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/matchers"
+	. "code.dash.sh/cli/v9/cf/util/testhelpers/matchers"
 )
 
 func NewManifest(path string, data generic.Map) (m *manifest.Manifest) {

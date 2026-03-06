@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccerror"
-	"code.cloudfoundry.org/cli/v9/util"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccerror"
+	"code.dash.sh/cli/v9/util"
 )
 
 // Config is for configuring a CloudControllerConnection.

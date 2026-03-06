@@ -4,8 +4,8 @@ import (
 	"path"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/i18n/resources"
-	"code.cloudfoundry.org/cli/v9/util/ui"
+	"code.dash.sh/cli/v9/i18n/resources"
+	"code.dash.sh/cli/v9/util/ui"
 )
 
 const resourceSuffix = ".all.json"

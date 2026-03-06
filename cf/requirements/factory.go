@@ -1,8 +1,8 @@
 package requirements
 
 import (
-	"code.cloudfoundry.org/cli/v9/cf/api"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
+	"code.dash.sh/cli/v9/cf/api"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
 	"github.com/blang/semver/v4"
 )
 

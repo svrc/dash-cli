@@ -3,7 +3,7 @@ package flag
 import (
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/resources"
+	"code.dash.sh/cli/v9/resources"
 	flags "github.com/jessevdk/go-flags"
 )
 

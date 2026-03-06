@@ -4,7 +4,7 @@ package wrapperfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/api/uaa/wrapper"
+	"code.dash.sh/cli/v9/api/uaa/wrapper"
 )
 
 type FakeTokenCache struct {

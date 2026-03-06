@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/actor/sharedaction"
+	"code.dash.sh/cli/v9/actor/sharedaction"
 	"github.com/SermoDigital/jose/jws"
 )
 

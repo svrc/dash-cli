@@ -2,9 +2,9 @@
 package v7action
 
 import (
-	"code.cloudfoundry.org/cli/v9/api/uaa/constant"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
-	"code.cloudfoundry.org/cli/v9/util/configv3"
+	"code.dash.sh/cli/v9/api/uaa/constant"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
+	"code.dash.sh/cli/v9/util/configv3"
 	"code.cloudfoundry.org/clock"
 )
 

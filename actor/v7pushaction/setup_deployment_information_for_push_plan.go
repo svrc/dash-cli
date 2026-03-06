@@ -1,10 +1,10 @@
 package v7pushaction
 
 import (
-    "code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccv3/constant"
-	"code.cloudfoundry.org/cli/v9/cf/errors"
-	"code.cloudfoundry.org/cli/v9/command/flag"
-	"code.cloudfoundry.org/cli/v9/types"
+    "code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
+	"code.dash.sh/cli/v9/cf/errors"
+	"code.dash.sh/cli/v9/command/flag"
+	"code.dash.sh/cli/v9/types"
 )
 
 func SetupDeploymentInformationForPushPlan(pushPlan PushPlan, overrides FlagOverrides) (PushPlan, error) {

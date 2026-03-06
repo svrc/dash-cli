@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/api/cfnetworking"
+	"code.dash.sh/cli/v9/api/cfnetworking"
 )
 
 // RequestLoggerOutput is the interface for displaying logs

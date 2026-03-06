@@ -3,8 +3,8 @@ package coreconfig
 import (
 	"encoding/json"
 
-	"code.cloudfoundry.org/cli/v9/cf/models"
-	"code.cloudfoundry.org/cli/v9/util/configv3"
+	"code.dash.sh/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/util/configv3"
 )
 
 type AuthPromptType string

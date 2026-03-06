@@ -4,12 +4,12 @@ import (
 	"context"
 	"fmt"
 
-	"code.cloudfoundry.org/cli/v9/actor/sharedaction"
-	"code.cloudfoundry.org/cli/v9/actor/v7action"
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccv3/constant"
-	"code.cloudfoundry.org/cli/v9/command"
-	"code.cloudfoundry.org/cli/v9/resources"
-	"code.cloudfoundry.org/cli/v9/util/configv3"
+	"code.dash.sh/cli/v9/actor/sharedaction"
+	"code.dash.sh/cli/v9/actor/v7action"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
+	"code.dash.sh/cli/v9/command"
+	"code.dash.sh/cli/v9/resources"
+	"code.dash.sh/cli/v9/util/configv3"
 )
 
 /*

@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"strconv"
 
-	"code.cloudfoundry.org/cli/v9/actor/cfnetworkingaction"
-	"code.cloudfoundry.org/cli/v9/command"
-	"code.cloudfoundry.org/cli/v9/command/v7/shared"
-	"code.cloudfoundry.org/cli/v9/util/ui"
+	"code.dash.sh/cli/v9/actor/cfnetworkingaction"
+	"code.dash.sh/cli/v9/command"
+	"code.dash.sh/cli/v9/command/v7/shared"
+	"code.dash.sh/cli/v9/util/ui"
 )
 
 //go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 . NetworkPoliciesActor

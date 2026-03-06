@@ -1,8 +1,8 @@
 package commandregistry_test
 
 import (
-	"code.cloudfoundry.org/cli/v9/cf/commandregistry"
-	"code.cloudfoundry.org/cli/v9/cf/trace/tracefakes"
+	"code.dash.sh/cli/v9/cf/commandregistry"
+	"code.dash.sh/cli/v9/cf/trace/tracefakes"
 
 	"os"
 

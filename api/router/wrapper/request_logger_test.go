@@ -8,10 +8,10 @@ import (
 	"net/url"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/api/router"
-	"code.cloudfoundry.org/cli/v9/api/router/routerfakes"
-	. "code.cloudfoundry.org/cli/v9/api/router/wrapper"
-	"code.cloudfoundry.org/cli/v9/api/router/wrapper/wrapperfakes"
+	"code.dash.sh/cli/v9/api/router"
+	"code.dash.sh/cli/v9/api/router/routerfakes"
+	. "code.dash.sh/cli/v9/api/router/wrapper"
+	"code.dash.sh/cli/v9/api/router/wrapper/wrapperfakes"
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"

@@ -3,15 +3,15 @@ package serviceaccess
 import (
 	"fmt"
 
-	"code.cloudfoundry.org/cli/v9/cf/actors"
-	"code.cloudfoundry.org/cli/v9/cf/api/authentication"
-	"code.cloudfoundry.org/cli/v9/cf/commandregistry"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
-	"code.cloudfoundry.org/cli/v9/cf/flags"
-	"code.cloudfoundry.org/cli/v9/cf/requirements"
-	"code.cloudfoundry.org/cli/v9/cf/terminal"
+	"code.dash.sh/cli/v9/cf/actors"
+	"code.dash.sh/cli/v9/cf/api/authentication"
+	"code.dash.sh/cli/v9/cf/commandregistry"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
+	"code.dash.sh/cli/v9/cf/flags"
+	"code.dash.sh/cli/v9/cf/requirements"
+	"code.dash.sh/cli/v9/cf/terminal"
 
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
+	. "code.dash.sh/cli/v9/cf/i18n"
 )
 
 type EnableServiceAccess struct {

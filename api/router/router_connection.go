@@ -10,9 +10,9 @@ import (
 	"net/url"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccerror"
-	"code.cloudfoundry.org/cli/v9/api/router/routererror"
-	"code.cloudfoundry.org/cli/v9/util"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccerror"
+	"code.dash.sh/cli/v9/api/router/routererror"
+	"code.dash.sh/cli/v9/util"
 )
 
 // ConnectionConfig is for configuring the RouterConnection

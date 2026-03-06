@@ -3,9 +3,9 @@ package servicebrokerstub
 import (
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/integration/helpers"
+	"code.dash.sh/cli/v9/integration/helpers"
 
-	"code.cloudfoundry.org/cli/integration/assets/hydrabroker/config"
+	"code.dash.sh/cli/integration/assets/hydrabroker/config"
 )
 
 type ServiceAccessConfig struct {

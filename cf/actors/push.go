@@ -9,11 +9,11 @@ import (
 
     "errors"
 
-    "code.cloudfoundry.org/cli/v9/cf/api/applicationbits"
-	"code.cloudfoundry.org/cli/v9/cf/api/resources"
-	"code.cloudfoundry.org/cli/v9/cf/appfiles"
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
-	"code.cloudfoundry.org/cli/v9/cf/models"
+    "code.dash.sh/cli/v9/cf/api/applicationbits"
+	"code.dash.sh/cli/v9/cf/api/resources"
+	"code.dash.sh/cli/v9/cf/appfiles"
+	. "code.dash.sh/cli/v9/cf/i18n"
+	"code.dash.sh/cli/v9/cf/models"
 	"code.cloudfoundry.org/gofileutils/fileutils"
 )
 

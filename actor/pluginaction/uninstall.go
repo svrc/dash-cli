@@ -5,7 +5,7 @@ import (
 	"os/exec"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/actor/actionerror"
+	"code.dash.sh/cli/v9/actor/actionerror"
 )
 
 //go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 . PluginUninstaller

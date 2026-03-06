@@ -4,11 +4,11 @@ import (
 	"path/filepath"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/cf/commandregistry"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/confighelpers"
-	"code.cloudfoundry.org/cli/v9/cf/help"
+	"code.dash.sh/cli/v9/cf/commandregistry"
+	"code.dash.sh/cli/v9/cf/configuration/confighelpers"
+	"code.dash.sh/cli/v9/cf/help"
 
-	"code.cloudfoundry.org/cli/v9/cf/util/testhelpers/io"
+	"code.dash.sh/cli/v9/cf/util/testhelpers/io"
 
 	"os"
 

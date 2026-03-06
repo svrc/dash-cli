@@ -1,6 +1,6 @@
 package ccv3
 
-import "code.cloudfoundry.org/cli/v9/resources"
+import "code.dash.sh/cli/v9/resources"
 
 type IncludedResources struct {
 	Users            []resources.User            `json:"users,omitempty"`

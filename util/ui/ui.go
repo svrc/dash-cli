@@ -15,8 +15,8 @@ import (
 	"sync"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/command/translatableerror"
-	"code.cloudfoundry.org/cli/v9/util/configv3"
+	"code.dash.sh/cli/v9/command/translatableerror"
+	"code.dash.sh/cli/v9/util/configv3"
 	"github.com/fatih/color"
 	runewidth "github.com/mattn/go-runewidth"
 	"github.com/vito/go-interact/interact"

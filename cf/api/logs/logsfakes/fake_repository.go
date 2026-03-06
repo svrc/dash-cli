@@ -4,7 +4,7 @@ package logsfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/api/logs"
+	"code.dash.sh/cli/v9/cf/api/logs"
 )
 
 type FakeRepository struct {

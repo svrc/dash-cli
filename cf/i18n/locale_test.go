@@ -1,7 +1,7 @@
 package i18n_test
 
 import (
-	"code.cloudfoundry.org/cli/v9/cf/i18n"
+	"code.dash.sh/cli/v9/cf/i18n"
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"

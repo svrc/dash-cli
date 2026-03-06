@@ -1,4 +1,4 @@
-module code.cloudfoundry.org/cli/integration/assets/hydrabroker
+module code.dash.sh/cli/integration/assets/hydrabroker
 
 go 1.25
 

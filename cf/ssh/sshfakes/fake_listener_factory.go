@@ -5,7 +5,7 @@ import (
 	"net"
 	"sync"
 
-	sshCmd "code.cloudfoundry.org/cli/v9/cf/ssh"
+	sshCmd "code.dash.sh/cli/v9/cf/ssh"
 )
 
 type FakeListenerFactory struct {

@@ -5,7 +5,7 @@ import (
 	"io"
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/actor/v7pushaction"
+	"code.dash.sh/cli/v9/actor/v7pushaction"
 )
 
 type FakeProgressBar struct {

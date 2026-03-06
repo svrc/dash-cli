@@ -1,7 +1,7 @@
 package downloader
 
 import (
-	"code.cloudfoundry.org/cli/v9/util"
+	"code.dash.sh/cli/v9/util"
 	"fmt"
 	"io"
 	"net/http"

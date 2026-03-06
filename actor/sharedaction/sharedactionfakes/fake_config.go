@@ -4,7 +4,7 @@ package sharedactionfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/actor/sharedaction"
+	"code.dash.sh/cli/v9/actor/sharedaction"
 )
 
 type FakeConfig struct {

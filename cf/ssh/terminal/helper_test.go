@@ -1,7 +1,7 @@
 package terminal_test
 
 import (
-	"code.cloudfoundry.org/cli/v9/cf/ssh/terminal"
+	"code.dash.sh/cli/v9/cf/ssh/terminal"
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"

@@ -1,7 +1,7 @@
 package generic_test
 
 import (
-	. "code.cloudfoundry.org/cli/v9/util/generic"
+	. "code.dash.sh/cli/v9/util/generic"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

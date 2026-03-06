@@ -5,10 +5,10 @@ import (
 	"io"
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/actor/sharedaction"
-	"code.cloudfoundry.org/cli/v9/actor/v7action"
-	"code.cloudfoundry.org/cli/v9/actor/v7pushaction"
-	"code.cloudfoundry.org/cli/v9/resources"
+	"code.dash.sh/cli/v9/actor/sharedaction"
+	"code.dash.sh/cli/v9/actor/v7action"
+	"code.dash.sh/cli/v9/actor/v7pushaction"
+	"code.dash.sh/cli/v9/resources"
 )
 
 type FakeV7Actor struct {

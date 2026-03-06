@@ -9,7 +9,7 @@ package main
 import (
 	"fmt"
 
-	"code.cloudfoundry.org/cli/v9/plugin"
+	"code.dash.sh/cli/v9/plugin"
 )
 
 type Interactive struct{}

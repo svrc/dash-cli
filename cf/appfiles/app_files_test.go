@@ -7,10 +7,10 @@ import (
 	"runtime"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/cf/appfiles"
+	"code.dash.sh/cli/v9/cf/appfiles"
 	uuid "github.com/nu7hatch/gouuid"
 
-	"code.cloudfoundry.org/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/models"
 	"code.cloudfoundry.org/gofileutils/fileutils"
 
 	. "github.com/onsi/ginkgo/v2"

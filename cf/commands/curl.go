@@ -10,17 +10,17 @@ import (
 	"path/filepath"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/cf/flagcontext"
-	"code.cloudfoundry.org/cli/v9/cf/flags"
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
+	"code.dash.sh/cli/v9/cf/flagcontext"
+	"code.dash.sh/cli/v9/cf/flags"
+	. "code.dash.sh/cli/v9/cf/i18n"
 
-	"code.cloudfoundry.org/cli/v9/cf/api"
-	"code.cloudfoundry.org/cli/v9/cf/commandregistry"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
-	cfErrors "code.cloudfoundry.org/cli/v9/cf/errors"
-	"code.cloudfoundry.org/cli/v9/cf/requirements"
-	"code.cloudfoundry.org/cli/v9/cf/terminal"
-	"code.cloudfoundry.org/cli/v9/cf/trace"
+	"code.dash.sh/cli/v9/cf/api"
+	"code.dash.sh/cli/v9/cf/commandregistry"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
+	cfErrors "code.dash.sh/cli/v9/cf/errors"
+	"code.dash.sh/cli/v9/cf/requirements"
+	"code.dash.sh/cli/v9/cf/terminal"
+	"code.dash.sh/cli/v9/cf/trace"
 )
 
 type Curl struct {

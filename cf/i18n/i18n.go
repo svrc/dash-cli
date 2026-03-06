@@ -1,6 +1,6 @@
 package i18n
 
-import "code.cloudfoundry.org/cli/v9/util/ui"
+import "code.dash.sh/cli/v9/util/ui"
 
 var T ui.TranslateFunc
 

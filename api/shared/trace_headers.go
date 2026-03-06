@@ -3,7 +3,7 @@ package shared
 import (
 	"net/http"
 
-	"code.cloudfoundry.org/cli/v9/util/trace"
+	"code.dash.sh/cli/v9/util/trace"
 )
 
 const (

@@ -5,11 +5,11 @@ import (
 	"strings"
 
 	clipr "code.cloudfoundry.org/cli-plugin-repo/web"
-	"code.cloudfoundry.org/cli/v9/cf/actors/pluginrepo"
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
-	"code.cloudfoundry.org/cli/v9/cf/models"
-	"code.cloudfoundry.org/cli/v9/cf/terminal"
-	"code.cloudfoundry.org/cli/v9/util"
+	"code.dash.sh/cli/v9/cf/actors/pluginrepo"
+	. "code.dash.sh/cli/v9/cf/i18n"
+	"code.dash.sh/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/terminal"
+	"code.dash.sh/cli/v9/util"
 )
 
 type pluginInstallerWithRepo struct {

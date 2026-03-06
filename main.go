@@ -7,13 +7,13 @@ import (
 	"fmt"
 	"os"
 
-	"code.cloudfoundry.org/cli/v9/cf/cmd"
-	"code.cloudfoundry.org/cli/v9/command/common"
-	"code.cloudfoundry.org/cli/v9/util/command_parser"
-	"code.cloudfoundry.org/cli/v9/util/configv3"
-	"code.cloudfoundry.org/cli/v9/util/panichandler"
-	plugin_util "code.cloudfoundry.org/cli/v9/util/plugin"
-	"code.cloudfoundry.org/cli/v9/util/ui"
+	"code.dash.sh/cli/v9/cf/cmd"
+	"code.dash.sh/cli/v9/command/common"
+	"code.dash.sh/cli/v9/util/command_parser"
+	"code.dash.sh/cli/v9/util/configv3"
+	"code.dash.sh/cli/v9/util/panichandler"
+	plugin_util "code.dash.sh/cli/v9/util/plugin"
+	"code.dash.sh/cli/v9/util/ui"
 )
 
 func main() {

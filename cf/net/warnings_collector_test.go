@@ -3,9 +3,9 @@ package net_test
 import (
 	"os"
 
-	"code.cloudfoundry.org/cli/v9/cf/net"
-	"code.cloudfoundry.org/cli/v9/cf/net/netfakes"
-	"code.cloudfoundry.org/cli/v9/cf/terminal/terminalfakes"
+	"code.dash.sh/cli/v9/cf/net"
+	"code.dash.sh/cli/v9/cf/net/netfakes"
+	"code.dash.sh/cli/v9/cf/terminal/terminalfakes"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

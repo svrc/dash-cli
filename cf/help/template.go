@@ -1,6 +1,6 @@
 package help
 
-import . "code.cloudfoundry.org/cli/v9/cf/i18n"
+import . "code.dash.sh/cli/v9/cf/i18n"
 
 func GetHelpTemplate() string {
 	return `{{.Title "` + T("NAME:") + `"}}

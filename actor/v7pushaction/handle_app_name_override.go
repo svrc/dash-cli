@@ -1,9 +1,9 @@
 package v7pushaction
 
 import (
-	"code.cloudfoundry.org/cli/v9/cf/errors"
-	"code.cloudfoundry.org/cli/v9/command/translatableerror"
-	"code.cloudfoundry.org/cli/v9/util/manifestparser"
+	"code.dash.sh/cli/v9/cf/errors"
+	"code.dash.sh/cli/v9/command/translatableerror"
+	"code.dash.sh/cli/v9/util/manifestparser"
 )
 
 func HandleAppNameOverride(manifest manifestparser.Manifest, overrides FlagOverrides) (manifestparser.Manifest, error) {

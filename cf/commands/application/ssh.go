@@ -8,17 +8,17 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
-	"code.cloudfoundry.org/cli/v9/cf/commandregistry"
-	"code.cloudfoundry.org/cli/v9/cf/commands"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
-	"code.cloudfoundry.org/cli/v9/cf/flags"
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
-	"code.cloudfoundry.org/cli/v9/cf/net"
-	"code.cloudfoundry.org/cli/v9/cf/requirements"
-	sshCmd "code.cloudfoundry.org/cli/v9/cf/ssh"
-	"code.cloudfoundry.org/cli/v9/cf/ssh/options"
-	sshTerminal "code.cloudfoundry.org/cli/v9/cf/ssh/terminal"
-	"code.cloudfoundry.org/cli/v9/cf/terminal"
+	"code.dash.sh/cli/v9/cf/commandregistry"
+	"code.dash.sh/cli/v9/cf/commands"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
+	"code.dash.sh/cli/v9/cf/flags"
+	. "code.dash.sh/cli/v9/cf/i18n"
+	"code.dash.sh/cli/v9/cf/net"
+	"code.dash.sh/cli/v9/cf/requirements"
+	sshCmd "code.dash.sh/cli/v9/cf/ssh"
+	"code.dash.sh/cli/v9/cf/ssh/options"
+	sshTerminal "code.dash.sh/cli/v9/cf/ssh/terminal"
+	"code.dash.sh/cli/v9/cf/terminal"
 )
 
 type SSH struct {

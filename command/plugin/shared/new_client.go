@@ -1,9 +1,9 @@
 package shared
 
 import (
-	"code.cloudfoundry.org/cli/v9/api/plugin"
-	"code.cloudfoundry.org/cli/v9/api/plugin/wrapper"
-	"code.cloudfoundry.org/cli/v9/command"
+	"code.dash.sh/cli/v9/api/plugin"
+	"code.dash.sh/cli/v9/api/plugin/wrapper"
+	"code.dash.sh/cli/v9/command"
 )
 
 // NewClient creates a new V2 Cloud Controller client and UAA client using the

@@ -4,7 +4,7 @@ package pluginconfigfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/configuration/pluginconfig"
+	"code.dash.sh/cli/v9/cf/configuration/pluginconfig"
 )
 
 type FakePluginConfiguration struct {

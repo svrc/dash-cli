@@ -4,7 +4,7 @@ package rpcfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/plugin/rpc"
+	"code.dash.sh/cli/v9/plugin/rpc"
 )
 
 type FakeTerminalOutputSwitch struct {

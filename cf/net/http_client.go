@@ -10,8 +10,8 @@ import (
 	"net/url"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/cf/errors"
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
+	"code.dash.sh/cli/v9/cf/errors"
+	. "code.dash.sh/cli/v9/cf/i18n"
 	"golang.org/x/net/websocket"
 )
 

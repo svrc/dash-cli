@@ -3,11 +3,11 @@ package rpc_test
 import (
 	"os"
 
-	"code.cloudfoundry.org/cli/v9/cf/commandregistry"
-	"code.cloudfoundry.org/cli/v9/cf/terminal/terminalfakes"
-	"code.cloudfoundry.org/cli/v9/cf/trace/tracefakes"
-	. "code.cloudfoundry.org/cli/v9/plugin/rpc"
-	. "code.cloudfoundry.org/cli/v9/plugin/rpc/fakecommand"
+	"code.dash.sh/cli/v9/cf/commandregistry"
+	"code.dash.sh/cli/v9/cf/terminal/terminalfakes"
+	"code.dash.sh/cli/v9/cf/trace/tracefakes"
+	. "code.dash.sh/cli/v9/plugin/rpc"
+	. "code.dash.sh/cli/v9/plugin/rpc/fakecommand"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

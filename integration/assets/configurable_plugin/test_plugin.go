@@ -5,7 +5,7 @@ import (
 	"os"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/plugin"
+	"code.dash.sh/cli/v9/plugin"
 	"github.com/blang/semver/v4"
 )
 

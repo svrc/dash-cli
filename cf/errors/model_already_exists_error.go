@@ -3,7 +3,7 @@ package errors
 import (
 	"fmt"
 
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
+	. "code.dash.sh/cli/v9/cf/i18n"
 )
 
 type ModelAlreadyExistsError struct {

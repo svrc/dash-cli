@@ -1,8 +1,8 @@
 package store
 
 import (
-	"code.cloudfoundry.org/cli/integration/assets/hydrabroker/config"
-	"code.cloudfoundry.org/cli/integration/assets/hydrabroker/database"
+	"code.dash.sh/cli/integration/assets/hydrabroker/config"
+	"code.dash.sh/cli/integration/assets/hydrabroker/database"
 )
 
 func (st *Store) CreateBroker(cfg config.BrokerConfiguration) BrokerID {

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller"
+	"code.dash.sh/cli/v9/api/cloudcontroller"
 )
 
 type RouteDestinationApp struct {

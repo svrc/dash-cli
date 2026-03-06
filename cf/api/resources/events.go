@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
-	"code.cloudfoundry.org/cli/v9/cf/models"
-	"code.cloudfoundry.org/cli/v9/util/generic"
+	. "code.dash.sh/cli/v9/cf/i18n"
+	"code.dash.sh/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/util/generic"
 )
 
 type EventResource interface {

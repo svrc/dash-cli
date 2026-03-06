@@ -9,8 +9,8 @@ import (
 
 	"os"
 
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
-	term "code.cloudfoundry.org/cli/v9/cf/terminal"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
+	term "code.dash.sh/cli/v9/cf/terminal"
 )
 
 type FakeUI struct {

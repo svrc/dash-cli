@@ -1,10 +1,10 @@
 package actors
 
 import (
-	"code.cloudfoundry.org/cli/v9/cf/actors/brokerbuilder"
-	"code.cloudfoundry.org/cli/v9/cf/actors/servicebuilder"
-	"code.cloudfoundry.org/cli/v9/cf/api/organizations"
-	"code.cloudfoundry.org/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/actors/brokerbuilder"
+	"code.dash.sh/cli/v9/cf/actors/servicebuilder"
+	"code.dash.sh/cli/v9/cf/api/organizations"
+	"code.dash.sh/cli/v9/cf/models"
 )
 
 //go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 . ServiceActor

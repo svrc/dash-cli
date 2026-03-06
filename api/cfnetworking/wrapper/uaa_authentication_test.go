@@ -6,14 +6,14 @@ import (
 	"net/http"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/api/cfnetworking"
-	"code.cloudfoundry.org/cli/v9/api/cfnetworking/cfnetworkingfakes"
-	. "code.cloudfoundry.org/cli/v9/api/cfnetworking/wrapper"
-	"code.cloudfoundry.org/cli/v9/api/cfnetworking/wrapper/util"
-	"code.cloudfoundry.org/cli/v9/api/cfnetworking/wrapper/wrapperfakes"
-	"code.cloudfoundry.org/cli/v9/api/uaa"
+	"code.dash.sh/cli/v9/api/cfnetworking"
+	"code.dash.sh/cli/v9/api/cfnetworking/cfnetworkingfakes"
+	. "code.dash.sh/cli/v9/api/cfnetworking/wrapper"
+	"code.dash.sh/cli/v9/api/cfnetworking/wrapper/util"
+	"code.dash.sh/cli/v9/api/cfnetworking/wrapper/wrapperfakes"
+	"code.dash.sh/cli/v9/api/uaa"
 
-	"code.cloudfoundry.org/cli/v9/api/cfnetworking/networkerror"
+	"code.dash.sh/cli/v9/api/cfnetworking/networkerror"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

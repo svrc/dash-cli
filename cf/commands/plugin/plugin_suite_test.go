@@ -3,10 +3,10 @@ package plugin_test
 import (
 	"path/filepath"
 
-	"code.cloudfoundry.org/cli/v9/cf/commands/plugin"
-	"code.cloudfoundry.org/cli/v9/cf/i18n"
-	"code.cloudfoundry.org/cli/v9/cf/util/testhelpers/configuration"
-	"code.cloudfoundry.org/cli/v9/cf/util/testhelpers/pluginbuilder"
+	"code.dash.sh/cli/v9/cf/commands/plugin"
+	"code.dash.sh/cli/v9/cf/i18n"
+	"code.dash.sh/cli/v9/cf/util/testhelpers/configuration"
+	"code.dash.sh/cli/v9/cf/util/testhelpers/pluginbuilder"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 

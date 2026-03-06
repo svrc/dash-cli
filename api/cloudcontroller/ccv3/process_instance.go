@@ -5,10 +5,10 @@ import (
 	"strconv"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller"
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccv3/constant"
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccv3/internal"
-	"code.cloudfoundry.org/cli/v9/types"
+	"code.dash.sh/cli/v9/api/cloudcontroller"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/constant"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/internal"
+	"code.dash.sh/cli/v9/types"
 )
 
 // ProcessInstance represents a single process instance for a particular

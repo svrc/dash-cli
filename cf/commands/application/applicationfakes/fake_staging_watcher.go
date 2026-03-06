@@ -4,8 +4,8 @@ package applicationfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/commands/application"
-	"code.cloudfoundry.org/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/commands/application"
+	"code.dash.sh/cli/v9/cf/models"
 )
 
 type FakeStagingWatcher struct {

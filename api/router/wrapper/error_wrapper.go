@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"code.cloudfoundry.org/cli/v9/api/router"
-	"code.cloudfoundry.org/cli/v9/api/router/routererror"
+	"code.dash.sh/cli/v9/api/router"
+	"code.dash.sh/cli/v9/api/router/routererror"
 )
 
 const expiredTokenMessage = "Token is expired"

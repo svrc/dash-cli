@@ -4,8 +4,8 @@ package ccv3fakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller"
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccv3"
+	"code.dash.sh/cli/v9/api/cloudcontroller"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3"
 )
 
 type FakeConnectionWrapper struct {

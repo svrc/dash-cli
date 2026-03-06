@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"runtime"
 
-	"code.cloudfoundry.org/cli/v9/api/router/internal"
+	"code.dash.sh/cli/v9/api/router/internal"
 
 	"github.com/tedsuo/rata"
 )

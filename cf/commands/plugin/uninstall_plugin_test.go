@@ -4,17 +4,17 @@ import (
 	"os"
 	"path/filepath"
 
-	"code.cloudfoundry.org/cli/v9/cf/commandregistry"
-	"code.cloudfoundry.org/cli/v9/cf/configuration"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/confighelpers"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/pluginconfig"
-	"code.cloudfoundry.org/cli/v9/cf/requirements/requirementsfakes"
+	"code.dash.sh/cli/v9/cf/commandregistry"
+	"code.dash.sh/cli/v9/cf/configuration"
+	"code.dash.sh/cli/v9/cf/configuration/confighelpers"
+	"code.dash.sh/cli/v9/cf/configuration/pluginconfig"
+	"code.dash.sh/cli/v9/cf/requirements/requirementsfakes"
 	"code.cloudfoundry.org/gofileutils/fileutils"
 
-	testcmd "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/commands"
-	testterm "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/terminal"
+	testcmd "code.dash.sh/cli/v9/cf/util/testhelpers/commands"
+	testterm "code.dash.sh/cli/v9/cf/util/testhelpers/terminal"
 
-	. "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/matchers"
+	. "code.dash.sh/cli/v9/cf/util/testhelpers/matchers"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

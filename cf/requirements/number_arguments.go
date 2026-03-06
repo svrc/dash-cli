@@ -3,7 +3,7 @@ package requirements
 import (
 	"strings"
 
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
+	. "code.dash.sh/cli/v9/cf/i18n"
 )
 
 type NumberArguments struct {

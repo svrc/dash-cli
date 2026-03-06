@@ -3,8 +3,8 @@ package cfnetv1_test
 import (
 	"net/http"
 
-	. "code.cloudfoundry.org/cli/v9/api/cfnetworking/cfnetv1"
-	"code.cloudfoundry.org/cli/v9/api/cfnetworking/networkerror"
+	. "code.dash.sh/cli/v9/api/cfnetworking/cfnetv1"
+	"code.dash.sh/cli/v9/api/cfnetworking/networkerror"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	. "github.com/onsi/gomega/ghttp"

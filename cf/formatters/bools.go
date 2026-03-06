@@ -1,7 +1,7 @@
 package formatters
 
 import (
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
+	. "code.dash.sh/cli/v9/cf/i18n"
 )
 
 func Allowed(allowed bool) string {

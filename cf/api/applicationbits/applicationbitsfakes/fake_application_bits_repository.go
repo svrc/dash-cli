@@ -5,8 +5,8 @@ import (
 	"os"
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/api/applicationbits"
-	"code.cloudfoundry.org/cli/v9/cf/api/resources"
+	"code.dash.sh/cli/v9/cf/api/applicationbits"
+	"code.dash.sh/cli/v9/cf/api/resources"
 )
 
 type FakeApplicationBitsRepository struct {

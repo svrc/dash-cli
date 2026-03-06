@@ -1,9 +1,9 @@
 package ccv3
 
 import (
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccv3/internal"
-	"code.cloudfoundry.org/cli/v9/resources"
-	"code.cloudfoundry.org/cli/v9/util/lookuptable"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccv3/internal"
+	"code.dash.sh/cli/v9/resources"
+	"code.dash.sh/cli/v9/util/lookuptable"
 )
 
 func (client *Client) CreateServiceCredentialBinding(binding resources.ServiceCredentialBinding) (JobURL, Warnings, error) {

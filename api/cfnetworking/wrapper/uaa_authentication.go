@@ -1,9 +1,9 @@
 package wrapper
 
 import (
-	"code.cloudfoundry.org/cli/v9/api/cfnetworking"
-	"code.cloudfoundry.org/cli/v9/api/cfnetworking/networkerror"
-	"code.cloudfoundry.org/cli/v9/api/uaa"
+	"code.dash.sh/cli/v9/api/cfnetworking"
+	"code.dash.sh/cli/v9/api/cfnetworking/networkerror"
+	"code.dash.sh/cli/v9/api/uaa"
 )
 
 // UAAClient is the interface for getting a valid access token

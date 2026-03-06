@@ -4,10 +4,10 @@ package v7fakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/actor/v7action"
-	v7 "code.cloudfoundry.org/cli/v9/command/v7"
-	"code.cloudfoundry.org/cli/v9/types"
-	"code.cloudfoundry.org/cli/v9/util/configv3"
+	"code.dash.sh/cli/v9/actor/v7action"
+	v7 "code.dash.sh/cli/v9/command/v7"
+	"code.dash.sh/cli/v9/types"
+	"code.dash.sh/cli/v9/util/configv3"
 )
 
 type FakeSetLabelActor struct {

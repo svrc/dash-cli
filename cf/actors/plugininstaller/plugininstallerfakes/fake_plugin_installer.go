@@ -4,7 +4,7 @@ package plugininstallerfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/actors/plugininstaller"
+	"code.dash.sh/cli/v9/cf/actors/plugininstaller"
 )
 
 type FakePluginInstaller struct {

@@ -4,8 +4,8 @@ package pluginactionfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/actor/pluginaction"
-	"code.cloudfoundry.org/cli/v9/util/configv3"
+	"code.dash.sh/cli/v9/actor/pluginaction"
+	"code.dash.sh/cli/v9/util/configv3"
 )
 
 type FakeConfig struct {

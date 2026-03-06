@@ -3,8 +3,8 @@ package router
 import (
 	"net/url"
 
-	"code.cloudfoundry.org/cli/v9/api/router/internal"
-	"code.cloudfoundry.org/cli/v9/api/router/routererror"
+	"code.dash.sh/cli/v9/api/router/internal"
+	"code.dash.sh/cli/v9/api/router/routererror"
 )
 
 // RouterGroup represents a router group.

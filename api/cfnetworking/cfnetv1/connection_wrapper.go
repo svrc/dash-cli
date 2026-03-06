@@ -1,6 +1,6 @@
 package cfnetv1
 
-import "code.cloudfoundry.org/cli/v9/api/cfnetworking"
+import "code.dash.sh/cli/v9/api/cfnetworking"
 
 // ConnectionWrapper can wrap a given connection allowing the wrapper to modify
 // all requests going in and out of the given connection.

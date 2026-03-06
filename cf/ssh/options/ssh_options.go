@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/cf/flags"
+	"code.dash.sh/cli/v9/cf/flags"
 )
 
 type TTYRequest int

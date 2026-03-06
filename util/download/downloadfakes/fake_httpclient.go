@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/util/download"
+	"code.dash.sh/cli/v9/util/download"
 )
 
 type FakeHTTPClient struct {

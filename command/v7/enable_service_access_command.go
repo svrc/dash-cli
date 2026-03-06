@@ -1,9 +1,9 @@
 package v7
 
 import (
-	"code.cloudfoundry.org/cli/v9/actor/v7action"
-	"code.cloudfoundry.org/cli/v9/command"
-	"code.cloudfoundry.org/cli/v9/command/flag"
+	"code.dash.sh/cli/v9/actor/v7action"
+	"code.dash.sh/cli/v9/command"
+	"code.dash.sh/cli/v9/command/flag"
 )
 
 type EnableServiceAccessCommand struct {

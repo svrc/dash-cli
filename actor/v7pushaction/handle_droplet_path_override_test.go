@@ -1,9 +1,9 @@
 package v7pushaction_test
 
 import (
-	. "code.cloudfoundry.org/cli/v9/actor/v7pushaction"
-	"code.cloudfoundry.org/cli/v9/command/translatableerror"
-	"code.cloudfoundry.org/cli/v9/util/manifestparser"
+	. "code.dash.sh/cli/v9/actor/v7pushaction"
+	"code.dash.sh/cli/v9/command/translatableerror"
+	"code.dash.sh/cli/v9/util/manifestparser"
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"

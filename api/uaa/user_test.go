@@ -3,9 +3,9 @@ package uaa_test
 import (
 	"net/http"
 
-	"code.cloudfoundry.org/cli/v9/actor/actionerror"
-	. "code.cloudfoundry.org/cli/v9/api/uaa"
-	"code.cloudfoundry.org/cli/v9/api/uaa/uaafakes"
+	"code.dash.sh/cli/v9/actor/actionerror"
+	. "code.dash.sh/cli/v9/api/uaa"
+	"code.dash.sh/cli/v9/api/uaa/uaafakes"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	. "github.com/onsi/gomega/ghttp"

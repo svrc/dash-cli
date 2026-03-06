@@ -16,13 +16,13 @@ import (
 	"strings"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/cf/appfiles"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
-	"code.cloudfoundry.org/cli/v9/cf/errors"
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
-	"code.cloudfoundry.org/cli/v9/cf/models"
-	"code.cloudfoundry.org/cli/v9/cf/net"
-	"code.cloudfoundry.org/cli/v9/util"
+	"code.dash.sh/cli/v9/cf/appfiles"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
+	"code.dash.sh/cli/v9/cf/errors"
+	. "code.dash.sh/cli/v9/cf/i18n"
+	"code.dash.sh/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/net"
+	"code.dash.sh/cli/v9/util"
 	"code.cloudfoundry.org/gofileutils/fileutils"
 )
 

@@ -5,12 +5,12 @@ import (
 	"os"
 	"path/filepath"
 
-	"code.cloudfoundry.org/cli/v9/cf/configuration"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/confighelpers"
-	. "code.cloudfoundry.org/cli/v9/cf/configuration/pluginconfig"
-	"code.cloudfoundry.org/cli/v9/plugin"
+	"code.dash.sh/cli/v9/cf/configuration"
+	"code.dash.sh/cli/v9/cf/configuration/confighelpers"
+	. "code.dash.sh/cli/v9/cf/configuration/pluginconfig"
+	"code.dash.sh/cli/v9/plugin"
 
-	"code.cloudfoundry.org/cli/v9/cf/configuration/configurationfakes"
+	"code.dash.sh/cli/v9/cf/configuration/configurationfakes"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

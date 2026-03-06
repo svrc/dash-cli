@@ -3,13 +3,13 @@ package v7
 import (
 	"os"
 
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccerror"
-	"code.cloudfoundry.org/cli/v9/cf/errors"
-	"code.cloudfoundry.org/cli/v9/command"
-	"code.cloudfoundry.org/cli/v9/command/flag"
-	"code.cloudfoundry.org/cli/v9/command/translatableerror"
-	"code.cloudfoundry.org/cli/v9/command/v7/shared"
-	"code.cloudfoundry.org/cli/v9/util/manifestparser"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccerror"
+	"code.dash.sh/cli/v9/cf/errors"
+	"code.dash.sh/cli/v9/command"
+	"code.dash.sh/cli/v9/command/flag"
+	"code.dash.sh/cli/v9/command/translatableerror"
+	"code.dash.sh/cli/v9/command/v7/shared"
+	"code.dash.sh/cli/v9/util/manifestparser"
 	"github.com/cloudfoundry/bosh-cli/director/template"
 	"gopkg.in/yaml.v2"
 )

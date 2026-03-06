@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"net/http/httptest"
 
-	. "code.cloudfoundry.org/cli/v9/cf/actors/pluginrepo"
-	"code.cloudfoundry.org/cli/v9/cf/models"
-	. "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/matchers"
+	. "code.dash.sh/cli/v9/cf/actors/pluginrepo"
+	"code.dash.sh/cli/v9/cf/models"
+	. "code.dash.sh/cli/v9/cf/util/testhelpers/matchers"
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"

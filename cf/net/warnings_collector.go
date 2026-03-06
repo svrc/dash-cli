@@ -6,7 +6,7 @@ import (
 
     "errors"
 
-    "code.cloudfoundry.org/cli/v9/cf/terminal"
+    "code.dash.sh/cli/v9/cf/terminal"
 )
 
 const DeprecatedEndpointWarning = "Endpoint deprecated"

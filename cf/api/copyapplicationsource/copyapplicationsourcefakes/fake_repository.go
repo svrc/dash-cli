@@ -4,7 +4,7 @@ package copyapplicationsourcefakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/api/copyapplicationsource"
+	"code.dash.sh/cli/v9/cf/api/copyapplicationsource"
 )
 
 type FakeRepository struct {

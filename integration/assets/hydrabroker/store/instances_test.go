@@ -3,9 +3,9 @@ package store_test
 import (
 	"fmt"
 
-	"code.cloudfoundry.org/cli/integration/assets/hydrabroker/config"
-	"code.cloudfoundry.org/cli/integration/assets/hydrabroker/resources"
-	"code.cloudfoundry.org/cli/integration/assets/hydrabroker/store"
+	"code.dash.sh/cli/integration/assets/hydrabroker/config"
+	"code.dash.sh/cli/integration/assets/hydrabroker/resources"
+	"code.dash.sh/cli/integration/assets/hydrabroker/store"
 	uuid "github.com/nu7hatch/gouuid"
 
 	. "github.com/onsi/ginkgo"

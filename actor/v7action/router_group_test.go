@@ -3,11 +3,11 @@ package v7action_test
 import (
 	"errors"
 
-	"code.cloudfoundry.org/cli/v9/actor/actionerror"
-	. "code.cloudfoundry.org/cli/v9/actor/v7action"
-	"code.cloudfoundry.org/cli/v9/actor/v7action/v7actionfakes"
-	"code.cloudfoundry.org/cli/v9/api/router"
-	"code.cloudfoundry.org/cli/v9/api/router/routererror"
+	"code.dash.sh/cli/v9/actor/actionerror"
+	. "code.dash.sh/cli/v9/actor/v7action"
+	"code.dash.sh/cli/v9/actor/v7action/v7actionfakes"
+	"code.dash.sh/cli/v9/api/router"
+	"code.dash.sh/cli/v9/api/router/routererror"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

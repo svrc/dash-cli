@@ -5,15 +5,15 @@ import (
 	"io"
 	"strings"
 
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
+	. "code.dash.sh/cli/v9/cf/i18n"
 
 	"bytes"
 
 	"bufio"
 
-	"code.cloudfoundry.org/cli/v9/cf"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
-	"code.cloudfoundry.org/cli/v9/cf/trace"
+	"code.dash.sh/cli/v9/cf"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
+	"code.dash.sh/cli/v9/cf/trace"
 )
 
 type ColoringFunction func(value string, row int, col int) string

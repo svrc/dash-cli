@@ -8,7 +8,7 @@ import (
 	"os"
 	"path/filepath"
 
-	. "code.cloudfoundry.org/cli/v9/util/configv3"
+	. "code.dash.sh/cli/v9/util/configv3"
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"

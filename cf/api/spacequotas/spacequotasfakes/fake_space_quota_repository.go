@@ -4,8 +4,8 @@ package spacequotasfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/api/spacequotas"
-	"code.cloudfoundry.org/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/api/spacequotas"
+	"code.dash.sh/cli/v9/cf/models"
 )
 
 type FakeSpaceQuotaRepository struct {

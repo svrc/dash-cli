@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"code.cloudfoundry.org/cli/v9/api/uaa/wrapper"
+	"code.dash.sh/cli/v9/api/uaa/wrapper"
 )
 
 type FakeRequestLoggerOutput struct {

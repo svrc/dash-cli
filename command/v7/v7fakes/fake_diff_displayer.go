@@ -4,8 +4,8 @@ package v7fakes
 import (
 	"sync"
 
-	v7 "code.cloudfoundry.org/cli/v9/command/v7"
-	"code.cloudfoundry.org/cli/v9/resources"
+	v7 "code.dash.sh/cli/v9/command/v7"
+	"code.dash.sh/cli/v9/resources"
 )
 
 type FakeDiffDisplayer struct {

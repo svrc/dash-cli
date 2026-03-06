@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
-	"code.cloudfoundry.org/cli/v9/cf/models"
-	"code.cloudfoundry.org/cli/v9/cf/net"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
+	"code.dash.sh/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/net"
 )
 
 //go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 . FeatureFlagRepository

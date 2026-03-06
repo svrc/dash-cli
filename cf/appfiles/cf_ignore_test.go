@@ -1,7 +1,7 @@
 package appfiles_test
 
 import (
-	. "code.cloudfoundry.org/cli/v9/cf/appfiles"
+	. "code.dash.sh/cli/v9/cf/appfiles"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

@@ -4,7 +4,7 @@ package requirementsfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/requirements"
+	"code.dash.sh/cli/v9/cf/requirements"
 	semver "github.com/blang/semver/v4"
 )
 

@@ -4,7 +4,7 @@ package noaabridgefakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/api/uaa/noaabridge"
+	"code.dash.sh/cli/v9/api/uaa/noaabridge"
 )
 
 type FakeTokenCache struct {

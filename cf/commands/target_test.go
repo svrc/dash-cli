@@ -1,24 +1,24 @@
 package commands_test
 
 import (
-	"code.cloudfoundry.org/cli/v9/cf/api/organizations/organizationsfakes"
-	"code.cloudfoundry.org/cli/v9/cf/api/spaces/spacesfakes"
-	"code.cloudfoundry.org/cli/v9/cf/commandregistry"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
-	"code.cloudfoundry.org/cli/v9/cf/errors"
-	"code.cloudfoundry.org/cli/v9/cf/flags"
-	"code.cloudfoundry.org/cli/v9/cf/models"
-	"code.cloudfoundry.org/cli/v9/cf/requirements"
-	"code.cloudfoundry.org/cli/v9/cf/requirements/requirementsfakes"
+	"code.dash.sh/cli/v9/cf/api/organizations/organizationsfakes"
+	"code.dash.sh/cli/v9/cf/api/spaces/spacesfakes"
+	"code.dash.sh/cli/v9/cf/commandregistry"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
+	"code.dash.sh/cli/v9/cf/errors"
+	"code.dash.sh/cli/v9/cf/flags"
+	"code.dash.sh/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/requirements"
+	"code.dash.sh/cli/v9/cf/requirements/requirementsfakes"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 
-	testcmd "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/commands"
-	testconfig "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/configuration"
-	testterm "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/terminal"
+	testcmd "code.dash.sh/cli/v9/cf/util/testhelpers/commands"
+	testconfig "code.dash.sh/cli/v9/cf/util/testhelpers/configuration"
+	testterm "code.dash.sh/cli/v9/cf/util/testhelpers/terminal"
 
-	"code.cloudfoundry.org/cli/v9/cf/commands"
-	. "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/matchers"
+	"code.dash.sh/cli/v9/cf/commands"
+	. "code.dash.sh/cli/v9/cf/util/testhelpers/matchers"
 )
 
 var _ = Describe("target command", func() {

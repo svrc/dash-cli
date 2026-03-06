@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/types"
-	"code.cloudfoundry.org/cli/v9/util/manifestparser"
+	"code.dash.sh/cli/v9/types"
+	"code.dash.sh/cli/v9/util/manifestparser"
 	"github.com/jessevdk/go-flags"
 )
 

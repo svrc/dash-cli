@@ -1,7 +1,7 @@
 package shared
 
 import (
-	"code.cloudfoundry.org/cli/v9/command"
+	"code.dash.sh/cli/v9/command"
 )
 
 type PackageDisplayer struct {

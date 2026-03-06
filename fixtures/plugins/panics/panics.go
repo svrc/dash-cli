@@ -10,7 +10,7 @@ package main
 import (
 	"os"
 
-	"code.cloudfoundry.org/cli/v9/plugin"
+	"code.dash.sh/cli/v9/plugin"
 )
 
 type Panics struct {

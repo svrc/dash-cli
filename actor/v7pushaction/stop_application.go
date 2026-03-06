@@ -1,7 +1,7 @@
 package v7pushaction
 
 import (
-	"code.cloudfoundry.org/cli/v9/actor/v7action"
+	"code.dash.sh/cli/v9/actor/v7action"
 	log "github.com/sirupsen/logrus"
 )
 

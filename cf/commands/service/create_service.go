@@ -3,18 +3,18 @@ package service
 import (
 	"fmt"
 
-	"code.cloudfoundry.org/cli/v9/cf/actors/servicebuilder"
-	"code.cloudfoundry.org/cli/v9/cf/api"
-	"code.cloudfoundry.org/cli/v9/cf/commandregistry"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
-	"code.cloudfoundry.org/cli/v9/cf/errors"
-	"code.cloudfoundry.org/cli/v9/cf/flags"
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
-	"code.cloudfoundry.org/cli/v9/cf/models"
-	"code.cloudfoundry.org/cli/v9/cf/requirements"
-	"code.cloudfoundry.org/cli/v9/cf/terminal"
-	"code.cloudfoundry.org/cli/v9/cf/uihelpers"
-	"code.cloudfoundry.org/cli/v9/cf/util/json"
+	"code.dash.sh/cli/v9/cf/actors/servicebuilder"
+	"code.dash.sh/cli/v9/cf/api"
+	"code.dash.sh/cli/v9/cf/commandregistry"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
+	"code.dash.sh/cli/v9/cf/errors"
+	"code.dash.sh/cli/v9/cf/flags"
+	. "code.dash.sh/cli/v9/cf/i18n"
+	"code.dash.sh/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/requirements"
+	"code.dash.sh/cli/v9/cf/terminal"
+	"code.dash.sh/cli/v9/cf/uihelpers"
+	"code.dash.sh/cli/v9/cf/util/json"
 )
 
 type CreateService struct {

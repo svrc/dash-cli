@@ -3,9 +3,9 @@ package noaabridge_test
 import (
 	"errors"
 
-	"code.cloudfoundry.org/cli/v9/api/uaa"
-	. "code.cloudfoundry.org/cli/v9/api/uaa/noaabridge"
-	"code.cloudfoundry.org/cli/v9/api/uaa/noaabridge/noaabridgefakes"
+	"code.dash.sh/cli/v9/api/uaa"
+	. "code.dash.sh/cli/v9/api/uaa/noaabridge"
+	"code.dash.sh/cli/v9/api/uaa/noaabridge/noaabridgefakes"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

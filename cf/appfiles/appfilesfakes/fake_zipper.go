@@ -5,7 +5,7 @@ import (
 	"os"
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/appfiles"
+	"code.dash.sh/cli/v9/cf/appfiles"
 )
 
 type FakeZipper struct {

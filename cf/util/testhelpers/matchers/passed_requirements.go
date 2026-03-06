@@ -3,7 +3,7 @@ package matchers
 import (
 	"fmt"
 
-	testcmd "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/commands"
+	testcmd "code.dash.sh/cli/v9/cf/util/testhelpers/commands"
 	"github.com/onsi/gomega"
 )
 

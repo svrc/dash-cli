@@ -4,8 +4,8 @@ package wrapperfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/api/cfnetworking/wrapper"
-	"code.cloudfoundry.org/cli/v9/api/uaa"
+	"code.dash.sh/cli/v9/api/cfnetworking/wrapper"
+	"code.dash.sh/cli/v9/api/uaa"
 )
 
 type FakeUAAClient struct {

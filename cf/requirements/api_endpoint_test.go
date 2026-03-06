@@ -1,9 +1,9 @@
 package requirements_test
 
 import (
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
-	. "code.cloudfoundry.org/cli/v9/cf/requirements"
-	testconfig "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/configuration"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
+	. "code.dash.sh/cli/v9/cf/requirements"
+	testconfig "code.dash.sh/cli/v9/cf/util/testhelpers/configuration"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

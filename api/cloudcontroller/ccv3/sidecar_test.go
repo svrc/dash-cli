@@ -3,10 +3,10 @@ package ccv3_test
 import (
 	"net/http"
 
-	"code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccerror"
-	. "code.cloudfoundry.org/cli/v9/api/cloudcontroller/ccv3"
-	"code.cloudfoundry.org/cli/v9/resources"
-	"code.cloudfoundry.org/cli/v9/types"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccerror"
+	. "code.dash.sh/cli/v9/api/cloudcontroller/ccv3"
+	"code.dash.sh/cli/v9/resources"
+	"code.dash.sh/cli/v9/types"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	. "github.com/onsi/gomega/ghttp"

@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"net/url"
 
-	"code.cloudfoundry.org/cli/v9/api/cfnetworking"
+	"code.dash.sh/cli/v9/api/cfnetworking"
 )
 
 // Params represents URI parameters for a request.

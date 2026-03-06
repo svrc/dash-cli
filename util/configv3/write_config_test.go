@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/util/configv3"
+	"code.dash.sh/cli/v9/util/configv3"
 	"gopkg.in/yaml.v2"
 
 	. "github.com/onsi/ginkgo/v2"

@@ -4,8 +4,8 @@ package organizationsfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/api/organizations"
-	"code.cloudfoundry.org/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/api/organizations"
+	"code.dash.sh/cli/v9/cf/models"
 )
 
 type FakeOrganizationRepository struct {

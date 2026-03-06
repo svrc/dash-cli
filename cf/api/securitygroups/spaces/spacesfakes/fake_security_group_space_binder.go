@@ -4,7 +4,7 @@ package spacesfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/cf/api/securitygroups/spaces"
+	"code.dash.sh/cli/v9/cf/api/securitygroups/spaces"
 )
 
 type FakeSecurityGroupSpaceBinder struct {

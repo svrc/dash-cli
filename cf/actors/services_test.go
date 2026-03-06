@@ -1,12 +1,12 @@
 package actors_test
 
 import (
-	"code.cloudfoundry.org/cli/v9/cf/actors"
-	"code.cloudfoundry.org/cli/v9/cf/actors/brokerbuilder/brokerbuilderfakes"
-	"code.cloudfoundry.org/cli/v9/cf/actors/servicebuilder/servicebuilderfakes"
-	"code.cloudfoundry.org/cli/v9/cf/api/organizations/organizationsfakes"
-	"code.cloudfoundry.org/cli/v9/cf/errors"
-	"code.cloudfoundry.org/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/actors"
+	"code.dash.sh/cli/v9/cf/actors/brokerbuilder/brokerbuilderfakes"
+	"code.dash.sh/cli/v9/cf/actors/servicebuilder/servicebuilderfakes"
+	"code.dash.sh/cli/v9/cf/api/organizations/organizationsfakes"
+	"code.dash.sh/cli/v9/cf/errors"
+	"code.dash.sh/cli/v9/cf/models"
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"

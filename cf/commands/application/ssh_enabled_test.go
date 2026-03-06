@@ -1,16 +1,16 @@
 package application_test
 
 import (
-	"code.cloudfoundry.org/cli/v9/cf/commandregistry"
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
-	"code.cloudfoundry.org/cli/v9/cf/models"
-	"code.cloudfoundry.org/cli/v9/cf/requirements"
-	"code.cloudfoundry.org/cli/v9/cf/requirements/requirementsfakes"
-	testcmd "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/commands"
-	testconfig "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/configuration"
-	testterm "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/terminal"
+	"code.dash.sh/cli/v9/cf/commandregistry"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
+	"code.dash.sh/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/requirements"
+	"code.dash.sh/cli/v9/cf/requirements/requirementsfakes"
+	testcmd "code.dash.sh/cli/v9/cf/util/testhelpers/commands"
+	testconfig "code.dash.sh/cli/v9/cf/util/testhelpers/configuration"
+	testterm "code.dash.sh/cli/v9/cf/util/testhelpers/terminal"
 
-	. "code.cloudfoundry.org/cli/v9/cf/util/testhelpers/matchers"
+	. "code.dash.sh/cli/v9/cf/util/testhelpers/matchers"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

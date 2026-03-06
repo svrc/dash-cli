@@ -1,11 +1,11 @@
 package running
 
 import (
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
-	"code.cloudfoundry.org/cli/v9/cf/models"
-	"code.cloudfoundry.org/cli/v9/cf/net"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig"
+	"code.dash.sh/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/cf/net"
 
-	. "code.cloudfoundry.org/cli/v9/cf/api/securitygroups/defaults"
+	. "code.dash.sh/cli/v9/cf/api/securitygroups/defaults"
 )
 
 const urlPath = "/v2/config/running_security_groups"

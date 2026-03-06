@@ -4,7 +4,7 @@ package commandfakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/command"
+	"code.dash.sh/cli/v9/command"
 )
 
 type FakeSharedActor struct {

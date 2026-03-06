@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"strings"
 
-	"code.cloudfoundry.org/cli/v9/api/cfnetworking"
-	"code.cloudfoundry.org/cli/v9/api/cfnetworking/cfnetv1/internal"
+	"code.dash.sh/cli/v9/api/cfnetworking"
+	"code.dash.sh/cli/v9/api/cfnetworking/cfnetv1/internal"
 )
 
 type PolicyProtocol string

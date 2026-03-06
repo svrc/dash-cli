@@ -1,8 +1,8 @@
 package userprint
 
 import (
-	"code.cloudfoundry.org/cli/v9/cf/models"
-	"code.cloudfoundry.org/cli/v9/plugin/models"
+	"code.dash.sh/cli/v9/cf/models"
+	"code.dash.sh/cli/v9/plugin/models"
 )
 
 type pluginPrinter struct {

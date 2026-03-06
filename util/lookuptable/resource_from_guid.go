@@ -1,6 +1,6 @@
 package lookuptable
 
-import "code.cloudfoundry.org/cli/v9/resources"
+import "code.dash.sh/cli/v9/resources"
 
 func OrgFromGUID(orgs []resources.Organization) map[string]resources.Organization {
 	result := make(map[string]resources.Organization)

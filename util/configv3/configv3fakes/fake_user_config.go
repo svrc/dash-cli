@@ -4,7 +4,7 @@ package configv3fakes
 import (
 	"sync"
 
-	"code.cloudfoundry.org/cli/v9/util/configv3"
+	"code.dash.sh/cli/v9/util/configv3"
 )
 
 type FakeUserConfig struct {

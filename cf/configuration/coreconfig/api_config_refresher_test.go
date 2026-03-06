@@ -1,11 +1,11 @@
 package coreconfig_test
 
 import (
-	. "code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig"
-	"code.cloudfoundry.org/cli/v9/cf/util/testhelpers/configuration"
+	. "code.dash.sh/cli/v9/cf/configuration/coreconfig"
+	"code.dash.sh/cli/v9/cf/util/testhelpers/configuration"
 
-	"code.cloudfoundry.org/cli/v9/cf/configuration/coreconfig/coreconfigfakes"
-	"code.cloudfoundry.org/cli/v9/cf/i18n"
+	"code.dash.sh/cli/v9/cf/configuration/coreconfig/coreconfigfakes"
+	"code.dash.sh/cli/v9/cf/i18n"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

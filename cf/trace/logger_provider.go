@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"strconv"
 
-	. "code.cloudfoundry.org/cli/v9/cf/i18n"
+	. "code.dash.sh/cli/v9/cf/i18n"
 )
 
 func NewLogger(writer io.Writer, verbose bool, boolsOrPaths ...string) Printer {

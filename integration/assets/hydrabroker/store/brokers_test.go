@@ -1,8 +1,8 @@
 package store_test
 
 import (
-	"code.cloudfoundry.org/cli/integration/assets/hydrabroker/config"
-	"code.cloudfoundry.org/cli/integration/assets/hydrabroker/store"
+	"code.dash.sh/cli/integration/assets/hydrabroker/config"
+	"code.dash.sh/cli/integration/assets/hydrabroker/store"
 
 	. "github.com/onsi/ginkgo"
 	. "github.com/onsi/gomega"
