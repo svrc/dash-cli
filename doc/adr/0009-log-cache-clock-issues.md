@@ -70,7 +70,7 @@ more than a second old (see the [code](https://github.com/cloudfoundry/log-cache
 This filtering mechanism is known as `WalkDelay` and is configurable.
 
 In our testing we found that the default of one second was not sufficient to allow Log Cache to
-"settle" and resulted in log loss on foundations with multiple Log Cache nodes.
+"settle" and resulted in log loss on landings with multiple Log Cache nodes.
 This is because multiple Log Cache nodes may be ingesting events for the same
 application, but a single Log Cache node hosts the cache for a given
 application. It's possible for us to see a newer log envelope timestamp and move
@@ -78,7 +78,7 @@ our timestamp cursor forwards before we have received an earlier log envelope:
 https://www.pivotaltracker.com/story/show/171759407/comments/212391238.
 
 We decided to increase the `WalkDelay` to 2 seconds to give Log cache more time
-to "settle" in a multiple Log Cache node foundation.
+to "settle" in a multiple Log Cache node landing.
 
 Note: an issue has been filed against the Log Cache client to increase the default
 walk delay: https://github.com/cloudfoundry/go-log-cache/issues/29
@@ -109,7 +109,7 @@ _What becomes easier or more difficult to do and any risks introduced by the cha
   client clock, making us more tolerant to a situation where the client clock is
   not closely synchronised to the server
 * As each component that generates logs is responsible for assigning the
-  timestamp, there is still potential for clock drift within the foundation to
+  timestamp, there is still potential for clock drift within the landing to
   cause unexpected behavior.
 * The code is slightly more involved, but it seems like a good trade-off
 

@@ -10,7 +10,7 @@ Accepted
 
 _The issue motivating this decision, and any context that influences or constrains the decision._
 
-When uploading applications to a particular foundation,
+When uploading applications to a particular landing,
 there may be duplicate files that are shared between apps.
 In order to reduce the load from uploading duplicate files,
 the Cloud Controller exposes an endpoint to match existing files prior to uploading application bits.
