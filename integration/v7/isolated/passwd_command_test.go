@@ -58,8 +58,8 @@ var _ = Describe("passwd command", func() {
 			helpers.LogoutCF()
 
 			env := map[string]string{
-				"CF_USERNAME": username,
-				"CF_PASSWORD": currentPassword,
+				"DASH_USERNAME": username,
+				"DASH_PASSWORD": currentPassword,
 			}
 			session = helpers.CFWithEnv(env, "auth")
 			Eventually(session).Should(Exit(0))

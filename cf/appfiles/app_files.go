@@ -212,7 +212,7 @@ func (appfiles ApplicationFiles) WalkAppFiles(dir string, onEachFile func(string
 }
 
 func loadIgnoreFile(dir string) CfIgnore {
-	fileContents, err := ioutil.ReadFile(filepath.Join(dir, ".cfignore"))
+	fileContents, err := ioutil.ReadFile(filepath.Join(dir, ".dashignore"))
 	if err != nil {
 		return NewCfIgnore("")
 	}

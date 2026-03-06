@@ -40,7 +40,7 @@ type RootLinks struct {
 type Root struct {
 	// Links is a list of top level Cloud Controller APIs.
 	Links   RootLinks `json:"links"`
-	CFOnK8s bool      `json:"cf_on_k8s"`
+	DASHOnK8s bool      `json:"cf_on_k8s"`
 }
 
 // AppSSHEndpoint returns the HREF for SSHing into an app container.

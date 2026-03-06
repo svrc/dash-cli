@@ -24,7 +24,7 @@ const (
 )
 
 var DefaultIgnoreLines = []string{
-	".cfignore",
+	".dashignore",
 	".DS_Store",
 	".git",
 	".gitignore",
@@ -81,7 +81,7 @@ func (actor Actor) GatherArchiveResources(archivePath string) ([]Resource, error
 
 	gitIgnore, err := actor.generateArchiveCFIgnoreMatcher(reader.File)
 	if err != nil {
-		log.Errorln("reading .cfignore file:", err)
+		log.Errorln("reading .dashignore file:", err)
 		return nil, err
 	}
 
@@ -135,7 +135,7 @@ func (actor Actor) GatherDirectoryResources(sourceDir string) ([]Resource, error
 
 	gitIgnore, err := actor.generateDirectoryCFIgnoreMatcher(sourceDir)
 	if err != nil {
-		log.Errorln("reading .cfignore file:", err)
+		log.Errorln("reading .dashignore file:", err)
 		return nil, err
 	}
 
@@ -426,7 +426,7 @@ func (Actor) addFileToZipFromFileSystem(srcPath string,
 
 func (Actor) generateArchiveCFIgnoreMatcher(files []*zip.File) (*ignore.GitIgnore, error) {
 	for _, item := range files {
-		if strings.HasSuffix(item.Name, ".cfignore") {
+		if strings.HasSuffix(item.Name, ".dashignore") {
 			fileReader, err := item.Open()
 			if err != nil {
 				return nil, err
@@ -445,7 +445,7 @@ func (Actor) generateArchiveCFIgnoreMatcher(files []*zip.File) (*ignore.GitIgnor
 }
 
 func (actor Actor) generateDirectoryCFIgnoreMatcher(sourceDir string) (*ignore.GitIgnore, error) {
-	pathToCFIgnore := filepath.Join(sourceDir, ".cfignore")
+	pathToCFIgnore := filepath.Join(sourceDir, ".dashignore")
 	log.WithFields(log.Fields{
 		"pathToCFIgnore": pathToCFIgnore,
 		"sourceDir":      sourceDir,

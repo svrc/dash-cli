@@ -26,7 +26,7 @@ import (
 
 //go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 net/http.RoundTripper
 
-func WrapForCFOnK8sAuth(config command.Config, k8sConfigGetter v7action.KubernetesConfigGetter, roundTripper http.RoundTripper) (http.RoundTripper, error) {
+func WrapForDASHOnK8sAuth(config command.Config, k8sConfigGetter v7action.KubernetesConfigGetter, roundTripper http.RoundTripper) (http.RoundTripper, error) {
 	username, err := config.CurrentUserName()
 	if err != nil {
 		return nil, err

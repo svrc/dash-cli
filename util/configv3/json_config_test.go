@@ -221,7 +221,7 @@ var _ = Describe("JSONConfig", func() {
 				LogCache:          "https://log-cache.foo.com",
 				Routing:           "https://api.foo.com/routing",
 				SkipSSLValidation: true,
-				CFOnK8s:           true,
+				DASHOnK8s:           true,
 			})
 
 			Expect(config.ConfigFile.Target).To(Equal("https://api.foo.com"))
@@ -239,7 +239,7 @@ var _ = Describe("JSONConfig", func() {
 			Expect(config.ConfigFile.TargetedSpace.Name).To(BeEmpty())
 			Expect(config.ConfigFile.TargetedSpace.AllowSSH).To(BeFalse())
 
-			Expect(config.ConfigFile.CFOnK8s.Enabled).To(BeTrue())
+			Expect(config.ConfigFile.DASHOnK8s.Enabled).To(BeTrue())
 		})
 	})
 
@@ -494,7 +494,7 @@ var _ = Describe("JSONConfig", func() {
 			Expect(config.ConfigFile.UAAGrantType).To(BeEmpty())
 			Expect(config.ConfigFile.UAAOAuthClient).To(Equal(DefaultUAAOAuthClient))
 			Expect(config.ConfigFile.UAAOAuthClientSecret).To(Equal(DefaultUAAOAuthClientSecret))
-			Expect(config.ConfigFile.CFOnK8s.AuthInfo).To(BeEmpty())
+			Expect(config.ConfigFile.DASHOnK8s.AuthInfo).To(BeEmpty())
 		})
 	})
 
@@ -502,7 +502,7 @@ var _ = Describe("JSONConfig", func() {
 		var err error
 
 		BeforeEach(func() {
-			rawConfig := fmt.Sprintf(`{ "CFOnK8s": {"Enabled": true, "AuthInfo": "auth-info-name"}, "ConfigVersion": %d }`, CurrentConfigVersion)
+			rawConfig := fmt.Sprintf(`{ "DASHOnK8s": {"Enabled": true, "AuthInfo": "auth-info-name"}, "ConfigVersion": %d }`, CurrentConfigVersion)
 
 			setConfig(homeDir, rawConfig)
 

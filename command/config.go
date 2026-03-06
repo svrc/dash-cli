@@ -18,8 +18,8 @@ type Config interface {
 	B3TraceID() string
 	BinaryName() string
 	BinaryVersion() string
-	CFPassword() string
-	CFUsername() string
+	DASHPassword() string
+	DASHUsername() string
 	ColorEnabled() configv3.ColorSetting
 	CurrentUser() (configv3.User, error)
 	CurrentUserName() (string, error)
@@ -82,6 +82,6 @@ type Config interface {
 	Verbose() (bool, []string)
 	WritePluginConfig() error
 	WriteConfig() error
-	IsCFOnK8s() bool
+	IsDASHOnK8s() bool
 	SetKubernetesAuthInfo(authInfo string)
 }

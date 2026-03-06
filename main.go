@@ -20,7 +20,7 @@ func main() {
 	var exitCode int
 	defer panichandler.HandlePanic()
 
-	config, err := configv3.GetCFConfig()
+	config, err := configv3.GetDASHConfig()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Unexpected error: %s\n", err.Error())
 		os.Exit(1)
@@ -54,7 +54,7 @@ func main() {
 			}
 
 		case common.ShouldFallbackToLegacy:
-			cmd.Main(os.Getenv("CF_TRACE"), os.Args)
+			cmd.Main(os.Getenv("DASH_TRACE"), os.Args)
 			// NOT REACHED, legacy main will exit the process
 
 		default:

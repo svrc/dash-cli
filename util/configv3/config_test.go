@@ -53,7 +53,7 @@ var _ = Describe("Config", func() {
 		})
 
 		It("sets the cf-on-k8s auth info", func() {
-			Expect(config.ConfigFile.CFOnK8s.AuthInfo).To(Equal("k8s-auth"))
+			Expect(config.ConfigFile.DASHOnK8s.AuthInfo).To(Equal("k8s-auth"))
 		})
 	})
 })

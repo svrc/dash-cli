@@ -233,14 +233,14 @@ type FakeConfig struct {
 	hasTargetedSpaceReturnsOnCall map[int]struct {
 		result1 bool
 	}
-	IsCFOnK8sStub        func() bool
-	isCFOnK8sMutex       sync.RWMutex
-	isCFOnK8sArgsForCall []struct {
+	IsDASHOnK8sStub        func() bool
+	isDASHOnK8sMutex       sync.RWMutex
+	isDASHOnK8sArgsForCall []struct {
 	}
-	isCFOnK8sReturns struct {
+	isDASHOnK8sReturns struct {
 		result1 bool
 	}
-	isCFOnK8sReturnsOnCall map[int]struct {
+	isDASHOnK8sReturnsOnCall map[int]struct {
 		result1 bool
 	}
 	IsTTYStub        func() bool
@@ -1099,12 +1099,12 @@ func (fake *FakeConfig) BinaryVersionReturnsOnCall(i int, result1 string) {
 	}{result1}
 }
 
-func (fake *FakeConfig) CFPassword() string {
+func (fake *FakeConfig) DASHPassword() string {
 	fake.cFPasswordMutex.Lock()
 	ret, specificReturn := fake.cFPasswordReturnsOnCall[len(fake.cFPasswordArgsForCall)]
 	fake.cFPasswordArgsForCall = append(fake.cFPasswordArgsForCall, struct {
 	}{})
-	stub := fake.CFPasswordStub
+	stub := fake.DASHPasswordStub
 	fakeReturns := fake.cFPasswordReturns
 	fake.recordInvocation("CFPassword", []interface{}{})
 	fake.cFPasswordMutex.Unlock()
@@ -1126,13 +1126,13 @@ func (fake *FakeConfig) CFPasswordCallCount() int {
 func (fake *FakeConfig) CFPasswordCalls(stub func() string) {
 	fake.cFPasswordMutex.Lock()
 	defer fake.cFPasswordMutex.Unlock()
-	fake.CFPasswordStub = stub
+	fake.DASHPasswordStub = stub
 }
 
 func (fake *FakeConfig) CFPasswordReturns(result1 string) {
 	fake.cFPasswordMutex.Lock()
 	defer fake.cFPasswordMutex.Unlock()
-	fake.CFPasswordStub = nil
+	fake.DASHPasswordStub = nil
 	fake.cFPasswordReturns = struct {
 		result1 string
 	}{result1}
@@ -1141,7 +1141,7 @@ func (fake *FakeConfig) CFPasswordReturns(result1 string) {
 func (fake *FakeConfig) CFPasswordReturnsOnCall(i int, result1 string) {
 	fake.cFPasswordMutex.Lock()
 	defer fake.cFPasswordMutex.Unlock()
-	fake.CFPasswordStub = nil
+	fake.DASHPasswordStub = nil
 	if fake.cFPasswordReturnsOnCall == nil {
 		fake.cFPasswordReturnsOnCall = make(map[int]struct {
 			result1 string
@@ -1152,12 +1152,12 @@ func (fake *FakeConfig) CFPasswordReturnsOnCall(i int, result1 string) {
 	}{result1}
 }
 
-func (fake *FakeConfig) CFUsername() string {
+func (fake *FakeConfig) DASHUsername() string {
 	fake.cFUsernameMutex.Lock()
 	ret, specificReturn := fake.cFUsernameReturnsOnCall[len(fake.cFUsernameArgsForCall)]
 	fake.cFUsernameArgsForCall = append(fake.cFUsernameArgsForCall, struct {
 	}{})
-	stub := fake.CFUsernameStub
+	stub := fake.DASHUsernameStub
 	fakeReturns := fake.cFUsernameReturns
 	fake.recordInvocation("CFUsername", []interface{}{})
 	fake.cFUsernameMutex.Unlock()
@@ -1179,13 +1179,13 @@ func (fake *FakeConfig) CFUsernameCallCount() int {
 func (fake *FakeConfig) CFUsernameCalls(stub func() string) {
 	fake.cFUsernameMutex.Lock()
 	defer fake.cFUsernameMutex.Unlock()
-	fake.CFUsernameStub = stub
+	fake.DASHUsernameStub = stub
 }
 
 func (fake *FakeConfig) CFUsernameReturns(result1 string) {
 	fake.cFUsernameMutex.Lock()
 	defer fake.cFUsernameMutex.Unlock()
-	fake.CFUsernameStub = nil
+	fake.DASHUsernameStub = nil
 	fake.cFUsernameReturns = struct {
 		result1 string
 	}{result1}
@@ -1194,7 +1194,7 @@ func (fake *FakeConfig) CFUsernameReturns(result1 string) {
 func (fake *FakeConfig) CFUsernameReturnsOnCall(i int, result1 string) {
 	fake.cFUsernameMutex.Lock()
 	defer fake.cFUsernameMutex.Unlock()
-	fake.CFUsernameStub = nil
+	fake.DASHUsernameStub = nil
 	if fake.cFUsernameReturnsOnCall == nil {
 		fake.cFUsernameReturnsOnCall = make(map[int]struct {
 			result1 string
@@ -1819,15 +1819,15 @@ func (fake *FakeConfig) HasTargetedSpaceReturnsOnCall(i int, result1 bool) {
 	}{result1}
 }
 
-func (fake *FakeConfig) IsCFOnK8s() bool {
-	fake.isCFOnK8sMutex.Lock()
-	ret, specificReturn := fake.isCFOnK8sReturnsOnCall[len(fake.isCFOnK8sArgsForCall)]
-	fake.isCFOnK8sArgsForCall = append(fake.isCFOnK8sArgsForCall, struct {
+func (fake *FakeConfig) IsDASHOnK8s() bool {
+	fake.isDASHOnK8sMutex.Lock()
+	ret, specificReturn := fake.isDASHOnK8sReturnsOnCall[len(fake.isDASHOnK8sArgsForCall)]
+	fake.isDASHOnK8sArgsForCall = append(fake.isDASHOnK8sArgsForCall, struct {
 	}{})
-	stub := fake.IsCFOnK8sStub
-	fakeReturns := fake.isCFOnK8sReturns
-	fake.recordInvocation("IsCFOnK8s", []interface{}{})
-	fake.isCFOnK8sMutex.Unlock()
+	stub := fake.IsDASHOnK8sStub
+	fakeReturns := fake.isDASHOnK8sReturns
+	fake.recordInvocation("IsDASHOnK8s", []interface{}{})
+	fake.isDASHOnK8sMutex.Unlock()
 	if stub != nil {
 		return stub()
 	}
@@ -1837,37 +1837,37 @@ func (fake *FakeConfig) IsCFOnK8s() bool {
 	return fakeReturns.result1
 }
 
-func (fake *FakeConfig) IsCFOnK8sCallCount() int {
-	fake.isCFOnK8sMutex.RLock()
-	defer fake.isCFOnK8sMutex.RUnlock()
-	return len(fake.isCFOnK8sArgsForCall)
+func (fake *FakeConfig) IsDASHOnK8sCallCount() int {
+	fake.isDASHOnK8sMutex.RLock()
+	defer fake.isDASHOnK8sMutex.RUnlock()
+	return len(fake.isDASHOnK8sArgsForCall)
 }
 
-func (fake *FakeConfig) IsCFOnK8sCalls(stub func() bool) {
-	fake.isCFOnK8sMutex.Lock()
-	defer fake.isCFOnK8sMutex.Unlock()
-	fake.IsCFOnK8sStub = stub
+func (fake *FakeConfig) IsDASHOnK8sCalls(stub func() bool) {
+	fake.isDASHOnK8sMutex.Lock()
+	defer fake.isDASHOnK8sMutex.Unlock()
+	fake.IsDASHOnK8sStub = stub
 }
 
-func (fake *FakeConfig) IsCFOnK8sReturns(result1 bool) {
-	fake.isCFOnK8sMutex.Lock()
-	defer fake.isCFOnK8sMutex.Unlock()
-	fake.IsCFOnK8sStub = nil
-	fake.isCFOnK8sReturns = struct {
+func (fake *FakeConfig) IsDASHOnK8sReturns(result1 bool) {
+	fake.isDASHOnK8sMutex.Lock()
+	defer fake.isDASHOnK8sMutex.Unlock()
+	fake.IsDASHOnK8sStub = nil
+	fake.isDASHOnK8sReturns = struct {
 		result1 bool
 	}{result1}
 }
 
-func (fake *FakeConfig) IsCFOnK8sReturnsOnCall(i int, result1 bool) {
-	fake.isCFOnK8sMutex.Lock()
-	defer fake.isCFOnK8sMutex.Unlock()
-	fake.IsCFOnK8sStub = nil
-	if fake.isCFOnK8sReturnsOnCall == nil {
-		fake.isCFOnK8sReturnsOnCall = make(map[int]struct {
+func (fake *FakeConfig) IsDASHOnK8sReturnsOnCall(i int, result1 bool) {
+	fake.isDASHOnK8sMutex.Lock()
+	defer fake.isDASHOnK8sMutex.Unlock()
+	fake.IsDASHOnK8sStub = nil
+	if fake.isDASHOnK8sReturnsOnCall == nil {
+		fake.isDASHOnK8sReturnsOnCall = make(map[int]struct {
 			result1 bool
 		})
 	}
-	fake.isCFOnK8sReturnsOnCall[i] = struct {
+	fake.isDASHOnK8sReturnsOnCall[i] = struct {
 		result1 bool
 	}{result1}
 }
@@ -4188,8 +4188,8 @@ func (fake *FakeConfig) Invocations() map[string][][]interface{} {
 	defer fake.hasTargetedOrganizationMutex.RUnlock()
 	fake.hasTargetedSpaceMutex.RLock()
 	defer fake.hasTargetedSpaceMutex.RUnlock()
-	fake.isCFOnK8sMutex.RLock()
-	defer fake.isCFOnK8sMutex.RUnlock()
+	fake.isDASHOnK8sMutex.RLock()
+	defer fake.isDASHOnK8sMutex.RUnlock()
 	fake.isTTYMutex.RLock()
 	defer fake.isTTYMutex.RUnlock()
 	fake.localeMutex.RLock()

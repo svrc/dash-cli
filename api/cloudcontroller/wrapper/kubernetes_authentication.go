@@ -27,7 +27,7 @@ func NewKubernetesAuthentication(
 }
 
 func (a *KubernetesAuthentication) Make(request *cloudcontroller.Request, passedResponse *cloudcontroller.Response) error {
-	roundTripper, err := shared.WrapForCFOnK8sAuth(a.config, a.k8sConfigGetter, connectionRoundTripper{
+	roundTripper, err := shared.WrapForDASHOnK8sAuth(a.config, a.k8sConfigGetter, connectionRoundTripper{
 		connection: a.connection,
 		ccRequest:  request,
 		ccResponse: passedResponse,

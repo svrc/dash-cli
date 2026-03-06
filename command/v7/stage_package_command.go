@@ -21,7 +21,7 @@ type StagePackageCommand struct {
 	usage           interface{}  `usage:"CF_NAME stage-package APP_NAME [--package-guid PACKAGE_GUID]"`
 	relatedCommands interface{}  `related_commands:"app, create-package, droplets, packages, push, set-droplet"`
 
-	envCFStagingTimeout interface{} `environmentName:"CF_STAGING_TIMEOUT" environmentDescription:"Max wait time for staging, in minutes" environmentDefault:"15"`
+	envCFStagingTimeout interface{} `environmentName:"DASH_STAGING_TIMEOUT" environmentDescription:"Max wait time for staging, in minutes" environmentDefault:"15"`
 
 	LogCacheClient sharedaction.LogCacheClient
 }

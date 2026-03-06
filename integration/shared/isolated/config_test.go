@@ -16,7 +16,7 @@ var _ = Describe("Config", func() {
 	var configDir string
 
 	BeforeEach(func() {
-		configDir = filepath.Join(homeDir, ".cf")
+		configDir = filepath.Join(homeDir, ".dash")
 	})
 
 	Describe("Empty Config File", func() {
@@ -87,7 +87,7 @@ var _ = Describe("Config", func() {
 	Describe("Enable Color", func() {
 		When("color is enabled", func() {
 			It("prints colors", func() {
-				session := helpers.CFWithEnv(map[string]string{"CF_COLOR": "true"}, "help")
+				session := helpers.CFWithEnv(map[string]string{"DASH_COLOR": "true"}, "help")
 				Eventually(session).Should(Say("\x1b\\[1m"))
 				Eventually(session).Should(Exit())
 			})
@@ -95,7 +95,7 @@ var _ = Describe("Config", func() {
 
 		When("color is disabled", func() {
 			It("does not print colors", func() {
-				session := helpers.CFWithEnv(map[string]string{"CF_COLOR": "false"}, "help")
+				session := helpers.CFWithEnv(map[string]string{"DASH_COLOR": "false"}, "help")
 				Consistently(session).ShouldNot(Say("\x1b\\[1m"))
 				Eventually(session).Should(Exit(0))
 			})

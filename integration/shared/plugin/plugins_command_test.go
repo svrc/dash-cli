@@ -135,7 +135,7 @@ var _ = Describe("plugins command", func() {
 				helpers.InstallConfigurablePlugin("configurable_plugin", "some-plugin", "1.0.0", []helpers.PluginCommand{
 					{Name: "banana-command", Help: "banana-command"},
 				})
-				installedPluginPath = generic.ExecutableFilename(filepath.Join(homeDir, ".cf", "plugins", "some-plugin"))
+				installedPluginPath = generic.ExecutableFilename(filepath.Join(homeDir, ".dash", "plugins", "some-plugin"))
 			})
 
 			It("displays the sha1 value for each installed plugin", func() {

@@ -65,7 +65,7 @@ var _ = Describe("api command", func() {
 
 		When("the API is not set", func() {
 			BeforeEach(func() {
-				os.RemoveAll(filepath.Join(homeDir, ".cf"))
+				os.RemoveAll(filepath.Join(homeDir, ".dash"))
 			})
 
 			It("outputs that nothing is set", func() {
@@ -102,7 +102,7 @@ var _ = Describe("api command", func() {
 				Eventually(session).Should(Say("OK"))
 				Eventually(session).Should(Exit(0))
 
-				rawConfig, err := os.ReadFile(filepath.Join(homeDir, ".cf", "config.json"))
+				rawConfig, err := os.ReadFile(filepath.Join(homeDir, ".dash", "config.json"))
 				Expect(err).NotTo(HaveOccurred())
 
 				var configFile configv3.JSONConfig
@@ -159,7 +159,7 @@ var _ = Describe("api command", func() {
 			Expect(err).NotTo(HaveOccurred())
 			Eventually(session).Should(Exit(0))
 
-			rawConfig, err := os.ReadFile(filepath.Join(homeDir, ".cf", "config.json"))
+			rawConfig, err := os.ReadFile(filepath.Join(homeDir, ".dash", "config.json"))
 			Expect(err).NotTo(HaveOccurred())
 
 			var configFile configv3.JSONConfig
@@ -190,7 +190,7 @@ var _ = Describe("api command", func() {
 			session := helpers.CF("api", apiURL)
 			Eventually(session).Should(Exit(0))
 
-			rawConfig, err := os.ReadFile(filepath.Join(homeDir, ".cf", "config.json"))
+			rawConfig, err := os.ReadFile(filepath.Join(homeDir, ".dash", "config.json"))
 			Expect(err).NotTo(HaveOccurred())
 
 			var configFile configv3.JSONConfig
@@ -212,7 +212,7 @@ var _ = Describe("api command", func() {
 
 			Eventually(session).Should(Exit(0))
 
-			rawConfig, err := os.ReadFile(filepath.Join(homeDir, ".cf", "config.json"))
+			rawConfig, err := os.ReadFile(filepath.Join(homeDir, ".dash", "config.json"))
 			Expect(err).NotTo(HaveOccurred())
 
 			var configFile configv3.JSONConfig
@@ -232,7 +232,7 @@ var _ = Describe("api command", func() {
 		}
 		Eventually(session).Should(Exit(0))
 
-		rawConfig, err := os.ReadFile(filepath.Join(homeDir, ".cf", "config.json"))
+		rawConfig, err := os.ReadFile(filepath.Join(homeDir, ".dash", "config.json"))
 		Expect(err).NotTo(HaveOccurred())
 
 		var configFile configv3.JSONConfig
@@ -253,7 +253,7 @@ var _ = Describe("api command", func() {
 		Expect(configFile.TargetedSpace.GUID).To(BeEmpty())
 		Expect(configFile.TargetedSpace.Name).To(BeEmpty())
 		Expect(configFile.TargetedSpace.AllowSSH).To(BeFalse())
-		Expect(configFile.CFOnK8s).To(Equal(configv3.CFOnK8s{}))
+		Expect(configFile.DASHOnK8s).To(Equal(configv3.DASHOnK8s{}))
 	})
 
 	It("handles API endpoints with trailing slash", func() {

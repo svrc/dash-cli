@@ -79,7 +79,7 @@ func RunPlugin(plugin configv3.Plugin) error {
 }
 
 func getCFConfigAndCommandUIObjects() (*configv3.Config, *ui.UI, error) {
-	cfConfig, configErr := configv3.LoadConfig(configv3.FlagOverride{
+	dashConfig, configErr := configv3.LoadConfig(configv3.FlagOverride{
 		Verbose: common.Commands.VerboseOrVersion,
 	})
 	if configErr != nil {
@@ -87,8 +87,8 @@ func getCFConfigAndCommandUIObjects() (*configv3.Config, *ui.UI, error) {
 			return nil, nil, configErr
 		}
 	}
-	commandUI, err := ui.NewUI(cfConfig)
-	return cfConfig, commandUI, err
+	commandUI, err := ui.NewUI(dashConfig)
+	return dashConfig, commandUI, err
 }
 
 func handleError(passedErr error, commandUI UI) error {

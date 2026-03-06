@@ -30,11 +30,11 @@ var _ = Describe("Verbose", func() {
 			rawConfig := fmt.Sprintf(`{ "Trace":"%s", "ConfigVersion": %d }`, configTrace, CurrentConfigVersion)
 			setConfig(homeDir, rawConfig)
 
-			defer os.Unsetenv("CF_TRACE")
+			defer os.Unsetenv("DASH_TRACE")
 			if env == "" {
-				Expect(os.Unsetenv("CF_TRACE")).ToNot(HaveOccurred())
+				Expect(os.Unsetenv("DASH_TRACE")).ToNot(HaveOccurred())
 			} else {
-				Expect(os.Setenv("CF_TRACE", env)).ToNot(HaveOccurred())
+				Expect(os.Setenv("DASH_TRACE", env)).ToNot(HaveOccurred())
 			}
 
 			config, err := LoadConfig(FlagOverride{
@@ -78,8 +78,8 @@ var _ = Describe("Verbose", func() {
 			setConfig(homeDir, rawConfig)
 
 			cfTrace := "foo2\bar2"
-			Expect(os.Setenv("CF_TRACE", cfTrace)).ToNot(HaveOccurred())
-			defer os.Unsetenv("CF_TRACE")
+			Expect(os.Setenv("DASH_TRACE", cfTrace)).ToNot(HaveOccurred())
+			defer os.Unsetenv("DASH_TRACE")
 
 			config, err := LoadConfig(FlagOverride{})
 			Expect(err).ToNot(HaveOccurred())

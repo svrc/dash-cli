@@ -75,7 +75,7 @@ func DebugCustomCF(cfEnv CFEnv, args ...string) *Session {
 	if cfEnv.EnvVars == nil {
 		cfEnv.EnvVars = map[string]string{}
 	}
-	cfEnv.EnvVars["CF_LOG_LEVEL"] = "debug"
+	cfEnv.EnvVars["DASH_LOG_LEVEL"] = "debug"
 
 	return CustomCF(cfEnv, args...)
 }

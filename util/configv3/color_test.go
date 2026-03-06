@@ -25,11 +25,11 @@ var _ = Describe("Config", func() {
 			rawConfig := fmt.Sprintf(`{"ColorEnabled":"%s", "ConfigVersion": %d }`, configVal, CurrentConfigVersion)
 			setConfig(homeDir, rawConfig)
 
-			defer os.Unsetenv("CF_COLOR")
+			defer os.Unsetenv("DASH_COLOR")
 			if envVal == "" {
-				os.Unsetenv("CF_COLOR")
+				os.Unsetenv("DASH_COLOR")
 			} else {
-				os.Setenv("CF_COLOR", envVal)
+				os.Setenv("DASH_COLOR", envVal)
 			}
 
 			config, err := LoadConfig()

@@ -710,7 +710,7 @@ var _ = Describe("install actions", func() {
 			tempDir, err = os.MkdirTemp("", "")
 			Expect(err).ToNot(HaveOccurred())
 
-			pluginHomeDir = filepath.Join(tempDir, ".cf", "plugin")
+			pluginHomeDir = filepath.Join(tempDir, ".dash", "plugin")
 		})
 
 		AfterEach(func() {

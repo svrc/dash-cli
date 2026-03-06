@@ -18,10 +18,10 @@ var _ = Describe("Terminal colors", func() {
 		InitColorSupport()
 	})
 
-	Describe("CF_COLOR", func() {
+	Describe("DASH_COLOR", func() {
 		Context("All OSes support colors", func() {
 			Context("When the CF_COLOR env variable is not specified", func() {
-				BeforeEach(func() { os.Setenv("CF_COLOR", "") })
+				BeforeEach(func() { os.Setenv("DASH_COLOR", "") })
 
 				Context("And the terminal supports colors", func() {
 					BeforeEach(func() { TerminalSupportsColors = true })
@@ -50,7 +50,7 @@ var _ = Describe("Terminal colors", func() {
 			})
 
 			Context("When the CF_COLOR env variable is set to 'true'", func() {
-				BeforeEach(func() { os.Setenv("CF_COLOR", "true") })
+				BeforeEach(func() { os.Setenv("DASH_COLOR", "true") })
 
 				Context("And the terminal supports colors", func() {
 					BeforeEach(func() { TerminalSupportsColors = true })
@@ -75,7 +75,7 @@ var _ = Describe("Terminal colors", func() {
 
 			Context("When the CF_COLOR env variable is set to 'false', even if the terminal supports colors", func() {
 				BeforeEach(func() {
-					os.Setenv("CF_COLOR", "false")
+					os.Setenv("DASH_COLOR", "false")
 					TerminalSupportsColors = true
 				})
 
@@ -99,7 +99,7 @@ var _ = Describe("Terminal colors", func() {
 
 	AfterEach(func() {
 		TerminalSupportsColors = originalTerminalSupportsColors
-		os.Setenv("CF_COLOR", "false")
+		os.Setenv("DASH_COLOR", "false")
 	})
 })
 

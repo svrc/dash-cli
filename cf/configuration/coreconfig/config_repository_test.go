@@ -315,7 +315,7 @@ var _ = Describe("Configuration Repository", func() {
 					Fail("Couldn't create tmp file")
 				}
 
-				configPath = filepath.Join(tmpDir, ".cf", "config.json")
+				configPath = filepath.Join(tmpDir, ".dash", "config.json")
 			})
 
 			AfterEach(func() {
@@ -338,7 +338,7 @@ var _ = Describe("Configuration Repository", func() {
 			BeforeEach(func() {
 				cwd, err := os.Getwd()
 				Expect(err).NotTo(HaveOccurred())
-				configPath = filepath.Join(cwd, "..", "..", "..", "fixtures", "config", "outdated-config", ".cf", "config.json")
+				configPath = filepath.Join(cwd, "..", "..", "..", "fixtures", "config", "outdated-config", ".dash", "config.json")
 			})
 
 			It("returns a new empty config", func() {

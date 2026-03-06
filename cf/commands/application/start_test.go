@@ -235,15 +235,15 @@ var _ = Describe("start command", func() {
 		})
 
 		It("can read timeout values from environment variables", func() {
-			oldStaging := os.Getenv("CF_STAGING_TIMEOUT")
-			oldStart := os.Getenv("CF_STARTUP_TIMEOUT")
+			oldStaging := os.Getenv("DASH_STAGING_TIMEOUT")
+			oldStart := os.Getenv("DASH_STARTUP_TIMEOUT")
 			defer func() {
-				os.Setenv("CF_STAGING_TIMEOUT", oldStaging)
-				os.Setenv("CF_STARTUP_TIMEOUT", oldStart)
+				os.Setenv("DASH_STAGING_TIMEOUT", oldStaging)
+				os.Setenv("DASH_STARTUP_TIMEOUT", oldStart)
 			}()
 
-			os.Setenv("CF_STAGING_TIMEOUT", "6")
-			os.Setenv("CF_STARTUP_TIMEOUT", "3")
+			os.Setenv("DASH_STAGING_TIMEOUT", "6")
+			os.Setenv("DASH_STARTUP_TIMEOUT", "3")
 
 			updateCommandDependency(logRepo)
 			cmd := commandregistry.Commands.FindCommand("start").(*Start)

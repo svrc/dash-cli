@@ -15,7 +15,7 @@ func (config DynamicUserConfig) CurrentUserName() (string, error) {
 }
 
 func (config DynamicUserConfig) pickConfig() UserConfig {
-	if config.ConfigFile.CFOnK8s.Enabled {
+	if config.ConfigFile.DASHOnK8s.Enabled {
 		return config.KubernetesUserConfig
 	}
 	return config.DefaultUserConfig

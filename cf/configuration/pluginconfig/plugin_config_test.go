@@ -89,7 +89,7 @@ var _ = Describe("PluginConfig", func() {
 		})
 
 		JustBeforeEach(func() {
-			pluginPath := filepath.Join(confighelpers.PluginRepoDir(), ".cf", "plugins")
+			pluginPath := filepath.Join(confighelpers.PluginRepoDir(), ".dash", "plugins")
 			pluginConfig = NewPluginConfig(
 				func(err error) {
 					if err != nil {
@@ -123,7 +123,7 @@ var _ = Describe("PluginConfig", func() {
 			})
 
 			AfterEach(func() {
-				os.Remove(filepath.Join(os.TempDir(), ".cf", "plugins", "config.json"))
+				os.Remove(filepath.Join(os.TempDir(), ".dash", "plugins", "config.json"))
 			})
 
 			It("saves plugin location and executable information", func() {

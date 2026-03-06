@@ -94,7 +94,7 @@ func NewDependency(writer io.Writer, logger trace.Printer, envDialTimeout string
 	deps.ManifestRepo = manifest.NewDiskRepository()
 	deps.AppManifest = manifest.NewGenerator()
 
-	pluginPath := filepath.Join(confighelpers.PluginRepoDir(), ".cf", "plugins")
+	pluginPath := filepath.Join(confighelpers.PluginRepoDir(), ".dash", "plugins")
 	deps.PluginConfig = pluginconfig.NewPluginConfig(
 		errorHandler,
 		configuration.NewDiskPersistor(filepath.Join(pluginPath, "config.json")),

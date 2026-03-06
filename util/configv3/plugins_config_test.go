@@ -26,15 +26,15 @@ var _ = Describe("PluginsConfig", func() {
 		func(setup func() (string, string)) {
 			location, CFPluginHome := setup()
 			if CFPluginHome != "" {
-				os.Setenv("CF_PLUGIN_HOME", CFPluginHome)
-				defer os.Unsetenv("CF_PLUGIN_HOME")
+				os.Setenv("DASH_PLUGIN_HOME", CFPluginHome)
+				defer os.Unsetenv("DASH_PLUGIN_HOME")
 			}
 
 			rawConfig := `
 {
   "Plugins": {
     "Diego-Enabler": {
-      "Location": "~/.cf/plugins/diego-enabler_darwin_amd64",
+      "Location": "~/.dash/plugins/diego-enabler_darwin_amd64",
       "Version": {
         "Major": 1,
         "Minor": 0,
@@ -73,7 +73,7 @@ var _ = Describe("PluginsConfig", func() {
 
 			plugin := plugins[0]
 			Expect(plugin.Name).To(Equal("Diego-Enabler"))
-			Expect(plugin.Location).To(Equal("~/.cf/plugins/diego-enabler_darwin_amd64"))
+			Expect(plugin.Location).To(Equal("~/.dash/plugins/diego-enabler_darwin_amd64"))
 			Expect(plugin.Version.Major).To(Equal(1))
 			Expect(plugin.Commands).To(HaveLen(2))
 			Expect(plugin.Commands).To(ContainElement(
@@ -89,11 +89,11 @@ var _ = Describe("PluginsConfig", func() {
 		},
 
 		Entry("standard location", func() (string, string) {
-			return filepath.Join(homeDir, ".cf", "plugins"), ""
+			return filepath.Join(homeDir, ".dash", "plugins"), ""
 		}),
 
 		Entry("non-standard location", func() (string, string) {
-			return filepath.Join(homeDir, "foo", ".cf", "plugins"), filepath.Join(homeDir, "foo")
+			return filepath.Join(homeDir, "foo", ".dash", "plugins"), filepath.Join(homeDir, "foo")
 		}),
 	)
 
@@ -109,7 +109,7 @@ var _ = Describe("PluginsConfig", func() {
 {
   "Plugins": {
     "Diego-Enabler": {
-      "Location": "~/.cf/plugins/diego-enabler_darwin_amd64",
+      "Location": "~/.dash/plugins/diego-enabler_darwin_amd64",
       "Version": {
         "Major": 1,
         "Minor": 0,
@@ -128,7 +128,7 @@ var _ = Describe("PluginsConfig", func() {
       ]
     },
     "Dora-Non-Enabler": {
-      "Location": "~/.cf/plugins/diego-enabler_darwin_amd64",
+      "Location": "~/.dash/plugins/diego-enabler_darwin_amd64",
       "Version": {
         "Major": 1,
         "Minor": 0,
@@ -148,7 +148,7 @@ var _ = Describe("PluginsConfig", func() {
     }
   }
 }`
-				setPluginConfig(filepath.Join(homeDir, ".cf", "plugins"), rawConfig)
+				setPluginConfig(filepath.Join(homeDir, ".dash", "plugins"), rawConfig)
 
 				config, err = LoadConfig()
 				Expect(err).ToNot(HaveOccurred())
@@ -188,7 +188,7 @@ var _ = Describe("PluginsConfig", func() {
 					}
 				}`
 
-				pluginsPath := filepath.Join(homeDir, ".cf", "plugins")
+				pluginsPath := filepath.Join(homeDir, ".dash", "plugins")
 				setPluginConfig(pluginsPath, rawConfig)
 				config, err = LoadConfig()
 				Expect(err).ToNot(HaveOccurred())
@@ -221,7 +221,7 @@ var _ = Describe("PluginsConfig", func() {
 					}
 				}`
 
-				pluginsPath := filepath.Join(homeDir, ".cf", "plugins")
+				pluginsPath := filepath.Join(homeDir, ".dash", "plugins")
 				setPluginConfig(pluginsPath, rawConfig)
 				config, err = LoadConfig()
 				Expect(err).ToNot(HaveOccurred())
@@ -259,7 +259,7 @@ var _ = Describe("PluginsConfig", func() {
 					}
 				}`
 
-				pluginsPath := filepath.Join(homeDir, ".cf", "plugins")
+				pluginsPath := filepath.Join(homeDir, ".dash", "plugins")
 				setPluginConfig(pluginsPath, rawConfig)
 				config, err = LoadConfig()
 				Expect(err).ToNot(HaveOccurred())
@@ -303,7 +303,7 @@ var _ = Describe("PluginsConfig", func() {
 					}
 				}`
 
-				pluginsPath := filepath.Join(homeDir, ".cf", "plugins")
+				pluginsPath := filepath.Join(homeDir, ".dash", "plugins")
 				setPluginConfig(pluginsPath, rawConfig)
 			})
 
@@ -326,7 +326,7 @@ var _ = Describe("PluginsConfig", func() {
 {
 	"Plugins": {
 		"Diego-Enabler": {
-			"Location": "~/.cf/plugins/diego-enabler_darwin_amd64",
+			"Location": "~/.dash/plugins/diego-enabler_darwin_amd64",
 			"Version": {
 				"Major": 1,
 				"Minor": 0,
@@ -346,7 +346,7 @@ var _ = Describe("PluginsConfig", func() {
 		}
 	}
 }`
-				setPluginConfig(filepath.Join(homeDir, ".cf", "plugins"), rawConfig)
+				setPluginConfig(filepath.Join(homeDir, ".dash", "plugins"), rawConfig)
 
 				var err error
 				config, err = LoadConfig()
@@ -354,7 +354,7 @@ var _ = Describe("PluginsConfig", func() {
 			})
 
 			When("no errors are encountered", func() {
-				It("writes the plugin config to pluginHome/.cf/plugin/config.json", func() {
+				It("writes the plugin config to pluginHome/.dash/plugin/config.json", func() {
 					config.RemovePlugin("Diego-Enabler")
 
 					err := config.WritePluginConfig()
@@ -368,7 +368,7 @@ var _ = Describe("PluginsConfig", func() {
 
 			When("an error is encountered", func() {
 				BeforeEach(func() {
-					pluginConfigPath := filepath.Join(homeDir, ".cf", "plugins", "config.json")
+					pluginConfigPath := filepath.Join(homeDir, ".dash", "plugins", "config.json")
 					err := os.Remove(pluginConfigPath)
 					Expect(err).ToNot(HaveOccurred())
 					err = os.Mkdir(pluginConfigPath, 0700)
@@ -411,7 +411,7 @@ var _ = Describe("PluginsConfig", func() {
 
 			When("it correctly writes a directory", func() {
 				BeforeEach(func() {
-					config.ENV.CFPluginHome = pluginHome
+					config.ENV.DASHPluginHome = pluginHome
 				})
 
 				It("returns no error", func() {
@@ -431,7 +431,7 @@ var _ = Describe("PluginsConfig", func() {
 					Expect(f.Close()).ToNot(HaveOccurred())
 					tempFile = f.Name()
 
-					config.ENV.CFPluginHome = tempFile + "/some-path"
+					config.ENV.DASHPluginHome = tempFile + "/some-path"
 				})
 
 				AfterEach(func() {

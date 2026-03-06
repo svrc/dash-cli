@@ -53,8 +53,8 @@ func (p *CommandParser) ParseCommandFromArgs(ui *ui.UI, args []string) (int, err
 }
 
 func (p *CommandParser) executionWrapper(cmd flags.Commander, args []string) error {
-	cfConfig := p.Config
-	cfConfig.Flags = configv3.FlagOverride{
+	dashConfig := p.Config
+	dashConfig.Flags = configv3.FlagOverride{
 		Verbose: common.Commands.VerboseOrVersion,
 	}
 	defer p.UI.FlushDeferred()
@@ -64,13 +64,13 @@ func (p *CommandParser) executionWrapper(cmd flags.Commander, args []string) err
 		return p.handleError(err)
 	}
 
-	err = cfConfig.CreatePluginHome()
+	err = dashConfig.CreatePluginHome()
 	if err != nil {
 		return p.handleError(err)
 	}
 
 	defer func() {
-		configWriteErr := cfConfig.WriteConfig()
+		configWriteErr := dashConfig.WriteConfig()
 		if configWriteErr != nil {
 			fmt.Fprintf(os.Stderr, "Error writing config: %s", configWriteErr.Error())
 		}
@@ -78,9 +78,9 @@ func (p *CommandParser) executionWrapper(cmd flags.Commander, args []string) err
 
 	if extendedCmd, ok := cmd.(command.ExtendedCommander); ok {
 		log.SetOutput(os.Stderr)
-		log.SetLevel(log.Level(cfConfig.LogLevel()))
+		log.SetLevel(log.Level(dashConfig.LogLevel()))
 
-		err = extendedCmd.Setup(cfConfig, p.UI)
+		err = extendedCmd.Setup(dashConfig, p.UI)
 		if err != nil {
 			return p.handleError(err)
 		}
@@ -108,7 +108,7 @@ func (p *CommandParser) handleError(passedErr error) error {
 			p.UI.DisplayWarning("")
 			p.UI.DisplayWarning(typedErr.Error())
 		}
-		cmd.Main(os.Getenv("CF_TRACE"), os.Args)
+		cmd.Main(os.Getenv("DASH_TRACE"), os.Args)
 	case *ssh.ExitError:
 		exitStatus := typedErr.ExitStatus()
 		if sig := typedErr.Signal(); sig != "" {

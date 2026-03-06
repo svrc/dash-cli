@@ -194,7 +194,7 @@ var _ = Describe("push with a simple manifest and flags", func() {
 					args := append([]string{PushCommandName}, flags...)
 					session := helpers.CustomCF(helpers.CFEnv{
 						WorkingDirectory: dir,
-						EnvVars:          map[string]string{"CF_DOCKER_PASSWORD": "some-password"},
+						EnvVars:          map[string]string{"DASH_DOCKER_PASSWORD": "some-password"},
 					}, args...)
 					Eventually(session.Err).Should(Say(regexp.QuoteMeta("Incorrect Usage: Command line flags (except -f and --no-start) cannot be applied when pushing multiple apps from a manifest file.")))
 					Eventually(session).Should(Exit(1))

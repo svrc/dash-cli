@@ -21,8 +21,8 @@ var _ = Describe("ignoring files while gathering resources", func() {
 		firstApp = helpers.NewAppName()
 	})
 
-	When("the .cfignore file is in the app source directory", func() {
-		When("the .cfignore file doesn't exclude any files", func() {
+	When("the .dashignore file is in the app source directory", func() {
+		When("the .dashignore file doesn't exclude any files", func() {
 			It("pushes all the files", func() {
 				helpers.WithHelloWorldApp(func(dir string) {
 					file1 := filepath.Join(dir, "file1")
@@ -33,7 +33,7 @@ var _ = Describe("ignoring files while gathering resources", func() {
 					err = os.WriteFile(file2, nil, 0666)
 					Expect(err).ToNot(HaveOccurred())
 
-					cfIgnoreFilePath := filepath.Join(dir, ".cfignore")
+					cfIgnoreFilePath := filepath.Join(dir, ".dashignore")
 					err = os.WriteFile(cfIgnoreFilePath, nil, 0666)
 					Expect(err).ToNot(HaveOccurred())
 
@@ -45,7 +45,7 @@ var _ = Describe("ignoring files while gathering resources", func() {
 			})
 		})
 
-		When("the .cfignore file excludes some files", func() {
+		When("the .dashignore file excludes some files", func() {
 			Context("ignored files are relative paths", func() {
 				It("does not push those files", func() {
 					helpers.WithHelloWorldApp(func(dir string) {
@@ -57,7 +57,7 @@ var _ = Describe("ignoring files while gathering resources", func() {
 						err = os.WriteFile(file2, nil, 0666)
 						Expect(err).ToNot(HaveOccurred())
 
-						cfIgnoreFilePath := filepath.Join(dir, ".cfignore")
+						cfIgnoreFilePath := filepath.Join(dir, ".dashignore")
 						err = os.WriteFile(cfIgnoreFilePath, []byte("file*"), 0666)
 						Expect(err).ToNot(HaveOccurred())
 
@@ -80,7 +80,7 @@ var _ = Describe("ignoring files while gathering resources", func() {
 						err = os.WriteFile(file2, nil, 0666)
 						Expect(err).ToNot(HaveOccurred())
 
-						cfIgnoreFilePath := filepath.Join(dir, ".cfignore")
+						cfIgnoreFilePath := filepath.Join(dir, ".dashignore")
 						err = os.WriteFile(cfIgnoreFilePath, []byte("/file*"), 0666)
 						Expect(err).ToNot(HaveOccurred())
 
@@ -104,7 +104,7 @@ var _ = Describe("ignoring files while gathering resources", func() {
 				session := helpers.DebugCustomCF(helpers.CFEnv{
 					WorkingDirectory: dir,
 					EnvVars: map[string]string{
-						"CF_TRACE": traceFilePath,
+						"DASH_TRACE": traceFilePath,
 					},
 				},
 					PushCommandName, firstApp, "--no-start",

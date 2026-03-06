@@ -101,8 +101,8 @@ func (cmd *Start) SetDependency(deps commandregistry.Dependency, pluginCall bool
 	cmd.LogServerConnectionTimeout = 20 * time.Second
 	cmd.PingerThrottle = DefaultPingerThrottle
 
-	if os.Getenv("CF_STAGING_TIMEOUT") != "" {
-		duration, err := strconv.ParseInt(os.Getenv("CF_STAGING_TIMEOUT"), 10, 64)
+	if os.Getenv("DASH_STAGING_TIMEOUT") != "" {
+		duration, err := strconv.ParseInt(os.Getenv("DASH_STAGING_TIMEOUT"), 10, 64)
 		if err != nil {
 			cmd.ui.Failed(T("invalid value for env var CF_STAGING_TIMEOUT\n{{.Err}}",
 				map[string]interface{}{"Err": err}))
@@ -112,8 +112,8 @@ func (cmd *Start) SetDependency(deps commandregistry.Dependency, pluginCall bool
 		cmd.StagingTimeout = DefaultStagingTimeout
 	}
 
-	if os.Getenv("CF_STARTUP_TIMEOUT") != "" {
-		duration, err := strconv.ParseInt(os.Getenv("CF_STARTUP_TIMEOUT"), 10, 64)
+	if os.Getenv("DASH_STARTUP_TIMEOUT") != "" {
+		duration, err := strconv.ParseInt(os.Getenv("DASH_STARTUP_TIMEOUT"), 10, 64)
 		if err != nil {
 			cmd.ui.Failed(T("invalid value for env var CF_STARTUP_TIMEOUT\n{{.Err}}",
 				map[string]interface{}{"Err": err}))

@@ -29,32 +29,32 @@ var _ = Describe("cf api", func() {
 	})
 
 	It("disables cf-on-k8s in config", func() {
-		Expect(loadConfig().CFOnK8s.Enabled).To(BeFalse())
+		Expect(loadConfig().DASHOnK8s.Enabled).To(BeFalse())
 	})
 
 	When("pointed to cf-on-k8s", func() {
 		BeforeEach(func() {
 			apiConfig.Routes["GET /"] = fake.Response{
-				Code: http.StatusOK, Body: ccv3.Root{CFOnK8s: true},
+				Code: http.StatusOK, Body: ccv3.Root{DASHOnK8s: true},
 			}
 			apiServer.SetConfiguration(apiConfig)
 		})
 
 		It("enables cf-on-k8s in config", func() {
-			Expect(loadConfig().CFOnK8s.Enabled).To(BeTrue())
+			Expect(loadConfig().DASHOnK8s.Enabled).To(BeTrue())
 		})
 	})
 
 	When("already logged into a cf-on-k8s", func() {
 		BeforeEach(func() {
 			helpers.SetConfig(func(config *configv3.Config) {
-				config.ConfigFile.CFOnK8s.Enabled = true
-				config.ConfigFile.CFOnK8s.AuthInfo = "something"
+				config.ConfigFile.DASHOnK8s.Enabled = true
+				config.ConfigFile.DASHOnK8s.AuthInfo = "something"
 			})
 		})
 
 		It("disables cf-on-k8s in config and clears the auth-info", func() {
-			Expect(loadConfig().CFOnK8s).To(Equal(configv3.CFOnK8s{
+			Expect(loadConfig().DASHOnK8s).To(Equal(configv3.DASHOnK8s{
 				Enabled:  false,
 				AuthInfo: "",
 			}))
@@ -63,13 +63,13 @@ var _ = Describe("cf api", func() {
 		When("pointed to cf-on-k8s", func() {
 			BeforeEach(func() {
 				apiConfig.Routes["GET /"] = fake.Response{
-					Code: http.StatusOK, Body: ccv3.Root{CFOnK8s: true},
+					Code: http.StatusOK, Body: ccv3.Root{DASHOnK8s: true},
 				}
 				apiServer.SetConfiguration(apiConfig)
 			})
 
 			It("clears the auth-info", func() {
-				Expect(loadConfig().CFOnK8s).To(Equal(configv3.CFOnK8s{
+				Expect(loadConfig().DASHOnK8s).To(Equal(configv3.DASHOnK8s{
 					Enabled:  true,
 					AuthInfo: "",
 				}))
@@ -81,8 +81,8 @@ var _ = Describe("cf api", func() {
 var _ = Describe("cf api --unset", func() {
 	BeforeEach(func() {
 		helpers.SetConfig(func(config *configv3.Config) {
-			config.ConfigFile.CFOnK8s.Enabled = true
-			config.ConfigFile.CFOnK8s.AuthInfo = "something"
+			config.ConfigFile.DASHOnK8s.Enabled = true
+			config.ConfigFile.DASHOnK8s.AuthInfo = "something"
 		})
 	})
 
@@ -91,7 +91,7 @@ var _ = Describe("cf api --unset", func() {
 	})
 
 	It("disables cf-on-k8s in config and clears the auth-info", func() {
-		Expect(loadConfig().CFOnK8s).To(Equal(configv3.CFOnK8s{
+		Expect(loadConfig().DASHOnK8s).To(Equal(configv3.DASHOnK8s{
 			Enabled:  false,
 			AuthInfo: "",
 		}))

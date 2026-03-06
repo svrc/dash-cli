@@ -126,7 +126,7 @@ var _ = Describe("login Command", func() {
 
 		When("running against cf-on-k8s API", func() {
 			BeforeEach(func() {
-				fakeConfig.IsCFOnK8sReturns(true)
+				fakeConfig.IsDASHOnK8sReturns(true)
 				fakeConfig.TargetReturns("https://foo.bar")
 			})
 

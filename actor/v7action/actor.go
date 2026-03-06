@@ -47,7 +47,7 @@ func NewActor(
 	clk clock.Clock,
 ) *Actor {
 	authActor := NewDefaultAuthActor(config, uaaClient)
-	if config != nil && config.IsCFOnK8s() {
+	if config != nil && config.IsDASHOnK8s() {
 		authActor = NewKubernetesAuthActor(config, NewDefaultKubernetesConfigGetter(), client)
 	}
 

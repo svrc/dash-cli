@@ -28,7 +28,7 @@ var once sync.Once
 var mutex sync.Mutex
 
 func initialize() {
-	testName := os.Getenv("CF_INT_TEST_NAME")
+	testName := os.Getenv("DASH_INT_TEST_NAME")
 	if len(testName) > 0 {
 		appOrg += "-" + testName
 	}

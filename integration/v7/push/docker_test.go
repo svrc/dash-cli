@@ -115,7 +115,7 @@ var _ = Describe("pushing docker images", func() {
 			It("uses the specified private docker image", func() {
 				session := helpers.CustomCF(
 					helpers.CFEnv{
-						EnvVars: map[string]string{"CF_DOCKER_PASSWORD": privateDockerPassword},
+						EnvVars: map[string]string{"DASH_DOCKER_PASSWORD": privateDockerPassword},
 					},
 					PushCommandName, appName,
 					"--docker-username", privateDockerUsername,
@@ -182,7 +182,7 @@ var _ = Describe("pushing docker images", func() {
 				})
 				session := helpers.CustomCF(
 					helpers.CFEnv{
-						EnvVars: map[string]string{"CF_DOCKER_PASSWORD": privateDockerPassword},
+						EnvVars: map[string]string{"DASH_DOCKER_PASSWORD": privateDockerPassword},
 					},
 					PushCommandName, appName,
 					"-f", manifestPath,

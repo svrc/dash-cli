@@ -581,7 +581,7 @@ func (cmd *LoginCommand) validateFlags() error {
 }
 
 func (cmd *LoginCommand) validateTargetSpecificFlags() error {
-	if !cmd.Config.IsCFOnK8s() {
+	if !cmd.Config.IsDASHOnK8s() {
 		return nil
 	}
 

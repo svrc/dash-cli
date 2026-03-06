@@ -46,11 +46,11 @@ func InitColorSupport() {
 }
 
 func colorsEnabled() bool {
-	if os.Getenv("CF_COLOR") == "true" {
+	if os.Getenv("DASH_COLOR") == "true" {
 		return true
 	}
 
-	if os.Getenv("CF_COLOR") == "false" {
+	if os.Getenv("DASH_COLOR") == "false" {
 		return false
 	}
 

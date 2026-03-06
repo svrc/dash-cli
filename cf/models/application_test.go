@@ -48,8 +48,8 @@ var _ = Describe("Merge", func() {
 		var oldDockerPassword string
 
 		BeforeEach(func() {
-			oldDockerPassword = os.Getenv("CF_DOCKER_PASSWORD")
-			Expect(os.Setenv("CF_DOCKER_PASSWORD", "some-docker-pass")).ToNot(HaveOccurred())
+			oldDockerPassword = os.Getenv("DASH_DOCKER_PASSWORD")
+			Expect(os.Setenv("DASH_DOCKER_PASSWORD", "some-docker-pass")).ToNot(HaveOccurred())
 
 			password := "should-not-be-me"
 			flagContext.DockerPassword = &password
@@ -59,7 +59,7 @@ var _ = Describe("Merge", func() {
 		})
 
 		AfterEach(func() {
-			Expect(os.Setenv("CF_DOCKER_PASSWORD", oldDockerPassword)).ToNot(HaveOccurred())
+			Expect(os.Setenv("DASH_DOCKER_PASSWORD", oldDockerPassword)).ToNot(HaveOccurred())
 		})
 
 		It("grabs the Docker password from the env var CF_DOCKER_PASSWORD", func() {

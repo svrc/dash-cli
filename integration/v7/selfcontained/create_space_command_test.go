@@ -27,8 +27,8 @@ var _ = Describe("Create Space Command", func() {
 		BeforeEach(func() {
 			helpers.SetConfig(func(config *configv3.Config) {
 				config.ConfigFile.Target = apiServer.URL()
-				config.ConfigFile.CFOnK8s.Enabled = true
-				config.ConfigFile.CFOnK8s.AuthInfo = "my-auth"
+				config.ConfigFile.DASHOnK8s.Enabled = true
+				config.ConfigFile.DASHOnK8s.AuthInfo = "my-auth"
 				config.ConfigFile.TargetedOrganization.GUID = "org-guid"
 				config.ConfigFile.TargetedOrganization.Name = "my-org"
 			})

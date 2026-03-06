@@ -95,7 +95,7 @@ func NewRepositoryLocator(config coreconfig.ReadWriter, gatewaysByName map[strin
 	loc.domainRepo = NewCloudControllerDomainRepository(config, cloudControllerGateway)
 	loc.endpointRepo = NewEndpointRepository(cloudControllerGateway)
 
-	configV3, err := configv3.GetCFConfig()
+	configV3, err := configv3.GetDASHConfig()
 	if err != nil {
 		panic("handle this error!")
 	}

@@ -116,9 +116,9 @@ func NewClient(logCacheEndpoint string, config command.Config, ui command.UI, k8
 		}).DialContext,
 	}
 
-	if config.IsCFOnK8s() {
+	if config.IsDASHOnK8s() {
 		var err error
-		tr, err = shared.WrapForCFOnK8sAuth(config, k8sConfigGetter, tr)
+		tr, err = shared.WrapForDASHOnK8sAuth(config, k8sConfigGetter, tr)
 		if err != nil {
 			return nil, err
 		}
@@ -141,7 +141,7 @@ func NewClient(logCacheEndpoint string, config command.Config, ui command.UI, k8
 		client = &httpDebugClient{printer: printer, c: client}
 	}
 
-	if !config.IsCFOnK8s() {
+	if !config.IsDASHOnK8s() {
 		client = &tokenHTTPClient{
 			c:           client,
 			accessToken: config.AccessToken,

@@ -23,16 +23,16 @@ var _ = Describe("WarningsCollector", func() {
 
 	Describe("PrintWarnings", func() {
 		BeforeEach(func() {
-			oldRaiseErrorValue = os.Getenv("CF_RAISE_ERROR_ON_WARNINGS")
+			oldRaiseErrorValue = os.Getenv("DASH_RAISE_ERROR_ON_WARNINGS")
 		})
 
 		AfterEach(func() {
-			os.Setenv("CF_RAISE_ERROR_ON_WARNINGS", oldRaiseErrorValue)
+			os.Setenv("DASH_RAISE_ERROR_ON_WARNINGS", oldRaiseErrorValue)
 		})
 
 		Context("when the CF_RAISE_ERROR_ON_WARNINGS environment variable is set", func() {
 			BeforeEach(func() {
-				os.Setenv("CF_RAISE_ERROR_ON_WARNINGS", "true")
+				os.Setenv("DASH_RAISE_ERROR_ON_WARNINGS", "true")
 			})
 
 			Context("when there are warnings", func() {
@@ -62,7 +62,7 @@ var _ = Describe("WarningsCollector", func() {
 
 		Context("when the CF_RAISE_ERROR_ON_WARNINGS environment variable is not set", func() {
 			BeforeEach(func() {
-				os.Setenv("CF_RAISE_ERROR_ON_WARNINGS", "")
+				os.Setenv("DASH_RAISE_ERROR_ON_WARNINGS", "")
 			})
 
 			It("does not return an error", func() {

@@ -60,7 +60,7 @@ func showAppHelp(writer io.Writer, helpTemplate string) {
 func newAppPresenter() appPresenter {
 	var presenter appPresenter
 
-	pluginPath := filepath.Join(confighelpers.PluginRepoDir(), ".cf", "plugins")
+	pluginPath := filepath.Join(confighelpers.PluginRepoDir(), ".dash", "plugins")
 
 	pluginConfig := pluginconfig.NewPluginConfig(
 		func(err error) {

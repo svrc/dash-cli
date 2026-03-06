@@ -17,8 +17,8 @@ import (
 var _ = Describe("cf logout", func() {
 	BeforeEach(func() {
 		helpers.SetConfig(func(config *configv3.Config) {
-			config.ConfigFile.CFOnK8s.Enabled = true
-			config.ConfigFile.CFOnK8s.AuthInfo = "my-user"
+			config.ConfigFile.DASHOnK8s.Enabled = true
+			config.ConfigFile.DASHOnK8s.AuthInfo = "my-user"
 		})
 
 		apiServer.SetConfiguration(fake.CFAPIConfig{Routes: map[string]fake.Response{
@@ -84,7 +84,7 @@ var _ = Describe("cf logout", func() {
 	})
 
 	It("clears the auth-info", func() {
-		Expect(loadConfig().CFOnK8s).To(Equal(configv3.CFOnK8s{
+		Expect(loadConfig().DASHOnK8s).To(Equal(configv3.DASHOnK8s{
 			Enabled:  true,
 			AuthInfo: "",
 		}))

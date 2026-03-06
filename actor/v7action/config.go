@@ -29,5 +29,5 @@ type Config interface {
 	UAAGrantType() string
 	UnsetOrganizationAndSpaceInformation()
 	SetKubernetesAuthInfo(authInfo string)
-	IsCFOnK8s() bool
+	IsDASHOnK8s() bool
 }

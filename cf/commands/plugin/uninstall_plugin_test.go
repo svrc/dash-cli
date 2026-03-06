@@ -45,7 +45,7 @@ var _ = Describe("Uninstall", func() {
 
 		fixtureDir := filepath.Join("..", "..", "..", "fixtures", "plugins")
 
-		pluginDir = filepath.Join(fakePluginRepoDir, ".cf", "plugins")
+		pluginDir = filepath.Join(fakePluginRepoDir, ".dash", "plugins")
 		err = os.MkdirAll(pluginDir, 0700)
 		Expect(err).NotTo(HaveOccurred())
 
@@ -56,7 +56,7 @@ var _ = Describe("Uninstall", func() {
 			return fakePluginRepoDir
 		}
 
-		pluginPath := filepath.Join(confighelpers.PluginRepoDir(), ".cf", "plugins")
+		pluginPath := filepath.Join(confighelpers.PluginRepoDir(), ".dash", "plugins")
 		pluginConfig = pluginconfig.NewPluginConfig(
 			func(err error) { Expect(err).ToNot(HaveOccurred()) },
 			configuration.NewDiskPersistor(filepath.Join(pluginPath, "config.json")),
@@ -125,7 +125,7 @@ var _ = Describe("Uninstall", func() {
 			})
 		})
 
-		It("removes the binary from the <FAKE_HOME_DIR>/.cf/plugins dir", func() {
+		It("removes the binary from the <FAKE_HOME_DIR>/.dash/plugins dir", func() {
 			_, err := os.Stat(filepath.Join(pluginDir, "test_1.exe"))
 			Expect(err).ToNot(HaveOccurred())
 

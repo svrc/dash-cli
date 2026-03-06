@@ -54,11 +54,11 @@ var _ = Describe("AppFiles", func() {
 			}
 		})
 
-		Context("when .cfignore is provided", func() {
+		Context("when .dashignore is provided", func() {
 			var paths []string
 
 			BeforeEach(func() {
-				appPath := filepath.Join(fixturePath, "app-with-cfignore")
+				appPath := filepath.Join(fixturePath, "app-with-dashignore")
 				files, err := appFiles.AppFilesInDir(appPath)
 				Expect(err).NotTo(HaveOccurred())
 
@@ -77,7 +77,7 @@ var _ = Describe("AppFiles", func() {
 					"dir2",
 
 					// TODO: this should be excluded.
-					// .cfignore doesn't handle ** patterns right now
+					// .dashignore doesn't handle ** patterns right now
 					"dir2/child-dir2",
 				}))
 			})
@@ -232,11 +232,11 @@ var _ = Describe("AppFiles", func() {
 				Expect(err).NotTo(HaveOccurred())
 			})
 
-			Context("when the untraversable dir is .cfignored", func() {
+			Context("when the untraversable dir is .dashignored", func() {
 				var cfIgnorePath string
 
 				BeforeEach(func() {
-					cfIgnorePath = filepath.Join(tmpDir, ".cfignore")
+					cfIgnorePath = filepath.Join(tmpDir, ".dashignore")
 					err := ioutil.WriteFile(cfIgnorePath, []byte(untraversableDirName+"\n"), 0666)
 					Expect(err).NotTo(HaveOccurred())
 				})

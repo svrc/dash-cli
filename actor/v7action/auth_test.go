@@ -24,7 +24,7 @@ var _ = Describe("Default Auth Actions", func() {
 		fakeConfig = new(v7actionfakes.FakeConfig)
 		fakeUAAClient = new(v7actionfakes.FakeUAAClient)
 
-		fakeConfig.IsCFOnK8sReturns(false)
+		fakeConfig.IsDASHOnK8sReturns(false)
 		actor = NewActor(nil, fakeConfig, nil, fakeUAAClient, nil, nil)
 		creds = map[string]string{
 			"client_id":     "some-username",

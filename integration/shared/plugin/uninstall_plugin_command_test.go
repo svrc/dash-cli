@@ -89,7 +89,7 @@ var _ = Describe("uninstall-plugin command", func() {
 				Eventually(session).Should(Exit(1))
 
 				binaryPath := generic.ExecutableFilename(
-					filepath.Join(homeDir, ".cf", "plugins", "failing-plugin"))
+					filepath.Join(homeDir, ".dash", "plugins", "failing-plugin"))
 				_, err := os.Stat(binaryPath)
 				Expect(os.IsNotExist(err)).To(BeTrue())
 
@@ -114,7 +114,7 @@ var _ = Describe("uninstall-plugin command", func() {
 					})
 
 				binaryPath := generic.ExecutableFilename(
-					filepath.Join(homeDir, ".cf", "plugins", "banana-plugin-name-1"))
+					filepath.Join(homeDir, ".dash", "plugins", "banana-plugin-name-1"))
 				Expect(os.Remove(binaryPath)).ToNot(HaveOccurred())
 			})
 

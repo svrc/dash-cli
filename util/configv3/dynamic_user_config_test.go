@@ -44,7 +44,7 @@ var _ = Describe("DynamicUserConfig", func() {
 
 		When("using a default config", func() {
 			BeforeEach(func() {
-				jsonConfig.CFOnK8s.Enabled = false
+				jsonConfig.DASHOnK8s.Enabled = false
 			})
 
 			It("delegates to the default UserConfig", func() {
@@ -65,7 +65,7 @@ var _ = Describe("DynamicUserConfig", func() {
 
 		When("using a Kubernetes config", func() {
 			BeforeEach(func() {
-				jsonConfig.CFOnK8s.Enabled = true
+				jsonConfig.DASHOnK8s.Enabled = true
 			})
 
 			It("delegates to the Kubernetes UserConfig", func() {
@@ -94,7 +94,7 @@ var _ = Describe("DynamicUserConfig", func() {
 
 		When("using a default config", func() {
 			BeforeEach(func() {
-				jsonConfig.CFOnK8s.Enabled = false
+				jsonConfig.DASHOnK8s.Enabled = false
 			})
 
 			It("delegates to the default UserConfig", func() {
@@ -115,7 +115,7 @@ var _ = Describe("DynamicUserConfig", func() {
 
 		When("using a Kubernetes config", func() {
 			BeforeEach(func() {
-				jsonConfig.CFOnK8s.Enabled = true
+				jsonConfig.DASHOnK8s.Enabled = true
 			})
 
 			It("delegates to the Kubernetes UserConfig", func() {

@@ -25,7 +25,7 @@ var _ = Describe("uninstall-plugin command", func() {
 			})
 
 			binaryPath = generic.ExecutableFilename(
-				filepath.Join(homeDir, ".cf", "plugins", "banana-plugin-name-1"))
+				filepath.Join(homeDir, ".dash", "plugins", "banana-plugin-name-1"))
 			Expect(os.Chmod(binaryPath, 0644)).ToNot(HaveOccurred())
 		})
 

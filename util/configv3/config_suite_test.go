@@ -23,7 +23,7 @@ func TestConfig(t *testing.T) {
 func setup() string {
 	homeDir, err := os.MkdirTemp("", "cli-config-tests")
 	Expect(err).NotTo(HaveOccurred())
-	err = os.Setenv("CF_HOME", homeDir)
+	err = os.Setenv("DASH_HOME", homeDir)
 	Expect(err).NotTo(HaveOccurred())
 	return homeDir
 }
@@ -32,13 +32,13 @@ func teardown(homeDir string) {
 	if homeDir != "" {
 		err := os.RemoveAll(homeDir)
 		Expect(err).ToNot(HaveOccurred())
-		err = os.Unsetenv("CF_HOME")
+		err = os.Unsetenv("DASH_HOME")
 		Expect(err).ToNot(HaveOccurred())
 	}
 }
 
 func setConfig(homeDir string, rawConfig string) {
-	helpers.SetConfigContent(filepath.Join(homeDir, ".cf"), rawConfig)
+	helpers.SetConfigContent(filepath.Join(homeDir, ".dash"), rawConfig)
 }
 
 func setPluginConfig(pluginDir string, rawConfig string) {

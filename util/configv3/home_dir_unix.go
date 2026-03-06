@@ -14,14 +14,14 @@ func ConfigFilePath() string {
 }
 
 func configDirectory() string {
-	return filepath.Join(homeDirectory(), ".cf")
+	return filepath.Join(homeDirectory(), ".dash")
 }
 
 func homeDirectory() string {
 	var homeDir string
 	switch {
-	case os.Getenv("CF_HOME") != "":
-		homeDir = os.Getenv("CF_HOME")
+	case os.Getenv("DASH_HOME") != "":
+		homeDir = os.Getenv("DASH_HOME")
 	default:
 		homeDir = os.Getenv("HOME")
 	}

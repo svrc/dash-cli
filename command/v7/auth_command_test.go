@@ -124,7 +124,7 @@ var _ = Describe("auth Command", func() {
 
 			When("authenticating against Korifi", func() {
 				BeforeEach(func() {
-					fakeConfig.IsCFOnK8sReturns(true)
+					fakeConfig.IsDASHOnK8sReturns(true)
 					fakeActor.GetLoginPromptsReturns(k8sLoginPrompts, nil)
 				})
 
@@ -339,8 +339,8 @@ var _ = Describe("auth Command", func() {
 				BeforeEach(func() {
 					envUsername = "banana"
 					envPassword = "potato"
-					fakeConfig.CFUsernameReturns(envUsername)
-					fakeConfig.CFPasswordReturns(envPassword)
+					fakeConfig.DASHUsernameReturns(envUsername)
+					fakeConfig.DASHPasswordReturns(envPassword)
 				})
 
 				When("username and password are not also provided as arguments", func() {
@@ -380,7 +380,7 @@ var _ = Describe("auth Command", func() {
 			When("authenticating against Korifi", func() {
 				BeforeEach(func() {
 					cmd.RequiredArgs.Username = "myuser"
-					fakeConfig.IsCFOnK8sReturns(true)
+					fakeConfig.IsDASHOnK8sReturns(true)
 					fakeActor.GetLoginPromptsReturns(k8sLoginPrompts, nil)
 				})
 

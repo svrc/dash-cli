@@ -38,31 +38,31 @@ func (c *Config) loadPluginConfig() error {
 	return nil
 }
 
-func GetCFConfig() (*Config, error) {
-	cfConfig, configErr := LoadConfig()
+func GetDASHConfig() (*Config, error) {
+	dashConfig, configErr := LoadConfig()
 	if configErr != nil {
 		if _, ok := configErr.(translatableerror.EmptyConfigError); !ok {
 			return nil, configErr
 		}
 	}
-	return cfConfig, nil
+	return dashConfig, nil
 }
 
-// LoadConfig loads the config from the .cf/config.json and os.ENV. If the
+// LoadConfig loads the config from the .dash/config.json and os.ENV. If the
 // config.json does not exists, it will use a default config in its place.
 // Takes in an optional FlagOverride, will only use the first one passed, that
 // can override the given flag values.
 //
-// The '.cf' directory will be read in one of the following locations on UNIX
+// The '.dash' directory will be read in one of the following locations on UNIX
 // Systems:
-//  1. $CF_HOME/.cf if $CF_HOME is set
-//  2. $HOME/.cf as the default
+//  1. $DASH_HOME/.dash if $DASH_HOME is set
+//  2. $HOME/.dash as the default
 //
-// The '.cf' directory will be read in one of the following locations on
+// The '.dash' directory will be read in one of the following locations on
 // Windows Systems:
-//  1. CF_HOME\.cf if CF_HOME is set
-//  2. HOMEDRIVE\HOMEPATH\.cf if HOMEDRIVE or HOMEPATH is set
-//  3. USERPROFILE\.cf as the default
+//  1. DASH_HOME\.dash if DASH_HOME is set
+//  2. HOMEDRIVE\HOMEPATH\.dash if HOMEDRIVE or HOMEPATH is set
+//  3. USERPROFILE\.dash as the default
 func LoadConfig(flags ...FlagOverride) (*Config, error) {
 	err := removeOldTempConfigFiles()
 	if err != nil {
@@ -118,19 +118,19 @@ func LoadConfig(flags ...FlagOverride) (*Config, error) {
 
 	config.ENV = EnvOverride{
 		BinaryName:       filepath.Base(os.Args[0]),
-		CFColor:          os.Getenv("CF_COLOR"),
-		CFDialTimeout:    os.Getenv("CF_DIAL_TIMEOUT"),
-		CFLogLevel:       os.Getenv("CF_LOG_LEVEL"),
-		CFPassword:       os.Getenv("CF_PASSWORD"),
-		CFPluginHome:     os.Getenv("CF_PLUGIN_HOME"),
-		CFStagingTimeout: os.Getenv("CF_STAGING_TIMEOUT"),
-		CFStartupTimeout: os.Getenv("CF_STARTUP_TIMEOUT"),
-		CFTrace:          os.Getenv("CF_TRACE"),
-		CFUsername:       os.Getenv("CF_USERNAME"),
-		CFB3TraceID:      os.Getenv("CF_B3_TRACE_ID"),
-		DockerPassword:   os.Getenv("CF_DOCKER_PASSWORD"),
-		CNBCredentials:   os.Getenv("CF_CNB_REGISTRY_CREDS"),
-		Experimental:     os.Getenv("CF_CLI_EXPERIMENTAL"),
+		DASHColor:          os.Getenv("DASH_COLOR"),
+		DASHDialTimeout:    os.Getenv("DASH_DIAL_TIMEOUT"),
+		DASHLogLevel:       os.Getenv("DASH_LOG_LEVEL"),
+		DASHPassword:       os.Getenv("DASH_PASSWORD"),
+		DASHPluginHome:     os.Getenv("DASH_PLUGIN_HOME"),
+		DASHStagingTimeout: os.Getenv("DASH_STAGING_TIMEOUT"),
+		DASHStartupTimeout: os.Getenv("DASH_STARTUP_TIMEOUT"),
+		DASHTrace:          os.Getenv("DASH_TRACE"),
+		DASHUsername:       os.Getenv("DASH_USERNAME"),
+		DASHB3TraceID:      os.Getenv("DASH_B3_TRACE_ID"),
+		DockerPassword:   os.Getenv("DASH_DOCKER_PASSWORD"),
+		CNBCredentials:   os.Getenv("DASH_CNB_REGISTRY_CREDS"),
+		Experimental:     os.Getenv("DASH_CLI_EXPERIMENTAL"),
 		ForceTTY:         os.Getenv("FORCE_TTY"),
 		HTTPSProxy:       os.Getenv("https_proxy"),
 		Lang:             os.Getenv("LANG"),

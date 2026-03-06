@@ -43,7 +43,7 @@ func SkipSSLValidation() bool {
 // it with "https://" if the value doesn't already start with "http". If the variable
 // is not set, returns "https://api.bosh-lite.com".
 func GetAPI() string {
-	apiURL := os.Getenv("CF_INT_API")
+	apiURL := os.Getenv("DASH_INT_API")
 	if apiURL == "" {
 		return "https://api.bosh-lite.com"
 	}
@@ -58,8 +58,8 @@ func GetAPI() string {
 // retrying up to 3 times on failures.
 func LoginAs(username, password string) {
 	env := map[string]string{
-		"CF_USERNAME": username,
-		"CF_PASSWORD": password,
+		"DASH_USERNAME": username,
+		"DASH_PASSWORD": password,
 	}
 
 	var session *Session
@@ -93,8 +93,8 @@ func LoginCF() string {
 func LoginCFWithClientCredentials() string {
 	username, password := SkipIfClientCredentialsNotSet()
 	env := map[string]string{
-		"CF_USERNAME": username,
-		"CF_PASSWORD": password,
+		"DASH_USERNAME": username,
+		"DASH_PASSWORD": password,
 	}
 	Eventually(CFWithEnv(env, "auth", "--client-credentials")).Should(Exit(0))
 
@@ -107,11 +107,11 @@ func GetCredentials() (string, string) {
 		return SkipIfClientCredentialsNotSet()
 	}
 
-	username := os.Getenv("CF_INT_USERNAME")
+	username := os.Getenv("DASH_INT_USERNAME")
 	if username == "" {
 		username = "admin"
 	}
-	password := os.Getenv("CF_INT_PASSWORD")
+	password := os.Getenv("DASH_INT_PASSWORD")
 	if password == "" {
 		password = "admin"
 	}
@@ -121,11 +121,11 @@ func GetCredentials() (string, string) {
 // SkipIfOIDCCredentialsNotSet returns back the username and the password for
 // OIDC origin, or skips the test if those values are not set.
 func SkipIfOIDCCredentialsNotSet() (string, string) {
-	oidcUsername := os.Getenv("CF_INT_OIDC_USERNAME")
-	oidcPassword := os.Getenv("CF_INT_OIDC_PASSWORD")
+	oidcUsername := os.Getenv("DASH_INT_OIDC_USERNAME")
+	oidcPassword := os.Getenv("DASH_INT_OIDC_PASSWORD")
 
 	if oidcUsername == "" || oidcPassword == "" {
-		Skip("CF_INT_OIDC_USERNAME or CF_INT_OIDC_PASSWORD is not set")
+		Skip("DASH_INT_OIDC_USERNAME or CF_INT_OIDC_PASSWORD is not set")
 	}
 
 	return oidcUsername, oidcPassword

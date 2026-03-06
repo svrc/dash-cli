@@ -1,4 +1,4 @@
-CF_DIAL_TIMEOUT ?= 15
+DASH_DIAL_TIMEOUT ?= 15
 NODES ?= 10
 FLAKE_ATTEMPTS ?=5
 GINKGO_SUITE_TIMEOUT=2h
@@ -6,15 +6,15 @@ PACKAGES ?= api actor command types util version integration/helpers
 LC_ALL = en_US.UTF-8
 
 ## TODO: Change when new version is released
-CF_BUILD_VERSION ?= v9.0.0
-#CF_BUILD_VERSION ?= $$(git describe --tags --abbrev=0)
-CF_BUILD_SHA ?= $$(git rev-parse --short HEAD)
-CF_BUILD_DATE ?= $$(date -u +"%Y-%m-%d")
+DASH_BUILD_VERSION ?= v9.0.0
+#DASH_BUILD_VERSION ?= $$(git describe --tags --abbrev=0)
+DASH_BUILD_SHA ?= $$(git rev-parse --short HEAD)
+DASH_BUILD_DATE ?= $$(date -u +"%Y-%m-%d")
 LD_FLAGS_COMMON=-w -s \
-	-X code.dash.sh/cli/v9/version.binarySHA=$(CF_BUILD_SHA) \
-	-X code.dash.sh/cli/v9/version.binaryBuildDate=$(CF_BUILD_DATE)
+	-X code.dash.sh/cli/v9/version.binarySHA=$(DASH_BUILD_SHA) \
+	-X code.dash.sh/cli/v9/version.binaryBuildDate=$(DASH_BUILD_DATE)
 LD_FLAGS =$(LD_FLAGS_COMMON) \
-	-X code.dash.sh/cli/v9/version.binaryVersion=$(CF_BUILD_VERSION)
+	-X code.dash.sh/cli/v9/version.binaryVersion=$(DASH_BUILD_VERSION)
 LD_FLAGS_LINUX = -extldflags \"-static\" $(LD_FLAGS)
 REQUIRED_FOR_STATIC_BINARY =-a -tags "netgo" -installsuffix netgo
 GOSRC = $(shell find . -name "*.go" ! -name "*test.go" ! -name "*fake*" ! -path "./integration/*")
@@ -35,11 +35,11 @@ all: lint test build
 build: out/dash ## Compile and build a new `dash` binary
 
 check-target-env:
-ifndef CF_INT_API
-	$(error CF_INT_API is undefined)
+ifndef DASH_INT_API
+	$(error DASH_INT_API is undefined)
 endif
-ifndef CF_INT_PASSWORD
-	$(error CF_INT_PASSWORD is undefined)
+ifndef DASH_INT_PASSWORD
+	$(error DASH_INT_PASSWORD is undefined)
 endif
 
 clean: ## Just remove all dash* files from the `out` directory
@@ -49,19 +49,19 @@ clear: clean  ## Make everyone happy
 
 # TODO: update these fly-windows* to point at the correct CI repo
 fly-windows-experimental: check-target-env
-	CF_TEST_SUITE=./integration/shared/experimental fly -t ci execute -c ci/cli/tasks/integration-windows-oneoff.yml -i cli=./ --tag "cli-windows"
+	DASH_TEST_SUITE=./integration/shared/experimental fly -t ci execute -c ci/cli/tasks/integration-windows-oneoff.yml -i cli=./ --tag "cli-windows"
 
 fly-windows-isolated: check-target-env
-	CF_TEST_SUITE=./integration/shared/isolated fly -t ci execute -c ci/cli/tasks/integration-windows-oneoff.yml -i cli=./ --tag "cli-windows"
+	DASH_TEST_SUITE=./integration/shared/isolated fly -t ci execute -c ci/cli/tasks/integration-windows-oneoff.yml -i cli=./ --tag "cli-windows"
 
 fly-windows-plugin: check-target-env
-	CF_TEST_SUITE=./integration/shared/plugin fly -t ci execute -c ci/cli/tasks/integration-windows-oneoff.yml -i cli=./ --tag "cli-windows"
+	DASH_TEST_SUITE=./integration/shared/plugin fly -t ci execute -c ci/cli/tasks/integration-windows-oneoff.yml -i cli=./ --tag "cli-windows"
 
 fly-windows-push: check-target-env
-	CF_TEST_SUITE=./integration/v6/push fly -t ci execute -c ci/cli/tasks/integration-windows-oneoff.yml -i cli=./ --tag "cli-windows"
+	DASH_TEST_SUITE=./integration/v6/push fly -t ci execute -c ci/cli/tasks/integration-windows-oneoff.yml -i cli=./ --tag "cli-windows"
 
 fly-windows-global: check-target-env
-	CF_TEST_SUITE=./integration/shared/global fly -t ci execute -c ci/cli/tasks/integration-windows-serial.yml -i cli=./ --tag "cli-windows"
+	DASH_TEST_SUITE=./integration/shared/global fly -t ci execute -c ci/cli/tasks/integration-windows-serial.yml -i cli=./ --tag "cli-windows"
 
 fly-windows-units:
 	fly -t ci execute -c ci/cli/tasks/units-windows.yml -i cli=./ -i cli-ci=./ --tag "cli-windows"
@@ -206,19 +206,19 @@ test: units ## (synonym for units)
 units: units-full ## (synonym for units-full)
 
 units-plugin: install-test-deps
-	CF_HOME=$(CURDIR)/fixtures $(ginkgo_units) -nodes 1 -flake-attempts 2 -skip-package integration ./**/plugin* ./plugin
+	DASH_HOME=$(CURDIR)/fixtures $(ginkgo_units) -nodes 1 -flake-attempts 2 -skip-package integration ./**/plugin* ./plugin
 
 ifeq ($(OS),Windows_NT)
 units-non-plugin: install-test-deps
 	@rm -f $(wildcard fixtures/plugins/*/*.exe)
 	@ginkgo version
-	CF_HOME=$(CURDIR)/fixtures CF_USERNAME="" CF_PASSWORD="" $(ginkgo_units) \
+	DASH_HOME=$(CURDIR)/fixtures DASH_USERNAME="" DASH_PASSWORD="" $(ginkgo_units) \
 		-skip-package integration,plugin,cf\actors\plugin,cf\commands\plugin,cf\actors\plugin,util\randomword
 else
 units-non-plugin: install-test-deps
 	@rm -f $(wildcard fixtures/plugins/*/*.exe)
 	@ginkgo version
-	CF_HOME=$(CURDIR)/fixtures CF_USERNAME="" CF_PASSWORD="" $(ginkgo_units) \
+	DASH_HOME=$(CURDIR)/fixtures DASH_USERNAME="" DASH_PASSWORD="" $(ginkgo_units) \
 		-skip-package integration,plugin,cf/actors/plugin,cf/commands/plugin,cf/actors/plugin,util/randomword
 endif
 
@@ -226,7 +226,7 @@ units-full: build units-plugin units-non-plugin
 	@echo "\nSWEET SUITE SUCCESS"
 
 version: ## Print the version number of what would be built
-	@echo $(CF_BUILD_VERSION)+$(CF_BUILD_SHA).$(CF_BUILD_DATE)
+	@echo $(DASH_BUILD_VERSION)+$(DASH_BUILD_SHA).$(DASH_BUILD_DATE)
 
 .PHONY: all build clean format version lint
 .PHONY: test units units-full install-test-deps integration integration-tests-full integration-cleanup integration-experimental integration-plugin integration-isolated integration-push

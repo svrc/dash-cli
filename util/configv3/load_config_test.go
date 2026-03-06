@@ -31,16 +31,16 @@ var _ = Describe("Config", func() {
 		// specifically for when we run unit tests locally
 		// we save and unset this variable in case it's present
 		// since we want to load a default config
-		oldCfExperimental = os.Getenv("CF_CLI_EXPERIMENTAL")
+		oldCfExperimental = os.Getenv("DASH_CLI_EXPERIMENTAL")
 		Expect(os.Unsetenv("LANG")).ToNot(HaveOccurred())
 		Expect(os.Unsetenv("LC_ALL")).ToNot(HaveOccurred())
-		Expect(os.Unsetenv("CF_CLI_EXPERIMENTAL")).To(Succeed())
+		Expect(os.Unsetenv("DASH_CLI_EXPERIMENTAL")).To(Succeed())
 	})
 
 	AfterEach(func() {
 		os.Setenv("LANG", oldLang)
 		os.Setenv("LC_ALL", oldLCAll)
-		os.Setenv("CF_CLI_EXPERIMENTAL", oldCfExperimental)
+		os.Setenv("DASH_CLI_EXPERIMENTAL", oldCfExperimental)
 		teardown(homeDir)
 	})
 
@@ -62,10 +62,10 @@ var _ = Describe("Config", func() {
 		When("there are old temp-config* files lingering from previous failed attempts to write the config", func() {
 			Context("and the files are younger than 5 minutes", func() {
 				BeforeEach(func() {
-					configDir := filepath.Join(homeDir, ".cf")
+					configDir := filepath.Join(homeDir, ".dash")
 					Expect(os.MkdirAll(configDir, 0777)).To(Succeed())
 					for i := 0; i < 3; i++ {
-						configDir := filepath.Join(homeDir, ".cf")
+						configDir := filepath.Join(homeDir, ".dash")
 						tmpFile, fileErr := os.CreateTemp(configDir, "temp-config")
 						Expect(fileErr).ToNot(HaveOccurred())
 						tmpFile.Close()
@@ -75,7 +75,7 @@ var _ = Describe("Config", func() {
 				It("keeps the files", func() {
 					Expect(loadErr).ToNot(HaveOccurred())
 
-					oldTempFileNames, configErr := filepath.Glob(filepath.Join(homeDir, ".cf", "temp-config?*"))
+					oldTempFileNames, configErr := filepath.Glob(filepath.Join(homeDir, ".dash", "temp-config?*"))
 					Expect(configErr).ToNot(HaveOccurred())
 					Expect(oldTempFileNames).To(HaveLen(3))
 				})
@@ -83,7 +83,7 @@ var _ = Describe("Config", func() {
 
 			Context("and the files are older than 5 minutes", func() {
 				BeforeEach(func() {
-					configDir := filepath.Join(homeDir, ".cf")
+					configDir := filepath.Join(homeDir, ".dash")
 					Expect(os.MkdirAll(configDir, 0777)).To(Succeed())
 					for i := 0; i < 3; i++ {
 						tmpFile, fileErr := os.CreateTemp(configDir, "temp-config")
@@ -98,7 +98,7 @@ var _ = Describe("Config", func() {
 				It("removes the lingering temp-config* files", func() {
 					Expect(loadErr).ToNot(HaveOccurred())
 
-					oldTempFileNames, configErr := filepath.Glob(filepath.Join(homeDir, ".cf", "temp-config?*"))
+					oldTempFileNames, configErr := filepath.Glob(filepath.Join(homeDir, ".dash", "temp-config?*"))
 					Expect(configErr).ToNot(HaveOccurred())
 					Expect(oldTempFileNames).To(BeEmpty())
 				})
@@ -130,7 +130,7 @@ var _ = Describe("Config", func() {
 					},
 				))
 				Expect(config.Flags).To(Equal(FlagOverride{}))
-				Expect(config.PluginHome()).To(Equal(filepath.Join(homeDir, ".cf", "plugins")))
+				Expect(config.PluginHome()).To(Equal(filepath.Join(homeDir, ".dash", "plugins")))
 
 				pluginConfig := config.Plugins()
 				Expect(pluginConfig).To(BeEmpty())
@@ -147,7 +147,7 @@ var _ = Describe("Config", func() {
 				})
 
 				It("returns the default config and an EmptyConfigError", func() {
-					Expect(loadErr).To(Equal(translatableerror.EmptyConfigError{FilePath: filepath.Join(homeDir, ".cf", "config.json")}))
+					Expect(loadErr).To(Equal(translatableerror.EmptyConfigError{FilePath: filepath.Join(homeDir, ".dash", "config.json")}))
 					Expect(config).ToNot(BeNil())
 					Expect(config).ToNot(BeNil())
 					Expect(config.ConfigFile).To(Equal(
@@ -170,7 +170,7 @@ var _ = Describe("Config", func() {
 						},
 					))
 					Expect(config.Flags).To(Equal(FlagOverride{}))
-					Expect(config.PluginHome()).To(Equal(filepath.Join(homeDir, ".cf", "plugins")))
+					Expect(config.PluginHome()).To(Equal(filepath.Join(homeDir, ".dash", "plugins")))
 
 					pluginConfig := config.Plugins()
 					Expect(pluginConfig).To(BeEmpty())

@@ -88,7 +88,7 @@ func (cmd AuthCommand) Execute(args []string) error {
 			credentials["client_secret"] = password
 		}
 		credentials["client_id"] = username
-	} else if cmd.Config.IsCFOnK8s() {
+	} else if cmd.Config.IsDASHOnK8s() {
 		prompts, err := cmd.Actor.GetLoginPrompts()
 		if err != nil {
 			return err
@@ -155,7 +155,7 @@ func (cmd AuthCommand) getUsernamePassword() (string, string, error) {
 
 	username := cmd.RequiredArgs.Username
 	if username == "" {
-		if envUser := cmd.Config.CFUsername(); envUser != "" {
+		if envUser := cmd.Config.DASHUsername(); envUser != "" {
 			username = envUser
 		} else {
 			userMissing = true
@@ -164,9 +164,9 @@ func (cmd AuthCommand) getUsernamePassword() (string, string, error) {
 
 	password := cmd.RequiredArgs.Password
 	if password == "" {
-		if envPassword := cmd.Config.CFPassword(); envPassword != "" {
+		if envPassword := cmd.Config.DASHPassword(); envPassword != "" {
 			password = envPassword
-		} else if !cmd.Config.IsCFOnK8s() {
+		} else if !cmd.Config.IsDASHOnK8s() {
 			passwordMissing = true
 		}
 	}

@@ -112,7 +112,7 @@ var _ = Describe("login command", func() {
 						Eventually(session).Should(Exit(0))
 					})
 					It("writes fields to the config file when targeting an API", func() {
-						rawConfig, err := os.ReadFile(filepath.Join(homeDir, ".cf", "config.json"))
+						rawConfig, err := os.ReadFile(filepath.Join(homeDir, ".dash", "config.json"))
 						Expect(err).NotTo(HaveOccurred())
 
 						var configFile configv3.JSONConfig

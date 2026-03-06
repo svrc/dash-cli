@@ -90,7 +90,7 @@ var _ = Describe("Install", func() {
 		homeDir, err = os.MkdirTemp(os.TempDir(), "plugins")
 		Expect(err).ToNot(HaveOccurred())
 
-		pluginDir = filepath.Join(homeDir, ".cf", "plugins")
+		pluginDir = filepath.Join(homeDir, ".dash", "plugins")
 		pluginConfig.GetPluginPathReturns(pluginDir)
 
 		curDir, err = os.Getwd()
@@ -533,7 +533,7 @@ var _ = Describe("Install", func() {
 				Expect(err).NotTo(HaveOccurred())
 			})
 
-			It("if a file with the plugin name already exists under ~/.cf/plugin/", func() {
+			It("if a file with the plugin name already exists under ~/.dash/plugin/", func() {
 				pluginConfig.PluginsReturns(map[string]pluginconfig.PluginMetadata{"useless": {}})
 				pluginConfig.GetPluginPathReturns(curDir)
 
@@ -569,7 +569,7 @@ var _ = Describe("Install", func() {
 			Expect(err).ToNot(HaveOccurred())
 		})
 
-		It("copies the plugin into directory <FAKE_HOME_DIR>/.cf/plugins/PLUGIN_FILE_NAME", func() {
+		It("copies the plugin into directory <FAKE_HOME_DIR>/.dash/plugins/PLUGIN_FILE_NAME", func() {
 			runCommand(test_1, "-f")
 
 			_, err := os.Stat(test_1)

@@ -10,8 +10,8 @@ import (
 func homeDir() (string, error) {
 	var homeDir string
 
-	if os.Getenv("CF_HOME") != "" {
-		homeDir = os.Getenv("CF_HOME")
+	if os.Getenv("DASH_HOME") != "" {
+		homeDir = os.Getenv("DASH_HOME")
 
 		if _, err := os.Stat(homeDir); os.IsNotExist(err) {
 			return "", fmt.Errorf("Error locating CF_HOME folder '%s'", homeDir)
@@ -30,7 +30,7 @@ func DefaultFilePath() (string, error) {
 		return "", err
 	}
 
-	return filepath.Join(homeDir, ".cf", "config.json"), nil
+	return filepath.Join(homeDir, ".dash", "config.json"), nil
 }
 
 // See: http://stackoverflow.com/questions/7922270/obtain-users-home-directory
@@ -49,8 +49,8 @@ var userHomeDir = func() string {
 }
 
 var PluginRepoDir = func() string {
-	if os.Getenv("CF_PLUGIN_HOME") != "" {
-		return os.Getenv("CF_PLUGIN_HOME")
+	if os.Getenv("DASH_PLUGIN_HOME") != "" {
+		return os.Getenv("DASH_PLUGIN_HOME")
 	}
 
 	// Ignore the error here because we expect that the directory which is

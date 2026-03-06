@@ -144,9 +144,9 @@ func (actor PushActorImpl) GatherFiles(localFiles []models.AppFileFields, appDir
 		return []resources.AppFileResource{}, false, err
 	}
 
-	_, err = os.Stat(filepath.Join(appDir, ".cfignore"))
+	_, err = os.Stat(filepath.Join(appDir, ".dashignore"))
 	if err == nil {
-		err = fileutils.CopyPathToPath(filepath.Join(appDir, ".cfignore"), filepath.Join(uploadDir, ".cfignore"))
+		err = fileutils.CopyPathToPath(filepath.Join(appDir, ".dashignore"), filepath.Join(uploadDir, ".dashignore"))
 		if err != nil {
 			return []resources.AppFileResource{}, false, err
 		}

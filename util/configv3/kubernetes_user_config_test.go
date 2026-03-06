@@ -15,7 +15,7 @@ var _ = Describe("KubernetesUserConfig", func() {
 	BeforeEach(func() {
 		config = configv3.KubernetesUserConfig{
 			ConfigFile: &configv3.JSONConfig{
-				CFOnK8s: configv3.CFOnK8s{
+				DASHOnK8s: configv3.DASHOnK8s{
 					AuthInfo: "kubernetes-user",
 				},
 			},

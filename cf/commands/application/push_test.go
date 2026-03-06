@@ -795,12 +795,12 @@ var _ = Describe("Push Command", func() {
 							var oldDockerPassword string
 
 							BeforeEach(func() {
-								oldDockerPassword = os.Getenv("CF_DOCKER_PASSWORD")
-								Expect(os.Setenv("CF_DOCKER_PASSWORD", "some-docker-pass")).ToNot(HaveOccurred())
+								oldDockerPassword = os.Getenv("DASH_DOCKER_PASSWORD")
+								Expect(os.Setenv("DASH_DOCKER_PASSWORD", "some-docker-pass")).ToNot(HaveOccurred())
 							})
 
 							AfterEach(func() {
-								Expect(os.Setenv("CF_DOCKER_PASSWORD", oldDockerPassword)).ToNot(HaveOccurred())
+								Expect(os.Setenv("DASH_DOCKER_PASSWORD", oldDockerPassword)).ToNot(HaveOccurred())
 							})
 
 							It("it passes the credentials to create call", func() {
@@ -881,12 +881,12 @@ var _ = Describe("Push Command", func() {
 						}
 						manifestRepo.ReadManifestReturns(m, nil)
 
-						oldDockerPassword = os.Getenv("CF_DOCKER_PASSWORD")
-						Expect(os.Unsetenv("CF_DOCKER_PASSWORD")).To(Succeed())
+						oldDockerPassword = os.Getenv("DASH_DOCKER_PASSWORD")
+						Expect(os.Unsetenv("DASH_DOCKER_PASSWORD")).To(Succeed())
 					})
 
 					AfterEach(func() {
-						Expect(os.Setenv("CF_DOCKER_PASSWORD", oldDockerPassword)).To(Succeed())
+						Expect(os.Setenv("DASH_DOCKER_PASSWORD", oldDockerPassword)).To(Succeed())
 					})
 
 					Context("when docker username is provided via the manifest only", func() {
@@ -905,15 +905,15 @@ var _ = Describe("Push Command", func() {
 					var oldDockerPassword string
 
 					BeforeEach(func() {
-						oldDockerPassword = os.Getenv("CF_DOCKER_PASSWORD")
-						Expect(os.Setenv("CF_DOCKER_PASSWORD", "docker-pass")).To(Succeed())
+						oldDockerPassword = os.Getenv("DASH_DOCKER_PASSWORD")
+						Expect(os.Setenv("DASH_DOCKER_PASSWORD", "docker-pass")).To(Succeed())
 
 						deps.UI = uiWithContents
 						args = []string{"testApp", "--docker-username", "user"}
 					})
 
 					AfterEach(func() {
-						Expect(os.Setenv("CF_DOCKER_PASSWORD", oldDockerPassword)).To(Succeed())
+						Expect(os.Setenv("DASH_DOCKER_PASSWORD", oldDockerPassword)).To(Succeed())
 					})
 
 					It("returns an error", func() {

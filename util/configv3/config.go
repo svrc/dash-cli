@@ -1,4 +1,4 @@
-// Package configv3 package contains everything related to the CF CLI Configuration.
+// Package configv3 package contains everything related to the DASH CLI Configuration.
 package configv3
 
 import (
@@ -15,10 +15,10 @@ type UserConfig interface {
 	CurrentUserName() (string, error)
 }
 
-// Config combines the settings taken from the .cf/config.json, os.ENV, and the
+// Config combines the settings taken from the .dash/config.json, os.ENV, and the
 // plugin config.
 type Config struct {
-	// ConfigFile stores the configuration from the .cf/config
+	// ConfigFile stores the configuration from the .dash/config
 	ConfigFile JSONConfig
 
 	// ENV stores the configuration from os.ENV
@@ -65,7 +65,7 @@ func (config *Config) TerminalWidth() int {
 // a slice of absolute paths in which verbose text will appear. This is based
 // off of:
 //   - The config file's trace value (true/false/file path)
-//   - The $CF_TRACE environment variable if set (true/false/file path)
+//   - The $DASH_TRACE environment variable if set (true/false/file path)
 //   - The '-v/--verbose' global flag
 //   - Defaults to false
 func (config *Config) Verbose() (bool, []string) {
@@ -74,11 +74,11 @@ func (config *Config) Verbose() (bool, []string) {
 		envOverride bool
 		filePath    []string
 	)
-	if config.ENV.CFTrace != "" {
-		envVal, err := strconv.ParseBool(config.ENV.CFTrace)
+	if config.ENV.DASHTrace != "" {
+		envVal, err := strconv.ParseBool(config.ENV.DASHTrace)
 		verbose = envVal
 		if err != nil {
-			filePath = []string{config.ENV.CFTrace}
+			filePath = []string{config.ENV.DASHTrace}
 		} else {
 			envOverride = true
 		}
@@ -108,5 +108,5 @@ func (config *Config) Verbose() (bool, []string) {
 }
 
 func (config *Config) SetKubernetesAuthInfo(authInfo string) {
-	config.ConfigFile.CFOnK8s.AuthInfo = authInfo
+	config.ConfigFile.DASHOnK8s.AuthInfo = authInfo
 }

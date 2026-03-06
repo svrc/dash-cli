@@ -655,7 +655,7 @@ func checkCombinedDockerProperties(flagContext models.AppParams, manifestApp mod
 		}
 	}
 
-	dockerPassword := os.Getenv("CF_DOCKER_PASSWORD")
+	dockerPassword := os.Getenv("DASH_DOCKER_PASSWORD")
 	if flagContext.DockerUsername == nil && manifestApp.DockerUsername != nil && dockerPassword == "" {
 		return errors.New(T("No Docker password was provided. Please provide the password by setting the CF_DOCKER_PASSWORD environment variable."))
 	}
@@ -758,7 +758,7 @@ func (cmd *Push) getAppParamsFromContext(c flags.FlagContext) (models.AppParams,
 		username := c.String("docker-username")
 		appParams.DockerUsername = &username
 
-		password := os.Getenv("CF_DOCKER_PASSWORD")
+		password := os.Getenv("DASH_DOCKER_PASSWORD")
 		if password != "" {
 			cmd.ui.Say(T("Using docker repository password from environment variable CF_DOCKER_PASSWORD."))
 		} else {

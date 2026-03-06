@@ -119,7 +119,7 @@ var _ = Describe("Targeting", func() {
 			Expect(targetInfoArgs.LogCache).To(Equal(expectedLogCache))
 			Expect(targetInfoArgs.Routing).To(Equal(expectedRouting))
 			Expect(targetInfoArgs.SkipSSLValidation).To(Equal(skipSSLValidation))
-			Expect(targetInfoArgs.CFOnK8s).To(BeFalse())
+			Expect(targetInfoArgs.DASHOnK8s).To(BeFalse())
 		})
 
 		It("clears all the token information", func() {
@@ -145,13 +145,13 @@ var _ = Describe("Targeting", func() {
 
 		When("deployed on Kubernetes", func() {
 			BeforeEach(func() {
-				fakeCloudControllerClient.GetRootReturns(ccv3.Root{CFOnK8s: true}, nil, nil)
+				fakeCloudControllerClient.GetRootReturns(ccv3.Root{DASHOnK8s: true}, nil, nil)
 			})
 
-			It("sets the CFOnK8s target information", func() {
+			It("sets the DASHOnK8s target information", func() {
 				Expect(fakeConfig.SetTargetInformationCallCount()).To(Equal(1))
 				targetInfoArgs := fakeConfig.SetTargetInformationArgsForCall(0)
-				Expect(targetInfoArgs.CFOnK8s).To(BeTrue())
+				Expect(targetInfoArgs.DASHOnK8s).To(BeTrue())
 			})
 		})
 	})

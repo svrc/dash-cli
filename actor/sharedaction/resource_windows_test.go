@@ -127,13 +127,13 @@ var _ = Describe("Resource Actions", func() {
 				})
 			})
 
-			When("a .cfignore file exists in the archive", func() {
+			When("a .dashignore file exists in the archive", func() {
 				BeforeEach(func() {
-					err := os.WriteFile(filepath.Join(srcDir, ".cfignore"), []byte("level2"), 0655)
+					err := os.WriteFile(filepath.Join(srcDir, ".dashignore"), []byte("level2"), 0655)
 					Expect(err).ToNot(HaveOccurred())
 				})
 
-				It("excludes all patterns of files mentioned in .cfignore", func() {
+				It("excludes all patterns of files mentioned in .dashignore", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 
 					Expect(resources).To(Equal(
@@ -149,7 +149,7 @@ var _ = Describe("Resource Actions", func() {
 			When("default ignored files exist in the archive", func() {
 				BeforeEach(func() {
 					for _, filename := range DefaultIgnoreLines {
-						if filename != ".cfignore" {
+						if filename != ".dashignore" {
 							err := os.WriteFile(filepath.Join(srcDir, filename), nil, 0655)
 							Expect(err).ToNot(HaveOccurred())
 							err = os.WriteFile(filepath.Join(srcDir, "level1", filename), nil, 0655)
@@ -239,14 +239,14 @@ var _ = Describe("Resource Actions", func() {
 				})
 			})
 
-			When("a .cfignore file exists in the sourceDir", func() {
+			When("a .dashignore file exists in the sourceDir", func() {
 				Context("with relative paths", func() {
 					BeforeEach(func() {
-						err := os.WriteFile(filepath.Join(srcDir, ".cfignore"), []byte("level2"), 0666)
+						err := os.WriteFile(filepath.Join(srcDir, ".dashignore"), []byte("level2"), 0666)
 						Expect(err).ToNot(HaveOccurred())
 					})
 
-					It("excludes all patterns of files mentioned in .cfignore", func() {
+					It("excludes all patterns of files mentioned in .dashignore", func() {
 						Expect(executeErr).ToNot(HaveOccurred())
 
 						Expect(gatheredResources).To(Equal(
@@ -260,11 +260,11 @@ var _ = Describe("Resource Actions", func() {
 
 				Context("with absolute paths - where '/' == sourceDir", func() {
 					BeforeEach(func() {
-						err := os.WriteFile(filepath.Join(srcDir, ".cfignore"), []byte("/level1/level2"), 0666)
+						err := os.WriteFile(filepath.Join(srcDir, ".dashignore"), []byte("/level1/level2"), 0666)
 						Expect(err).ToNot(HaveOccurred())
 					})
 
-					It("excludes all patterns of files mentioned in .cfignore", func() {
+					It("excludes all patterns of files mentioned in .dashignore", func() {
 						Expect(executeErr).ToNot(HaveOccurred())
 
 						Expect(gatheredResources).To(Equal(
@@ -280,7 +280,7 @@ var _ = Describe("Resource Actions", func() {
 			When("default ignored files exist in the app dir", func() {
 				BeforeEach(func() {
 					for _, filename := range DefaultIgnoreLines {
-						if filename != ".cfignore" {
+						if filename != ".dashignore" {
 							err := os.WriteFile(filepath.Join(srcDir, filename), nil, 0655)
 							Expect(err).ToNot(HaveOccurred())
 							err = os.WriteFile(filepath.Join(srcDir, "level1", filename), nil, 0655)

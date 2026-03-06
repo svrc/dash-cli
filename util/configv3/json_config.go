@@ -10,7 +10,7 @@ type JSONConfig struct {
 	APIVersion               string             `json:"APIVersion"`
 	AsyncTimeout             int                `json:"AsyncTimeout"`
 	AuthorizationEndpoint    string             `json:"AuthorizationEndpoint"`
-	CFOnK8s                  CFOnK8s            `json:"CFOnK8s"`
+	DASHOnK8s                  DASHOnK8s            `json:"DASHOnK8s"`
 	ColorEnabled             string             `json:"ColorEnabled"`
 	ConfigVersion            int                `json:"ConfigVersion"`
 	DopplerEndpoint          string             `json:"DopplerEndPoint"`
@@ -176,7 +176,7 @@ type TargetInformationArgs struct {
 	Routing           string
 	SkipSSLValidation bool
 	UAA               string
-	CFOnK8s           bool
+	DASHOnK8s           bool
 }
 
 // SetTargetInformation sets the currently targeted CC API and related other
@@ -198,7 +198,7 @@ func (config *Config) SetTargetInformation(args TargetInformationArgs) {
 	// ever read from there.
 	config.ConfigFile.AuthorizationEndpoint = args.Auth
 
-	config.ConfigFile.CFOnK8s.Enabled = args.CFOnK8s
+	config.ConfigFile.DASHOnK8s.Enabled = args.DASHOnK8s
 
 	config.UnsetOrganizationAndSpaceInformation()
 }

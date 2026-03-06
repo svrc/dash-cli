@@ -34,12 +34,12 @@ var _ = Describe("LoginCommand", func() {
 			loginArgs = []string{"login"}
 			helpers.SetConfig(func(config *configv3.Config) {
 				config.ConfigFile.Target = apiServer.URL()
-				config.ConfigFile.CFOnK8s.Enabled = true
+				config.ConfigFile.DASHOnK8s.Enabled = true
 			})
 
 			apiConfig = fake.CFAPIConfig{
 				Routes: map[string]fake.Response{
-					"GET /": {Code: http.StatusOK, Body: ccv3.Root{CFOnK8s: true}},
+					"GET /": {Code: http.StatusOK, Body: ccv3.Root{DASHOnK8s: true}},
 					"GET /v3/organizations": {
 						Code: http.StatusOK, Body: map[string]interface{}{
 							"pagination": map[string]interface{}{},
@@ -134,7 +134,7 @@ var _ = Describe("LoginCommand", func() {
 
 		It("sets the user into the configuration", func() {
 			Eventually(session).Should(gexec.Exit(0))
-			Expect(loadConfig().CFOnK8s.AuthInfo).To(Equal("two"))
+			Expect(loadConfig().DASHOnK8s.AuthInfo).To(Equal("two"))
 		})
 
 		It("displays the logged in user", func() {
@@ -158,7 +158,7 @@ var _ = Describe("LoginCommand", func() {
 			BeforeEach(func() {
 				helpers.SetConfig(func(config *configv3.Config) {
 					config.ConfigFile.Target = ""
-					config.ConfigFile.CFOnK8s = configv3.CFOnK8s{}
+					config.ConfigFile.DASHOnK8s = configv3.DASHOnK8s{}
 				})
 
 				loginArgs = append(loginArgs, "-a", apiServer.URL())

@@ -24,7 +24,7 @@ var _ = Describe("running plugins", func() {
 	Describe("when running plugin commands while CF_HOME is set", func() {
 		When("CF_PLUGIN_HOME is unset", func() {
 			BeforeEach(func() {
-				Expect(os.Setenv("CF_PLUGIN_HOME", "")).NotTo(HaveOccurred())
+				Expect(os.Setenv("DASH_PLUGIN_HOME", "")).NotTo(HaveOccurred())
 			})
 
 			When("a plugin is installed", func() {

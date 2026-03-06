@@ -23,7 +23,7 @@ import (
 	"code.dash.sh/cli/v9/cf/trace"
 )
 
-var dialTimeout = os.Getenv("CF_DIAL_TIMEOUT")
+var dialTimeout = os.Getenv("DASH_DIAL_TIMEOUT")
 
 type CliRpcService struct {
 	listener net.Listener

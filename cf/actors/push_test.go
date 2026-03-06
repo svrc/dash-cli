@@ -40,7 +40,7 @@ var _ = Describe("Push Actor", func() {
 		actor = actors.NewPushActor(appBitsRepo, fakezipper, appFiles, routeActor)
 		fixturesDir = filepath.Join("..", "..", "fixtures", "applications")
 		allFiles = []models.AppFileFields{
-			{Path: "example-app/.cfignore"},
+			{Path: "example-app/.dashignore"},
 			{Path: "example-app/app.rb"},
 			{Path: "example-app/config.ru"},
 			{Path: "example-app/Gemfile"},
@@ -99,18 +99,18 @@ var _ = Describe("Push Actor", func() {
 			})
 		})
 
-		Context("when using .cfignore", func() {
+		Context("when using .dashignore", func() {
 			BeforeEach(func() {
-				appDir = filepath.Join(fixturesDir, "exclude-a-default-cfignore")
-				// Ignore app files for this test as .cfignore is not one of them
+				appDir = filepath.Join(fixturesDir, "exclude-a-default-dashignore")
+				// Ignore app files for this test as .dashignore is not one of them
 				appBitsRepo.GetApplicationFilesReturns(nil, nil)
 			})
 
-			It("copies the .cfignore file to the upload directory", func() {
+			It("copies the .dashignore file to the upload directory", func() {
 				_, _, err := actor.GatherFiles(allFiles, appDir, tmpDir, true)
 				Expect(err).NotTo(HaveOccurred())
 
-				_, err = os.Stat(filepath.Join(tmpDir, ".cfignore"))
+				_, err = os.Stat(filepath.Join(tmpDir, ".dashignore"))
 				Expect(os.IsNotExist(err)).To(BeFalse())
 			})
 		})
@@ -174,7 +174,7 @@ var _ = Describe("Push Actor", func() {
 
 			It("copies all local files to the upload dir", func() {
 				expectedFiles := []models.AppFileFields{
-					{Path: "example-app/.cfignore"},
+					{Path: "example-app/.dashignore"},
 					{Path: "example-app/app.rb"},
 					{Path: "example-app/config.ru"},
 					{Path: "example-app/Gemfile"},
@@ -212,7 +212,7 @@ var _ = Describe("Push Actor", func() {
 
 			It("copies unmatched local files to the upload dir", func() {
 				expectedFiles := []models.AppFileFields{
-					{Path: "example-app/.cfignore"},
+					{Path: "example-app/.dashignore"},
 					{Path: "example-app/app.rb"},
 					{Path: "example-app/config.ru"},
 					{Path: "example-app/Gemfile"},
@@ -233,7 +233,7 @@ var _ = Describe("Push Actor", func() {
 		Context("when local and remote files are equivalent", func() {
 			BeforeEach(func() {
 				remoteFiles := []resources.AppFileResource{
-					{Path: "example-app/.cfignore", Mode: "0644"},
+					{Path: "example-app/.dashignore", Mode: "0644"},
 					{Path: "example-app/app.rb", Mode: "0755"},
 					{Path: "example-app/config.ru", Mode: "0644"},
 					{Path: "example-app/Gemfile", Mode: "0644"},

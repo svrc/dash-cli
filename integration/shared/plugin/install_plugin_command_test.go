@@ -24,7 +24,7 @@ var _ = Describe("install-plugin command", func() {
 	)
 
 	AfterEach(func() {
-		pluginsHomeDirContents, err := os.ReadDir(filepath.Join(homeDir, ".cf", "plugins"))
+		pluginsHomeDirContents, err := os.ReadDir(filepath.Join(homeDir, ".dash", "plugins"))
 		if os.IsNotExist(err) {
 			return
 		}
@@ -84,14 +84,14 @@ var _ = Describe("install-plugin command", func() {
 		)
 
 		BeforeEach(func() {
-			cfPluginHome = os.Getenv("CF_PLUGIN_HOME")
+			cfPluginHome = os.Getenv("DASH_PLUGIN_HOME")
 
 			var err error
 			newPluginHome, err = os.MkdirTemp("", "plugin-temp-dir")
 			Expect(err).ToNot(HaveOccurred())
 			Expect(os.RemoveAll(newPluginHome))
 
-			Expect(os.Setenv("CF_PLUGIN_HOME", newPluginHome)).ToNot(HaveOccurred())
+			Expect(os.Setenv("DASH_PLUGIN_HOME", newPluginHome)).ToNot(HaveOccurred())
 
 			pluginPath = helpers.BuildConfigurablePlugin("configurable_plugin", "some-plugin", "1.0.0",
 				[]helpers.PluginCommand{
@@ -102,7 +102,7 @@ var _ = Describe("install-plugin command", func() {
 
 		AfterEach(func() {
 			Expect(os.RemoveAll(newPluginHome)).ToNot(HaveOccurred())
-			Expect(os.Setenv("CF_PLUGIN_HOME", cfPluginHome)).ToNot(HaveOccurred())
+			Expect(os.Setenv("DASH_PLUGIN_HOME", cfPluginHome)).ToNot(HaveOccurred())
 		})
 
 		It("creates the new directory, and continues as normal", func() {
@@ -171,7 +171,7 @@ var _ = Describe("install-plugin command", func() {
 
 					Eventually(session).Should(Exit(0))
 
-					installedPath := generic.ExecutableFilename(filepath.Join(homeDir, ".cf", "plugins", "some-plugin"))
+					installedPath := generic.ExecutableFilename(filepath.Join(homeDir, ".dash", "plugins", "some-plugin"))
 
 					pluginsSession := helpers.CF("plugins", "--checksum")
 					expectedSha := helpers.Sha1Sum(installedPath)
@@ -534,7 +534,7 @@ var _ = Describe("install-plugin command", func() {
 
 						pluginsSession := helpers.CF("plugins", "--checksum")
 						expectedSha := helpers.Sha1Sum(
-							generic.ExecutableFilename(filepath.Join(homeDir, ".cf/plugins/some-plugin")))
+							generic.ExecutableFilename(filepath.Join(homeDir, ".dash/plugins/some-plugin")))
 						Eventually(pluginsSession).Should(Say(`some-plugin\s+1.0.0\s+%s`, expectedSha))
 						Eventually(pluginsSession).Should(Exit(0))
 

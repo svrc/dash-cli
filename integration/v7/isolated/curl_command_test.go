@@ -421,7 +421,7 @@ var _ = Describe("curl command", func() {
 					})
 
 					It("writes the response body to the --output file and everything to the trace file", func() {
-						session := helpers.CFWithEnv(map[string]string{"CF_TRACE": traceFile}, "curl", "/v2/apps", "--output", outFile)
+						session := helpers.CFWithEnv(map[string]string{"DASH_TRACE": traceFile}, "curl", "/v2/apps", "--output", outFile)
 						Eventually(session).Should(Exit(0))
 
 						outBytes, err := os.ReadFile(outFile)

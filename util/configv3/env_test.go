@@ -21,19 +21,19 @@ var _ = Describe("Config", func() {
 	When("there are environment variables set", func() {
 		BeforeEach(func() {
 			config.ENV = EnvOverride{
-				CFDialTimeout:    "1234",
-				CFPassword:       "I am password.",
-				CFStagingTimeout: "8675",
-				CFStartupTimeout: "309",
-				CFUsername:       "i-R-user",
+				DASHDialTimeout:    "1234",
+				DASHPassword:       "I am password.",
+				DASHStagingTimeout: "8675",
+				DASHStartupTimeout: "309",
+				DASHUsername:       "i-R-user",
 				DockerPassword:   "banana",
 				HTTPSProxy:       "proxy.com",
 			}
 		})
 
 		It("overrides specific config values using those variables", func() {
-			Expect(config.CFUsername()).To(Equal("i-R-user"))
-			Expect(config.CFPassword()).To(Equal("I am password."))
+			Expect(config.DASHUsername()).To(Equal("i-R-user"))
+			Expect(config.DASHPassword()).To(Equal("I am password."))
 			Expect(config.DialTimeout()).To(Equal(1234 * time.Second))
 			Expect(config.DockerPassword()).To(Equal("banana"))
 			Expect(config.HTTPSProxy()).To(Equal("proxy.com"))
@@ -62,7 +62,7 @@ var _ = Describe("Config", func() {
 	Describe("DialTimeout", func() {
 		When("no DialTimeout is set in the env", func() {
 			BeforeEach(func() {
-				config.ENV.CFDialTimeout = ""
+				config.ENV.DASHDialTimeout = ""
 			})
 
 			It("uses the default dial timeout", func() {
@@ -84,7 +84,7 @@ var _ = Describe("Config", func() {
 
 	DescribeTable("LogLevel",
 		func(envVal string, expectedLevel int) {
-			config := Config{ENV: EnvOverride{CFLogLevel: envVal}}
+			config := Config{ENV: EnvOverride{DASHLogLevel: envVal}}
 			Expect(config.LogLevel()).To(Equal(expectedLevel))
 		},
 
@@ -101,7 +101,7 @@ var _ = Describe("Config", func() {
 	Describe("StagingTimeout", func() {
 		When("no StagingTimeout is set in the env", func() {
 			BeforeEach(func() {
-				config.ENV.CFStagingTimeout = ""
+				config.ENV.DASHStagingTimeout = ""
 			})
 
 			It("uses the default staging timeout", func() {
@@ -113,7 +113,7 @@ var _ = Describe("Config", func() {
 	Describe("StartupTimeout", func() {
 		When("no StartupTimeout is set in the env", func() {
 			BeforeEach(func() {
-				config.ENV.CFStartupTimeout = ""
+				config.ENV.DASHStartupTimeout = ""
 			})
 
 			It("uses the default startup timeout", func() {

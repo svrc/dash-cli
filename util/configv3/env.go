@@ -12,17 +12,17 @@ import (
 // EnvOverride represents all the environment variables read by the CF CLI
 type EnvOverride struct {
 	BinaryName       string
-	CFColor          string
-	CFDialTimeout    string
-	CFHome           string
-	CFLogLevel       string
-	CFPassword       string
-	CFPluginHome     string
-	CFStagingTimeout string
-	CFStartupTimeout string
-	CFTrace          string
-	CFUsername       string
-	CFB3TraceID      string
+	DASHColor          string
+	DASHDialTimeout    string
+	DASHHome           string
+	DASHLogLevel       string
+	DASHPassword       string
+	DASHPluginHome     string
+	DASHStagingTimeout string
+	DASHStartupTimeout string
+	DASHTrace          string
+	DASHUsername       string
+	DASHB3TraceID      string
 	DockerPassword   string
 	CNBCredentials   string
 	Experimental     string
@@ -37,22 +37,22 @@ func (config *Config) BinaryName() string {
 	return config.ENV.BinaryName
 }
 
-// CFPassword returns the value of the "CF_PASSWORD" environment variable.
-func (config *Config) CFPassword() string {
-	return config.ENV.CFPassword
+// CFPassword returns the value of the "DASH_PASSWORD" environment variable.
+func (config *Config) DASHPassword() string {
+	return config.ENV.DASHPassword
 }
 
-// CFUsername returns the value of the "CF_USERNAME" environment variable.
-func (config *Config) CFUsername() string {
-	return config.ENV.CFUsername
+// CFUsername returns the value of the "DASH_USERNAME" environment variable.
+func (config *Config) DASHUsername() string {
+	return config.ENV.DASHUsername
 }
 
 // DialTimeout returns the timeout to use when dialing. This is based off of:
-//  1. The $CF_DIAL_TIMEOUT environment variable if set
+//  1. The $DASH_DIAL_TIMEOUT environment variable if set
 //  2. Falling back to the default
 func (config *Config) DialTimeout() time.Duration {
-	if config.ENV.CFDialTimeout != "" {
-		envVal, err := strconv.ParseInt(config.ENV.CFDialTimeout, 10, 64)
+	if config.ENV.DASHDialTimeout != "" {
+		envVal, err := strconv.ParseInt(config.ENV.DASHDialTimeout, 10, 64)
 		if err == nil {
 			return time.Duration(envVal) * time.Second
 		}
@@ -83,7 +83,7 @@ func (config *Config) CNBCredentials() (map[string]interface{}, error) {
 
 // Experimental returns whether or not to run experimental CLI commands. This
 // is based on the following:
-//  1. The $CF_CLI_EXPERIMENTAL environment variable if set
+//  1. The $DASH_CLI_EXPERIMENTAL environment variable if set
 //  2. Defaults to false
 func (config *Config) Experimental() bool {
 	if config.ENV.Experimental != "" {
@@ -106,16 +106,16 @@ func (config *Config) HTTPSProxy() string {
 
 // LogLevel returns the global log level. The levels follow Logrus's log level
 // scheme. This value is based off of:
-//   - The $CF_LOG_LEVEL and an int/warn/info/etc...
+//   - The $DASH_LOG_LEVEL and an int/warn/info/etc...
 //   - Defaults to PANIC/0 (ie no logging)
 func (config *Config) LogLevel() int {
-	if config.ENV.CFLogLevel != "" {
-		envVal, err := strconv.ParseInt(config.ENV.CFLogLevel, 10, 32)
+	if config.ENV.DASHLogLevel != "" {
+		envVal, err := strconv.ParseInt(config.ENV.DASHLogLevel, 10, 32)
 		if err == nil {
 			return int(envVal)
 		}
 
-		switch strings.ToLower(config.ENV.CFLogLevel) {
+		switch strings.ToLower(config.ENV.DASHLogLevel) {
 		case "fatal":
 			return 1
 		case "error":
@@ -134,11 +134,11 @@ func (config *Config) LogLevel() int {
 
 // StagingTimeout returns the max time an application staging should take. The
 // time is based off of:
-//  1. The $CF_STAGING_TIMEOUT environment variable if set
+//  1. The $DASH_STAGING_TIMEOUT environment variable if set
 //  2. Defaults to the DefaultStagingTimeout
 func (config *Config) StagingTimeout() time.Duration {
-	if config.ENV.CFStagingTimeout != "" {
-		timeoutInMin, err := strconv.ParseFloat(config.ENV.CFStagingTimeout, 64)
+	if config.ENV.DASHStagingTimeout != "" {
+		timeoutInMin, err := strconv.ParseFloat(config.ENV.DASHStagingTimeout, 64)
 		timeoutInSec := int64(timeoutInMin * 60)
 		if err == nil {
 			return time.Duration(timeoutInSec) * time.Second
@@ -150,11 +150,11 @@ func (config *Config) StagingTimeout() time.Duration {
 
 // StartupTimeout returns the max time an application should take to start. The
 // time is based off of:
-//  1. The $CF_STARTUP_TIMEOUT environment variable if set
+//  1. The $DASH_STARTUP_TIMEOUT environment variable if set
 //  2. Defaults to the DefaultStartupTimeout
 func (config *Config) StartupTimeout() time.Duration {
-	if config.ENV.CFStartupTimeout != "" {
-		timeoutInMin, err := strconv.ParseFloat(config.ENV.CFStartupTimeout, 64)
+	if config.ENV.DASHStartupTimeout != "" {
+		timeoutInMin, err := strconv.ParseFloat(config.ENV.DASHStartupTimeout, 64)
 		timeoutInSec := int64(timeoutInMin * 60)
 		if err == nil {
 			return time.Duration(timeoutInSec) * time.Second
@@ -165,8 +165,8 @@ func (config *Config) StartupTimeout() time.Duration {
 }
 
 func (config *Config) B3TraceID() string {
-	if config.ENV.CFB3TraceID == "" {
-		config.ENV.CFB3TraceID = trace.GenerateUUIDTraceID()
+	if config.ENV.DASHB3TraceID == "" {
+		config.ENV.DASHB3TraceID = trace.GenerateUUIDTraceID()
 	}
-	return config.ENV.CFB3TraceID
+	return config.ENV.DASHB3TraceID
 }

@@ -62,7 +62,7 @@ func NewWrappedCloudControllerClient(config command.Config, ui command.UI, extra
 func NewAuthWrappedCloudControllerClient(config command.Config, ui command.UI, uaaClient *uaa.Client) *ccv3.Client {
 	var authWrapper ccv3.ConnectionWrapper
 	authWrapper = ccWrapper.NewUAAAuthentication(uaaClient, config)
-	if config.IsCFOnK8s() {
+	if config.IsDASHOnK8s() {
 		authWrapper = ccWrapper.NewKubernetesAuthentication(
 			config,
 			v7action.NewDefaultKubernetesConfigGetter(),

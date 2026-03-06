@@ -58,8 +58,8 @@ var _ = Describe("create-user command", func() {
 				helpers.LogoutCF()
 
 				env := map[string]string{
-					"CF_USERNAME": noobUser,
-					"CF_PASSWORD": noobPassword,
+					"DASH_USERNAME": noobUser,
+					"DASH_PASSWORD": noobPassword,
 				}
 				session = helpers.CFWithEnv(env, "auth")
 				Eventually(session).Should(Exit(0))

@@ -108,8 +108,8 @@ var _ = Describe("task command", func() {
 						Eventually(helpers.CF("set-space-role", user, orgName, spaceName, "SpaceAuditor")).Should(Exit(0))
 						helpers.LogoutCF()
 						env := map[string]string{
-							"CF_USERNAME": user,
-							"CF_PASSWORD": password,
+							"DASH_USERNAME": user,
+							"DASH_PASSWORD": password,
 						}
 						Eventually(helpers.CFWithEnv(env, "auth")).Should(Exit(0))
 						Eventually(helpers.CF("target", "-o", orgName, "-s", spaceName)).Should(Exit(0))

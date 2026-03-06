@@ -13,17 +13,17 @@ import (
 
 // TurnOffColors sets CF_COLOR to 'false'.
 func TurnOffColors() {
-	Expect(os.Setenv("CF_COLOR", "false")).To(Succeed())
+	Expect(os.Setenv("DASH_COLOR", "false")).To(Succeed())
 }
 
 // TurnOnExperimental sets CF_CLI_EXPERIMENTAL to 'true'.
 func TurnOnExperimental() {
-	Expect(os.Setenv("CF_CLI_EXPERIMENTAL", "true")).To(Succeed())
+	Expect(os.Setenv("DASH_CLI_EXPERIMENTAL", "true")).To(Succeed())
 }
 
 // TurnOffExperimental unsets CF_CLI_EXPERIMENTAL.
 func TurnOffExperimental() {
-	Expect(os.Unsetenv("CF_CLI_EXPERIMENTAL")).To(Succeed())
+	Expect(os.Unsetenv("DASH_CLI_EXPERIMENTAL")).To(Succeed())
 }
 
 // SetHomeDir sets CF_HOME and CF_PLUGIN_HOME to a temp directory and outputs
@@ -49,16 +49,16 @@ func WithRandomHomeDir(action func()) {
 }
 
 func getHomeDirs() (string, string) {
-	homeDir := os.Getenv("CF_HOME")
-	pluginHomeDir := os.Getenv("CF_PLUGIN_HOME")
+	homeDir := os.Getenv("DASH_HOME")
+	pluginHomeDir := os.Getenv("DASH_PLUGIN_HOME")
 	return homeDir, pluginHomeDir
 }
 
 func setHomeDirsTo(homeDir string, pluginHomeDir string) {
 	GinkgoWriter.Write([]byte(fmt.Sprintln("\nHOME DIR>", homeDir)))
 
-	Expect(os.Setenv("CF_HOME", homeDir)).To(Succeed())
-	Expect(os.Setenv("CF_PLUGIN_HOME", pluginHomeDir)).To(Succeed())
+	Expect(os.Setenv("DASH_HOME", homeDir)).To(Succeed())
+	Expect(os.Setenv("DASH_PLUGIN_HOME", pluginHomeDir)).To(Succeed())
 }
 
 // SetupSynchronizedSuite runs a setup function in its own CF context, creating

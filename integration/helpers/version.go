@@ -122,7 +122,7 @@ func SkipIfVersionAtLeast(maxVersion string) {
 }
 
 func ignoreAPIVersion() bool {
-	ignoreEnv := os.Getenv("CF_INT_IGNORE_API_VERSION_CHECK")
+	ignoreEnv := os.Getenv("DASH_INT_IGNORE_API_VERSION_CHECK")
 	if ignoreEnv == "" {
 		return false
 	}

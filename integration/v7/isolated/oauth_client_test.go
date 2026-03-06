@@ -32,7 +32,7 @@ var _ = Describe("custom oauth client id", func() {
 
 	BeforeEach(func() {
 		helpers.SkipIfClientCredentialsTestMode()
-		configPath = filepath.Join(homeDir, ".cf", "config.json")
+		configPath = filepath.Join(homeDir, ".dash", "config.json")
 	})
 
 	When("the config file exists", func() {
@@ -67,8 +67,8 @@ var _ = Describe("custom oauth client id", func() {
 				It("returns an error indicating that client credentials in the config file is no longer supported", func() {
 					username, password := helpers.GetCredentials()
 					env := map[string]string{
-						"CF_USERNAME": username,
-						"CF_PASSWORD": password,
+						"DASH_USERNAME": username,
+						"DASH_PASSWORD": password,
 					}
 					session := helpers.CFWithEnv(env, "auth")
 					Eventually(session).Should(Exit(1))

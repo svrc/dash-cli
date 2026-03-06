@@ -40,7 +40,7 @@ func (warningsCollector WarningsCollector) PrintWarnings() error {
 		}
 	}
 
-	if os.Getenv("CF_RAISE_ERROR_ON_WARNINGS") != "" {
+	if os.Getenv("DASH_RAISE_ERROR_ON_WARNINGS") != "" {
 		if len(warnings) > 0 {
 			return errors.New(strings.Join(warnings, "\n"))
 		}

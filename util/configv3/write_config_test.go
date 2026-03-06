@@ -39,17 +39,17 @@ var _ = Describe("Config", func() {
 					ColorEnabled:  "true",
 				},
 				ENV: configv3.EnvOverride{
-					CFColor: "false",
+					DASHColor: "false",
 				},
 			}
 			err := config.WriteConfig()
 			Expect(err).ToNot(HaveOccurred())
 
-			file, err = os.ReadFile(filepath.Join(homeDir, ".cf", "config.json"))
+			file, err = os.ReadFile(filepath.Join(homeDir, ".dash", "config.json"))
 			Expect(err).ToNot(HaveOccurred())
 		})
 
-		It("writes ConfigFile to homeDir/.cf/config.json", func() {
+		It("writes ConfigFile to homeDir/.dash/config.json", func() {
 			var writtenCFConfig configv3.JSONConfig
 			err := json.Unmarshal(file, &writtenCFConfig)
 			Expect(err).ToNot(HaveOccurred())

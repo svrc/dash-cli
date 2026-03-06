@@ -39,7 +39,7 @@ var _ = Describe("Verbose", func() {
 				if string(env[0]) == "/" {
 					env = filepath.Join(tmpDir, env)
 				}
-				envMap = map[string]string{"CF_TRACE": env}
+				envMap = map[string]string{"DASH_TRACE": env}
 			}
 
 			command := []string{"run-task", "app", "--command", "echo"}
@@ -105,7 +105,7 @@ var _ = Describe("Verbose", func() {
 				if string(env[0]) == "/" {
 					env = filepath.Join(tmpDir, env)
 				}
-				envMap = map[string]string{"CF_TRACE": env}
+				envMap = map[string]string{"DASH_TRACE": env}
 			}
 
 			command := []string{"run-task", "app", "--command", "echo"}
@@ -194,7 +194,7 @@ var _ = Describe("Verbose", func() {
 					if string(env[0]) == "/" {
 						env = filepath.Join(tmpDir, env)
 					}
-					envMap = map[string]string{"CF_TRACE": env}
+					envMap = map[string]string{"DASH_TRACE": env}
 				}
 
 				command := []string{"logs", appName}
@@ -253,7 +253,7 @@ var _ = Describe("Verbose", func() {
 					if string(env[0]) == "/" {
 						env = filepath.Join(tmpDir, env)
 					}
-					envMap = map[string]string{"CF_TRACE": env}
+					envMap = map[string]string{"DASH_TRACE": env}
 				}
 
 				if configTrace != "" {

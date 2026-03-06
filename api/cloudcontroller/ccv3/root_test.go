@@ -91,7 +91,7 @@ var _ = Describe("Root endpoints", func() {
 			Expect(roof.AppSSHHostKeyFingerprint()).To(Equal("some-fingerprint"))
 			Expect(roof.AppSSHEndpoint()).To(Equal("ssh.bosh-lite.com:2222"))
 			Expect(roof.OAuthClient()).To(Equal("some-client"))
-			Expect(roof.CFOnK8s).To(BeFalse())
+			Expect(roof.DASHOnK8s).To(BeFalse())
 		})
 
 		It("returns all warnings", func() {
@@ -104,8 +104,8 @@ var _ = Describe("Root endpoints", func() {
 				respondWith = RespondWith(http.StatusOK, `{ "cf_on_k8s": true }`)
 			})
 
-			It("sets the CFOnK8s", func() {
-				Expect(roof.CFOnK8s).To(BeTrue())
+			It("sets the DASHOnK8s", func() {
+				Expect(roof.DASHOnK8s).To(BeTrue())
 			})
 		})
 	})

@@ -76,7 +76,7 @@ type ignorePattern struct {
 type cfIgnore []ignorePattern
 
 var defaultIgnoreLines = []string{
-	".cfignore",
+	".dashignore",
 	"/manifest.yml",
 	".gitignore",
 	".git",

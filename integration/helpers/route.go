@@ -149,7 +149,7 @@ func (r Route) GUID() string {
 
 func GetPort() int {
 	port := 1024
-	testName := os.Getenv("CF_INT_TEST_NAME")
+	testName := os.Getenv("DASH_INT_TEST_NAME")
 	if testName == "cc" {
 		port = 1025
 	}

@@ -69,7 +69,7 @@ var _ = Describe("AuthActor", func() {
 
 	Context("CF on K8s", func() {
 		BeforeEach(func() {
-			fakeConfig.IsCFOnK8sReturns(true)
+			fakeConfig.IsDASHOnK8sReturns(true)
 			actor = NewActor(fakeConfig)
 		})
 

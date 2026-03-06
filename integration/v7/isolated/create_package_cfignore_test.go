@@ -10,7 +10,7 @@ import (
 	. "github.com/onsi/gomega/gexec"
 )
 
-var _ = Describe("create-package with .cfignore", func() {
+var _ = Describe("create-package with .dashignore", func() {
 	var (
 		orgName   string
 		spaceName string
@@ -29,9 +29,9 @@ var _ = Describe("create-package with .cfignore", func() {
 		helpers.QuickDeleteOrg(orgName)
 	})
 
-	When(".cfignore file exists", func() {
-		When("the .cfignore file doesn't exclude any files", func() {
-			It("pushes all the files except .cfignore and files ignored by default", func() {
+	When(".dashignore file exists", func() {
+		When("the .dashignore file doesn't exclude any files", func() {
+			It("pushes all the files except .dashignore and files ignored by default", func() {
 				helpers.WithHelloWorldApp(func(appDir string) {
 					file1 := filepath.Join(appDir, "file1")
 					err := os.WriteFile(file1, nil, 0666)
@@ -41,7 +41,7 @@ var _ = Describe("create-package with .cfignore", func() {
 					err = os.WriteFile(file2, nil, 0666)
 					Expect(err).ToNot(HaveOccurred())
 
-					cfIgnoreFilePath := filepath.Join(appDir, ".cfignore")
+					cfIgnoreFilePath := filepath.Join(appDir, ".dashignore")
 					err = os.WriteFile(cfIgnoreFilePath, nil, 0666)
 					Expect(err).ToNot(HaveOccurred())
 
@@ -82,7 +82,7 @@ var _ = Describe("create-package with .cfignore", func() {
 			})
 		})
 
-		When("the .cfignore file excludes some files", func() {
+		When("the .dashignore file excludes some files", func() {
 			When("pushing from the current directory", func() {
 				It("does not push those files", func() {
 					helpers.WithHelloWorldApp(func(appDir string) {
@@ -94,7 +94,7 @@ var _ = Describe("create-package with .cfignore", func() {
 						err = os.WriteFile(file2, nil, 0666)
 						Expect(err).ToNot(HaveOccurred())
 
-						cfIgnoreFilePath := filepath.Join(appDir, ".cfignore")
+						cfIgnoreFilePath := filepath.Join(appDir, ".dashignore")
 						err = os.WriteFile(cfIgnoreFilePath, []byte("file*"), 0666)
 						Expect(err).ToNot(HaveOccurred())
 
@@ -118,7 +118,7 @@ var _ = Describe("create-package with .cfignore", func() {
 						err = os.WriteFile(file2, nil, 0666)
 						Expect(err).ToNot(HaveOccurred())
 
-						cfIgnoreFilePath := filepath.Join(appDir, ".cfignore")
+						cfIgnoreFilePath := filepath.Join(appDir, ".dashignore")
 						err = os.WriteFile(cfIgnoreFilePath, []byte("file*"), 0666)
 						Expect(err).ToNot(HaveOccurred())
 
@@ -143,7 +143,7 @@ var _ = Describe("create-package with .cfignore", func() {
 						err = os.WriteFile(file2, nil, 0666)
 						Expect(err).ToNot(HaveOccurred())
 
-						cfIgnoreFilePath := filepath.Join(appDir, ".cfignore")
+						cfIgnoreFilePath := filepath.Join(appDir, ".dashignore")
 						err = os.WriteFile(cfIgnoreFilePath, []byte("file*"), 0666)
 						Expect(err).ToNot(HaveOccurred())
 
@@ -175,7 +175,7 @@ var _ = Describe("create-package with .cfignore", func() {
 			var previousEnv string
 
 			AfterEach(func() {
-				err := os.Setenv("CF_TRACE", previousEnv)
+				err := os.Setenv("DASH_TRACE", previousEnv)
 				Expect(err).ToNot(HaveOccurred())
 			})
 
@@ -185,8 +185,8 @@ var _ = Describe("create-package with .cfignore", func() {
 					err := os.WriteFile(traceFilePath, nil, 0666)
 					Expect(err).ToNot(HaveOccurred())
 
-					previousEnv = os.Getenv("CF_TRACE")
-					err = os.Setenv("CF_TRACE", traceFilePath)
+					previousEnv = os.Getenv("DASH_TRACE")
+					err = os.Setenv("DASH_TRACE", traceFilePath)
 					Expect(err).ToNot(HaveOccurred())
 
 					Eventually(helpers.CustomCF(helpers.CFEnv{WorkingDirectory: appDir}, "create-app", appName)).Should(Exit(0))
@@ -198,7 +198,7 @@ var _ = Describe("create-package with .cfignore", func() {
 		})
 	})
 
-	When(".cfignore file does not exist", func() {
+	When(".dashignore file does not exist", func() {
 		It("pushes all the files except for the files ignored by default", func() {
 			helpers.WithHelloWorldApp(func(appDir string) {
 				file1 := filepath.Join(appDir, "file1")

@@ -57,7 +57,7 @@ var _ = Describe("handle path in manifest and flag override", func() {
 				})
 				session := helpers.CustomCF(
 					helpers.CFEnv{
-						EnvVars: map[string]string{"CF_LOG_LEVEL": "debug"},
+						EnvVars: map[string]string{"DASH_LOG_LEVEL": "debug"},
 					},
 					PushCommandName,
 					appName,
@@ -135,7 +135,7 @@ var _ = Describe("handle path in manifest and flag override", func() {
 					})
 					session := helpers.CustomCF(
 						helpers.CFEnv{
-							EnvVars: map[string]string{"CF_LOG_LEVEL": "debug"},
+							EnvVars: map[string]string{"DASH_LOG_LEVEL": "debug"},
 						},
 						PushCommandName,
 						appName,
@@ -170,7 +170,7 @@ var _ = Describe("handle path in manifest and flag override", func() {
 				})
 				session := helpers.CustomCF(
 					helpers.CFEnv{
-						EnvVars: map[string]string{"CF_LOG_LEVEL": "debug", "CF_DOCKER_PASSWORD": "bad-docker-password"},
+						EnvVars: map[string]string{"DASH_LOG_LEVEL": "debug", "DASH_DOCKER_PASSWORD": "bad-docker-password"},
 					},
 					PushCommandName,
 					appName,

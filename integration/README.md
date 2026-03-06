@@ -2,16 +2,16 @@
 
 ## Introduction
 
-These are high-level tests for the CLI that make assertions about the behavior of the `cf` binary.
+These are high-level tests for the CLI that make assertions about the behavior of the `dash` binary.
 
-On most systems `cf` points to an installed version. To test the latest source (most likely source that you're changing), ensure the dev `cf` binary is in your `PATH`:
+On most systems `dash` points to an installed version. To test the latest source (most likely source that you're changing), ensure the dev `dash` binary is in your `PATH`:
 
 ```
 [[ `which cf` = *"$GOPATH/src/code.cloudfoundry.org/cli/out"* ]] || 
     export PATH="$GOPATH/src/code.cloudfoundry.org/cli/out:$PATH"
 ```
 
-You'll also need to rebuild `cf` after making any relevant changes to the source:
+You'll also need to rebuild `dash` after making any relevant changes to the source:
 
 ```
 make build
@@ -42,22 +42,22 @@ ginkgo -r -randomizeAllSpecs -slowSpecThreshold=120 integration/shared/global in
 
 ### Customizations (based on environment variables)
 
-- `CF_INT_API` - Sets the CF API URL these tests will be using. Will default to `api.bosh-lite.com` if not set.
+- `DASH_INT_API` - Sets the CF API URL these tests will be using. Will default to `api.bosh-lite.com` if not set.
 - `SKIP_SSL_VALIDATION` - If true, will skip SSL Validation. Will default to `--skip-ssl-validation` if not set.
-- `CF_INT_USERNAME` - The CF Administrator username. Will default to `admin` if not set.
-- `CF_INT_PASSWORD` - The CF Administrator password. Will default to `admin` if not set.
-- `CF_INT_CLIENT_ID` - The ID for the integration client credentials identity.
-- `CF_INT_CLIENT_SECRET` - The secret for the integration client credentials identity.
-- `CF_INT_CLIENT_CREDENTIALS_TEST_MODE` - If `true` all tests capable of being run under a client will authenticate with client credentials.
-- `CF_INT_CUSTOM_CLIENT_ID` - The ID for a custom client used in place of the standard `cf` client.
-- `CF_INT_CUSTOM_CLIENT_SECRET` - The secret for a custom client used in place of the standard `cf` client.
-- `CF_INT_OIDC_USERNAME` - The admin user in the OIDC identity provider. Will default to `admin_oidc` if not set.
-- `CF_INT_OIDC_PASSWORD` - The admin password in the OIDC identity provider. Will default to `admin` if not set.
-- `CF_INT_DOCKER_IMAGE` - A private docker image used for the docker authentication tests.
-- `CF_INT_DOCKER_USERNAME` - The username for the private docker registry for `CF_INT_DOCKER_IMAGE`.
-- `CF_INT_DOCKER_PASSWORD` - The password for `CF_INT_DOCKER_USERNAME`.
-- `CF_INT_IGNORE_API_VERSION_CHECK` - If `true`, will not skip tests that are dependent on a minimum version of the API.
-- `CF_CLI_EXPERIMENTAL` - Will enable both experimental functionality of the CF CLI and tests for that functionality. Will default to `false` if not set.
+- `DASH_INT_USERNAME` - The CF Administrator username. Will default to `admin` if not set.
+- `DASH_INT_PASSWORD` - The CF Administrator password. Will default to `admin` if not set.
+- `DASH_INT_CLIENT_ID` - The ID for the integration client credentials identity.
+- `DASH_INT_CLIENT_SECRET` - The secret for the integration client credentials identity.
+- `DASH_INT_CLIENT_CREDENTIALS_TEST_MODE` - If `true` all tests capable of being run under a client will authenticate with client credentials.
+- `DASH_INT_CUSTOM_CLIENT_ID` - The ID for a custom client used in place of the standard `dash` client.
+- `DASH_INT_CUSTOM_CLIENT_SECRET` - The secret for a custom client used in place of the standard `dash` client.
+- `DASH_INT_OIDC_USERNAME` - The admin user in the OIDC identity provider. Will default to `admin_oidc` if not set.
+- `DASH_INT_OIDC_PASSWORD` - The admin password in the OIDC identity provider. Will default to `admin` if not set.
+- `DASH_INT_DOCKER_IMAGE` - A private docker image used for the docker authentication tests.
+- `DASH_INT_DOCKER_USERNAME` - The username for the private docker registry for `DASH_INT_DOCKER_IMAGE`.
+- `DASH_INT_DOCKER_PASSWORD` - The password for `DASH_INT_DOCKER_USERNAME`.
+- `DASH_INT_IGNORE_API_VERSION_CHECK` - If `true`, will not skip tests that are dependent on a minimum version of the API.
+- `DASH_CLI_EXPERIMENTAL` - Will enable both experimental functionality of the CF CLI and tests for that functionality. Will default to `false` if not set.
 - `KEEP_FAKE_SERVICE_BROKERS` - If `true`, will not delete any deployed reusable fake service broker apps. Useful for local development: allows for faster test suite re-runs. Will default to `false` if not set.
 
 ### The test suite does not cleanup after itself!

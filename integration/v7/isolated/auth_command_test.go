@@ -60,8 +60,8 @@ var _ = Describe("auth command", func() {
 		Context("and no env variables are provided", func() {
 			It("errors-out with the help information", func() {
 				envWithoutLoginInfo := map[string]string{
-					"CF_USERNAME": "",
-					"CF_PASSWORD": "",
+					"DASH_USERNAME": "",
+					"DASH_PASSWORD": "",
 				}
 				session := helpers.CFWithEnv(envWithoutLoginInfo, "auth")
 				Eventually(session.Err).Should(Say("Username and password not provided."))
@@ -75,8 +75,8 @@ var _ = Describe("auth command", func() {
 			It("authenticates the user", func() {
 				username, password := helpers.GetCredentials()
 				env := map[string]string{
-					"CF_USERNAME": username,
-					"CF_PASSWORD": password,
+					"DASH_USERNAME": username,
+					"DASH_PASSWORD": password,
 				}
 				session := helpers.CFWithEnv(env, "auth")
 
@@ -93,8 +93,8 @@ var _ = Describe("auth command", func() {
 	When("only a username is provided", func() {
 		It("errors-out with a password required error and the help information", func() {
 			envWithoutLoginInfo := map[string]string{
-				"CF_USERNAME": "",
-				"CF_PASSWORD": "",
+				"DASH_USERNAME": "",
+				"DASH_PASSWORD": "",
 			}
 			session := helpers.CFWithEnv(envWithoutLoginInfo, "auth", "some-user")
 			Eventually(session.Err).Should(Say("Password not provided."))
@@ -107,8 +107,8 @@ var _ = Describe("auth command", func() {
 	When("only a password is provided", func() {
 		It("errors-out with a username required error and the help information", func() {
 			env := map[string]string{
-				"CF_USERNAME": "",
-				"CF_PASSWORD": "some-pass",
+				"DASH_USERNAME": "",
+				"DASH_PASSWORD": "some-pass",
 			}
 			session := helpers.CFWithEnv(env, "auth")
 			Eventually(session.Err).Should(Say("Username not provided."))
@@ -237,7 +237,7 @@ var _ = Describe("auth command", func() {
 				session := helpers.CF("auth", clientID, clientSecret, "--client-credentials")
 				Eventually(session).Should(Exit(0))
 
-				rawConfig, err := os.ReadFile(filepath.Join(homeDir, ".cf", "config.json"))
+				rawConfig, err := os.ReadFile(filepath.Join(homeDir, ".dash", "config.json"))
 				Expect(err).NotTo(HaveOccurred())
 
 				Expect(string(rawConfig)).ToNot(ContainSubstring(clientSecret))

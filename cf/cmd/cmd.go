@@ -74,7 +74,7 @@ func Main(traceEnv string, args []string) {
 	// Writer is assigned in writer_unix.go/writer_windows.go
 	traceLogger := trace.NewLogger(Writer, isVerbose, traceEnv, traceConfigVal)
 
-	deps := commandregistry.NewDependency(Writer, traceLogger, os.Getenv("CF_DIAL_TIMEOUT"))
+	deps := commandregistry.NewDependency(Writer, traceLogger, os.Getenv("DASH_DIAL_TIMEOUT"))
 	defer deps.Config.Close()
 
 	warningProducers := []net.WarningProducer{}
@@ -145,7 +145,7 @@ func Main(traceEnv string, args []string) {
 		os.Exit(1)
 	}
 
-	pluginPath := filepath.Join(confighelpers.PluginRepoDir(), ".cf", "plugins")
+	pluginPath := filepath.Join(confighelpers.PluginRepoDir(), ".dash", "plugins")
 	pluginConfig := pluginconfig.NewPluginConfig(
 		func(err error) {
 			deps.UI.Failed(fmt.Sprintf("Error read/writing plugin config: %s, ", err.Error()))

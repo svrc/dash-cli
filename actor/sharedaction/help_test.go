@@ -23,8 +23,8 @@ type appCommand struct {
 }
 
 type restageCommand struct {
-	envCFStagingTimeout interface{} `environmentName:"CF_STAGING_TIMEOUT" environmentDescription:"Max wait time for buildpack staging, in minutes" environmentDefault:"15"`
-	envCFStartupTimeout interface{} `environmentName:"CF_STARTUP_TIMEOUT" environmentDescription:"Max wait time for app instance startup, in minutes" environmentDefault:"5"`
+	envCFStagingTimeout interface{} `environmentName:"DASH_STAGING_TIMEOUT" environmentDescription:"Max wait time for buildpack staging, in minutes" environmentDefault:"15"`
+	envCFStartupTimeout interface{} `environmentName:"DASH_STARTUP_TIMEOUT" environmentDescription:"Max wait time for app instance startup, in minutes" environmentDefault:"5"`
 }
 
 type helpCommand struct {
@@ -93,12 +93,12 @@ var _ = Describe("Help Actions", func() {
 
 						Expect(commandInfo.Environment).To(ConsistOf(
 							EnvironmentVariable{
-								Name:         "CF_STAGING_TIMEOUT",
+								Name:         "DASH_STAGING_TIMEOUT",
 								Description:  "Max wait time for buildpack staging, in minutes",
 								DefaultValue: "15",
 							},
 							EnvironmentVariable{
-								Name:         "CF_STARTUP_TIMEOUT",
+								Name:         "DASH_STARTUP_TIMEOUT",
 								Description:  "Max wait time for app instance startup, in minutes",
 								DefaultValue: "5",
 							}))

@@ -139,7 +139,7 @@ func (app *AppParams) Merge(flagContext *AppParams) {
 		// the password is always non-nil after we parse the flag context
 		app.DockerPassword = flagContext.DockerPassword
 	case app.DockerUsername != nil:
-		password := os.Getenv("CF_DOCKER_PASSWORD")
+		password := os.Getenv("DASH_DOCKER_PASSWORD")
 		// if the password is empty, we will get a CC error
 		app.DockerPassword = &password
 	}

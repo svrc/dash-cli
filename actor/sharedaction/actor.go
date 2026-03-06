@@ -15,7 +15,7 @@ type Actor struct {
 // NewActor returns an Actor with default settings
 func NewActor(config Config) *Actor {
 	var authActor AuthActor = NewDefaultAuthActor(config)
-	if config.IsCFOnK8s() {
+	if config.IsDASHOnK8s() {
 		authActor = NewK8sAuthActor(config)
 	}
 

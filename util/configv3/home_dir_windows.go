@@ -10,11 +10,11 @@ import (
 
 // ConfigFilePath returns the location of the config file
 func ConfigFilePath() string {
-	return filepath.Join(homeDirectory(), ".cf", "config.json")
+	return filepath.Join(homeDirectory(), ".dash", "config.json")
 }
 
 func configDirectory() string {
-	return filepath.Join(homeDirectory(), ".cf")
+	return filepath.Join(homeDirectory(), ".dash")
 }
 
 // See: http://stackoverflow.com/questions/7922270/obtain-users-home-directory
@@ -22,8 +22,8 @@ func configDirectory() string {
 func homeDirectory() string {
 	var homeDir string
 	switch {
-	case os.Getenv("CF_HOME") != "":
-		homeDir = os.Getenv("CF_HOME")
+	case os.Getenv("DASH_HOME") != "":
+		homeDir = os.Getenv("DASH_HOME")
 	case os.Getenv("HOMEDRIVE")+os.Getenv("HOMEPATH") != "":
 		homeDir = os.Getenv("HOMEDRIVE") + os.Getenv("HOMEPATH")
 	default:

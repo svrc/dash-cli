@@ -41,8 +41,8 @@ var _ = Describe("auth-provider", func() {
 		apiServer.SetConfiguration(apiConfig)
 		helpers.SetConfig(func(config *configv3.Config) {
 			config.ConfigFile.Target = apiServer.URL()
-			config.ConfigFile.CFOnK8s.Enabled = true
-			config.ConfigFile.CFOnK8s.AuthInfo = "my-user"
+			config.ConfigFile.DASHOnK8s.Enabled = true
+			config.ConfigFile.DASHOnK8s.AuthInfo = "my-user"
 			config.ConfigFile.TargetedOrganization = configv3.Organization{
 				GUID: "my-org",
 				Name: "My Org",

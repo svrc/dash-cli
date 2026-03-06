@@ -14,20 +14,20 @@ var _ = Describe("K8s", func() {
 		config = configv3.Config{}
 	})
 
-	Describe("IsCFOnK8s", func() {
+	Describe("IsDASHOnK8s", func() {
 		It("returns false by default", func() {
-			Expect(config.IsCFOnK8s()).To(BeFalse())
+			Expect(config.IsDASHOnK8s()).To(BeFalse())
 		})
 
 		When("the config is pointed to cf-on-k8s", func() {
 			BeforeEach(func() {
-				config.ConfigFile.CFOnK8s = configv3.CFOnK8s{
+				config.ConfigFile.DASHOnK8s = configv3.DASHOnK8s{
 					Enabled: true,
 				}
 			})
 
 			It("returns true", func() {
-				Expect(config.IsCFOnK8s()).To(BeTrue())
+				Expect(config.IsDASHOnK8s()).To(BeTrue())
 			})
 		})
 	})
