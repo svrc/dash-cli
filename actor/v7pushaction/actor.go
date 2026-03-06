@@ -54,12 +54,12 @@ func NewActor(v3Actor V7Actor, sharedActor SharedActor) *Actor {
 		HandleMemoryOverride,
 		HandleDiskOverride,
 		HandleLogRateLimitOverride,
-		HandleNoRouteOverride,
-		HandleRandomRouteOverride,
+		HandleNoLocalRouteOverride,
+		HandleRandomLocalRouteOverride,
 		HandleTaskOverride,
 
 		// this must come after all routing related transforms
-		HandleDefaultRouteOverride,
+		HandleDefaultLocalRouteOverride,
 
 		HandleDockerImageOverride,
 		HandleDockerUsernameOverride,

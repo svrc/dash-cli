@@ -78,7 +78,7 @@ func (cmd LabelsCommand) Execute(args []string) error {
 		labels, warnings, err = cmd.Actor.GetOrganizationLabels(cmd.RequiredArgs.ResourceName)
 	case Route:
 		cmd.displayMessageWithOrgAndSpace()
-		labels, warnings, err = cmd.Actor.GetRouteLabels(cmd.RequiredArgs.ResourceName, cmd.Config.TargetedSpace().GUID)
+		labels, warnings, err = cmd.Actor.GetLocalRouteLabels(cmd.RequiredArgs.ResourceName, cmd.Config.TargetedSpace().GUID)
 	case ServiceBroker:
 		cmd.displayMessageDefault()
 		labels, warnings, err = cmd.Actor.GetServiceBrokerLabels(cmd.RequiredArgs.ResourceName)
@@ -115,9 +115,9 @@ func (cmd LabelsCommand) Usage() string {
 
 func (cmd LabelsCommand) Examples() string {
 	return `
-cf labels agent dora
-cf labels org business
-cf labels buildpack go_buildpack --stack cflinuxfs4`
+dash labels agent dora
+dash labels org business
+dash labels buildpack go_buildpack --stack cflinuxfs4`
 }
 
 func (cmd LabelsCommand) Resources() string {

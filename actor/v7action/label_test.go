@@ -281,9 +281,9 @@ var _ = Describe("labels", func() {
 		})
 	})
 
-	Describe("UpdateRouteLabels", func() {
+	Describe("UpdateLocalRouteLabels", func() {
 		JustBeforeEach(func() {
-			warnings, executeErr = actor.UpdateRouteLabels("sub.example.com/my-route/path", "space-guid", labels)
+			warnings, executeErr = actor.UpdateLocalRouteLabels("sub.example.com/my-route/path", "space-guid", labels)
 		})
 
 		When("there are no client errors", func() {
@@ -297,7 +297,7 @@ var _ = Describe("labels", func() {
 				)
 
 				fakeCloudControllerClient.GetRoutesReturns(
-					[]resources.Route{
+					[]resources.LocalRoute{
 						{GUID: "route-guid", SpaceGUID: "space-guid", DomainGUID: "domain-guid", Host: "hostname", URL: "hostname.domain-name", Path: "/the-path"},
 					},
 					ccv3.Warnings{"get-route-warning-1", "get-route-warning-2"},
@@ -374,7 +374,7 @@ var _ = Describe("labels", func() {
 					)
 
 					fakeCloudControllerClient.GetRoutesReturns(
-						[]resources.Route{
+						[]resources.LocalRoute{
 							{GUID: "route-guid", SpaceGUID: "space-guid", DomainGUID: "domain-guid", Host: "hostname", URL: "hostname.domain-name", Path: "/the-path"},
 						},
 						ccv3.Warnings{"get-route-warning-1", "get-route-warning-2"},
@@ -1005,9 +1005,9 @@ var _ = Describe("labels", func() {
 		})
 	})
 
-	Describe("GetRouteLabels", func() {
+	Describe("GetLocalRouteLabels", func() {
 		JustBeforeEach(func() {
-			labels, warnings, executeErr = actor.GetRouteLabels("sub.example.com/my-route/path", spaceGUID)
+			labels, warnings, executeErr = actor.GetLocalRouteLabels("sub.example.com/my-route/path", spaceGUID)
 		})
 
 		When("there are no client errors", func() {
@@ -1021,7 +1021,7 @@ var _ = Describe("labels", func() {
 				)
 
 				fakeCloudControllerClient.GetRoutesReturns(
-					[]resources.Route{
+					[]resources.LocalRoute{
 						{GUID: "route-guid", SpaceGUID: "some-space-guid", DomainGUID: "domain-guid", Host: "hostname", URL: "hostname.domain-name", Path: "/the-path"},
 					},
 					ccv3.Warnings([]string{"warning-1", "warning-2"}),
@@ -1055,7 +1055,7 @@ var _ = Describe("labels", func() {
 				BeforeEach(func() {
 					expectedLabels = map[string]types.NullString{"key1": types.NewNullString("value1"), "key2": types.NewNullString("value2")}
 					fakeCloudControllerClient.GetRoutesReturns(
-						[]resources.Route{
+						[]resources.LocalRoute{
 							{
 								GUID: "some-guid",
 								Metadata: &resources.Metadata{
@@ -1086,7 +1086,7 @@ var _ = Describe("labels", func() {
 				)
 
 				fakeCloudControllerClient.GetRoutesReturns(
-					[]resources.Route{{GUID: "some-guid"}},
+					[]resources.LocalRoute{{GUID: "some-guid"}},
 					ccv3.Warnings([]string{"warning-1", "warning-2"}),
 					errors.New("get-routes-error"),
 				)

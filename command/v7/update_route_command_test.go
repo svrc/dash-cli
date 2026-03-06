@@ -24,7 +24,7 @@ import (
 
 var _ = Describe("update-route Command", func() {
 	var (
-		cmd             UpdateRouteCommand
+		cmd             UpdateLocalRouteCommand
 		testUI          *ui.UI
 		fakeConfig      *commandfakes.FakeConfig
 		fakeSharedActor *commandfakes.FakeSharedActor
@@ -66,7 +66,7 @@ var _ = Describe("update-route Command", func() {
 		options = map[string]*string{"loadbalancing": lbLeastConnections}
 		routeGuid = "route-guid"
 
-		cmd = UpdateRouteCommand{
+		cmd = UpdateLocalRouteCommand{
 			RequiredArgs:  flag.Domain{Domain: domain},
 			Hostname:      hostname,
 			Path:          flag.V7RoutePath{Path: path},
@@ -93,7 +93,7 @@ var _ = Describe("update-route Command", func() {
 		fakeActor.GetCurrentUserReturns(configv3.User{Name: "steve"}, nil)
 
 		fakeActor.GetRouteByAttributesReturns(
-			resources.Route{GUID: routeGuid, URL: domain},
+			resources.LocalRoute{GUID: routeGuid, URL: domain},
 			v7action.Warnings{"get-route-warnings"},
 			nil,
 		)
@@ -162,7 +162,7 @@ var _ = Describe("update-route Command", func() {
 					nil,
 				)
 				fakeActor.UpdateRouteReturns(
-					resources.Route{GUID: routeGuid, URL: domain, Options: options},
+					resources.LocalRoute{GUID: routeGuid, URL: domain, Options: options},
 					nil,
 					nil,
 				)
@@ -188,8 +188,8 @@ var _ = Describe("update-route Command", func() {
 					cmd.RemoveOptions = nil
 				})
 				It("does not update a route giving the error message", func() {
-					Expect(executeErr).To(MatchError(actionerror.RouteOptionSupportError{
-						ErrorText: fmt.Sprintf("No options were specified for the update of the Route %s", domain)}))
+					Expect(executeErr).To(MatchError(actionerror.LocalRouteOptionSupportError{
+						ErrorText: fmt.Sprintf("No options were specified for the update of the local route %s", domain)}))
 					Expect(fakeActor.UpdateRouteCallCount()).To(Equal(0))
 				})
 			})
@@ -199,7 +199,7 @@ var _ = Describe("update-route Command", func() {
 					cmd.Options = []string{"loadbalancing"}
 				})
 				It("does not update a route giving the error message", func() {
-					Expect(executeErr).To(MatchError(actionerror.RouteOptionError{Name: "loadbalancing", DomainName: domain, Path: path, Host: hostname}))
+					Expect(executeErr).To(MatchError(actionerror.LocalRouteOptionError{Name: "loadbalancing", DomainName: domain, Path: path, Host: hostname}))
 					Expect(fakeActor.UpdateRouteCallCount()).To(Equal(0))
 				})
 			})
@@ -208,7 +208,7 @@ var _ = Describe("update-route Command", func() {
 				BeforeEach(func() {
 					cmd.RemoveOptions = []string{"loadbalancing"}
 					fakeActor.GetRouteByAttributesReturns(
-						resources.Route{GUID: routeGuid, URL: domain, Options: options},
+						resources.LocalRoute{GUID: routeGuid, URL: domain, Options: options},
 						nil,
 						nil,
 					)
@@ -234,7 +234,7 @@ var _ = Describe("update-route Command", func() {
 			When("a requested route exists", func() {
 				BeforeEach(func() {
 					fakeActor.GetRouteByAttributesReturns(
-						resources.Route{GUID: "route-guid", URL: domain},
+						resources.LocalRoute{GUID: "route-guid", URL: domain},
 						nil,
 						nil,
 					)
@@ -272,7 +272,7 @@ var _ = Describe("update-route Command", func() {
 	When("getting the route errors", func() {
 		BeforeEach(func() {
 			fakeActor.GetRouteByAttributesReturns(
-				resources.Route{},
+				resources.LocalRoute{},
 				v7action.Warnings{"get-route-warnings"},
 				errors.New("get-route-error"),
 			)

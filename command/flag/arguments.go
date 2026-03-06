@@ -212,7 +212,7 @@ type BindServiceArgs struct {
 	ServiceInstanceName string `positional-arg-name:"SERVICE_INSTANCE" required:"true" description:"The service instance"`
 }
 
-type RouteServiceArgs struct {
+type LocalRouteServiceArgs struct {
 	Domain          string `positional-arg-name:"DOMAIN" required:"true" description:"The domain of the route"`
 	ServiceInstance string `positional-arg-name:"SERVICE_INSTANCE" required:"true" description:"The service instance"`
 }

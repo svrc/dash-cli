@@ -6,7 +6,7 @@ type InvalidSSLCertError struct {
 }
 
 func (InvalidSSLCertError) Error() string {
-	return "Invalid SSL Cert for {{.API}}\nTIP: Use 'cf {{.SuggestedCommand}} --skip-ssl-validation' to continue with an insecure API endpoint"
+	return "Invalid SSL Cert for {{.API}}\nTIP: Use 'dash {{.SuggestedCommand}} --skip-ssl-validation' to continue with an insecure API endpoint"
 }
 
 func (e InvalidSSLCertError) Translate(translate func(string, ...interface{}) string) string {

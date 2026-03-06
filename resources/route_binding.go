@@ -1,11 +1,11 @@
 package resources
 
 import (
-	"code.dash.sh/cli/v9/types"
 	"code.cloudfoundry.org/jsonry"
+	"code.dash.sh/cli/v9/types"
 )
 
-type RouteBinding struct {
+type LocalRouteBinding struct {
 	GUID                string               `jsonry:"guid,omitempty"`
 	RouteServiceURL     string               `jsonry:"route_service_url,omitempty"`
 	ServiceInstanceGUID string               `jsonry:"relationships.service_instance.data.guid,omitempty"`
@@ -14,10 +14,10 @@ type RouteBinding struct {
 	Parameters          types.OptionalObject `jsonry:"parameters"`
 }
 
-func (s RouteBinding) MarshalJSON() ([]byte, error) {
+func (s LocalRouteBinding) MarshalJSON() ([]byte, error) {
 	return jsonry.Marshal(s)
 }
 
-func (s *RouteBinding) UnmarshalJSON(data []byte) error {
+func (s *LocalRouteBinding) UnmarshalJSON(data []byte) error {
 	return jsonry.Unmarshal(data, s)
 }

@@ -10,7 +10,7 @@ import (
 	. "github.com/onsi/gomega"
 )
 
-var _ = Describe("HandleRandomRouteOverride", func() {
+var _ = Describe("HandleRandomLocalRouteOverride", func() {
 	var (
 		originalManifest    manifestparser.Manifest
 		transformedManifest manifestparser.Manifest
@@ -24,7 +24,7 @@ var _ = Describe("HandleRandomRouteOverride", func() {
 	})
 
 	JustBeforeEach(func() {
-		transformedManifest, executeErr = HandleRandomRouteOverride(originalManifest, overrides)
+		transformedManifest, executeErr = HandleRandomLocalRouteOverride(originalManifest, overrides)
 	})
 
 	When("manifest app does not specify random-route", func() {

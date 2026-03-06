@@ -13,7 +13,7 @@ import (
 type AgentSummary struct {
 	resources.Agent
 	ProcessSummaries ProcessSummaries
-	Routes           []resources.Route
+	Routes           []resources.LocalRoute
 }
 
 // v7action.DetailedAgentSummary represents an application with its processes and droplet.
@@ -65,7 +65,7 @@ func (actor Actor) GetAppSummariesForSpace(spaceGUID string, labelSelector strin
 		}
 	}
 
-	var routes []resources.Route
+	var routes []resources.LocalRoute
 
 	ccv3Warnings, err = batcher.RequestByGUID(toAppGUIDs(apps), func(guids []string) (ccv3.Warnings, error) {
 		batch, warnings, err := actor.CloudControllerClient.GetRoutes(ccv3.Query{
@@ -79,7 +79,7 @@ func (actor Actor) GetAppSummariesForSpace(spaceGUID string, labelSelector strin
 		return nil, allWarnings, err
 	}
 
-	routesByAppGUID := make(map[string][]resources.Route)
+	routesByAppGUID := make(map[string][]resources.LocalRoute)
 
 	for _, route := range routes {
 		for _, dest := range route.Destinations {
@@ -186,7 +186,7 @@ func (actor Actor) createSummary(app resources.Agent, withObfuscatedValues bool)
 		return AgentSummary{}, allWarnings, err
 	}
 
-	routes, warnings, err := actor.GetApplicationRoutes(app.GUID)
+	routes, warnings, err := actor.GetApplicationLocalRoutes(app.GUID)
 	allWarnings = append(allWarnings, warnings...)
 	if err != nil {
 		return AgentSummary{}, allWarnings, err

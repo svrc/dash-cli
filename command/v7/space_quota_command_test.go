@@ -108,8 +108,8 @@ var _ = Describe("Space Quota Command", func() {
 							TotalServiceInstances: &types.NullInt{IsSet: false},
 							PaidServicePlans:      &falseValue,
 						},
-						Routes: resources.RouteLimit{
-							TotalRoutes:        &types.NullInt{IsSet: true, Value: 4},
+						Routes: resources.LocalRouteLimit{
+							TotalLocalRoutes:   &types.NullInt{IsSet: true, Value: 4},
 							TotalReservedPorts: &types.NullInt{IsSet: false},
 						},
 					},

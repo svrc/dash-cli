@@ -9,18 +9,18 @@ import (
 	"code.dash.sh/cli/v9/util/ui"
 )
 
-type RoutesCommand struct {
+type LocalRoutesCommand struct {
 	BaseCommand
 
-	usage           interface{} `usage:"CF_NAME routes [--org-level]"`
-	relatedCommands interface{} `related_commands:"check-route, create-route, domains, map-route, unmap-route"`
-	Orglevel        bool        `long:"org-level" description:"List all the routes for all spaces of current organization"`
-	Labels          string      `long:"labels" description:"Selector to filter routes by labels"`
+	usage           interface{} `usage:"CF_NAME local-routes [--org-level]"`
+	relatedCommands interface{} `related_commands:"check-local-route, create-local-route, domains, map-local-route, unmap-local-route"`
+	Orglevel        bool        `long:"org-level" description:"List all the local routes for all spaces of current organization"`
+	Labels          string      `long:"labels" description:"Selector to filter local routes by labels"`
 }
 
-func (cmd RoutesCommand) Execute(args []string) error {
+func (cmd LocalRoutesCommand) Execute(args []string) error {
 	var (
-		routes   []resources.Route
+		routes   []resources.LocalRoute
 		warnings v7action.Warnings
 		err      error
 	)
@@ -39,18 +39,18 @@ func (cmd RoutesCommand) Execute(args []string) error {
 	targetedSpace := cmd.Config.TargetedSpace()
 
 	if cmd.Orglevel {
-		cmd.UI.DisplayTextWithFlavor("Getting routes for org {{.CurrentOrg}} as {{.CurrentUser}}...\n", map[string]interface{}{
+		cmd.UI.DisplayTextWithFlavor("Getting local routes for org {{.CurrentOrg}} as {{.CurrentUser}}...\n", map[string]interface{}{
 			"CurrentOrg":  targetedOrg.Name,
 			"CurrentUser": currentUser.Name,
 		})
-		routes, warnings, err = cmd.Actor.GetRoutesByOrg(targetedOrg.GUID, cmd.Labels)
+		routes, warnings, err = cmd.Actor.GetLocalRoutesByOrg(targetedOrg.GUID, cmd.Labels)
 	} else {
-		cmd.UI.DisplayTextWithFlavor("Getting routes for org {{.CurrentOrg}} / space {{.CurrentSpace}} as {{.CurrentUser}}...\n", map[string]interface{}{
+		cmd.UI.DisplayTextWithFlavor("Getting local routes for org {{.CurrentOrg}} / space {{.CurrentSpace}} as {{.CurrentUser}}...\n", map[string]interface{}{
 			"CurrentOrg":   targetedOrg.Name,
 			"CurrentSpace": targetedSpace.Name,
 			"CurrentUser":  currentUser.Name,
 		})
-		routes, warnings, err = cmd.Actor.GetRoutesBySpace(targetedSpace.GUID, cmd.Labels)
+		routes, warnings, err = cmd.Actor.GetLocalRoutesBySpace(targetedSpace.GUID, cmd.Labels)
 	}
 
 	cmd.UI.DisplayWarnings(warnings)
@@ -58,7 +58,7 @@ func (cmd RoutesCommand) Execute(args []string) error {
 		return err
 	}
 
-	routeSummaries, warnings, err := cmd.Actor.GetRouteSummaries(routes)
+	routeSummaries, warnings, err := cmd.Actor.GetLocalRouteSummaries(routes)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		return err
@@ -67,13 +67,13 @@ func (cmd RoutesCommand) Execute(args []string) error {
 	if len(routes) > 0 {
 		cmd.displayRoutesTable(routeSummaries)
 	} else {
-		cmd.UI.DisplayText("No routes found.")
+		cmd.UI.DisplayText("No local routes found.")
 	}
 
 	return nil
 }
 
-func (cmd RoutesCommand) displayRoutesTable(routeSummaries []v7action.RouteSummary) {
+func (cmd LocalRoutesCommand) displayRoutesTable(routeSummaries []v7action.LocalRouteSummary) {
 	var routesTable = [][]string{
 		{
 			cmd.UI.TranslateText("space"),
@@ -106,7 +106,7 @@ func (cmd RoutesCommand) displayRoutesTable(routeSummaries []v7action.RouteSumma
 			strings.Join(routeSummary.AppPorts, ", "),
 			strings.Join(routeSummary.AppNames, ", "),
 			routeSummary.ServiceInstanceName,
-			routeSummary.Route.FormattedOptions(),
+			routeSummary.LocalRoute.FormattedOptions(),
 		})
 	}
 

@@ -58,11 +58,11 @@ func ConvertToTranslatableError(err error) error {
 		return HTTPHealthCheckInvalidError{}
 	case actionerror.InvalidBuildpacksError:
 		return InvalidBuildpacksError{}
-	case actionerror.InvalidHTTPRouteSettings:
+	case actionerror.InvalidHTTPLocalRouteSettings:
 		return PortNotAllowedWithHTTPDomainError(e)
-	case actionerror.InvalidRouteError:
-		return InvalidRouteError(e)
-	case actionerror.InvalidTCPRouteSettings:
+	case actionerror.InvalidLocalRouteError:
+		return InvalidLocalRouteError(e)
+	case actionerror.InvalidTCPLocalRouteSettings:
 		return HostAndPathNotAllowedWithTCPDomainError(e)
 	case actionerror.IsolationSegmentNotFoundError:
 		return IsolationSegmentNotFoundError(e)
@@ -114,10 +114,10 @@ func ConvertToTranslatableError(err error) error {
 		return RevisionNotFoundError(e)
 	case actionerror.RevisionAmbiguousError:
 		return RevisionAmbiguousError(e)
-	case actionerror.RouteInDifferentSpaceError:
-		return RouteInDifferentSpaceError(e)
-	case actionerror.RoutePathWithTCPDomainError:
-		return RoutePathWithTCPDomainError(e)
+	case actionerror.LocalRouteInDifferentSpaceError:
+		return LocalRouteInDifferentSpaceError(e)
+	case actionerror.LocalRoutePathWithTCPDomainError:
+		return LocalRoutePathWithTCPDomainError(e)
 	case actionerror.RouterGroupNotFoundError:
 		return RouterGroupNotFoundError(e)
 	case actionerror.SecurityGroupNotFoundError:
@@ -145,8 +145,8 @@ func ConvertToTranslatableError(err error) error {
 		return StagingTimeoutError(e)
 	case actionerror.TaskWorkersUnavailableError:
 		return RunTaskError{Message: "Task workers are unavailable."}
-	case actionerror.TCPRouteOptionsNotProvidedError:
-		return TCPRouteOptionsNotProvidedError{}
+	case actionerror.TCPLocalRouteOptionsNotProvidedError:
+		return TCPLocalRouteOptionsNotProvidedError{}
 	case actionerror.TriggerLegacyPushError:
 		return TriggerLegacyPushError{DomainHostRelated: e.DomainHostRelated}
 	case actionerror.UploadFailedError:

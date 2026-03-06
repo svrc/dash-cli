@@ -9,7 +9,7 @@ import (
 	. "github.com/onsi/gomega"
 )
 
-var _ = Describe("HandleDefaultRouteOverride", func() {
+var _ = Describe("HandleDefaultLocalRouteOverride", func() {
 	var (
 		originalManifest    manifestparser.Manifest
 		transformedManifest manifestparser.Manifest
@@ -23,7 +23,7 @@ var _ = Describe("HandleDefaultRouteOverride", func() {
 	})
 
 	JustBeforeEach(func() {
-		transformedManifest, executeErr = HandleDefaultRouteOverride(originalManifest, overrides)
+		transformedManifest, executeErr = HandleDefaultLocalRouteOverride(originalManifest, overrides)
 	})
 
 	When("the manifest has the no-route field", func() {

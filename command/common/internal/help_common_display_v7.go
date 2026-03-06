@@ -30,17 +30,17 @@ var CommonHelpCategoryList = []HelpCategory{
 			{"update-service", "delete-service-key"},
 			{"delete-service", "service-keys"},
 			{"service", "service-key"},
-			{"bind-service", "bind-route-service"},
-			{"unbind-service", "unbind-route-service"},
+			{"bind-service", "bind-local-route-service"},
+			{"unbind-service", "unbind-local-route-service"},
 		},
 	},
 
 	{
-		CategoryName: "Route and domain management:",
+		CategoryName: "Local route and domain management:",
 		CommandList: [][]string{
-			{"routes", "delete-route", "create-private-domain"},
-			{"domains", "map-route", ""},
-			{"create-route", "unmap-route", ""},
+			{"local-routes", "delete-local-route", "create-private-domain"},
+			{"domains", "map-local-route", ""},
+			{"create-local-route", "unmap-local-route", ""},
 		},
 	},
 

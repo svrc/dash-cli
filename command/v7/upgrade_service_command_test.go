@@ -127,7 +127,7 @@ var _ = Describe("upgrade-service command", func() {
 				Expect(testUI.Out).To(SatisfyAll(
 					Say(`Upgrading service instance %s in org %s / space %s as %s...\n`, serviceInstanceName, orgName, spaceName, username),
 					Say(`\n`),
-					Say(`Upgrade in progress. Use 'cf services' or 'cf service %s' to check operation status\.`, serviceInstanceName),
+					Say(`Upgrade in progress. Use 'dash services' or 'dash service %s' to check operation status\.`, serviceInstanceName),
 					Say(`OK\n`),
 				))
 

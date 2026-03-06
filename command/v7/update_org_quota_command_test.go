@@ -93,7 +93,7 @@ var _ = Describe("UpdateOrgQuotaCommand", func() {
 				cmd.NumAppInstances = flag.IntegerLimit{IsSet: true, Value: 10}
 				cmd.PerProcessMemory = flag.MegabytesWithUnlimited{IsSet: true, Value: 9}
 				cmd.TotalMemory = flag.MegabytesWithUnlimited{IsSet: true, Value: 2048}
-				cmd.TotalRoutes = flag.IntegerLimit{IsSet: true, Value: 7}
+				cmd.TotalLocalRoutes = flag.IntegerLimit{IsSet: true, Value: 7}
 				cmd.TotalReservedPorts = flag.IntegerLimit{IsSet: true, Value: 1}
 				cmd.TotalServiceInstances = flag.IntegerLimit{IsSet: true, Value: 2}
 				cmd.TotalLogVolume = flag.BytesWithUnlimited{IsSet: true, Value: 8}
@@ -122,8 +122,8 @@ var _ = Describe("UpdateOrgQuotaCommand", func() {
 				Expect(quotaLimits.TotalMemoryInMB.IsSet).To(Equal(true))
 				Expect(quotaLimits.TotalMemoryInMB.Value).To(Equal(2048))
 
-				Expect(quotaLimits.TotalRoutes.IsSet).To(Equal(true))
-				Expect(quotaLimits.TotalRoutes.Value).To(Equal(7))
+				Expect(quotaLimits.TotalLocalRoutes.IsSet).To(Equal(true))
+				Expect(quotaLimits.TotalLocalRoutes.Value).To(Equal(7))
 
 				Expect(quotaLimits.TotalReservedPorts.IsSet).To(Equal(true))
 				Expect(quotaLimits.TotalReservedPorts.Value).To(Equal(1))
@@ -169,7 +169,7 @@ var _ = Describe("UpdateOrgQuotaCommand", func() {
 
 				Expect(quotaLimits.PaidServicesAllowed).To(BeNil())
 
-				Expect(quotaLimits.TotalRoutes).To(BeNil())
+				Expect(quotaLimits.TotalLocalRoutes).To(BeNil())
 
 				Expect(quotaLimits.TotalReservedPorts).To(BeNil())
 

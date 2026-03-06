@@ -5,7 +5,7 @@ type NoMatchingDomainError struct {
 }
 
 func (e NoMatchingDomainError) Error() string {
-	return "The route {{.RouteName}} did not match any existing domains."
+	return "The local route {{.RouteName}} did not match any existing domains."
 }
 
 func (e NoMatchingDomainError) Translate(translate func(string, ...interface{}) string) string {

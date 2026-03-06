@@ -5,34 +5,34 @@ import (
 	"code.dash.sh/cli/v9/command/flag"
 )
 
-type UnmapRouteCommand struct {
+type UnmapLocalRouteCommand struct {
 	BaseCommand
 
 	RequiredArgs    flag.AgentDomain `positional-args:"yes"`
-	Hostname        string           `long:"hostname" short:"n" description:"Hostname used to identify the HTTP route"`
-	Path            flag.V7RoutePath `long:"path" description:"Path used to identify the HTTP route"`
-	Port            int              `long:"port" description:"Port used to identify the TCP route"`
-	relatedCommands interface{}      `related_commands:"delete-route, map-route, routes"`
+	Hostname        string           `long:"hostname" short:"n" description:"Hostname used to identify the HTTP local route"`
+	Path            flag.V7RoutePath `long:"path" description:"Path used to identify the HTTP local route"`
+	Port            int              `long:"port" description:"Port used to identify the TCP local route"`
+	relatedCommands interface{}      `related_commands:"delete-local-route, map-local-route, local-routes"`
 }
 
-func (cmd UnmapRouteCommand) Usage() string {
+func (cmd UnmapLocalRouteCommand) Usage() string {
 	return `
-Unmap an HTTP route:
-   CF_NAME unmap-route AGENT_NAME DOMAIN [--hostname HOSTNAME] [--path PATH]
+Unmap an HTTP local route:
+   CF_NAME unmap-local-route AGENT_NAME DOMAIN [--hostname HOSTNAME] [--path PATH]
 
-Unmap a TCP route:
-   CF_NAME unmap-route AGENT_NAME DOMAIN --port PORT`
+Unmap a TCP local route:
+   CF_NAME unmap-local-route AGENT_NAME DOMAIN --port PORT`
 }
 
-func (cmd UnmapRouteCommand) Examples() string {
+func (cmd UnmapLocalRouteCommand) Examples() string {
 	return `
-CF_NAME unmap-route my-agent example.com                              # example.com
-CF_NAME unmap-route my-agent example.com --hostname myhost            # myhost.example.com
-CF_NAME unmap-route my-agent example.com --hostname myhost --path foo # myhost.example.com/foo
-CF_NAME unmap-route my-agent example.com --port 5000                  # example.com:5000`
+CF_NAME unmap-local-route my-agent example.com                              # example.com
+CF_NAME unmap-local-route my-agent example.com --hostname myhost            # myhost.example.com
+CF_NAME unmap-local-route my-agent example.com --hostname myhost --path foo # myhost.example.com/foo
+CF_NAME unmap-local-route my-agent example.com --port 5000                  # example.com:5000`
 }
 
-func (cmd UnmapRouteCommand) Execute(args []string) error {
+func (cmd UnmapLocalRouteCommand) Execute(args []string) error {
 	err := cmd.SharedActor.CheckTarget(true, true)
 	if err != nil {
 		return err
@@ -57,14 +57,14 @@ func (cmd UnmapRouteCommand) Execute(args []string) error {
 	}
 
 	path := cmd.Path.Path
-	route, warnings, err := cmd.Actor.GetRouteByAttributes(domain, cmd.Hostname, path, cmd.Port)
+	route, warnings, err := cmd.Actor.GetLocalRouteByAttributes(domain, cmd.Hostname, path, cmd.Port)
 	url := desiredURL(domain.Name, cmd.Hostname, path, cmd.Port)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		return err
 	}
 
-	cmd.UI.DisplayTextWithFlavor("Removing route {{.URL}} from agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.User}}...", map[string]interface{}{
+	cmd.UI.DisplayTextWithFlavor("Removing local route {{.URL}} from agent {{.AgentName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.User}}...", map[string]interface{}{
 		"URL":       url,
 		"AgentName": cmd.RequiredArgs.App,
 		"User":      user.Name,
@@ -72,10 +72,10 @@ func (cmd UnmapRouteCommand) Execute(args []string) error {
 		"OrgName":   cmd.Config.TargetedOrganization().Name,
 	})
 
-	destination, err := cmd.Actor.GetRouteDestinationByAppGUID(route, app.GUID)
+	destination, err := cmd.Actor.GetLocalRouteDestinationByAppGUID(route, app.GUID)
 	if err != nil {
-		if _, ok := err.(actionerror.RouteDestinationNotFoundError); ok {
-			cmd.UI.DisplayText("Route to be unmapped is not currently mapped to the agent.")
+		if _, ok := err.(actionerror.LocalRouteDestinationNotFoundError); ok {
+			cmd.UI.DisplayText("Local route to be unmapped is not currently mapped to the agent.")
 			cmd.UI.DisplayOK()
 			return nil
 		}
@@ -83,7 +83,7 @@ func (cmd UnmapRouteCommand) Execute(args []string) error {
 		return err
 	}
 
-	warnings, err = cmd.Actor.UnmapRoute(route.GUID, destination.GUID)
+	warnings, err = cmd.Actor.UnmapLocalRoute(route.GUID, destination.GUID)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		return err

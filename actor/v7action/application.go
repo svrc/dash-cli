@@ -24,10 +24,10 @@ func (actor Actor) DeleteApplicationByNameAndSpace(name, spaceGUID string, delet
 		return allWarnings, err
 	}
 
-	var routes []resources.Route
+	var routes []resources.LocalRoute
 	if deleteRoutes {
 		var getRoutesWarnings Warnings
-		routes, getRoutesWarnings, err = actor.GetApplicationRoutes(app.GUID)
+		routes, getRoutesWarnings, err = actor.GetApplicationLocalRoutes(app.GUID)
 		allWarnings = append(allWarnings, getRoutesWarnings...)
 		if err != nil {
 			return allWarnings, err
@@ -38,7 +38,7 @@ func (actor Actor) DeleteApplicationByNameAndSpace(name, spaceGUID string, delet
 				for _, destination := range route.Destinations {
 					guid := destination.App.GUID
 					if guid != app.GUID {
-						return allWarnings, actionerror.RouteBoundToMultipleAppsError{AgentName: app.Name, RouteURL: route.URL}
+						return allWarnings, actionerror.LocalRouteBoundToMultipleAgentsError{AgentName: app.Name, RouteURL: route.URL}
 					}
 				}
 			}

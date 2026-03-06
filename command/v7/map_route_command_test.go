@@ -23,7 +23,7 @@ import (
 
 var _ = Describe("map-route Command", func() {
 	var (
-		cmd             MapRouteCommand
+		cmd             MapLocalRouteCommand
 		testUI          *ui.UI
 		fakeConfig      *commandfakes.FakeConfig
 		fakeSharedActor *commandfakes.FakeSharedActor
@@ -62,7 +62,7 @@ var _ = Describe("map-route Command", func() {
 		spaceGUID = "some-space-guid"
 		options = []string{}
 
-		cmd = MapRouteCommand{
+		cmd = MapLocalRouteCommand{
 			RequiredArgs: flag.AgentDomain{App: appName, Domain: domain},
 			Hostname:     hostname,
 			Path:         flag.V7RoutePath{Path: path},
@@ -195,7 +195,7 @@ var _ = Describe("map-route Command", func() {
 				When("getting the route errors", func() {
 					BeforeEach(func() {
 						fakeActor.GetRouteByAttributesReturns(
-							resources.Route{},
+							resources.LocalRoute{},
 							v7action.Warnings{"get-route-warnings"},
 							errors.New("get-route-error"),
 						)
@@ -234,9 +234,9 @@ var _ = Describe("map-route Command", func() {
 						lbLCVal := "least-connection"
 						lbLeastConnections := &lbLCVal
 						fakeActor.GetRouteByAttributesReturns(
-							resources.Route{},
+							resources.LocalRoute{},
 							v7action.Warnings{"get-route-warnings"},
-							actionerror.RouteNotFoundError{},
+							actionerror.LocalRouteNotFoundError{},
 						)
 						cmd.Options = []string{"loadbalancing=least-connection"}
 						expectedOptions = map[string]*string{"loadbalancing": lbLeastConnections}
@@ -278,9 +278,9 @@ var _ = Describe("map-route Command", func() {
 				When("the requested route does not exist and options are specified incorrectly", func() {
 					BeforeEach(func() {
 						fakeActor.GetRouteByAttributesReturns(
-							resources.Route{},
+							resources.LocalRoute{},
 							nil,
-							actionerror.RouteNotFoundError{},
+							actionerror.LocalRouteNotFoundError{},
 						)
 						cmd.Options = []string{"loadbalancing"}
 					})
@@ -288,7 +288,7 @@ var _ = Describe("map-route Command", func() {
 					It("gives an error message", func() {
 						Expect(testUI.Err).To(Say("get-domain-warnings"))
 						Expect(testUI.Err).To(Say("get-agent-warnings"))
-						Expect(executeErr).To(MatchError(actionerror.RouteOptionError{Name: "loadbalancing", DomainName: domain, Path: path, Host: hostname}))
+						Expect(executeErr).To(MatchError(actionerror.LocalRouteOptionError{Name: "loadbalancing", DomainName: domain, Path: path, Host: hostname}))
 						Expect(fakeActor.CreateRouteCallCount()).To(Equal(0))
 					})
 				})
@@ -296,9 +296,9 @@ var _ = Describe("map-route Command", func() {
 				When("the requested route does not exist and CC API version is too old for route options", func() {
 					BeforeEach(func() {
 						fakeActor.GetRouteByAttributesReturns(
-							resources.Route{},
+							resources.LocalRoute{},
 							v7action.Warnings{"get-route-warnings"},
-							actionerror.RouteNotFoundError{},
+							actionerror.LocalRouteNotFoundError{},
 						)
 						cmd.Options = []string{"loadbalancing=round-robin"}
 						cCAPIOldVersion = strconv.Itoa(1)
@@ -318,9 +318,9 @@ var _ = Describe("map-route Command", func() {
 				When("the requested route does not exist and CC API version is too old for route options", func() {
 					BeforeEach(func() {
 						fakeActor.GetRouteByAttributesReturns(
-							resources.Route{},
+							resources.LocalRoute{},
 							v7action.Warnings{"get-route-warnings"},
-							actionerror.RouteNotFoundError{},
+							actionerror.LocalRouteNotFoundError{},
 						)
 						cmd.Options = nil
 						cCAPIOldVersion = strconv.Itoa(1)
@@ -338,7 +338,7 @@ var _ = Describe("map-route Command", func() {
 				When("the requested route exists", func() {
 					BeforeEach(func() {
 						fakeActor.GetRouteByAttributesReturns(
-							resources.Route{GUID: "route-guid", Options: map[string]*string{}},
+							resources.LocalRoute{GUID: "route-guid", Options: map[string]*string{}},
 							v7action.Warnings{"get-route-warnings"},
 							nil,
 						)
@@ -347,7 +347,7 @@ var _ = Describe("map-route Command", func() {
 					When("getting the destination errors", func() {
 						BeforeEach(func() {
 							fakeActor.GetRouteDestinationByAppGUIDReturns(
-								resources.RouteDestination{},
+								resources.LocalRouteDestination{},
 								errors.New("get-destination-error"),
 							)
 						})
@@ -382,7 +382,7 @@ var _ = Describe("map-route Command", func() {
 					When("the destination already exists", func() {
 						BeforeEach(func() {
 							fakeActor.GetRouteDestinationByAppGUIDReturns(
-								resources.RouteDestination{
+								resources.LocalRouteDestination{
 									GUID: "route-dst-guid",
 									App: resources.RouteDestinationApp{
 										GUID: "existing-agent-guid",
@@ -502,7 +502,7 @@ var _ = Describe("map-route Command", func() {
 				When("the requested route exists and the options are specified", func() {
 					BeforeEach(func() {
 						fakeActor.GetRouteByAttributesReturns(
-							resources.Route{GUID: "route-guid", Options: map[string]*string{}},
+							resources.LocalRoute{GUID: "route-guid", Options: map[string]*string{}},
 							v7action.Warnings{"get-route-warnings"},
 							nil,
 						)
@@ -511,10 +511,10 @@ var _ = Describe("map-route Command", func() {
 
 					When("getting the per-route options error", func() {
 						BeforeEach(func() {
-							fakeActor.GetRouteDestinationByAppGUIDReturns(resources.RouteDestination{}, nil)
+							fakeActor.GetRouteDestinationByAppGUIDReturns(resources.LocalRouteDestination{}, nil)
 						})
 						It("returns the error message", func() {
-							Expect(executeErr).To(MatchError(actionerror.RouteOptionSupportError{ErrorText: "Route specific options can only be specified for nonexistent routes."}))
+							Expect(executeErr).To(MatchError(actionerror.LocalRouteOptionSupportError{ErrorText: "Local route specific options can only be specified for nonexistent local routes."}))
 							Expect(fakeActor.MapRouteCallCount()).To(Equal(0))
 						})
 					})
@@ -523,7 +523,7 @@ var _ = Describe("map-route Command", func() {
 				When("a tcp route is requested without a port", func() {
 					BeforeEach(func() {
 						fakeActor.GetRouteByAttributesReturns(
-							resources.Route{GUID: "route-guid"},
+							resources.LocalRoute{GUID: "route-guid"},
 							v7action.Warnings{"get-route-warnings"},
 							nil,
 						)
@@ -532,7 +532,7 @@ var _ = Describe("map-route Command", func() {
 					When("getting the destination errors", func() {
 						BeforeEach(func() {
 							fakeActor.GetRouteDestinationByAppGUIDReturns(
-								resources.RouteDestination{},
+								resources.LocalRouteDestination{},
 								errors.New("get-destination-error"),
 							)
 						})
@@ -567,7 +567,7 @@ var _ = Describe("map-route Command", func() {
 					When("the destination already exists", func() {
 						BeforeEach(func() {
 							fakeActor.GetRouteDestinationByAppGUIDReturns(
-								resources.RouteDestination{
+								resources.LocalRouteDestination{
 									GUID: "route-dst-guid",
 									App: resources.RouteDestinationApp{
 										GUID: "existing-agent-guid",

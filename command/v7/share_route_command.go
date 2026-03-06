@@ -5,32 +5,32 @@ import (
 	"code.dash.sh/cli/v9/command/flag"
 )
 
-type ShareRouteCommand struct {
+type ShareLocalRouteCommand struct {
 	BaseCommand
 
 	RequireArgs      flag.Domain      `positional-args:"yes"`
-	Hostname         string           `long:"hostname" short:"n" description:"Hostname for the HTTP route (required for shared domains)"`
-	Path             flag.V7RoutePath `long:"path" description:"Path for the HTTP route"`
+	Hostname         string           `long:"hostname" short:"n" description:"Hostname for the HTTP local route (required for shared domains)"`
+	Path             flag.V7RoutePath `long:"path" description:"Path for the HTTP local route"`
 	DestinationOrg   string           `short:"o" description:"The org of the destination space (Default: targeted org)"`
-	DestinationSpace string           `short:"s" description:"The space the route will be shared with (Default: targeted space)"`
+	DestinationSpace string           `short:"s" description:"The space the local route will be shared with (Default: targeted space)"`
 
-	relatedCommands interface{} `related_commands:"create-route, map-route, unmap-route, routes"`
+	relatedCommands interface{} `related_commands:"create-local-route, map-local-route, unmap-local-route, local-routes"`
 }
 
-func (cmd ShareRouteCommand) Usage() string {
+func (cmd ShareLocalRouteCommand) Usage() string {
 	return `
-Share an existing route in between two spaces:
-	CF_NAME share-route DOMAIN [--hostname HOSTNAME] [--path PATH] -s OTHER_SPACE [-o OTHER_ORG]`
+Share an existing local route in between two spaces:
+	CF_NAME share-local-route DOMAIN [--hostname HOSTNAME] [--path PATH] -s OTHER_SPACE [-o OTHER_ORG]`
 }
 
-func (cmd ShareRouteCommand) Examples() string {
+func (cmd ShareLocalRouteCommand) Examples() string {
 	return `
-CF_NAME share-route example.com --hostname myHost --path foo -s TargetSpace -o TargetOrg        # myhost.example.com/foo
-CF_NAME share-route example.com --hostname myHost -s TargetSpace                                # myhost.example.com
-CF_NAME share-route example.com --hostname myHost -s TargetSpace -o TargetOrg                   # myhost.example.com`
+CF_NAME share-local-route example.com --hostname myHost --path foo -s TargetSpace -o TargetOrg        # myhost.example.com/foo
+CF_NAME share-local-route example.com --hostname myHost -s TargetSpace                                # myhost.example.com
+CF_NAME share-local-route example.com --hostname myHost -s TargetSpace -o TargetOrg                   # myhost.example.com`
 }
 
-func (cmd ShareRouteCommand) Execute(args []string) error {
+func (cmd ShareLocalRouteCommand) Execute(args []string) error {
 	err := cmd.SharedActor.CheckTarget(true, true)
 	if err != nil {
 		return err
@@ -48,11 +48,11 @@ func (cmd ShareRouteCommand) Execute(args []string) error {
 	}
 
 	path := cmd.Path.Path
-	route, warnings, err := cmd.Actor.GetRouteByAttributes(domain, cmd.Hostname, path, 0)
+	route, warnings, err := cmd.Actor.GetLocalRouteByAttributes(domain, cmd.Hostname, path, 0)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
-		if _, ok := err.(actionerror.RouteNotFoundError); ok {
-			cmd.UI.DisplayText("Can not share route:")
+		if _, ok := err.(actionerror.LocalRouteNotFoundError); ok {
+			cmd.UI.DisplayText("Can not share local route:")
 			return err
 		}
 	}
@@ -68,7 +68,7 @@ func (cmd ShareRouteCommand) Execute(args []string) error {
 
 	if err != nil {
 		if _, ok := err.(actionerror.OrganizationNotFoundError); ok {
-			cmd.UI.DisplayText("Can not share route:")
+			cmd.UI.DisplayText("Can not share local route:")
 			return err
 		}
 	}
@@ -77,19 +77,19 @@ func (cmd ShareRouteCommand) Execute(args []string) error {
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		if _, ok := err.(actionerror.SpaceNotFoundError); ok {
-			cmd.UI.DisplayText("Can not share route:")
+			cmd.UI.DisplayText("Can not share local route:")
 			return err
 		}
 	}
 
 	url := desiredURL(domain.Name, cmd.Hostname, path, 0)
-	cmd.UI.DisplayTextWithFlavor("Sharing route {{.URL}} to space {{.DestinationSpace}} as {{.User}}",
+	cmd.UI.DisplayTextWithFlavor("Sharing local route {{.URL}} to space {{.DestinationSpace}} as {{.User}}",
 		map[string]interface{}{
 			"URL":              url,
 			"DestinationSpace": cmd.DestinationSpace,
 			"User":             user.Name,
 		})
-	warnings, err = cmd.Actor.ShareRoute(
+	warnings, err = cmd.Actor.ShareLocalRoute(
 		route.GUID,
 		targetedSpace.GUID,
 	)

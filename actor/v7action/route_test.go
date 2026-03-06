@@ -26,7 +26,7 @@ var _ = Describe("Route Actions", func() {
 		actor, fakeCloudControllerClient, _, _, _, _, _ = NewTestActor()
 	})
 
-	Describe("CreateRoute", func() {
+	Describe("CreateLocalRoute", func() {
 		var (
 			warnings   Warnings
 			executeErr error
@@ -46,7 +46,7 @@ var _ = Describe("Route Actions", func() {
 		})
 
 		JustBeforeEach(func() {
-			_, warnings, executeErr = actor.CreateRoute("space-guid", "domain-name", hostname, path, port, options)
+			_, warnings, executeErr = actor.CreateLocalRoute("space-guid", "domain-name", hostname, path, port, options)
 		})
 
 		When("the API layer calls are successful", func() {
@@ -60,7 +60,7 @@ var _ = Describe("Route Actions", func() {
 				)
 
 				fakeCloudControllerClient.CreateRouteReturns(
-					resources.Route{GUID: "route-guid", SpaceGUID: "space-guid", DomainGUID: "domain-guid", Host: "hostname", Path: "path-name", Options: options},
+					resources.LocalRoute{GUID: "route-guid", SpaceGUID: "space-guid", DomainGUID: "domain-guid", Host: "hostname", Path: "path-name", Options: options},
 					ccv3.Warnings{"create-warning-1", "create-warning-2"},
 					nil)
 			})
@@ -79,7 +79,7 @@ var _ = Describe("Route Actions", func() {
 					passedRoute := fakeCloudControllerClient.CreateRouteArgsForCall(0)
 
 					Expect(passedRoute).To(Equal(
-						resources.Route{
+						resources.LocalRoute{
 							SpaceGUID:  "space-guid",
 							DomainGUID: "domain-guid",
 							Host:       hostname,
@@ -103,7 +103,7 @@ var _ = Describe("Route Actions", func() {
 					passedRoute := fakeCloudControllerClient.CreateRouteArgsForCall(0)
 
 					Expect(passedRoute).To(Equal(
-						resources.Route{
+						resources.LocalRoute{
 							SpaceGUID:  "space-guid",
 							DomainGUID: "domain-guid",
 							Port:       1234,
@@ -143,7 +143,7 @@ var _ = Describe("Route Actions", func() {
 					)
 
 					fakeCloudControllerClient.CreateRouteReturns(
-						resources.Route{},
+						resources.LocalRoute{},
 						ccv3.Warnings{"create-route-warning"},
 						ccerror.RouteNotUniqueError{
 							UnprocessableEntityError: ccerror.UnprocessableEntityError{Message: "some cool error"},
@@ -151,8 +151,8 @@ var _ = Describe("Route Actions", func() {
 					)
 				})
 
-				It("returns the RouteAlreadyExistsError and warnings", func() {
-					Expect(executeErr).To(MatchError(actionerror.RouteAlreadyExistsError{
+				It("returns the LocalRouteAlreadyExistsError and warnings", func() {
+					Expect(executeErr).To(MatchError(actionerror.LocalRouteAlreadyExistsError{
 						Err: ccerror.RouteNotUniqueError{
 							UnprocessableEntityError: ccerror.UnprocessableEntityError{Message: "some cool error"},
 						},
@@ -186,7 +186,7 @@ var _ = Describe("Route Actions", func() {
 			appsByAppGuid map[string]resources.Agent
 			app1          resources.Agent
 			app2          resources.Agent
-			route         resources.Route
+			route         resources.LocalRoute
 			warnings      Warnings
 			err           error
 		)
@@ -200,8 +200,8 @@ var _ = Describe("Route Actions", func() {
 				GUID: "app-guid-2",
 				Name: "app-name-2",
 			}
-			route = resources.Route{
-				Destinations: []resources.RouteDestination{
+			route = resources.LocalRoute{
+				Destinations: []resources.LocalRouteDestination{
 					{
 						App: resources.RouteDestinationApp{
 							GUID: "app-guid-1",
@@ -256,9 +256,9 @@ var _ = Describe("Route Actions", func() {
 		})
 	})
 
-	Describe("GetRoutesBySpace", func() {
+	Describe("GetLocalRoutesBySpace", func() {
 		var (
-			routes     []resources.Route
+			routes     []resources.LocalRoute
 			warnings   Warnings
 			labels     string
 			executeErr error
@@ -276,10 +276,10 @@ var _ = Describe("Route Actions", func() {
 			)
 
 			fakeCloudControllerClient.GetRoutesReturns(
-				[]resources.Route{
-					{GUID: "route1-guid", SpaceGUID: "space-guid", DomainGUID: "domain1-guid", Host: "hostname", URL: "hostname.domain1-name", Destinations: []resources.RouteDestination{}},
-					{GUID: "route2-guid", SpaceGUID: "space-guid", DomainGUID: "domain2-guid", Path: "/my-path", URL: "domain2-name/my-path", Destinations: []resources.RouteDestination{}},
-					{GUID: "route3-guid", SpaceGUID: "space-guid", DomainGUID: "domain1-guid", URL: "domain1-name", Destinations: []resources.RouteDestination{}},
+				[]resources.LocalRoute{
+					{GUID: "route1-guid", SpaceGUID: "space-guid", DomainGUID: "domain1-guid", Host: "hostname", URL: "hostname.domain1-name", Destinations: []resources.LocalRouteDestination{}},
+					{GUID: "route2-guid", SpaceGUID: "space-guid", DomainGUID: "domain2-guid", Path: "/my-path", URL: "domain2-name/my-path", Destinations: []resources.LocalRouteDestination{}},
+					{GUID: "route3-guid", SpaceGUID: "space-guid", DomainGUID: "domain1-guid", URL: "domain1-name", Destinations: []resources.LocalRouteDestination{}},
 				},
 				ccv3.Warnings{"get-route-warning-1", "get-route-warning-2"},
 				nil,
@@ -287,15 +287,15 @@ var _ = Describe("Route Actions", func() {
 		})
 
 		JustBeforeEach(func() {
-			routes, warnings, executeErr = actor.GetRoutesBySpace("space-guid", labels)
+			routes, warnings, executeErr = actor.GetLocalRoutesBySpace("space-guid", labels)
 		})
 
 		When("the API layer calls are successful", func() {
 			It("returns the routes and warnings", func() {
-				Expect(routes).To(Equal([]resources.Route{
-					{GUID: "route1-guid", SpaceGUID: "space-guid", DomainGUID: "domain1-guid", Host: "hostname", URL: "hostname.domain1-name", Destinations: []resources.RouteDestination{}},
-					{GUID: "route2-guid", SpaceGUID: "space-guid", DomainGUID: "domain2-guid", Path: "/my-path", URL: "domain2-name/my-path", Destinations: []resources.RouteDestination{}},
-					{GUID: "route3-guid", SpaceGUID: "space-guid", DomainGUID: "domain1-guid", URL: "domain1-name", Destinations: []resources.RouteDestination{}},
+				Expect(routes).To(Equal([]resources.LocalRoute{
+					{GUID: "route1-guid", SpaceGUID: "space-guid", DomainGUID: "domain1-guid", Host: "hostname", URL: "hostname.domain1-name", Destinations: []resources.LocalRouteDestination{}},
+					{GUID: "route2-guid", SpaceGUID: "space-guid", DomainGUID: "domain2-guid", Path: "/my-path", URL: "domain2-name/my-path", Destinations: []resources.LocalRouteDestination{}},
+					{GUID: "route3-guid", SpaceGUID: "space-guid", DomainGUID: "domain1-guid", URL: "domain1-name", Destinations: []resources.LocalRouteDestination{}},
 				}))
 				Expect(warnings).To(ConsistOf("get-route-warning-1", "get-route-warning-2"))
 				Expect(executeErr).ToNot(HaveOccurred())
@@ -346,7 +346,7 @@ var _ = Describe("Route Actions", func() {
 		})
 	})
 
-	Describe("GetRoute", func() {
+	Describe("GetLocalRoute", func() {
 		BeforeEach(func() {
 			fakeCloudControllerClient.GetDomainsReturns(
 				[]resources.Domain{{Name: "domain-name", GUID: "domain-guid"}},
@@ -374,7 +374,7 @@ var _ = Describe("Route Actions", func() {
 				)
 
 				fakeCloudControllerClient.GetRoutesReturns(
-					[]resources.Route{
+					[]resources.LocalRoute{
 						{
 							GUID:       "route1-guid",
 							SpaceGUID:  "space-guid",
@@ -390,7 +390,7 @@ var _ = Describe("Route Actions", func() {
 			})
 
 			It("returns the route and warnings", func() {
-				route, warnings, executeErr := actor.GetRoute("hostname.domain-name/the-path", "space-guid")
+				route, warnings, executeErr := actor.GetLocalRoute("hostname.domain-name/the-path", "space-guid")
 				Expect(route.GUID).To(Equal("route1-guid"))
 				Expect(warnings).To(ConsistOf("get-route-warning-1", "get-route-warning-2", "get-domains-warning-1", "get-domains-warning-2"))
 				Expect(executeErr).ToNot(HaveOccurred())
@@ -420,7 +420,7 @@ var _ = Describe("Route Actions", func() {
 		When("the route does not have a host", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetRoutesReturns(
-					[]resources.Route{
+					[]resources.LocalRoute{
 						{
 							GUID:       "route1-guid",
 							SpaceGUID:  "space-guid",
@@ -436,7 +436,7 @@ var _ = Describe("Route Actions", func() {
 			})
 
 			It("returns the route and warnings", func() {
-				_, _, executeErr := actor.GetRoute("domain-name", "space-guid")
+				_, _, executeErr := actor.GetLocalRoute("domain-name", "space-guid")
 				Expect(executeErr).ToNot(HaveOccurred())
 
 				Expect(fakeCloudControllerClient.GetDomainsCallCount()).To(Equal(1))
@@ -470,7 +470,7 @@ var _ = Describe("Route Actions", func() {
 				)
 
 				fakeCloudControllerClient.GetRoutesReturns(
-					[]resources.Route{
+					[]resources.LocalRoute{
 						{
 							GUID:       "route1-guid",
 							SpaceGUID:  "space-guid",
@@ -486,7 +486,7 @@ var _ = Describe("Route Actions", func() {
 			})
 
 			It("returns the route and warnings", func() {
-				_, _, executeErr := actor.GetRoute("domain-name:8080", "space-guid")
+				_, _, executeErr := actor.GetLocalRoute("domain-name:8080", "space-guid")
 				Expect(executeErr).ToNot(HaveOccurred())
 
 				query := fakeCloudControllerClient.GetDomainsArgsForCall(0)
@@ -517,7 +517,7 @@ var _ = Describe("Route Actions", func() {
 			})
 
 			It("returns the error and any warnings", func() {
-				_, warnings, executeErr := actor.GetRoute("unsplittabledomain/the-path", "space-guid")
+				_, warnings, executeErr := actor.GetLocalRoute("unsplittabledomain/the-path", "space-guid")
 				Expect(warnings).To(ConsistOf("get-domains-warning"))
 				Expect(executeErr).To(MatchError(actionerror.DomainNotFoundError{Name: "unsplittabledomain"}))
 			})
@@ -536,16 +536,16 @@ var _ = Describe("Route Actions", func() {
 				)
 
 				fakeCloudControllerClient.GetRoutesReturns(
-					[]resources.Route{},
+					[]resources.LocalRoute{},
 					ccv3.Warnings{"get-route-warning-1", "get-route-warning-2"},
 					nil,
 				)
 			})
 
 			It("returns the error and any warnings", func() {
-				_, warnings, executeErr := actor.GetRoute("unsplittabledomain/the-path", "space-guid")
+				_, warnings, executeErr := actor.GetLocalRoute("unsplittabledomain/the-path", "space-guid")
 				Expect(warnings).To(ConsistOf("get-domains-warning", "get-route-warning-1", "get-route-warning-2"))
-				Expect(executeErr).To(MatchError(actionerror.RouteNotFoundError{Host: "", DomainName: "domain-name", Path: "/the-path"}))
+				Expect(executeErr).To(MatchError(actionerror.LocalRouteNotFoundError{Host: "", DomainName: "domain-name", Path: "/the-path"}))
 			})
 		})
 
@@ -561,7 +561,7 @@ var _ = Describe("Route Actions", func() {
 			})
 
 			It("returns the error and any warnings", func() {
-				_, warnings, executeErr := actor.GetRoute("hostname.domain-name/the-path", "space-guid")
+				_, warnings, executeErr := actor.GetLocalRoute("hostname.domain-name/the-path", "space-guid")
 				Expect(warnings).To(ConsistOf("get-domains-warning"))
 				Expect(executeErr).To(Equal(err))
 			})
@@ -578,16 +578,16 @@ var _ = Describe("Route Actions", func() {
 			})
 
 			It("returns the error and any warnings", func() {
-				_, warnings, executeErr := actor.GetRoute("hostname.domain-name/the-path", "space-guid")
+				_, warnings, executeErr := actor.GetLocalRoute("hostname.domain-name/the-path", "space-guid")
 				Expect(executeErr).To(Equal(err))
 				Expect(warnings).To(ConsistOf("get-domains-warning", "get-route-warning-1", "get-route-warning-2"))
 			})
 		})
 	})
 
-	Describe("GetRoutesByOrg", func() {
+	Describe("GetLocalRoutesByOrg", func() {
 		var (
-			routes     []resources.Route
+			routes     []resources.LocalRoute
 			warnings   Warnings
 			executeErr error
 			labels     string
@@ -597,7 +597,7 @@ var _ = Describe("Route Actions", func() {
 			labels = ""
 
 			fakeCloudControllerClient.GetRoutesReturns(
-				[]resources.Route{
+				[]resources.LocalRoute{
 					{GUID: "route1-guid", SpaceGUID: "space1-guid", URL: "hostname.domain1-name", DomainGUID: "domain1-guid", Host: "hostname"},
 					{GUID: "route2-guid", SpaceGUID: "space2-guid", URL: "domain2-name/my-path", DomainGUID: "domain2-guid", Path: "/my-path"},
 					{GUID: "route3-guid", SpaceGUID: "space1-guid", URL: "domain1-name", DomainGUID: "domain1-guid"},
@@ -608,12 +608,12 @@ var _ = Describe("Route Actions", func() {
 		})
 
 		JustBeforeEach(func() {
-			routes, warnings, executeErr = actor.GetRoutesByOrg("org-guid", labels)
+			routes, warnings, executeErr = actor.GetLocalRoutesByOrg("org-guid", labels)
 		})
 
 		When("the API layer calls are successful", func() {
 			It("returns the routes and warnings", func() {
-				Expect(routes).To(Equal([]resources.Route{
+				Expect(routes).To(Equal([]resources.LocalRoute{
 					{
 						GUID:       "route1-guid",
 						SpaceGUID:  "space1-guid",
@@ -684,19 +684,19 @@ var _ = Describe("Route Actions", func() {
 		})
 	})
 
-	Describe("GetRouteSummaries", func() {
+	Describe("GetLocalRouteSummaries", func() {
 		var (
-			routes         []resources.Route
-			routeSummaries []RouteSummary
+			routes         []resources.LocalRoute
+			routeSummaries []LocalRouteSummary
 			warnings       Warnings
 			executeErr     error
 		)
 
 		BeforeEach(func() {
-			routes = []resources.Route{
+			routes = []resources.LocalRoute{
 				{
 					GUID: "route-guid-1",
-					Destinations: []resources.RouteDestination{
+					Destinations: []resources.LocalRouteDestination{
 						{
 							App: resources.RouteDestinationApp{
 								GUID: "app-guid-1",
@@ -712,7 +712,7 @@ var _ = Describe("Route Actions", func() {
 				},
 				{
 					GUID: "route-guid-2",
-					Destinations: []resources.RouteDestination{
+					Destinations: []resources.LocalRouteDestination{
 						{
 							App: resources.RouteDestinationApp{
 								GUID: "app-guid-1",
@@ -734,7 +734,7 @@ var _ = Describe("Route Actions", func() {
 				},
 				{
 					GUID:         "route-guid-3",
-					Destinations: []resources.RouteDestination{},
+					Destinations: []resources.LocalRouteDestination{},
 					DomainGUID:   "domain-guid-1",
 					Port:         1028,
 					URL:          "domain-1.com:1028",
@@ -776,7 +776,7 @@ var _ = Describe("Route Actions", func() {
 			)
 
 			fakeCloudControllerClient.GetRouteBindingsReturns(
-				[]resources.RouteBinding{
+				[]resources.LocalRouteBinding{
 					{RouteGUID: "route-guid-1", ServiceInstanceGUID: "si-guid-1"},
 					{RouteGUID: "route-guid-2", ServiceInstanceGUID: "si-guid-2"},
 				},
@@ -792,7 +792,7 @@ var _ = Describe("Route Actions", func() {
 		})
 
 		JustBeforeEach(func() {
-			routeSummaries, warnings, executeErr = actor.GetRouteSummaries(routes)
+			routeSummaries, warnings, executeErr = actor.GetLocalRouteSummaries(routes)
 		})
 
 		It("gets the spaces", func() {
@@ -818,11 +818,11 @@ var _ = Describe("Route Actions", func() {
 		})
 
 		It("returns the routes summaries and warnings", func() {
-			Expect(routeSummaries).To(Equal([]RouteSummary{
+			Expect(routeSummaries).To(Equal([]LocalRouteSummary{
 				{
-					Route: resources.Route{
+					LocalRoute: resources.LocalRoute{
 						GUID: "route-guid-1",
-						Destinations: []resources.RouteDestination{
+						Destinations: []resources.LocalRouteDestination{
 							{
 								App:      resources.RouteDestinationApp{GUID: "app-guid-1"},
 								Protocol: "http1",
@@ -841,9 +841,9 @@ var _ = Describe("Route Actions", func() {
 					ServiceInstanceName: "foo",
 				},
 				{
-					Route: resources.Route{
+					LocalRoute: resources.LocalRoute{
 						GUID: "route-guid-2",
-						Destinations: []resources.RouteDestination{
+						Destinations: []resources.LocalRouteDestination{
 							{
 								App:      resources.RouteDestinationApp{GUID: "app-guid-1"},
 								Protocol: "http2",
@@ -866,9 +866,9 @@ var _ = Describe("Route Actions", func() {
 					ServiceInstanceName: "bar",
 				},
 				{
-					Route: resources.Route{
+					LocalRoute: resources.LocalRoute{
 						GUID:         "route-guid-3",
-						Destinations: []resources.RouteDestination{},
+						Destinations: []resources.LocalRouteDestination{},
 						DomainGUID:   "domain-guid-1",
 						Port:         1028,
 						URL:          "domain-1.com:1028",
@@ -945,13 +945,13 @@ var _ = Describe("Route Actions", func() {
 		When("there are many routes", func() {
 			const batches = 10
 
-			var manyResults []RouteSummary
+			var manyResults []LocalRouteSummary
 
 			BeforeEach(func() {
 				var (
 					manySpaces           []resources.Space
 					manyApps             []resources.Agent
-					manyRouteBindings    []resources.RouteBinding
+					manyRouteBindings    []resources.LocalRouteBinding
 					manyServiceInstances []resources.ServiceInstance
 				)
 
@@ -964,9 +964,9 @@ var _ = Describe("Route Actions", func() {
 					if i%2 == 0 {
 						appProtocol = "http2"
 					}
-					route := resources.Route{
+					route := resources.LocalRoute{
 						GUID: fmt.Sprintf("route-guid-%d", i),
-						Destinations: []resources.RouteDestination{
+						Destinations: []resources.LocalRouteDestination{
 							{
 								App: resources.RouteDestinationApp{
 									GUID: fmt.Sprintf("fake-app-guid-%d", i),
@@ -993,7 +993,7 @@ var _ = Describe("Route Actions", func() {
 						Name: fmt.Sprintf("fake-app-name-%d", i),
 					})
 
-					manyRouteBindings = append(manyRouteBindings, resources.RouteBinding{
+					manyRouteBindings = append(manyRouteBindings, resources.LocalRouteBinding{
 						RouteGUID:           fmt.Sprintf("route-guid-%d", i),
 						ServiceInstanceGUID: fmt.Sprintf("service-instance-guid-%d", i),
 					})
@@ -1003,8 +1003,8 @@ var _ = Describe("Route Actions", func() {
 						GUID: fmt.Sprintf("service-instance-guid-%d", i),
 					})
 
-					manyResults = append(manyResults, RouteSummary{
-						Route:               route,
+					manyResults = append(manyResults, LocalRouteSummary{
+						LocalRoute:          route,
 						AppProtocols:        []string{appProtocol},
 						AppNames:            []string{fmt.Sprintf("fake-app-name-%d", i)},
 						DomainName:          fmt.Sprintf("fake-url-%d/fake-path-%d", i, i),
@@ -1072,17 +1072,17 @@ var _ = Describe("Route Actions", func() {
 		})
 	})
 
-	Describe("GetRouteDestinations", func() {
+	Describe("GetLocalRouteDestinations", func() {
 		var (
 			routeGUID    string
-			destinations []resources.RouteDestination
+			destinations []resources.LocalRouteDestination
 
 			executeErr error
 			warnings   Warnings
 		)
 
 		JustBeforeEach(func() {
-			destinations, warnings, executeErr = actor.GetRouteDestinations(routeGUID)
+			destinations, warnings, executeErr = actor.GetLocalRouteDestinations(routeGUID)
 		})
 
 		BeforeEach(func() {
@@ -1107,7 +1107,7 @@ var _ = Describe("Route Actions", func() {
 		When("the cloud controller client succeeds", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetRouteDestinationsReturns(
-					[]resources.RouteDestination{
+					[]resources.LocalRouteDestination{
 						{GUID: "destination-guid-1", App: resources.RouteDestinationApp{GUID: "app-guid-1"}},
 						{GUID: "destination-guid-2", App: resources.RouteDestinationApp{GUID: "app-guid-2"}},
 					},
@@ -1120,30 +1120,30 @@ var _ = Describe("Route Actions", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
 				Expect(warnings).To(ConsistOf("get-destinations-warning"))
 				Expect(destinations).To(ConsistOf(
-					resources.RouteDestination{GUID: "destination-guid-1", App: resources.RouteDestinationApp{GUID: "app-guid-1"}},
-					resources.RouteDestination{GUID: "destination-guid-2", App: resources.RouteDestinationApp{GUID: "app-guid-2"}},
+					resources.LocalRouteDestination{GUID: "destination-guid-1", App: resources.RouteDestinationApp{GUID: "app-guid-1"}},
+					resources.LocalRouteDestination{GUID: "destination-guid-2", App: resources.RouteDestinationApp{GUID: "app-guid-2"}},
 				))
 			})
 		})
 	})
 
-	Describe("GetRouteDestinationByAppGUID", func() {
+	Describe("GetLocalRouteDestinationByAppGUID", func() {
 		var (
 			routeGUID   = "route-guid"
 			appGUID     = "app-guid"
-			route       = resources.Route{GUID: routeGUID}
-			destination resources.RouteDestination
+			route       = resources.LocalRoute{GUID: routeGUID}
+			destination resources.LocalRouteDestination
 
 			executeErr error
 		)
 
 		JustBeforeEach(func() {
-			destination, executeErr = actor.GetRouteDestinationByAppGUID(route, appGUID)
+			destination, executeErr = actor.GetLocalRouteDestinationByAppGUID(route, appGUID)
 		})
 
 		When("the cloud controller client succeeds with a matching app", func() {
 			BeforeEach(func() {
-				route.Destinations = []resources.RouteDestination{
+				route.Destinations = []resources.LocalRouteDestination{
 					{
 						GUID: "destination-guid-1",
 						App:  resources.RouteDestinationApp{GUID: appGUID, Process: struct{ Type string }{Type: "worker"}},
@@ -1161,7 +1161,7 @@ var _ = Describe("Route Actions", func() {
 
 			It("returns the matching destination and warnings", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
-				Expect(destination).To(Equal(resources.RouteDestination{
+				Expect(destination).To(Equal(resources.LocalRouteDestination{
 					GUID: "destination-guid-2",
 					App:  resources.RouteDestinationApp{GUID: appGUID, Process: struct{ Type string }{Type: constant.ProcessTypeWeb}},
 				}))
@@ -1170,7 +1170,7 @@ var _ = Describe("Route Actions", func() {
 
 		When("the cloud controller client succeeds without a matching app", func() {
 			BeforeEach(func() {
-				route.Destinations = []resources.RouteDestination{
+				route.Destinations = []resources.LocalRouteDestination{
 					{
 						GUID: "destination-guid-1",
 						App:  resources.RouteDestinationApp{GUID: appGUID, Process: struct{ Type string }{Type: "worker"}},
@@ -1187,8 +1187,8 @@ var _ = Describe("Route Actions", func() {
 			})
 
 			It("returns an error and warnings", func() {
-				Expect(destination).To(Equal(resources.RouteDestination{}))
-				Expect(executeErr).To(MatchError(actionerror.RouteDestinationNotFoundError{
+				Expect(destination).To(Equal(resources.LocalRouteDestination{}))
+				Expect(executeErr).To(MatchError(actionerror.LocalRouteDestinationNotFoundError{
 					AppGUID:     appGUID,
 					ProcessType: constant.ProcessTypeWeb,
 					RouteGUID:   routeGUID,
@@ -1197,7 +1197,7 @@ var _ = Describe("Route Actions", func() {
 		})
 	})
 
-	Describe("DeleteRoute", func() {
+	Describe("DeleteLocalRoute", func() {
 		When("deleting a route", func() {
 			var (
 				warnings   Warnings
@@ -1213,7 +1213,7 @@ var _ = Describe("Route Actions", func() {
 				)
 
 				fakeCloudControllerClient.GetRoutesReturns(
-					[]resources.Route{
+					[]resources.LocalRoute{
 						{GUID: "route-guid"},
 					},
 					ccv3.Warnings{"get-routes-warning"},
@@ -1228,7 +1228,7 @@ var _ = Describe("Route Actions", func() {
 
 			When("in the HTTP case", func() {
 				BeforeEach(func() {
-					warnings, executeErr = actor.DeleteRoute("domain.com", "hostname", "/path", 0)
+					warnings, executeErr = actor.DeleteLocalRoute("domain.com", "hostname", "/path", 0)
 				})
 
 				It("delegates to the cloud controller client", func() {
@@ -1281,7 +1281,7 @@ var _ = Describe("Route Actions", func() {
 						nil,
 					)
 
-					warnings, executeErr = actor.DeleteRoute("domain.com", "", "", 1026)
+					warnings, executeErr = actor.DeleteLocalRoute("domain.com", "", "", 1026)
 				})
 
 				It("delegates to the cloud controller client", func() {
@@ -1331,7 +1331,7 @@ var _ = Describe("Route Actions", func() {
 				})
 
 				It("returns the error", func() {
-					warnings, err := actor.DeleteRoute("domain.com", "hostname", "path", 0)
+					warnings, err := actor.DeleteLocalRoute("domain.com", "hostname", "path", 0)
 					Expect(err).To(MatchError("get-domains-error"))
 					Expect(warnings).To(ConsistOf("get-domains-warning"))
 				})
@@ -1347,7 +1347,7 @@ var _ = Describe("Route Actions", func() {
 				})
 
 				It("returns the error", func() {
-					warnings, err := actor.DeleteRoute("domain.com", "hostname", "path", 0)
+					warnings, err := actor.DeleteLocalRoute("domain.com", "hostname", "path", 0)
 					Expect(err).To(MatchError("get-routes-error"))
 					Expect(warnings).To(ConsistOf("get-domains-warning", "get-routes-warning"))
 				})
@@ -1363,7 +1363,7 @@ var _ = Describe("Route Actions", func() {
 				})
 
 				It("returns the error", func() {
-					warnings, err := actor.DeleteRoute("domain.com", "hostname", "path", 0)
+					warnings, err := actor.DeleteLocalRoute("domain.com", "hostname", "path", 0)
 					Expect(err).To(MatchError("delete-route-error"))
 					Expect(warnings).To(ConsistOf("get-domains-warning", "get-routes-warning", "delete-route-warning"))
 				})
@@ -1378,7 +1378,7 @@ var _ = Describe("Route Actions", func() {
 				})
 
 				It("returns the error", func() {
-					warnings, err := actor.DeleteRoute("domain.com", "hostname", "path", 0)
+					warnings, err := actor.DeleteLocalRoute("domain.com", "hostname", "path", 0)
 					Expect(err).To(MatchError("async-route-delete-error"))
 					Expect(warnings).To(ConsistOf(
 						"get-domains-warning",
@@ -1392,15 +1392,15 @@ var _ = Describe("Route Actions", func() {
 			When("no routes are returned", func() {
 				BeforeEach(func() {
 					fakeCloudControllerClient.GetRoutesReturns(
-						[]resources.Route{},
+						[]resources.LocalRoute{},
 						ccv3.Warnings{"get-routes-warning"},
 						nil,
 					)
 				})
 
 				It("returns the error", func() {
-					warnings, err := actor.DeleteRoute("domain.com", "hostname", "/path", 0)
-					Expect(err).To(Equal(actionerror.RouteNotFoundError{
+					warnings, err := actor.DeleteLocalRoute("domain.com", "hostname", "/path", 0)
+					Expect(err).To(Equal(actionerror.LocalRouteNotFoundError{
 						DomainName: "domain.com",
 						Host:       "hostname",
 						Path:       "/path",
@@ -1412,7 +1412,7 @@ var _ = Describe("Route Actions", func() {
 		})
 	})
 
-	Describe("GetRouteByAttributes", func() {
+	Describe("GetLocalRouteByAttributes", func() {
 		var (
 			domainName = "some-domain.com"
 			domainGUID = "domain-guid"
@@ -1422,7 +1422,7 @@ var _ = Describe("Route Actions", func() {
 
 			executeErr error
 			warnings   Warnings
-			route      resources.Route
+			route      resources.LocalRoute
 			domain     resources.Domain
 		)
 
@@ -1433,7 +1433,7 @@ var _ = Describe("Route Actions", func() {
 		})
 
 		JustBeforeEach(func() {
-			route, warnings, executeErr = actor.GetRouteByAttributes(domain, hostname, path, port)
+			route, warnings, executeErr = actor.GetLocalRouteByAttributes(domain, hostname, path, port)
 		})
 
 		When("dealing with HTTP routes", func() {
@@ -1461,7 +1461,7 @@ var _ = Describe("Route Actions", func() {
 
 			When("the cc client succeeds and a route is found", func() {
 				BeforeEach(func() {
-					fakeCloudControllerClient.GetRoutesReturns([]resources.Route{{
+					fakeCloudControllerClient.GetRoutesReturns([]resources.LocalRoute{{
 						DomainGUID: domainGUID,
 						Host:       hostname,
 						Path:       path,
@@ -1481,7 +1481,7 @@ var _ = Describe("Route Actions", func() {
 
 					Expect(warnings).To(ConsistOf("get-routes-warning"))
 					Expect(executeErr).ToNot(HaveOccurred())
-					Expect(route).To(Equal(resources.Route{
+					Expect(route).To(Equal(resources.LocalRoute{
 						DomainGUID: domainGUID,
 						Host:       hostname,
 						Path:       path,
@@ -1491,14 +1491,14 @@ var _ = Describe("Route Actions", func() {
 
 			When("the cc client succeeds and a route is not found", func() {
 				BeforeEach(func() {
-					fakeCloudControllerClient.GetRoutesReturns([]resources.Route{}, ccv3.Warnings{"get-routes-warning"}, nil)
+					fakeCloudControllerClient.GetRoutesReturns([]resources.LocalRoute{}, ccv3.Warnings{"get-routes-warning"}, nil)
 				})
 
 				It("returns the route and the warnings", func() {
 					Expect(fakeCloudControllerClient.GetRoutesCallCount()).To(Equal(1))
 
 					Expect(warnings).To(ConsistOf("get-routes-warning"))
-					Expect(executeErr).To(MatchError(actionerror.RouteNotFoundError{
+					Expect(executeErr).To(MatchError(actionerror.LocalRouteNotFoundError{
 						DomainName: domainName,
 						Host:       hostname,
 						Path:       path,
@@ -1532,7 +1532,7 @@ var _ = Describe("Route Actions", func() {
 
 			When("the cc client succeeds and a route is found", func() {
 				BeforeEach(func() {
-					fakeCloudControllerClient.GetRoutesReturns([]resources.Route{{
+					fakeCloudControllerClient.GetRoutesReturns([]resources.LocalRoute{{
 						DomainGUID: domainGUID,
 						Port:       port,
 					}}, ccv3.Warnings{"get-routes-warning"}, nil)
@@ -1552,7 +1552,7 @@ var _ = Describe("Route Actions", func() {
 
 					Expect(warnings).To(ConsistOf("get-routes-warning"))
 					Expect(executeErr).ToNot(HaveOccurred())
-					Expect(route).To(Equal(resources.Route{
+					Expect(route).To(Equal(resources.LocalRoute{
 						DomainGUID: domainGUID,
 						Port:       port,
 					}))
@@ -1561,13 +1561,13 @@ var _ = Describe("Route Actions", func() {
 
 			When("the cc client succeeds and a route is not found", func() {
 				BeforeEach(func() {
-					fakeCloudControllerClient.GetRoutesReturns([]resources.Route{}, ccv3.Warnings{"get-routes-warning"}, nil)
+					fakeCloudControllerClient.GetRoutesReturns([]resources.LocalRoute{}, ccv3.Warnings{"get-routes-warning"}, nil)
 				})
 				It("returns the route and the warnings", func() {
 					Expect(fakeCloudControllerClient.GetRoutesCallCount()).To(Equal(1))
 
 					Expect(warnings).To(ConsistOf("get-routes-warning"))
-					Expect(executeErr).To(MatchError(actionerror.RouteNotFoundError{
+					Expect(executeErr).To(MatchError(actionerror.LocalRouteNotFoundError{
 						DomainName: domainName,
 						Port:       port,
 					}))
@@ -1576,7 +1576,7 @@ var _ = Describe("Route Actions", func() {
 		})
 	})
 
-	Describe("MapRoute", func() {
+	Describe("MapLocalRoute", func() {
 		var (
 			routeGUID           string
 			appGUID             string
@@ -1588,7 +1588,7 @@ var _ = Describe("Route Actions", func() {
 		)
 
 		JustBeforeEach(func() {
-			warnings, executeErr = actor.MapRoute(routeGUID, appGUID, destinationProtocol, destinationPort)
+			warnings, executeErr = actor.MapLocalRoute(routeGUID, appGUID, destinationProtocol, destinationPort)
 		})
 
 		BeforeEach(func() {
@@ -1629,7 +1629,7 @@ var _ = Describe("Route Actions", func() {
 		})
 	})
 
-	Describe("UnshareRoute", func() {
+	Describe("UnshareLocalRoute", func() {
 		var (
 			routeGUID string
 			spaceGUID string
@@ -1639,7 +1639,7 @@ var _ = Describe("Route Actions", func() {
 		)
 
 		JustBeforeEach(func() {
-			warnings, executeErr = actor.UnshareRoute(routeGUID, spaceGUID)
+			warnings, executeErr = actor.UnshareLocalRoute(routeGUID, spaceGUID)
 		})
 
 		BeforeEach(func() {
@@ -1669,7 +1669,7 @@ var _ = Describe("Route Actions", func() {
 			})
 		})
 	})
-	Describe("UnmapRoute", func() {
+	Describe("UnmapLocalRoute", func() {
 		var (
 			routeGUID       string
 			destinationGUID string
@@ -1679,7 +1679,7 @@ var _ = Describe("Route Actions", func() {
 		)
 
 		JustBeforeEach(func() {
-			warnings, executeErr = actor.UnmapRoute(routeGUID, destinationGUID)
+			warnings, executeErr = actor.UnmapLocalRoute(routeGUID, destinationGUID)
 		})
 
 		BeforeEach(func() {
@@ -1710,7 +1710,7 @@ var _ = Describe("Route Actions", func() {
 		})
 	})
 
-	Describe("UpdateDestination", func() {
+	Describe("UpdateLocalRouteDestination", func() {
 		var (
 			routeGUID       string
 			destinationGUID string
@@ -1721,7 +1721,7 @@ var _ = Describe("Route Actions", func() {
 		)
 
 		JustBeforeEach(func() {
-			warnings, executeErr = actor.UpdateDestination(routeGUID, destinationGUID, protocol)
+			warnings, executeErr = actor.UpdateLocalRouteDestination(routeGUID, destinationGUID, protocol)
 		})
 
 		BeforeEach(func() {
@@ -1753,7 +1753,7 @@ var _ = Describe("Route Actions", func() {
 		})
 	})
 
-	Describe("DeleteOrphanedRoutes", func() {
+	Describe("DeleteOrphanedLocalRoutes", func() {
 		var (
 			spaceGUID string
 
@@ -1765,7 +1765,7 @@ var _ = Describe("Route Actions", func() {
 		})
 
 		JustBeforeEach(func() {
-			warnings, executeErr = actor.DeleteOrphanedRoutes(spaceGUID)
+			warnings, executeErr = actor.DeleteOrphanedLocalRoutes(spaceGUID)
 		})
 
 		When("the cloud controller client succeeds", func() {
@@ -1830,11 +1830,11 @@ var _ = Describe("Route Actions", func() {
 		})
 	})
 
-	Describe("GetApplicationRoutes", func() {
+	Describe("GetApplicationLocalRoutes", func() {
 		var (
 			appGUID string
 
-			routes     []resources.Route
+			routes     []resources.LocalRoute
 			warnings   Warnings
 			executeErr error
 		)
@@ -1844,13 +1844,13 @@ var _ = Describe("Route Actions", func() {
 		})
 
 		JustBeforeEach(func() {
-			routes, warnings, executeErr = actor.GetApplicationRoutes(appGUID)
+			routes, warnings, executeErr = actor.GetApplicationLocalRoutes(appGUID)
 		})
 
 		When("getting routes fails", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationRoutesReturns(
-					[]resources.Route{},
+					[]resources.LocalRoute{},
 					ccv3.Warnings{"get-application-routes-warning"},
 					errors.New("application-routes-error"),
 				)
@@ -1868,7 +1868,7 @@ var _ = Describe("Route Actions", func() {
 		When("getting routes succeeds", func() {
 			BeforeEach(func() {
 				fakeCloudControllerClient.GetApplicationRoutesReturns(
-					[]resources.Route{
+					[]resources.LocalRoute{
 						{
 							GUID:       "some-route-guid",
 							URL:        "some-url.sh",
@@ -1889,7 +1889,7 @@ var _ = Describe("Route Actions", func() {
 				Expect(fakeCloudControllerClient.GetApplicationRoutesArgsForCall(0)).To(Equal(appGUID))
 
 				Expect(routes).To(ConsistOf(
-					resources.Route{
+					resources.LocalRoute{
 						GUID:       "some-route-guid",
 						URL:        "some-url.sh",
 						SpaceGUID:  "routes-space-guid",
@@ -1901,7 +1901,7 @@ var _ = Describe("Route Actions", func() {
 			When("no routes are returned", func() {
 				BeforeEach(func() {
 					fakeCloudControllerClient.GetApplicationRoutesReturns(
-						[]resources.Route{},
+						[]resources.LocalRoute{},
 						ccv3.Warnings{"get-application-routes-warning"},
 						nil,
 					)

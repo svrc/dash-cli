@@ -5,7 +5,7 @@ import (
 	"code.dash.sh/cli/v9/util/manifestparser"
 )
 
-func HandleRandomRouteOverride(manifest manifestparser.Manifest, overrides FlagOverrides) (manifestparser.Manifest, error) {
+func HandleRandomLocalRouteOverride(manifest manifestparser.Manifest, overrides FlagOverrides) (manifestparser.Manifest, error) {
 	if overrides.RandomRoute {
 		if manifest.ContainsMultipleApps() {
 			return manifest, translatableerror.CommandLineArgsWithMultipleAgentsError{}

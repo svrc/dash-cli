@@ -140,7 +140,7 @@ var _ = Describe("create-space-quota Command", func() {
 				cmd.NumAppInstances = flag.IntegerLimit{IsSet: true, Value: 4}
 				cmd.PaidServicePlans = true
 				cmd.TotalServiceInstances = flag.IntegerLimit{IsSet: true, Value: 9}
-				cmd.TotalRoutes = flag.IntegerLimit{IsSet: true, Value: 1}
+				cmd.TotalLocalRoutes = flag.IntegerLimit{IsSet: true, Value: 1}
 				cmd.TotalReservedPorts = flag.IntegerLimit{IsSet: true, Value: 7}
 				cmd.TotalLogVolume = flag.BytesWithUnlimited{IsSet: true, Value: 512}
 
@@ -162,7 +162,7 @@ var _ = Describe("create-space-quota Command", func() {
 					TotalInstances:        &types.NullInt{IsSet: true, Value: 4},
 					PaidServicesAllowed:   &trueValue,
 					TotalServiceInstances: &types.NullInt{IsSet: true, Value: 9},
-					TotalRoutes:           &types.NullInt{IsSet: true, Value: 1},
+					TotalLocalRoutes:      &types.NullInt{IsSet: true, Value: 1},
 					TotalReservedPorts:    &types.NullInt{IsSet: true, Value: 7},
 					TotalLogVolume:        &types.NullInt{IsSet: true, Value: 512},
 				}))

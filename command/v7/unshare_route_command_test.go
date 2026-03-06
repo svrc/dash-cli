@@ -19,7 +19,7 @@ import (
 
 var _ = Describe("unshare-route Command", func() {
 	var (
-		cmd             v7.UnshareRouteCommand
+		cmd             v7.UnshareLocalRouteCommand
 		testUI          *ui.UI
 		fakeConfig      *commandfakes.FakeConfig
 		fakeSharedActor *commandfakes.FakeSharedActor
@@ -48,7 +48,7 @@ var _ = Describe("unshare-route Command", func() {
 		hostname = "myHostname"
 		path = "myPath"
 
-		cmd = v7.UnshareRouteCommand{
+		cmd = v7.UnshareLocalRouteCommand{
 			BaseCommand: v7.BaseCommand{
 				UI:          testUI,
 				Config:      fakeConfig,
@@ -138,9 +138,9 @@ var _ = Describe("unshare-route Command", func() {
 			When("the requested route does not exist", func() {
 				BeforeEach(func() {
 					fakeActor.GetRouteByAttributesReturns(
-						resources.Route{},
+						resources.LocalRoute{},
 						v7action.Warnings{"get-route-warnings"},
-						actionerror.RouteNotFoundError{},
+						actionerror.LocalRouteNotFoundError{},
 					)
 				})
 
@@ -165,7 +165,7 @@ var _ = Describe("unshare-route Command", func() {
 			When("the requested route exists", func() {
 				BeforeEach(func() {
 					fakeActor.GetRouteByAttributesReturns(
-						resources.Route{GUID: "route-guid"},
+						resources.LocalRoute{GUID: "route-guid"},
 						v7action.Warnings{"get-route-warnings"},
 						nil,
 					)

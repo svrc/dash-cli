@@ -2,16 +2,16 @@ package actionerror
 
 import "fmt"
 
-// RouteDestinationNotFoundError is returned when a route destination cannot be found
-type RouteDestinationNotFoundError struct {
+// LocalRouteDestinationNotFoundError is returned when a local route destination cannot be found
+type LocalRouteDestinationNotFoundError struct {
 	AppGUID     string
 	ProcessType string
 	RouteGUID   string
 }
 
-func (e RouteDestinationNotFoundError) Error() string {
+func (e LocalRouteDestinationNotFoundError) Error() string {
 	return fmt.Sprintf(
-		"Destination with agent guid '%s' and process type '%s' for route with guid '%s' not found.",
+		"Destination with agent guid '%s' and process type '%s' for local route with guid '%s' not found.",
 		e.AppGUID,
 		e.ProcessType,
 		e.RouteGUID,

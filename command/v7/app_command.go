@@ -11,7 +11,7 @@ type AgentCommand struct {
 	RequiredArgs    flag.AgentName `positional-args:"yes"`
 	GUID            bool           `long:"guid" description:"Retrieve and display the given agent's guid.  All other health and status output for the agent is suppressed."`
 	usage           interface{}    `usage:"CF_NAME agent AGENT_NAME [--guid]"`
-	relatedCommands interface{}    `related_commands:"agents, events, logs, map-route, unmap-route, push"`
+	relatedCommands interface{}    `related_commands:"agents, events, logs, map-local-route, unmap-local-route, push"`
 }
 
 func (cmd AgentCommand) Execute(args []string) error {

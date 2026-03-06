@@ -603,7 +603,7 @@ var _ = Describe("agent summary displayer", func() {
 
 		When("the agent has routes", func() {
 			BeforeEach(func() {
-				summary.Routes = []resources.Route{
+				summary.Routes = []resources.LocalRoute{
 					{Host: "route1", URL: "route1.example.com"},
 					{Host: "route2", URL: "route2.example.com"},
 				}
@@ -619,7 +619,7 @@ var _ = Describe("agent summary displayer", func() {
 				lbLCVal := "least-connection"
 				options := map[string]*string{"loadbalancing": &lbLCVal}
 
-				summary.Routes = []resources.Route{
+				summary.Routes = []resources.LocalRoute{
 					{Host: "route1", URL: "route1.example.com", Options: options},
 					{Host: "route2", URL: "route2.example.com"},
 				}
@@ -988,7 +988,7 @@ var _ = Describe("agent summary displayer", func() {
 						It("displays the message", func() {
 							Expect(testUI.Out).To(Say(`Active deployment with status PAUSED \(since %s\)`, dateTimeRegexPattern))
 							Expect(testUI.Out).To(Say(`strategy:        canary`))
-							Expect(testUI.Out).To(Say("Please run `cf continue-deployment foobar` to promote the canary deployment, or `cf cancel-deployment foobar` to rollback to the previous version."))
+							Expect(testUI.Out).To(Say("Please run `dash continue-deployment foobar` to promote the canary deployment, or `dash cancel-deployment foobar` to rollback to the previous version."))
 						})
 
 						It("displays max-in-flight value", func() {
@@ -1026,7 +1026,7 @@ var _ = Describe("agent summary displayer", func() {
 							Expect(testUI.Out).To(Say(`Active deployment with status PAUSED \(since %s\)`, dateTimeRegexPattern))
 							Expect(testUI.Out).To(Say(`strategy:        canary`))
 							Expect(testUI.Out).To(Say(`max-in-flight:   1`))
-							Expect(testUI.Out).To(Say("Please run `cf continue-deployment foobar` to promote the canary deployment, or `cf cancel-deployment foobar` to rollback to the previous version."))
+							Expect(testUI.Out).To(Say("Please run `dash continue-deployment foobar` to promote the canary deployment, or `dash cancel-deployment foobar` to rollback to the previous version."))
 						})
 					})
 				})

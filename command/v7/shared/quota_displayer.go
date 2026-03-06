@@ -41,7 +41,7 @@ func (displayer QuotaDisplayer) DisplayQuotasTable(quotas []resources.Quota, emp
 			quota.Name,
 			displayer.presentQuotaMemoryValue(*quota.Apps.TotalMemory),
 			displayer.presentQuotaMemoryValue(*quota.Apps.InstanceMemory),
-			displayer.presentQuotaValue(*quota.Routes.TotalRoutes),
+			displayer.presentQuotaValue(*quota.Routes.TotalLocalRoutes),
 			displayer.presentQuotaValue(*quota.Services.TotalServiceInstances),
 			displayer.presentBooleanValue(*quota.Services.PaidServicePlans),
 			displayer.presentQuotaValue(*quota.Apps.TotalAppInstances),
@@ -57,7 +57,7 @@ func (displayer QuotaDisplayer) DisplaySingleQuota(quota resources.Quota) {
 	quotaTable := [][]string{
 		{displayer.ui.TranslateText("total memory:"), displayer.presentQuotaMemoryValue(*quota.Apps.TotalMemory)},
 		{displayer.ui.TranslateText("instance memory:"), displayer.presentQuotaMemoryValue(*quota.Apps.InstanceMemory)},
-		{displayer.ui.TranslateText("routes:"), displayer.presentQuotaValue(*quota.Routes.TotalRoutes)},
+		{displayer.ui.TranslateText("routes:"), displayer.presentQuotaValue(*quota.Routes.TotalLocalRoutes)},
 		{displayer.ui.TranslateText("service instances:"), displayer.presentQuotaValue(*quota.Services.TotalServiceInstances)},
 		{displayer.ui.TranslateText("paid service plans:"), displayer.presentBooleanValue(*quota.Services.PaidServicePlans)},
 		{displayer.ui.TranslateText("agent instances:"), displayer.presentQuotaValue(*quota.Apps.TotalAppInstances)},

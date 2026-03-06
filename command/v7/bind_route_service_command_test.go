@@ -19,7 +19,7 @@ import (
 
 var _ = Describe("bind-route-service Command", func() {
 	var (
-		cmd             v7.BindRouteServiceCommand
+		cmd             v7.BindLocalRouteServiceCommand
 		testUI          *ui.UI
 		fakeConfig      *commandfakes.FakeConfig
 		fakeSharedActor *commandfakes.FakeSharedActor
@@ -44,7 +44,7 @@ var _ = Describe("bind-route-service Command", func() {
 		fakeSharedActor = new(commandfakes.FakeSharedActor)
 		fakeActor = new(v7fakes.FakeActor)
 
-		cmd = v7.BindRouteServiceCommand{
+		cmd = v7.BindLocalRouteServiceCommand{
 			BaseCommand: v7.BaseCommand{
 				UI:          testUI,
 				Config:      fakeConfig,
@@ -89,7 +89,7 @@ var _ = Describe("bind-route-service Command", func() {
 
 	It("delegates to the actor", func() {
 		Expect(fakeActor.CreateRouteBindingCallCount()).To(Equal(1))
-		Expect(fakeActor.CreateRouteBindingArgsForCall(0)).To(Equal(v7action.CreateRouteBindingParams{
+		Expect(fakeActor.CreateRouteBindingArgsForCall(0)).To(Equal(v7action.CreateLocalRouteBindingParams{
 			SpaceGUID:           fakeSpaceGUID,
 			ServiceInstanceName: fakeServiceInstanceName,
 			DomainName:          fakeDomainName,
@@ -156,7 +156,7 @@ var _ = Describe("bind-route-service Command", func() {
 		It("prints a message and warnings", func() {
 			Expect(testUI.Out).To(SatisfyAll(
 				Say(
-					`Route %s.%s/%s is already bound to service instance %s\.\n`,
+					`Local route %s.%s/%s is already bound to service instance %s\.\n`,
 					fakeHostname,
 					fakeDomainName,
 					fakePath,

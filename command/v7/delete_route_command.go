@@ -5,35 +5,35 @@ import (
 	"code.dash.sh/cli/v9/command/flag"
 )
 
-type DeleteRouteCommand struct {
+type DeleteLocalRouteCommand struct {
 	BaseCommand
 
 	RequiredArgs    flag.Domain      `positional-args:"yes"`
 	Force           bool             `short:"f" description:"Force deletion without confirmation"`
-	Hostname        string           `long:"hostname" short:"n" description:"Hostname used to identify the HTTP route (required for shared domains)"`
-	Path            flag.V7RoutePath `long:"path" description:"Path used to identify the HTTP route"`
-	Port            int              `long:"port" description:"Port used to identify the TCP route"`
-	relatedCommands interface{}      `related_commands:"delete-orphaned-routes, routes, unmap-route"`
+	Hostname        string           `long:"hostname" short:"n" description:"Hostname used to identify the HTTP local route (required for shared domains)"`
+	Path            flag.V7RoutePath `long:"path" description:"Path used to identify the HTTP local route"`
+	Port            int              `long:"port" description:"Port used to identify the TCP local route"`
+	relatedCommands interface{}      `related_commands:"delete-orphaned-local-routes, local-routes, unmap-local-route"`
 }
 
-func (cmd DeleteRouteCommand) Usage() string {
+func (cmd DeleteLocalRouteCommand) Usage() string {
 	return `
-Delete an HTTP route:
-   CF_NAME delete-route DOMAIN [--hostname HOSTNAME] [--path PATH] [-f]
+Delete an HTTP local route:
+   CF_NAME delete-local-route DOMAIN [--hostname HOSTNAME] [--path PATH] [-f]
 
-Delete a TCP route:
-   CF_NAME delete-route DOMAIN --port PORT [-f]`
+Delete a TCP local route:
+   CF_NAME delete-local-route DOMAIN --port PORT [-f]`
 }
 
-func (cmd DeleteRouteCommand) Examples() string {
+func (cmd DeleteLocalRouteCommand) Examples() string {
 	return `
-CF_NAME delete-route example.com                              # example.com
-CF_NAME delete-route example.com --hostname myhost            # myhost.example.com
-CF_NAME delete-route example.com --hostname myhost --path foo # myhost.example.com/foo
-CF_NAME delete-route example.com --port 5000                  # example.com:5000`
+CF_NAME delete-local-route example.com                              # example.com
+CF_NAME delete-local-route example.com --hostname myhost            # myhost.example.com
+CF_NAME delete-local-route example.com --hostname myhost --path foo # myhost.example.com/foo
+CF_NAME delete-local-route example.com --port 5000                  # example.com:5000`
 }
 
-func (cmd DeleteRouteCommand) Execute(args []string) error {
+func (cmd DeleteLocalRouteCommand) Execute(args []string) error {
 	err := cmd.SharedActor.CheckTarget(true, false)
 	if err != nil {
 		return err
@@ -46,11 +46,11 @@ func (cmd DeleteRouteCommand) Execute(args []string) error {
 
 	url := desiredURL(cmd.RequiredArgs.Domain, cmd.Hostname, cmd.Path.Path, cmd.Port)
 
-	cmd.UI.DisplayText("This action impacts all agents using this route.")
-	cmd.UI.DisplayText("Deleting this route will make agents unreachable via this route.")
+	cmd.UI.DisplayText("This action impacts all agents using this local route.")
+	cmd.UI.DisplayText("Deleting this local route will make agents unreachable via this local route.")
 
 	if !cmd.Force {
-		response, promptErr := cmd.UI.DisplayBoolPrompt(false, "Really delete the route {{.URL}}?", map[string]interface{}{
+		response, promptErr := cmd.UI.DisplayBoolPrompt(false, "Really delete the local route {{.URL}}?", map[string]interface{}{
 			"URL": url,
 		})
 
@@ -66,16 +66,16 @@ func (cmd DeleteRouteCommand) Execute(args []string) error {
 		}
 	}
 
-	cmd.UI.DisplayTextWithFlavor("Deleting route {{.URL}}...",
+	cmd.UI.DisplayTextWithFlavor("Deleting local route {{.URL}}...",
 		map[string]interface{}{
 			"URL": url,
 		})
 
-	warnings, err := cmd.Actor.DeleteRoute(cmd.RequiredArgs.Domain, cmd.Hostname, cmd.Path.Path, cmd.Port)
+	warnings, err := cmd.Actor.DeleteLocalRoute(cmd.RequiredArgs.Domain, cmd.Hostname, cmd.Path.Path, cmd.Port)
 
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
-		if _, ok := err.(actionerror.RouteNotFoundError); ok {
+		if _, ok := err.(actionerror.LocalRouteNotFoundError); ok {
 			cmd.UI.DisplayText(`Unable to delete. ` + err.Error())
 			cmd.UI.DisplayOK()
 			return nil

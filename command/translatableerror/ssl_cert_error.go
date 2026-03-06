@@ -5,7 +5,7 @@ type SSLCertError struct {
 }
 
 func (SSLCertError) Error() string {
-	return "SSL Certificate Error {{.Message}}\nTIP: Use 'cf api --skip-ssl-validation' to continue with an insecure API endpoint"
+	return "SSL Certificate Error {{.Message}}\nTIP: Use 'dash api --skip-ssl-validation' to continue with an insecure API endpoint"
 }
 
 func (e SSLCertError) Translate(translate func(string, ...interface{}) string) string {

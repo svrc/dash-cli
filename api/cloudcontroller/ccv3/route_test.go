@@ -22,7 +22,7 @@ var _ = Describe("Route", func() {
 
 	Describe("CreateRoute", func() {
 		var (
-			route      resources.Route
+			route      resources.LocalRoute
 			warnings   Warnings
 			executeErr error
 			spaceGUID  string
@@ -30,7 +30,7 @@ var _ = Describe("Route", func() {
 			host       string
 			path       string
 			port       int
-			ccv3Route  resources.Route
+			ccv3Route  resources.LocalRoute
 			options    map[string]*string
 		)
 
@@ -47,7 +47,7 @@ var _ = Describe("Route", func() {
 			lbLeastConnections := &lbLCVal
 			options = map[string]*string{"loadbalancing": lbLeastConnections}
 
-			ccv3Route = resources.Route{SpaceGUID: spaceGUID, DomainGUID: domainGUID, Host: host, Path: path, Port: port, Options: options}
+			ccv3Route = resources.LocalRoute{SpaceGUID: spaceGUID, DomainGUID: domainGUID, Host: host, Path: path, Port: port, Options: options}
 			route, warnings, executeErr = client.CreateRoute(ccv3Route)
 		})
 
@@ -102,7 +102,7 @@ var _ = Describe("Route", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 					Expect(warnings).To(ConsistOf("warning-1"))
 
-					Expect(route).To(Equal(resources.Route{
+					Expect(route).To(Equal(resources.LocalRoute{
 						GUID:       "some-route-guid",
 						SpaceGUID:  "space-guid",
 						DomainGUID: "domain-guid",
@@ -159,7 +159,7 @@ var _ = Describe("Route", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 					Expect(warnings).To(ConsistOf("warning-1"))
 
-					Expect(route).To(Equal(resources.Route{
+					Expect(route).To(Equal(resources.LocalRoute{
 						GUID:       "some-route-guid",
 						SpaceGUID:  "space-guid",
 						DomainGUID: "domain-guid",
@@ -224,7 +224,7 @@ var _ = Describe("Route", func() {
 						Expect(executeErr).ToNot(HaveOccurred())
 						Expect(warnings).To(ConsistOf("warning-1"))
 
-						Expect(route).To(Equal(resources.Route{
+						Expect(route).To(Equal(resources.LocalRoute{
 							GUID:       "this-route-guid",
 							SpaceGUID:  "space-guid",
 							DomainGUID: "domain-guid",
@@ -290,7 +290,7 @@ var _ = Describe("Route", func() {
 						Expect(executeErr).ToNot(HaveOccurred())
 						Expect(warnings).To(ConsistOf("warning-1"))
 
-						Expect(route).To(Equal(resources.Route{
+						Expect(route).To(Equal(resources.LocalRoute{
 							GUID:       "this-route-guid",
 							SpaceGUID:  "space-guid",
 							DomainGUID: "domain-guid",
@@ -350,7 +350,7 @@ var _ = Describe("Route", func() {
 	Describe("GetRoutes", func() {
 		var (
 			query      Query
-			routes     []resources.Route
+			routes     []resources.LocalRoute
 			warnings   Warnings
 			executeErr error
 		)
@@ -425,7 +425,7 @@ var _ = Describe("Route", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 					Expect(warnings).To(ConsistOf("warning-1", "warning-2"))
 
-					Expect(routes).To(Equal([]resources.Route{
+					Expect(routes).To(Equal([]resources.LocalRoute{
 						{
 							GUID: "route-1-guid",
 							URL:  "hello",
@@ -468,7 +468,7 @@ var _ = Describe("Route", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 					Expect(warnings).To(ConsistOf("warning-1", "warning-2"))
 
-					Expect(routes).To(Equal([]resources.Route{
+					Expect(routes).To(Equal([]resources.LocalRoute{
 						{
 							GUID: "route-1-guid",
 							URL:  "hello",
@@ -713,7 +713,7 @@ var _ = Describe("Route", func() {
 	Describe("GetRouteDestinations", func() {
 		var (
 			routeGUID    = "some-route-guid"
-			destinations []resources.RouteDestination
+			destinations []resources.LocalRouteDestination
 			warnings     Warnings
 			executeErr   error
 		)
@@ -767,7 +767,7 @@ var _ = Describe("Route", func() {
 					Expect(executeErr).ToNot(HaveOccurred())
 					Expect(warnings).To(ConsistOf("warning-1"))
 
-					Expect(destinations).To(Equal([]resources.RouteDestination{
+					Expect(destinations).To(Equal([]resources.LocalRouteDestination{
 						{
 							GUID: "destination-1-guid",
 							App:  resources.RouteDestinationApp{GUID: "app-1-guid", Process: struct{ Type string }{Type: "web"}},
@@ -1115,7 +1115,7 @@ var _ = Describe("Route", func() {
 		var (
 			appGUID string
 
-			routes     []resources.Route
+			routes     []resources.LocalRoute
 			warnings   Warnings
 			executeErr error
 		)
@@ -1186,7 +1186,7 @@ var _ = Describe("Route", func() {
 				Expect(warnings).To(ConsistOf("get-app-routes-warning"))
 
 				Expect(routes).To(ConsistOf(
-					resources.Route{
+					resources.LocalRoute{
 						GUID:       "route-guid",
 						DomainGUID: "domain-guid",
 						SpaceGUID:  "space-guid",
@@ -1194,7 +1194,7 @@ var _ = Describe("Route", func() {
 						Path:       "/path",
 						URL:        "host.domain.com/path",
 					},
-					resources.Route{
+					resources.LocalRoute{
 						GUID:       "route2-guid",
 						DomainGUID: "domain2-guid",
 						SpaceGUID:  "space-guid",

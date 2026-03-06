@@ -2,10 +2,10 @@ package actionerror
 
 import "fmt"
 
-type InvalidTCPRouteSettings struct {
+type InvalidTCPLocalRouteSettings struct {
 	Domain string
 }
 
-func (e InvalidTCPRouteSettings) Error() string {
+func (e InvalidTCPLocalRouteSettings) Error() string {
 	return fmt.Sprintln("Invalid TCP settings for", e.Domain)
 }

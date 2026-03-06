@@ -18,7 +18,7 @@ import (
 
 var _ = Describe("delete-orphaned-routes Command", func() {
 	var (
-		cmd             DeleteOrphanedRoutesCommand
+		cmd             DeleteOrphanedLocalRoutesCommand
 		testUI          *ui.UI
 		fakeConfig      *commandfakes.FakeConfig
 		fakeSharedActor *commandfakes.FakeSharedActor
@@ -38,7 +38,7 @@ var _ = Describe("delete-orphaned-routes Command", func() {
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
 
-		cmd = DeleteOrphanedRoutesCommand{
+		cmd = DeleteOrphanedLocalRoutesCommand{
 			BaseCommand: BaseCommand{
 				UI:          testUI,
 				Config:      fakeConfig,

@@ -1,7 +1,7 @@
 package actionerror
 
-type RouteBindingNotFoundError struct{}
+type LocalRouteBindingNotFoundError struct{}
 
-func (e RouteBindingNotFoundError) Error() string {
-	return "Route binding not found."
+func (e LocalRouteBindingNotFoundError) Error() string {
+	return "Local route binding not found."
 }

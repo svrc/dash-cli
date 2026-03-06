@@ -363,7 +363,7 @@ var _ = Describe("create-space Command", func() {
 			Expect(testUI.Out).To(Say("OK")) // assign spaceManager
 			Expect(testUI.Out).To(Say("OK")) // assign spaceDeveloper
 
-			Expect(testUI.Out).To(Say(`TIP: Use 'cf target -o "%s" -s "%s"' to target new space`, "some-org-name", spaceName))
+			Expect(testUI.Out).To(Say(`TIP: Use 'dash target -o "%s" -s "%s"' to target new space`, "some-org-name", spaceName))
 		})
 	})
 })

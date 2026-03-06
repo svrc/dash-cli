@@ -1,8 +1,8 @@
 package actionerror
 
-type RoutePathWithTCPDomainError struct {
+type LocalRoutePathWithTCPDomainError struct {
 }
 
-func (RoutePathWithTCPDomainError) Error() string {
-	return "cannot use provided route path with a TCP domain"
+func (LocalRoutePathWithTCPDomainError) Error() string {
+	return "cannot use provided local route path with a TCP domain"
 }

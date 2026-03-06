@@ -5,7 +5,7 @@ import (
 	"code.dash.sh/cli/v9/util/manifestparser"
 )
 
-func HandleNoRouteOverride(manifest manifestparser.Manifest, overrides FlagOverrides) (manifestparser.Manifest, error) {
+func HandleNoLocalRouteOverride(manifest manifestparser.Manifest, overrides FlagOverrides) (manifestparser.Manifest, error) {
 	if overrides.NoRoute {
 		if manifest.ContainsMultipleApps() {
 			return manifest, translatableerror.CommandLineArgsWithMultipleAgentsError{}

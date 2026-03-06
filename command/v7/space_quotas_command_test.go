@@ -75,8 +75,8 @@ var _ = Describe("space-quotas command", func() {
 							TotalServiceInstances: &types.NullInt{Value: 3, IsSet: true},
 							PaidServicePlans:      &trueValue,
 						},
-						Routes: resources.RouteLimit{
-							TotalRoutes:        &types.NullInt{Value: 5, IsSet: true},
+						Routes: resources.LocalRouteLimit{
+							TotalLocalRoutes:   &types.NullInt{Value: 5, IsSet: true},
 							TotalReservedPorts: &types.NullInt{Value: 2, IsSet: true},
 						},
 					},
@@ -119,8 +119,8 @@ var _ = Describe("space-quotas command", func() {
 								TotalServiceInstances: &types.NullInt{Value: 0, IsSet: false},
 								PaidServicePlans:      &trueValue,
 							},
-							Routes: resources.RouteLimit{
-								TotalRoutes:        &types.NullInt{Value: 0, IsSet: false},
+							Routes: resources.LocalRouteLimit{
+								TotalLocalRoutes:   &types.NullInt{Value: 0, IsSet: false},
 								TotalReservedPorts: &types.NullInt{Value: 0, IsSet: false},
 							},
 						},

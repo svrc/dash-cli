@@ -9,26 +9,26 @@ import (
 	. "github.com/onsi/gomega"
 )
 
-var _ = Describe("RouteBinding", func() {
+var _ = Describe("LocalRouteBinding", func() {
 	DescribeTable(
 		"Marshaling and Unmarshaling",
-		func(binding RouteBinding, serialized string) {
+		func(binding LocalRouteBinding, serialized string) {
 			By("marshalling", func() {
 				Expect(json.Marshal(binding)).To(MatchJSON(serialized))
 			})
 
 			By("unmarshaling", func() {
-				var parsed RouteBinding
+				var parsed LocalRouteBinding
 				Expect(json.Unmarshal([]byte(serialized), &parsed)).NotTo(HaveOccurred())
 				Expect(parsed).To(Equal(binding))
 			})
 		},
-		Entry("empty", RouteBinding{}, `{}`),
-		Entry("guid", RouteBinding{GUID: "fake-guid"}, `{"guid": "fake-guid"}`),
-		Entry("route service url", RouteBinding{RouteServiceURL: "fake-route-service-url"}, `{"route_service_url": "fake-route-service-url"}`),
+		Entry("empty", LocalRouteBinding{}, `{}`),
+		Entry("guid", LocalRouteBinding{GUID: "fake-guid"}, `{"guid": "fake-guid"}`),
+		Entry("route service url", LocalRouteBinding{RouteServiceURL: "fake-route-service-url"}, `{"route_service_url": "fake-route-service-url"}`),
 		Entry(
 			"route guid",
-			RouteBinding{RouteGUID: "fake-route-guid"},
+			LocalRouteBinding{RouteGUID: "fake-route-guid"},
 			`{
 				"relationships": {
 					"route": {
@@ -41,7 +41,7 @@ var _ = Describe("RouteBinding", func() {
 		),
 		Entry(
 			"service instance guid",
-			RouteBinding{ServiceInstanceGUID: "fake-service-instance-guid"},
+			LocalRouteBinding{ServiceInstanceGUID: "fake-service-instance-guid"},
 			`{
 				"relationships": {
 					"service_instance": {
@@ -54,7 +54,7 @@ var _ = Describe("RouteBinding", func() {
 		),
 		Entry(
 			"parameters",
-			RouteBinding{
+			LocalRouteBinding{
 				Parameters: types.NewOptionalObject(map[string]interface{}{
 					"foo": "bar",
 				}),
@@ -67,7 +67,7 @@ var _ = Describe("RouteBinding", func() {
 		),
 		Entry(
 			"last operation",
-			RouteBinding{
+			LocalRouteBinding{
 				LastOperation: LastOperation{
 					Type:        "fake-operation-type",
 					State:       "fake-operation-state",
@@ -84,7 +84,7 @@ var _ = Describe("RouteBinding", func() {
 		),
 		Entry(
 			"complete",
-			RouteBinding{
+			LocalRouteBinding{
 				GUID:                "fake-guid",
 				RouteServiceURL:     "fake-route-service-url",
 				ServiceInstanceGUID: "fake-service-instance-guid",

@@ -10,31 +10,31 @@ import (
 	"code.dash.sh/cli/v9/resources"
 )
 
-type UpdateRouteCommand struct {
+type UpdateLocalRouteCommand struct {
 	BaseCommand
 
 	RequiredArgs    flag.Domain      `positional-args:"yes"`
-	Hostname        string           `long:"hostname" short:"n" description:"Hostname for the HTTP route (required for shared domains)"`
-	Path            flag.V7RoutePath `long:"path" description:"Path for the HTTP route"`
-	Options         []string         `long:"option" short:"o" description:"Set the value of a per-route option"`
+	Hostname        string           `long:"hostname" short:"n" description:"Hostname for the HTTP local route (required for shared domains)"`
+	Path            flag.V7RoutePath `long:"path" description:"Path for the HTTP local route"`
+	Options         []string         `long:"option" short:"o" description:"Set the value of a per-local-route option"`
 	RemoveOptions   []string         `long:"remove-option" short:"r" description:"Remove an option with the given name"`
-	relatedCommands interface{}      `related_commands:"check-route, domains, map-route, routes, unmap-route"`
+	relatedCommands interface{}      `related_commands:"check-local-route, domains, map-local-route, local-routes, unmap-local-route"`
 }
 
-func (cmd UpdateRouteCommand) Usage() string {
+func (cmd UpdateLocalRouteCommand) Usage() string {
 	return `
-Update an existing HTTP route:
-   CF_NAME update-route DOMAIN [--hostname HOSTNAME] [--path PATH] [--option OPTION=VALUE] [--remove-option OPTION]`
+Update an existing HTTP local route:
+   CF_NAME update-local-route DOMAIN [--hostname HOSTNAME] [--path PATH] [--option OPTION=VALUE] [--remove-option OPTION]`
 }
 
-func (cmd UpdateRouteCommand) Examples() string {
+func (cmd UpdateLocalRouteCommand) Examples() string {
 	return `
-CF_NAME update-route example.com -o loadbalancing=round-robin,
-CF_NAME update-route example.com -o loadbalancing=least-connection,
-CF_NAME update-route example.com -r loadbalancing,
-CF_NAME update-route example.com --hostname myhost --path foo -o loadbalancing=round-robin`
+CF_NAME update-local-route example.com -o loadbalancing=round-robin,
+CF_NAME update-local-route example.com -o loadbalancing=least-connection,
+CF_NAME update-local-route example.com -r loadbalancing,
+CF_NAME update-local-route example.com --hostname myhost --path foo -o loadbalancing=round-robin`
 }
-func (cmd UpdateRouteCommand) Execute(args []string) error {
+func (cmd UpdateLocalRouteCommand) Execute(args []string) error {
 	err := cmd.SharedActor.CheckTarget(true, true)
 	if err != nil {
 		return err
@@ -53,32 +53,32 @@ func (cmd UpdateRouteCommand) Execute(args []string) error {
 
 	path := cmd.Path.Path
 
-	route, warnings, err := cmd.Actor.GetRouteByAttributes(domain, cmd.Hostname, path, 0)
+	route, warnings, err := cmd.Actor.GetLocalRouteByAttributes(domain, cmd.Hostname, path, 0)
 	url := desiredURL(domain.Name, cmd.Hostname, path, 0)
 	cmd.UI.DisplayWarnings(warnings)
 
 	if err != nil {
-		if _, ok := err.(actionerror.RouteNotFoundError); !ok {
+		if _, ok := err.(actionerror.LocalRouteNotFoundError); !ok {
 			return err
 		}
 	}
 
-	// Update route only works for per route options. The command will fail instead instead of just
-	// ignoring the per-route options like it is the case for create-route and map-route.
+	// Update local route only works for per local route options. The command will fail instead instead of just
+	// ignoring the per-local-route options like it is the case for create-local-route and map-local-route.
 	err = cmd.validateAPIVersionForPerRouteOptions()
 	if err != nil {
 		return err
 	}
 
 	if cmd.Options == nil && cmd.RemoveOptions == nil {
-		return actionerror.RouteOptionSupportError{
-			ErrorText: fmt.Sprintf("No options were specified for the update of the Route %s", route.URL)}
+		return actionerror.LocalRouteOptionSupportError{
+			ErrorText: fmt.Sprintf("No options were specified for the update of the local route %s", route.URL)}
 	}
 
 	if len(cmd.Options) > 0 {
 		routeOpts, wrongOptSpec := resources.CreateRouteOptions(cmd.Options)
 		if wrongOptSpec != nil {
-			return actionerror.RouteOptionError{
+			return actionerror.LocalRouteOptionError{
 				Name:       *wrongOptSpec,
 				DomainName: domain.Name,
 				Path:       path,
@@ -86,14 +86,14 @@ func (cmd UpdateRouteCommand) Execute(args []string) error {
 			}
 		}
 
-		cmd.UI.DisplayTextWithFlavor("Updating route {{.URL}} for org {{.OrgName}} / space {{.SpaceName}} as {{.User}}...",
+		cmd.UI.DisplayTextWithFlavor("Updating local route {{.URL}} for org {{.OrgName}} / space {{.SpaceName}} as {{.User}}...",
 			map[string]interface{}{
 				"URL":       url,
 				"User":      user.Name,
 				"SpaceName": cmd.Config.TargetedSpace().Name,
 				"OrgName":   cmd.Config.TargetedOrganization().Name,
 			})
-		route, warnings, err = cmd.Actor.UpdateRoute(
+		route, warnings, err = cmd.Actor.UpdateLocalRoute(
 			route.GUID,
 			routeOpts,
 		)
@@ -105,7 +105,7 @@ func (cmd UpdateRouteCommand) Execute(args []string) error {
 
 	if cmd.RemoveOptions != nil {
 		inputRouteOptions := resources.RemoveRouteOptions(cmd.RemoveOptions)
-		route, warnings, err = cmd.Actor.UpdateRoute(
+		route, warnings, err = cmd.Actor.UpdateLocalRoute(
 			route.GUID,
 			inputRouteOptions,
 		)
@@ -115,7 +115,7 @@ func (cmd UpdateRouteCommand) Execute(args []string) error {
 		}
 	}
 
-	cmd.UI.DisplayText("Route {{.URL}} has been updated",
+	cmd.UI.DisplayText("Local route {{.URL}} has been updated",
 		map[string]interface{}{
 			"URL": route.URL,
 		})
@@ -124,10 +124,10 @@ func (cmd UpdateRouteCommand) Execute(args []string) error {
 	return nil
 }
 
-func (cmd UpdateRouteCommand) validateAPIVersionForPerRouteOptions() error {
+func (cmd UpdateLocalRouteCommand) validateAPIVersionForPerRouteOptions() error {
 	err := command.MinimumCCAPIVersionCheck(cmd.Config.APIVersion(), ccversion.MinVersionPerRouteOpts)
 	if err != nil {
-		cmd.UI.DisplayWarning("Your CC API version ({{.APIVersion}}) does not support per-route options."+
+		cmd.UI.DisplayWarning("Your CC API version ({{.APIVersion}}) does not support per-local-route options."+
 			"Upgrade to a newer version of the API (minimum version {{.MinSupportedVersion}}). ", map[string]interface{}{
 			"APIVersion":          cmd.Config.APIVersion(),
 			"MinSupportedVersion": ccversion.MinVersionPerRouteOpts,

@@ -10,7 +10,7 @@ type EventsCommand struct {
 
 	RequiredArgs    flag.AgentName `positional-args:"yes"`
 	usage           interface{}    `usage:"CF_NAME events AGENT_NAME"`
-	relatedCommands interface{}    `related_commands:"agent, logs, map-route, unmap-route"`
+	relatedCommands interface{}    `related_commands:"agent, logs, map-local-route, unmap-local-route"`
 }
 
 func (cmd EventsCommand) Execute(_ []string) error {

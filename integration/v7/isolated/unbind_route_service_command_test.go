@@ -85,7 +85,7 @@ var _ = Describe("unbind-route-service command", func() {
 
 		routeBindingCount := func(serviceInstanceName string) int {
 			var receiver struct {
-				Resources []resources.RouteBinding `json:"resources"`
+				Resources []resources.LocalRouteBinding `json:"resources"`
 			}
 			helpers.Curlf(&receiver, "/v3/service_route_bindings?service_instance_names=%s", serviceInstanceName)
 			return len(receiver.Resources)

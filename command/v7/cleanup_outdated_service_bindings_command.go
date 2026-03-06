@@ -119,7 +119,7 @@ func (cmd CleanupOutdatedServiceBindingsCommand) Execute(args []string) error {
 				return err
 			}
 			cmd.UI.DisplayOK()
-			cmd.UI.DisplayText("Unbinding in progress. Use 'cf service {{.ServiceInstanceName}}' to check operation status.", map[string]interface{}{"ServiceInstanceName": si.Name})
+			cmd.UI.DisplayText("Unbinding in progress. Use 'dash service {{.ServiceInstanceName}}' to check operation status.", map[string]interface{}{"ServiceInstanceName": si.Name})
 		}
 	}
 

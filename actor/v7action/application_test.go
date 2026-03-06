@@ -124,7 +124,7 @@ var _ = Describe("Agent Actions", func() {
 			When("getting the routes succeeds", func() {
 				When("there are no routes", func() {
 					BeforeEach(func() {
-						fakeCloudControllerClient.GetApplicationRoutesReturns([]resources.Route{}, nil, nil)
+						fakeCloudControllerClient.GetApplicationRoutesReturns([]resources.LocalRoute{}, nil, nil)
 					})
 
 					It("does not delete any routes", func() {
@@ -134,7 +134,7 @@ var _ = Describe("Agent Actions", func() {
 
 				When("there are routes", func() {
 					BeforeEach(func() {
-						fakeCloudControllerClient.GetApplicationRoutesReturns([]resources.Route{{GUID: "route-1-guid"}, {GUID: "route-2-guid", URL: "route-2.example.com"}}, nil, nil)
+						fakeCloudControllerClient.GetApplicationRoutesReturns([]resources.LocalRoute{{GUID: "route-1-guid"}, {GUID: "route-2-guid", URL: "route-2.example.com"}}, nil, nil)
 					})
 
 					It("deletes the routes", func() {
@@ -172,11 +172,11 @@ var _ = Describe("Agent Actions", func() {
 					When("app to delete has a route bound to another app", func() {
 						BeforeEach(func() {
 							fakeCloudControllerClient.GetApplicationRoutesReturns(
-								[]resources.Route{
+								[]resources.LocalRoute{
 									{GUID: "route-1-guid"},
 									{GUID: "route-2-guid",
 										URL: "route-2.example.com",
-										Destinations: []resources.RouteDestination{
+										Destinations: []resources.LocalRouteDestination{
 											{App: resources.RouteDestinationApp{GUID: "abc123"}},
 											{App: resources.RouteDestinationApp{GUID: "different-app-guid"}},
 										},
@@ -188,7 +188,7 @@ var _ = Describe("Agent Actions", func() {
 						})
 
 						It("refuses the entire operation", func() {
-							Expect(executeErr).To(MatchError(actionerror.RouteBoundToMultipleAppsError{AgentName: "some-app", RouteURL: "route-2.example.com"}))
+							Expect(executeErr).To(MatchError(actionerror.LocalRouteBoundToMultipleAgentsError{AgentName: "some-app", RouteURL: "route-2.example.com"}))
 							Expect(warnings).To(BeEmpty())
 							Expect(fakeCloudControllerClient.DeleteApplicationCallCount()).To(Equal(0))
 							Expect(fakeCloudControllerClient.DeleteRouteCallCount()).To(Equal(0))

@@ -158,10 +158,10 @@ var _ = Describe("Agent Summary Actions", func() {
 				)
 
 				fakeCloudControllerClient.GetRoutesReturns(
-					[]resources.Route{
+					[]resources.LocalRoute{
 						{
 							GUID: "some-route-guid",
-							Destinations: []resources.RouteDestination{
+							Destinations: []resources.LocalRouteDestination{
 								{
 									App: resources.RouteDestinationApp{
 										GUID: "some-app-guid",
@@ -171,7 +171,7 @@ var _ = Describe("Agent Summary Actions", func() {
 						},
 						{
 							GUID: "some-other-route-guid",
-							Destinations: []resources.RouteDestination{
+							Destinations: []resources.LocalRouteDestination{
 								{
 									App: resources.RouteDestinationApp{
 										GUID: "some-app-guid",
@@ -237,10 +237,10 @@ var _ = Describe("Agent Summary Actions", func() {
 								},
 							},
 						},
-						Routes: []resources.Route{
+						Routes: []resources.LocalRoute{
 							{
 								GUID: "some-route-guid",
-								Destinations: []resources.RouteDestination{
+								Destinations: []resources.LocalRouteDestination{
 									{
 										App: resources.RouteDestinationApp{
 											GUID: "some-app-guid",
@@ -250,7 +250,7 @@ var _ = Describe("Agent Summary Actions", func() {
 							},
 							{
 								GUID: "some-other-route-guid",
-								Destinations: []resources.RouteDestination{
+								Destinations: []resources.LocalRouteDestination{
 									{
 										App: resources.RouteDestinationApp{
 											GUID: "some-app-guid",
@@ -712,7 +712,7 @@ var _ = Describe("Agent Summary Actions", func() {
 					When("getting application routes succeeds", func() {
 						BeforeEach(func() {
 							fakeCloudControllerClient.GetApplicationRoutesReturns(
-								[]resources.Route{
+								[]resources.LocalRoute{
 									{GUID: "some-route-guid"},
 									{GUID: "some-other-route-guid"},
 								},
@@ -784,7 +784,7 @@ var _ = Describe("Agent Summary Actions", func() {
 											},
 										},
 									},
-									Routes: []resources.Route{
+									Routes: []resources.LocalRoute{
 										{GUID: "some-route-guid"},
 										{GUID: "some-other-route-guid"},
 									},

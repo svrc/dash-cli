@@ -210,7 +210,7 @@ var _ = Describe("create-service Command", func() {
 				Expect(testUI.Out).To(SatisfyAll(
 					Say(`Creating service instance %s in org %s / space %s as %s\.\.\.\n`, requestedServiceInstanceName, fakeOrgName, fakeSpaceName, fakeUserName),
 					Say(`\n`),
-					Say(`Create in progress. Use 'cf services' or 'cf service %s' to check operation status\.\n`, requestedServiceInstanceName),
+					Say(`Create in progress. Use 'dash services' or 'dash service %s' to check operation status\.\n`, requestedServiceInstanceName),
 					Say(`OK`),
 				))
 

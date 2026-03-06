@@ -8,7 +8,7 @@ type CancelDeploymentCommand struct {
 	BaseCommand
 
 	RequiredArgs    flag.AgentName `positional-args:"yes"`
-	usage           interface{}    `usage:"CF_NAME cancel-deployment AGENT_NAME\n\nEXAMPLES:\n   cf cancel-deployment my-agent"`
+	usage           interface{}    `usage:"CF_NAME cancel-deployment AGENT_NAME\n\nEXAMPLES:\n   dash cancel-deployment my-agent"`
 	relatedCommands interface{}    `related_commands:"agent, push"`
 }
 
@@ -52,6 +52,6 @@ func (cmd *CancelDeploymentCommand) Execute(args []string) error {
 	}
 
 	cmd.UI.DisplayOK()
-	cmd.UI.DisplayText("TIP: Run 'cf agent {{.AgentName}}' to view agent status.", map[string]interface{}{"AgentName": cmd.RequiredArgs.AgentName})
+	cmd.UI.DisplayText("TIP: Run 'dash agent {{.AgentName}}' to view agent status.", map[string]interface{}{"AgentName": cmd.RequiredArgs.AgentName})
 	return nil
 }

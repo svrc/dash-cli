@@ -139,7 +139,7 @@ func (r Route) GUID() string {
 	}
 
 	var routeReceiver struct {
-		Routes []resources.Route `json:"resources"`
+		Routes []resources.LocalRoute `json:"resources"`
 	}
 	Curlf(&routeReceiver, "/v3/routes?%s", strings.Join(query, "&"))
 	Expect(routeReceiver.Routes).To(HaveLen(1))

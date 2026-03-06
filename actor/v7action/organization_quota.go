@@ -13,7 +13,7 @@ type QuotaLimits struct {
 	TotalInstances        *types.NullInt
 	PaidServicesAllowed   *bool
 	TotalServiceInstances *types.NullInt
-	TotalRoutes           *types.NullInt
+	TotalLocalRoutes      *types.NullInt
 	TotalReservedPorts    *types.NullInt
 	TotalLogVolume        *types.NullInt
 }
@@ -125,8 +125,8 @@ func createQuotaStruct(name string, limits QuotaLimits) resources.OrganizationQu
 		TotalServiceInstances: limits.TotalServiceInstances,
 		PaidServicePlans:      limits.PaidServicesAllowed,
 	}
-	RouteLimit := resources.RouteLimit{
-		TotalRoutes:        limits.TotalRoutes,
+	LocalRouteLimit := resources.LocalRouteLimit{
+		TotalLocalRoutes:   limits.TotalLocalRoutes,
 		TotalReservedPorts: limits.TotalReservedPorts,
 	}
 
@@ -135,20 +135,20 @@ func createQuotaStruct(name string, limits QuotaLimits) resources.OrganizationQu
 			Name:     name,
 			Apps:     AgentLimit,
 			Services: ServiceLimit,
-			Routes:   RouteLimit,
+			Routes:   LocalRouteLimit,
 		},
 	}
 
 	return quota
 }
 
-func setZeroDefaultsForQuotaCreation(apps *resources.AgentLimit, routes *resources.RouteLimit, services *resources.ServiceLimit) {
+func setZeroDefaultsForQuotaCreation(apps *resources.AgentLimit, routes *resources.LocalRouteLimit, services *resources.ServiceLimit) {
 	if apps.TotalMemory == nil {
 		apps.TotalMemory = &types.NullInt{IsSet: true, Value: 0}
 	}
 
-	if routes.TotalRoutes == nil {
-		routes.TotalRoutes = &types.NullInt{IsSet: true, Value: 0}
+	if routes.TotalLocalRoutes == nil {
+		routes.TotalLocalRoutes = &types.NullInt{IsSet: true, Value: 0}
 	}
 
 	if routes.TotalReservedPorts == nil {
@@ -160,14 +160,14 @@ func setZeroDefaultsForQuotaCreation(apps *resources.AgentLimit, routes *resourc
 	}
 }
 
-func convertUnlimitedToNil(apps *resources.AgentLimit, routes *resources.RouteLimit, services *resources.ServiceLimit) {
+func convertUnlimitedToNil(apps *resources.AgentLimit, routes *resources.LocalRouteLimit, services *resources.ServiceLimit) {
 	flags := []*types.NullInt{
 		apps.TotalMemory,
 		apps.InstanceMemory,
 		apps.TotalAppInstances,
 		apps.TotalLogVolume,
 		services.TotalServiceInstances,
-		routes.TotalRoutes,
+		routes.TotalLocalRoutes,
 		routes.TotalReservedPorts,
 	}
 

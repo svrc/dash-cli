@@ -16,7 +16,7 @@ type UpdateSpaceQuotaCommand struct {
 	PerProcessMemory      flag.MegabytesWithUnlimited `short:"i" description:"Maximum amount of memory a process can have (e.g. 1024M, 1G, 10G). -1 represents an unlimited amount."`
 	TotalMemory           flag.MegabytesWithUnlimited `short:"m" description:"Total amount of memory all processes can have (e.g. 1024M, 1G, 10G).  -1 represents an unlimited amount."`
 	NewName               string                      `short:"n" description:"New name"`
-	TotalRoutes           flag.IntegerLimit           `short:"r" description:"Total number of routes. -1 represents an unlimited amount."`
+	TotalLocalRoutes      flag.IntegerLimit           `short:"r" description:"Total number of routes. -1 represents an unlimited amount."`
 	TotalReservedPorts    flag.IntegerLimit           `long:"reserved-route-ports" description:"Maximum number of routes that may be created with ports. -1 represents an unlimited amount."`
 	TotalServiceInstances flag.IntegerLimit           `short:"s" description:"Total number of service instances. -1 represents an unlimited amount."`
 	TotalLogVolume        flag.BytesWithUnlimited     `short:"l" description:"Total log volume per second all processes can have, in bytes (e.g. 128B, 4K, 1M). -1 represents an unlimited amount."`
@@ -63,7 +63,7 @@ func (cmd UpdateSpaceQuotaCommand) Execute(args []string) error {
 		TotalInstances:        convertIntegerLimitFlagToNullInt(cmd.NumAppInstances),
 		PaidServicesAllowed:   paidServicesAllowed,
 		TotalServiceInstances: convertIntegerLimitFlagToNullInt(cmd.TotalServiceInstances),
-		TotalRoutes:           convertIntegerLimitFlagToNullInt(cmd.TotalRoutes),
+		TotalLocalRoutes:      convertIntegerLimitFlagToNullInt(cmd.TotalLocalRoutes),
 		TotalReservedPorts:    convertIntegerLimitFlagToNullInt(cmd.TotalReservedPorts),
 		TotalLogVolume:        convertBytesFlagToNullInt(cmd.TotalLogVolume),
 	}

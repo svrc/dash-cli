@@ -16,7 +16,7 @@ type Quota struct {
 	// Services contain the various limits that are associated with services
 	Services ServiceLimit `json:"services"`
 	// Routes contain the various limits that are associated with routes
-	Routes RouteLimit `json:"routes"`
+	Routes LocalRouteLimit `json:"routes"`
 }
 
 type AgentLimit struct {
@@ -94,13 +94,13 @@ func (sl *ServiceLimit) UnmarshalJSON(rawJSON []byte) error {
 	return nil
 }
 
-type RouteLimit struct {
-	TotalRoutes        *types.NullInt `json:"total_routes,omitempty"`
+type LocalRouteLimit struct {
+	TotalLocalRoutes   *types.NullInt `json:"total_routes,omitempty"`
 	TotalReservedPorts *types.NullInt `json:"total_reserved_ports,omitempty"`
 }
 
-func (sl *RouteLimit) UnmarshalJSON(rawJSON []byte) error {
-	type Alias RouteLimit
+func (sl *LocalRouteLimit) UnmarshalJSON(rawJSON []byte) error {
+	type Alias LocalRouteLimit
 
 	var aux Alias
 	err := json.Unmarshal(rawJSON, &aux)
@@ -108,10 +108,10 @@ func (sl *RouteLimit) UnmarshalJSON(rawJSON []byte) error {
 		return err
 	}
 
-	*sl = RouteLimit(aux)
+	*sl = LocalRouteLimit(aux)
 
-	if sl.TotalRoutes == nil {
-		sl.TotalRoutes = &types.NullInt{
+	if sl.TotalLocalRoutes == nil {
+		sl.TotalLocalRoutes = &types.NullInt{
 			IsSet: false,
 			Value: 0,
 		}

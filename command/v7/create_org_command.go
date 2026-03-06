@@ -61,7 +61,7 @@ func (cmd CreateOrgCommand) Execute(args []string) error {
 		cmd.UI.DisplayOK()
 	}
 
-	cmd.UI.DisplayText(`TIP: Use 'cf target -o "{{.Organization}}"' to target new org`,
+	cmd.UI.DisplayText(`TIP: Use 'dash target -o "{{.Organization}}"' to target new org`,
 		map[string]interface{}{
 			"Organization": orgName,
 		})

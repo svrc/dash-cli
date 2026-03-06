@@ -90,7 +90,7 @@ var _ = Describe("update-service command", func() {
 		It("prints a message and returns an error", func() {
 			Expect(executeErr).To(MatchError(
 				fmt.Sprintf(
-					`Upgrading is no longer supported via updates, please run "cf upgrade-service %s" instead.`,
+					`Upgrading is no longer supported via updates, please run "dash upgrade-service %s" instead.`,
 					serviceInstanceName,
 				),
 			))
@@ -159,7 +159,7 @@ var _ = Describe("update-service command", func() {
 				Expect(testUI.Out).To(SatisfyAll(
 					Say(`Updating service instance %s in org %s / space %s as %s...\n`, serviceInstanceName, orgName, spaceName, username),
 					Say(`\n`),
-					Say(`Update in progress. Use 'cf services' or 'cf service %s' to check operation status\.`, serviceInstanceName),
+					Say(`Update in progress. Use 'dash services' or 'dash service %s' to check operation status\.`, serviceInstanceName),
 					Say(`OK\n`),
 				))
 

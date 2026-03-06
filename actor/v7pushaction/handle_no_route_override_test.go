@@ -10,7 +10,7 @@ import (
 	. "github.com/onsi/gomega"
 )
 
-var _ = Describe("HandleNoRouteOverride", func() {
+var _ = Describe("HandleNoLocalRouteOverride", func() {
 	var (
 		originalManifest    manifestparser.Manifest
 		transformedManifest manifestparser.Manifest
@@ -24,7 +24,7 @@ var _ = Describe("HandleNoRouteOverride", func() {
 	})
 
 	JustBeforeEach(func() {
-		transformedManifest, executeErr = HandleNoRouteOverride(originalManifest, overrides)
+		transformedManifest, executeErr = HandleNoLocalRouteOverride(originalManifest, overrides)
 	})
 
 	When("manifest app does not specify no-route", func() {

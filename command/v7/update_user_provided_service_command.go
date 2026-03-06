@@ -57,7 +57,7 @@ func (cmd *UpdateUserProvidedServiceCommand) Execute(args []string) error {
 	}
 
 	cmd.UI.DisplayOK()
-	cmd.UI.DisplayText("TIP: Use 'cf restage' for any bound agents to ensure your env variable changes take effect")
+	cmd.UI.DisplayText("TIP: Use 'dash restage' for any bound agents to ensure your env variable changes take effect")
 
 	return nil
 }

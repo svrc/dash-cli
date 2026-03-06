@@ -62,9 +62,9 @@ func (cmd UnsetLabelCommand) Usage() string {
 
 func (cmd UnsetLabelCommand) Examples() string {
 	return `
-cf unset-label agent dora ci_signature_sha2
-cf unset-label org business pci public-facing
-cf unset-label buildpack go_buildpack go -s cflinuxfs4`
+dash unset-label agent dora ci_signature_sha2
+dash unset-label org business pci public-facing
+dash unset-label buildpack go_buildpack go -s cflinuxfs4`
 }
 
 func (cmd UnsetLabelCommand) Resources() string {

@@ -102,7 +102,7 @@ func (cmd CreateServiceCommand) Execute(args []string) error {
 	case complete:
 		cmd.UI.DisplayTextWithFlavor("Service instance {{.ServiceInstanceName}} created.", cmd.serviceInstanceName())
 	default:
-		cmd.UI.DisplayTextWithFlavor("Create in progress. Use 'cf services' or 'cf service {{.ServiceInstanceName}}' to check operation status.", cmd.serviceInstanceName())
+		cmd.UI.DisplayTextWithFlavor("Create in progress. Use 'dash services' or 'dash service {{.ServiceInstanceName}}' to check operation status.", cmd.serviceInstanceName())
 	}
 
 	cmd.UI.DisplayOK()

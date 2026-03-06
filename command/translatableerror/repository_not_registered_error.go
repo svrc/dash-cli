@@ -5,7 +5,7 @@ type RepositoryNotRegisteredError struct {
 }
 
 func (RepositoryNotRegisteredError) Error() string {
-	return "Plugin repository {{.Name}} not found.\nUse 'cf list-plugin-repos' to list registered repos."
+	return "Plugin repository {{.Name}} not found.\nUse 'dash list-plugin-repos' to list registered repos."
 }
 
 func (e RepositoryNotRegisteredError) Translate(translate func(string, ...interface{}) string) string {

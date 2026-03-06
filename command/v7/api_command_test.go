@@ -177,7 +177,7 @@ API version:    100.200.300`,
 			It("informs the user that the API endpoint is not set through a tip", func() {
 				Expect(err).ToNot(HaveOccurred())
 
-				Expect(testUI.Out).To(Say("No API endpoint set. Use 'cf api' to set an endpoint"))
+				Expect(testUI.Out).To(Say("No API endpoint set. Use 'dash api' to set an endpoint"))
 			})
 		})
 

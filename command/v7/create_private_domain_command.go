@@ -53,7 +53,7 @@ func (cmd CreatePrivateDomainCommand) Execute(args []string) error {
 
 	cmd.UI.DisplayOK()
 
-	cmd.UI.DisplayText("TIP: Domain '{{.Domain}}' is a private domain. Run 'cf share-private-domain' to share this domain with a different org.",
+	cmd.UI.DisplayText("TIP: Domain '{{.Domain}}' is a private domain. Run 'dash share-private-domain' to share this domain with a different org.",
 		map[string]interface{}{
 			"Domain": domain,
 		})

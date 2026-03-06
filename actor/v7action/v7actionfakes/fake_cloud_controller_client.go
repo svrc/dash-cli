@@ -303,25 +303,25 @@ type FakeCloudControllerClient struct {
 		result2 ccv3.Warnings
 		result3 error
 	}
-	CreateRouteStub        func(resources.Route) (resources.Route, ccv3.Warnings, error)
+	CreateRouteStub        func(resources.LocalRoute) (resources.LocalRoute, ccv3.Warnings, error)
 	createRouteMutex       sync.RWMutex
 	createRouteArgsForCall []struct {
-		arg1 resources.Route
+		arg1 resources.LocalRoute
 	}
 	createRouteReturns struct {
-		result1 resources.Route
+		result1 resources.LocalRoute
 		result2 ccv3.Warnings
 		result3 error
 	}
 	createRouteReturnsOnCall map[int]struct {
-		result1 resources.Route
+		result1 resources.LocalRoute
 		result2 ccv3.Warnings
 		result3 error
 	}
-	CreateRouteBindingStub        func(resources.RouteBinding) (ccv3.JobURL, ccv3.Warnings, error)
+	CreateRouteBindingStub        func(resources.LocalRouteBinding) (ccv3.JobURL, ccv3.Warnings, error)
 	createRouteBindingMutex       sync.RWMutex
 	createRouteBindingArgsForCall []struct {
-		arg1 resources.RouteBinding
+		arg1 resources.LocalRouteBinding
 	}
 	createRouteBindingReturns struct {
 		result1 ccv3.JobURL
@@ -905,18 +905,18 @@ type FakeCloudControllerClient struct {
 		result2 ccv3.Warnings
 		result3 error
 	}
-	GetApplicationRoutesStub        func(string) ([]resources.Route, ccv3.Warnings, error)
+	GetApplicationRoutesStub        func(string) ([]resources.LocalRoute, ccv3.Warnings, error)
 	getApplicationRoutesMutex       sync.RWMutex
 	getApplicationRoutesArgsForCall []struct {
 		arg1 string
 	}
 	getApplicationRoutesReturns struct {
-		result1 []resources.Route
+		result1 []resources.LocalRoute
 		result2 ccv3.Warnings
 		result3 error
 	}
 	getApplicationRoutesReturnsOnCall map[int]struct {
-		result1 []resources.Route
+		result1 []resources.LocalRoute
 		result2 ccv3.Warnings
 		result3 error
 	}
@@ -1463,50 +1463,50 @@ type FakeCloudControllerClient struct {
 		result2 ccv3.Warnings
 		result3 error
 	}
-	GetRouteBindingsStub        func(...ccv3.Query) ([]resources.RouteBinding, ccv3.IncludedResources, ccv3.Warnings, error)
+	GetRouteBindingsStub        func(...ccv3.Query) ([]resources.LocalRouteBinding, ccv3.IncludedResources, ccv3.Warnings, error)
 	getRouteBindingsMutex       sync.RWMutex
 	getRouteBindingsArgsForCall []struct {
 		arg1 []ccv3.Query
 	}
 	getRouteBindingsReturns struct {
-		result1 []resources.RouteBinding
+		result1 []resources.LocalRouteBinding
 		result2 ccv3.IncludedResources
 		result3 ccv3.Warnings
 		result4 error
 	}
 	getRouteBindingsReturnsOnCall map[int]struct {
-		result1 []resources.RouteBinding
+		result1 []resources.LocalRouteBinding
 		result2 ccv3.IncludedResources
 		result3 ccv3.Warnings
 		result4 error
 	}
-	GetRouteDestinationsStub        func(string) ([]resources.RouteDestination, ccv3.Warnings, error)
+	GetRouteDestinationsStub        func(string) ([]resources.LocalRouteDestination, ccv3.Warnings, error)
 	getRouteDestinationsMutex       sync.RWMutex
 	getRouteDestinationsArgsForCall []struct {
 		arg1 string
 	}
 	getRouteDestinationsReturns struct {
-		result1 []resources.RouteDestination
+		result1 []resources.LocalRouteDestination
 		result2 ccv3.Warnings
 		result3 error
 	}
 	getRouteDestinationsReturnsOnCall map[int]struct {
-		result1 []resources.RouteDestination
+		result1 []resources.LocalRouteDestination
 		result2 ccv3.Warnings
 		result3 error
 	}
-	GetRoutesStub        func(...ccv3.Query) ([]resources.Route, ccv3.Warnings, error)
+	GetRoutesStub        func(...ccv3.Query) ([]resources.LocalRoute, ccv3.Warnings, error)
 	getRoutesMutex       sync.RWMutex
 	getRoutesArgsForCall []struct {
 		arg1 []ccv3.Query
 	}
 	getRoutesReturns struct {
-		result1 []resources.Route
+		result1 []resources.LocalRoute
 		result2 ccv3.Warnings
 		result3 error
 	}
 	getRoutesReturnsOnCall map[int]struct {
-		result1 []resources.Route
+		result1 []resources.LocalRoute
 		result2 ccv3.Warnings
 		result3 error
 	}
@@ -2541,19 +2541,19 @@ type FakeCloudControllerClient struct {
 		result2 ccv3.Warnings
 		result3 error
 	}
-	UpdateRouteStub        func(string, map[string]*string) (resources.Route, ccv3.Warnings, error)
+	UpdateRouteStub        func(string, map[string]*string) (resources.LocalRoute, ccv3.Warnings, error)
 	updateRouteMutex       sync.RWMutex
 	updateRouteArgsForCall []struct {
 		arg1 string
 		arg2 map[string]*string
 	}
 	updateRouteReturns struct {
-		result1 resources.Route
+		result1 resources.LocalRoute
 		result2 ccv3.Warnings
 		result3 error
 	}
 	updateRouteReturnsOnCall map[int]struct {
-		result1 resources.Route
+		result1 resources.LocalRoute
 		result2 ccv3.Warnings
 		result3 error
 	}
@@ -4120,11 +4120,11 @@ func (fake *FakeCloudControllerClient) CreateRoleReturnsOnCall(i int, result1 re
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) CreateRoute(arg1 resources.Route) (resources.Route, ccv3.Warnings, error) {
+func (fake *FakeCloudControllerClient) CreateRoute(arg1 resources.LocalRoute) (resources.LocalRoute, ccv3.Warnings, error) {
 	fake.createRouteMutex.Lock()
 	ret, specificReturn := fake.createRouteReturnsOnCall[len(fake.createRouteArgsForCall)]
 	fake.createRouteArgsForCall = append(fake.createRouteArgsForCall, struct {
-		arg1 resources.Route
+		arg1 resources.LocalRoute
 	}{arg1})
 	stub := fake.CreateRouteStub
 	fakeReturns := fake.createRouteReturns
@@ -4145,53 +4145,53 @@ func (fake *FakeCloudControllerClient) CreateRouteCallCount() int {
 	return len(fake.createRouteArgsForCall)
 }
 
-func (fake *FakeCloudControllerClient) CreateRouteCalls(stub func(resources.Route) (resources.Route, ccv3.Warnings, error)) {
+func (fake *FakeCloudControllerClient) CreateRouteCalls(stub func(resources.LocalRoute) (resources.LocalRoute, ccv3.Warnings, error)) {
 	fake.createRouteMutex.Lock()
 	defer fake.createRouteMutex.Unlock()
 	fake.CreateRouteStub = stub
 }
 
-func (fake *FakeCloudControllerClient) CreateRouteArgsForCall(i int) resources.Route {
+func (fake *FakeCloudControllerClient) CreateRouteArgsForCall(i int) resources.LocalRoute {
 	fake.createRouteMutex.RLock()
 	defer fake.createRouteMutex.RUnlock()
 	argsForCall := fake.createRouteArgsForCall[i]
 	return argsForCall.arg1
 }
 
-func (fake *FakeCloudControllerClient) CreateRouteReturns(result1 resources.Route, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) CreateRouteReturns(result1 resources.LocalRoute, result2 ccv3.Warnings, result3 error) {
 	fake.createRouteMutex.Lock()
 	defer fake.createRouteMutex.Unlock()
 	fake.CreateRouteStub = nil
 	fake.createRouteReturns = struct {
-		result1 resources.Route
+		result1 resources.LocalRoute
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) CreateRouteReturnsOnCall(i int, result1 resources.Route, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) CreateRouteReturnsOnCall(i int, result1 resources.LocalRoute, result2 ccv3.Warnings, result3 error) {
 	fake.createRouteMutex.Lock()
 	defer fake.createRouteMutex.Unlock()
 	fake.CreateRouteStub = nil
 	if fake.createRouteReturnsOnCall == nil {
 		fake.createRouteReturnsOnCall = make(map[int]struct {
-			result1 resources.Route
+			result1 resources.LocalRoute
 			result2 ccv3.Warnings
 			result3 error
 		})
 	}
 	fake.createRouteReturnsOnCall[i] = struct {
-		result1 resources.Route
+		result1 resources.LocalRoute
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) CreateRouteBinding(arg1 resources.RouteBinding) (ccv3.JobURL, ccv3.Warnings, error) {
+func (fake *FakeCloudControllerClient) CreateRouteBinding(arg1 resources.LocalRouteBinding) (ccv3.JobURL, ccv3.Warnings, error) {
 	fake.createRouteBindingMutex.Lock()
 	ret, specificReturn := fake.createRouteBindingReturnsOnCall[len(fake.createRouteBindingArgsForCall)]
 	fake.createRouteBindingArgsForCall = append(fake.createRouteBindingArgsForCall, struct {
-		arg1 resources.RouteBinding
+		arg1 resources.LocalRouteBinding
 	}{arg1})
 	stub := fake.CreateRouteBindingStub
 	fakeReturns := fake.createRouteBindingReturns
@@ -4212,13 +4212,13 @@ func (fake *FakeCloudControllerClient) CreateRouteBindingCallCount() int {
 	return len(fake.createRouteBindingArgsForCall)
 }
 
-func (fake *FakeCloudControllerClient) CreateRouteBindingCalls(stub func(resources.RouteBinding) (ccv3.JobURL, ccv3.Warnings, error)) {
+func (fake *FakeCloudControllerClient) CreateRouteBindingCalls(stub func(resources.LocalRouteBinding) (ccv3.JobURL, ccv3.Warnings, error)) {
 	fake.createRouteBindingMutex.Lock()
 	defer fake.createRouteBindingMutex.Unlock()
 	fake.CreateRouteBindingStub = stub
 }
 
-func (fake *FakeCloudControllerClient) CreateRouteBindingArgsForCall(i int) resources.RouteBinding {
+func (fake *FakeCloudControllerClient) CreateRouteBindingArgsForCall(i int) resources.LocalRouteBinding {
 	fake.createRouteBindingMutex.RLock()
 	defer fake.createRouteBindingMutex.RUnlock()
 	argsForCall := fake.createRouteBindingArgsForCall[i]
@@ -6803,7 +6803,7 @@ func (fake *FakeCloudControllerClient) GetApplicationRevisionsDeployedReturnsOnC
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) GetApplicationRoutes(arg1 string) ([]resources.Route, ccv3.Warnings, error) {
+func (fake *FakeCloudControllerClient) GetApplicationRoutes(arg1 string) ([]resources.LocalRoute, ccv3.Warnings, error) {
 	fake.getApplicationRoutesMutex.Lock()
 	ret, specificReturn := fake.getApplicationRoutesReturnsOnCall[len(fake.getApplicationRoutesArgsForCall)]
 	fake.getApplicationRoutesArgsForCall = append(fake.getApplicationRoutesArgsForCall, struct {
@@ -6828,7 +6828,7 @@ func (fake *FakeCloudControllerClient) GetApplicationRoutesCallCount() int {
 	return len(fake.getApplicationRoutesArgsForCall)
 }
 
-func (fake *FakeCloudControllerClient) GetApplicationRoutesCalls(stub func(string) ([]resources.Route, ccv3.Warnings, error)) {
+func (fake *FakeCloudControllerClient) GetApplicationRoutesCalls(stub func(string) ([]resources.LocalRoute, ccv3.Warnings, error)) {
 	fake.getApplicationRoutesMutex.Lock()
 	defer fake.getApplicationRoutesMutex.Unlock()
 	fake.GetApplicationRoutesStub = stub
@@ -6841,30 +6841,30 @@ func (fake *FakeCloudControllerClient) GetApplicationRoutesArgsForCall(i int) st
 	return argsForCall.arg1
 }
 
-func (fake *FakeCloudControllerClient) GetApplicationRoutesReturns(result1 []resources.Route, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) GetApplicationRoutesReturns(result1 []resources.LocalRoute, result2 ccv3.Warnings, result3 error) {
 	fake.getApplicationRoutesMutex.Lock()
 	defer fake.getApplicationRoutesMutex.Unlock()
 	fake.GetApplicationRoutesStub = nil
 	fake.getApplicationRoutesReturns = struct {
-		result1 []resources.Route
+		result1 []resources.LocalRoute
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) GetApplicationRoutesReturnsOnCall(i int, result1 []resources.Route, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) GetApplicationRoutesReturnsOnCall(i int, result1 []resources.LocalRoute, result2 ccv3.Warnings, result3 error) {
 	fake.getApplicationRoutesMutex.Lock()
 	defer fake.getApplicationRoutesMutex.Unlock()
 	fake.GetApplicationRoutesStub = nil
 	if fake.getApplicationRoutesReturnsOnCall == nil {
 		fake.getApplicationRoutesReturnsOnCall = make(map[int]struct {
-			result1 []resources.Route
+			result1 []resources.LocalRoute
 			result2 ccv3.Warnings
 			result3 error
 		})
 	}
 	fake.getApplicationRoutesReturnsOnCall[i] = struct {
-		result1 []resources.Route
+		result1 []resources.LocalRoute
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
@@ -9265,7 +9265,7 @@ func (fake *FakeCloudControllerClient) GetRootReturnsOnCall(i int, result1 ccv3.
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) GetRouteBindings(arg1 ...ccv3.Query) ([]resources.RouteBinding, ccv3.IncludedResources, ccv3.Warnings, error) {
+func (fake *FakeCloudControllerClient) GetRouteBindings(arg1 ...ccv3.Query) ([]resources.LocalRouteBinding, ccv3.IncludedResources, ccv3.Warnings, error) {
 	fake.getRouteBindingsMutex.Lock()
 	ret, specificReturn := fake.getRouteBindingsReturnsOnCall[len(fake.getRouteBindingsArgsForCall)]
 	fake.getRouteBindingsArgsForCall = append(fake.getRouteBindingsArgsForCall, struct {
@@ -9290,7 +9290,7 @@ func (fake *FakeCloudControllerClient) GetRouteBindingsCallCount() int {
 	return len(fake.getRouteBindingsArgsForCall)
 }
 
-func (fake *FakeCloudControllerClient) GetRouteBindingsCalls(stub func(...ccv3.Query) ([]resources.RouteBinding, ccv3.IncludedResources, ccv3.Warnings, error)) {
+func (fake *FakeCloudControllerClient) GetRouteBindingsCalls(stub func(...ccv3.Query) ([]resources.LocalRouteBinding, ccv3.IncludedResources, ccv3.Warnings, error)) {
 	fake.getRouteBindingsMutex.Lock()
 	defer fake.getRouteBindingsMutex.Unlock()
 	fake.GetRouteBindingsStub = stub
@@ -9303,39 +9303,39 @@ func (fake *FakeCloudControllerClient) GetRouteBindingsArgsForCall(i int) []ccv3
 	return argsForCall.arg1
 }
 
-func (fake *FakeCloudControllerClient) GetRouteBindingsReturns(result1 []resources.RouteBinding, result2 ccv3.IncludedResources, result3 ccv3.Warnings, result4 error) {
+func (fake *FakeCloudControllerClient) GetRouteBindingsReturns(result1 []resources.LocalRouteBinding, result2 ccv3.IncludedResources, result3 ccv3.Warnings, result4 error) {
 	fake.getRouteBindingsMutex.Lock()
 	defer fake.getRouteBindingsMutex.Unlock()
 	fake.GetRouteBindingsStub = nil
 	fake.getRouteBindingsReturns = struct {
-		result1 []resources.RouteBinding
+		result1 []resources.LocalRouteBinding
 		result2 ccv3.IncludedResources
 		result3 ccv3.Warnings
 		result4 error
 	}{result1, result2, result3, result4}
 }
 
-func (fake *FakeCloudControllerClient) GetRouteBindingsReturnsOnCall(i int, result1 []resources.RouteBinding, result2 ccv3.IncludedResources, result3 ccv3.Warnings, result4 error) {
+func (fake *FakeCloudControllerClient) GetRouteBindingsReturnsOnCall(i int, result1 []resources.LocalRouteBinding, result2 ccv3.IncludedResources, result3 ccv3.Warnings, result4 error) {
 	fake.getRouteBindingsMutex.Lock()
 	defer fake.getRouteBindingsMutex.Unlock()
 	fake.GetRouteBindingsStub = nil
 	if fake.getRouteBindingsReturnsOnCall == nil {
 		fake.getRouteBindingsReturnsOnCall = make(map[int]struct {
-			result1 []resources.RouteBinding
+			result1 []resources.LocalRouteBinding
 			result2 ccv3.IncludedResources
 			result3 ccv3.Warnings
 			result4 error
 		})
 	}
 	fake.getRouteBindingsReturnsOnCall[i] = struct {
-		result1 []resources.RouteBinding
+		result1 []resources.LocalRouteBinding
 		result2 ccv3.IncludedResources
 		result3 ccv3.Warnings
 		result4 error
 	}{result1, result2, result3, result4}
 }
 
-func (fake *FakeCloudControllerClient) GetRouteDestinations(arg1 string) ([]resources.RouteDestination, ccv3.Warnings, error) {
+func (fake *FakeCloudControllerClient) GetRouteDestinations(arg1 string) ([]resources.LocalRouteDestination, ccv3.Warnings, error) {
 	fake.getRouteDestinationsMutex.Lock()
 	ret, specificReturn := fake.getRouteDestinationsReturnsOnCall[len(fake.getRouteDestinationsArgsForCall)]
 	fake.getRouteDestinationsArgsForCall = append(fake.getRouteDestinationsArgsForCall, struct {
@@ -9360,7 +9360,7 @@ func (fake *FakeCloudControllerClient) GetRouteDestinationsCallCount() int {
 	return len(fake.getRouteDestinationsArgsForCall)
 }
 
-func (fake *FakeCloudControllerClient) GetRouteDestinationsCalls(stub func(string) ([]resources.RouteDestination, ccv3.Warnings, error)) {
+func (fake *FakeCloudControllerClient) GetRouteDestinationsCalls(stub func(string) ([]resources.LocalRouteDestination, ccv3.Warnings, error)) {
 	fake.getRouteDestinationsMutex.Lock()
 	defer fake.getRouteDestinationsMutex.Unlock()
 	fake.GetRouteDestinationsStub = stub
@@ -9373,36 +9373,36 @@ func (fake *FakeCloudControllerClient) GetRouteDestinationsArgsForCall(i int) st
 	return argsForCall.arg1
 }
 
-func (fake *FakeCloudControllerClient) GetRouteDestinationsReturns(result1 []resources.RouteDestination, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) GetRouteDestinationsReturns(result1 []resources.LocalRouteDestination, result2 ccv3.Warnings, result3 error) {
 	fake.getRouteDestinationsMutex.Lock()
 	defer fake.getRouteDestinationsMutex.Unlock()
 	fake.GetRouteDestinationsStub = nil
 	fake.getRouteDestinationsReturns = struct {
-		result1 []resources.RouteDestination
+		result1 []resources.LocalRouteDestination
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) GetRouteDestinationsReturnsOnCall(i int, result1 []resources.RouteDestination, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) GetRouteDestinationsReturnsOnCall(i int, result1 []resources.LocalRouteDestination, result2 ccv3.Warnings, result3 error) {
 	fake.getRouteDestinationsMutex.Lock()
 	defer fake.getRouteDestinationsMutex.Unlock()
 	fake.GetRouteDestinationsStub = nil
 	if fake.getRouteDestinationsReturnsOnCall == nil {
 		fake.getRouteDestinationsReturnsOnCall = make(map[int]struct {
-			result1 []resources.RouteDestination
+			result1 []resources.LocalRouteDestination
 			result2 ccv3.Warnings
 			result3 error
 		})
 	}
 	fake.getRouteDestinationsReturnsOnCall[i] = struct {
-		result1 []resources.RouteDestination
+		result1 []resources.LocalRouteDestination
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) GetRoutes(arg1 ...ccv3.Query) ([]resources.Route, ccv3.Warnings, error) {
+func (fake *FakeCloudControllerClient) GetRoutes(arg1 ...ccv3.Query) ([]resources.LocalRoute, ccv3.Warnings, error) {
 	fake.getRoutesMutex.Lock()
 	ret, specificReturn := fake.getRoutesReturnsOnCall[len(fake.getRoutesArgsForCall)]
 	fake.getRoutesArgsForCall = append(fake.getRoutesArgsForCall, struct {
@@ -9427,7 +9427,7 @@ func (fake *FakeCloudControllerClient) GetRoutesCallCount() int {
 	return len(fake.getRoutesArgsForCall)
 }
 
-func (fake *FakeCloudControllerClient) GetRoutesCalls(stub func(...ccv3.Query) ([]resources.Route, ccv3.Warnings, error)) {
+func (fake *FakeCloudControllerClient) GetRoutesCalls(stub func(...ccv3.Query) ([]resources.LocalRoute, ccv3.Warnings, error)) {
 	fake.getRoutesMutex.Lock()
 	defer fake.getRoutesMutex.Unlock()
 	fake.GetRoutesStub = stub
@@ -9440,30 +9440,30 @@ func (fake *FakeCloudControllerClient) GetRoutesArgsForCall(i int) []ccv3.Query 
 	return argsForCall.arg1
 }
 
-func (fake *FakeCloudControllerClient) GetRoutesReturns(result1 []resources.Route, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) GetRoutesReturns(result1 []resources.LocalRoute, result2 ccv3.Warnings, result3 error) {
 	fake.getRoutesMutex.Lock()
 	defer fake.getRoutesMutex.Unlock()
 	fake.GetRoutesStub = nil
 	fake.getRoutesReturns = struct {
-		result1 []resources.Route
+		result1 []resources.LocalRoute
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) GetRoutesReturnsOnCall(i int, result1 []resources.Route, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) GetRoutesReturnsOnCall(i int, result1 []resources.LocalRoute, result2 ccv3.Warnings, result3 error) {
 	fake.getRoutesMutex.Lock()
 	defer fake.getRoutesMutex.Unlock()
 	fake.GetRoutesStub = nil
 	if fake.getRoutesReturnsOnCall == nil {
 		fake.getRoutesReturnsOnCall = make(map[int]struct {
-			result1 []resources.Route
+			result1 []resources.LocalRoute
 			result2 ccv3.Warnings
 			result3 error
 		})
 	}
 	fake.getRoutesReturnsOnCall[i] = struct {
-		result1 []resources.Route
+		result1 []resources.LocalRoute
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
@@ -14066,7 +14066,7 @@ func (fake *FakeCloudControllerClient) UpdateResourceMetadataReturnsOnCall(i int
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) UpdateRoute(arg1 string, arg2 map[string]*string) (resources.Route, ccv3.Warnings, error) {
+func (fake *FakeCloudControllerClient) UpdateRoute(arg1 string, arg2 map[string]*string) (resources.LocalRoute, ccv3.Warnings, error) {
 	fake.updateRouteMutex.Lock()
 	ret, specificReturn := fake.updateRouteReturnsOnCall[len(fake.updateRouteArgsForCall)]
 	fake.updateRouteArgsForCall = append(fake.updateRouteArgsForCall, struct {
@@ -14092,7 +14092,7 @@ func (fake *FakeCloudControllerClient) UpdateRouteCallCount() int {
 	return len(fake.updateRouteArgsForCall)
 }
 
-func (fake *FakeCloudControllerClient) UpdateRouteCalls(stub func(string, map[string]*string) (resources.Route, ccv3.Warnings, error)) {
+func (fake *FakeCloudControllerClient) UpdateRouteCalls(stub func(string, map[string]*string) (resources.LocalRoute, ccv3.Warnings, error)) {
 	fake.updateRouteMutex.Lock()
 	defer fake.updateRouteMutex.Unlock()
 	fake.UpdateRouteStub = stub
@@ -14105,30 +14105,30 @@ func (fake *FakeCloudControllerClient) UpdateRouteArgsForCall(i int) (string, ma
 	return argsForCall.arg1, argsForCall.arg2
 }
 
-func (fake *FakeCloudControllerClient) UpdateRouteReturns(result1 resources.Route, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) UpdateRouteReturns(result1 resources.LocalRoute, result2 ccv3.Warnings, result3 error) {
 	fake.updateRouteMutex.Lock()
 	defer fake.updateRouteMutex.Unlock()
 	fake.UpdateRouteStub = nil
 	fake.updateRouteReturns = struct {
-		result1 resources.Route
+		result1 resources.LocalRoute
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeCloudControllerClient) UpdateRouteReturnsOnCall(i int, result1 resources.Route, result2 ccv3.Warnings, result3 error) {
+func (fake *FakeCloudControllerClient) UpdateRouteReturnsOnCall(i int, result1 resources.LocalRoute, result2 ccv3.Warnings, result3 error) {
 	fake.updateRouteMutex.Lock()
 	defer fake.updateRouteMutex.Unlock()
 	fake.UpdateRouteStub = nil
 	if fake.updateRouteReturnsOnCall == nil {
 		fake.updateRouteReturnsOnCall = make(map[int]struct {
-			result1 resources.Route
+			result1 resources.LocalRoute
 			result2 ccv3.Warnings
 			result3 error
 		})
 	}
 	fake.updateRouteReturnsOnCall[i] = struct {
-		result1 resources.Route
+		result1 resources.LocalRoute
 		result2 ccv3.Warnings
 		result3 error
 	}{result1, result2, result3}

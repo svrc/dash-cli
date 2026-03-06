@@ -19,7 +19,7 @@ import (
 
 var _ = Describe("unbind-route-service Command", func() {
 	var (
-		cmd             v7.UnbindRouteServiceCommand
+		cmd             v7.UnbindLocalRouteServiceCommand
 		input           *Buffer
 		testUI          *ui.UI
 		fakeConfig      *commandfakes.FakeConfig
@@ -46,7 +46,7 @@ var _ = Describe("unbind-route-service Command", func() {
 		fakeSharedActor = new(commandfakes.FakeSharedActor)
 		fakeActor = new(v7fakes.FakeActor)
 
-		cmd = v7.UnbindRouteServiceCommand{
+		cmd = v7.UnbindLocalRouteServiceCommand{
 			BaseCommand: v7.BaseCommand{
 				UI:          testUI,
 				Config:      fakeConfig,
@@ -93,7 +93,7 @@ var _ = Describe("unbind-route-service Command", func() {
 
 	It("delegates to the actor", func() {
 		Expect(fakeActor.DeleteRouteBindingCallCount()).To(Equal(1))
-		Expect(fakeActor.DeleteRouteBindingArgsForCall(0)).To(Equal(v7action.DeleteRouteBindingParams{
+		Expect(fakeActor.DeleteRouteBindingArgsForCall(0)).To(Equal(v7action.DeleteLocalRouteBindingParams{
 			SpaceGUID:           fakeSpaceGUID,
 			ServiceInstanceName: fakeServiceInstanceName,
 			DomainName:          fakeDomainName,
@@ -107,14 +107,14 @@ var _ = Describe("unbind-route-service Command", func() {
 			fakeActor.DeleteRouteBindingReturns(
 				nil,
 				v7action.Warnings{"fake warning"},
-				actionerror.RouteBindingNotFoundError{},
+				actionerror.LocalRouteBindingNotFoundError{},
 			)
 		})
 
 		It("prints a message and warnings", func() {
 			Expect(testUI.Out).To(SatisfyAll(
 				Say(
-					`Route %s.%s/%s was not bound to service instance %s\.\n`,
+					`Local route %s.%s/%s was not bound to service instance %s\.\n`,
 					fakeHostname,
 					fakeDomainName,
 					fakePath,

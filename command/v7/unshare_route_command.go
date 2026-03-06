@@ -5,32 +5,32 @@ import (
 	"code.dash.sh/cli/v9/command/flag"
 )
 
-type UnshareRouteCommand struct {
+type UnshareLocalRouteCommand struct {
 	BaseCommand
 
 	RequireArgs      flag.Domain      `positional-args:"yes"`
-	Hostname         string           `long:"hostname" short:"n" description:"Hostname for the HTTP route (required for shared domains)"`
-	Path             flag.V7RoutePath `long:"path" description:"Path for the HTTP route"`
+	Hostname         string           `long:"hostname" short:"n" description:"Hostname for the HTTP local route (required for shared domains)"`
+	Path             flag.V7RoutePath `long:"path" description:"Path for the HTTP local route"`
 	DestinationOrg   string           `short:"o" description:"The org of the destination space (Default: targeted org)"`
 	DestinationSpace string           `short:"s" description:"The space to be unshared (Default: targeted space)"`
 
-	relatedCommands interface{} `related_commands:" share-route, delete-route, map-route, unmap-route, routes"`
+	relatedCommands interface{} `related_commands:"share-local-route, delete-local-route, map-local-route, unmap-local-route, local-routes"`
 }
 
-func (cmd UnshareRouteCommand) Usage() string {
+func (cmd UnshareLocalRouteCommand) Usage() string {
 	return `
-Unshare an existing route from a space:
-	CF_NAME unshare-route DOMAIN [--hostname HOSTNAME] [--path PATH] -s OTHER_SPACE [-o OTHER_ORG]`
+Unshare an existing local route from a space:
+	CF_NAME unshare-local-route DOMAIN [--hostname HOSTNAME] [--path PATH] -s OTHER_SPACE [-o OTHER_ORG]`
 }
 
-func (cmd UnshareRouteCommand) Examples() string {
+func (cmd UnshareLocalRouteCommand) Examples() string {
 	return `
-CF_NAME unshare-route example.com --hostname myHost --path foo -s TargetSpace -o TargetOrg        # myhost.example.com/foo
-CF_NAME unshare-route example.com --hostname myHost -s TargetSpace                                # myhost.example.com
-CF_NAME unshare-route example.com --hostname myHost -s TargetSpace -o TargetOrg                   # myhost.example.com`
+CF_NAME unshare-local-route example.com --hostname myHost --path foo -s TargetSpace -o TargetOrg        # myhost.example.com/foo
+CF_NAME unshare-local-route example.com --hostname myHost -s TargetSpace                                # myhost.example.com
+CF_NAME unshare-local-route example.com --hostname myHost -s TargetSpace -o TargetOrg                   # myhost.example.com`
 }
 
-func (cmd UnshareRouteCommand) Execute(args []string) error {
+func (cmd UnshareLocalRouteCommand) Execute(args []string) error {
 	err := cmd.SharedActor.CheckTarget(true, true)
 	if err != nil {
 		return err
@@ -48,11 +48,11 @@ func (cmd UnshareRouteCommand) Execute(args []string) error {
 	}
 
 	path := cmd.Path.Path
-	route, warnings, err := cmd.Actor.GetRouteByAttributes(domain, cmd.Hostname, path, 0)
+	route, warnings, err := cmd.Actor.GetLocalRouteByAttributes(domain, cmd.Hostname, path, 0)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
-		if _, ok := err.(actionerror.RouteNotFoundError); ok {
-			cmd.UI.DisplayText("Can not unshare route:")
+		if _, ok := err.(actionerror.LocalRouteNotFoundError); ok {
+			cmd.UI.DisplayText("Can not unshare local route:")
 			return err
 		}
 	}
@@ -68,7 +68,7 @@ func (cmd UnshareRouteCommand) Execute(args []string) error {
 
 	if err != nil {
 		if _, ok := err.(actionerror.OrganizationNotFoundError); ok {
-			cmd.UI.DisplayText("Can not unshare route:")
+			cmd.UI.DisplayText("Can not unshare local route:")
 			return err
 		}
 	}
@@ -77,19 +77,19 @@ func (cmd UnshareRouteCommand) Execute(args []string) error {
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		if _, ok := err.(actionerror.SpaceNotFoundError); ok {
-			cmd.UI.DisplayText("Can not unshare route:")
+			cmd.UI.DisplayText("Can not unshare local route:")
 			return err
 		}
 	}
 
 	url := desiredURL(domain.Name, cmd.Hostname, path, 0)
-	cmd.UI.DisplayTextWithFlavor("Unsharing route {{.URL}} from space {{.DestinationSpace}} as {{.User}}",
+	cmd.UI.DisplayTextWithFlavor("Unsharing local route {{.URL}} from space {{.DestinationSpace}} as {{.User}}",
 		map[string]interface{}{
 			"URL":              url,
 			"DestinationSpace": cmd.DestinationSpace,
 			"User":             user.Name,
 		})
-	warnings, err = cmd.Actor.UnshareRoute(
+	warnings, err = cmd.Actor.UnshareLocalRoute(
 		route.GUID,
 		targetedSpace.GUID,
 	)

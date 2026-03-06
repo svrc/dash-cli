@@ -11,7 +11,7 @@ type AgentsCommand struct {
 	BaseCommand
 
 	usage           interface{} `usage:"CF_NAME agents [--labels SELECTOR]\n\nEXAMPLES:\n   CF_NAME agents\n   CF_NAME agents --labels 'environment in (production,staging),tier in (backend)'\n   CF_NAME agents --labels 'env=dev,!chargeback-code,tier in (backend,worker)'"`
-	relatedCommands interface{} `related_commands:"events, logs, map-route, push, scale, start, stop, restart"`
+	relatedCommands interface{} `related_commands:"events, logs, map-local-route, push, scale, start, stop, restart"`
 
 	Labels    string `long:"labels" description:"Selector to filter agents by labels"`
 	OmitStats bool   `long:"no-stats" description:"Do not retrieve process stats"`
@@ -76,7 +76,7 @@ func (cmd AgentsCommand) Execute(args []string) error {
 	return nil
 }
 
-func getURLs(routes []resources.Route) string {
+func getURLs(routes []resources.LocalRoute) string {
 	var routeURLs []string
 	for _, route := range routes {
 		routeURLs = append(routeURLs, route.URL)

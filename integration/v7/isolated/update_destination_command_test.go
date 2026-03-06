@@ -36,8 +36,8 @@ var _ = Describe("update destination command", func() {
 			Eventually(session).Should(Say(`\n`))
 
 			Eventually(session).Should(Say(`OPTIONS:`))
-			Eventually(session).Should(Say(`--hostname, -n\s+Hostname for the HTTP route \(required for shared domains\)`))
-			Eventually(session).Should(Say(`--app-protocol\s+New Protocol for the route destination \(http1 or http2\). Only applied to HTTP routes`))
+			Eventually(session).Should(Say(`--hostname, -n\s+Hostname for the HTTP local route \(required for shared domains\)`))
+			Eventually(session).Should(Say(`--app-protocol\s+New Protocol for the local route destination \(http1 or http2\). Only applied to HTTP local routes`))
 			Eventually(session).Should(Say(`--path\s+Path for the HTTP route`))
 			Eventually(session).Should(Say(`\n`))
 
@@ -107,7 +107,7 @@ var _ = Describe("update destination command", func() {
 
 					It("updates the destination protocol to http2 ", func() {
 						session := helpers.CF("update-destination", appName, domainName, "--hostname", hostname, "--app-protocol", "http2")
-						Eventually(session).Should(Say(`Updating destination protocol from %s to %s for route %s.%s in org %s / space %s as %s...`, "http1", "http2", hostname, domainName, orgName, spaceName, userName))
+						Eventually(session).Should(Say(`Updating destination protocol from %s to %s for local route %s.%s in org %s / space %s as %s...`, "http1", "http2", hostname, domainName, orgName, spaceName, userName))
 						Eventually(session).Should(Say(`OK`))
 						Eventually(session).Should(Exit(0))
 					})
@@ -130,7 +130,7 @@ var _ = Describe("update destination command", func() {
 
 					It("updates the destination protocol to http1 ", func() {
 						session := helpers.CF("update-destination", appName, domainName, "--hostname", hostname, "--app-protocol", "http1")
-						Eventually(session).Should(Say(`Updating destination protocol from %s to %s for route %s.%s in org %s / space %s as %s...`, "http2", "http1", hostname, domainName, orgName, spaceName, userName))
+						Eventually(session).Should(Say(`Updating destination protocol from %s to %s for local route %s.%s in org %s / space %s as %s...`, "http2", "http1", hostname, domainName, orgName, spaceName, userName))
 						Eventually(session).Should(Say(`OK`))
 						Eventually(session).Should(Exit(0))
 					})
@@ -144,7 +144,7 @@ var _ = Describe("update destination command", func() {
 
 					It("sets the destination protocol to 'http1' when the app-protocol is not provided", func() {
 						session := helpers.CF("update-destination", appName, domainName, "--hostname", hostname)
-						Eventually(session).Should(Say(`Updating destination protocol from %s to %s for route %s.%s in org %s / space %s as %s...`, "http2", "http1", hostname, domainName, orgName, spaceName, userName))
+						Eventually(session).Should(Say(`Updating destination protocol from %s to %s for local route %s.%s in org %s / space %s as %s...`, "http2", "http1", hostname, domainName, orgName, spaceName, userName))
 						Eventually(session).Should(Say(`OK`))
 						Eventually(session).Should(Exit(0))
 					})

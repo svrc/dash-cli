@@ -14,14 +14,14 @@ type RouteDestinationApp struct {
 	}
 }
 
-type RouteDestination struct {
+type LocalRouteDestination struct {
 	GUID     string
 	App      RouteDestinationApp
 	Port     int
 	Protocol string
 }
 
-type Route struct {
+type LocalRoute struct {
 	GUID         string
 	SpaceGUID    string
 	DomainGUID   string
@@ -30,12 +30,12 @@ type Route struct {
 	Protocol     string
 	Port         int
 	URL          string
-	Destinations []RouteDestination
+	Destinations []LocalRouteDestination
 	Metadata     *Metadata
 	Options      map[string]*string
 }
 
-func (r Route) MarshalJSON() ([]byte, error) {
+func (r LocalRoute) MarshalJSON() ([]byte, error) {
 	type Data struct {
 		GUID string `json:"guid,omitempty"`
 	}
@@ -79,17 +79,17 @@ func (r Route) MarshalJSON() ([]byte, error) {
 	return json.Marshal(ccR)
 }
 
-func (r *Route) UnmarshalJSON(data []byte) error {
+func (r *LocalRoute) UnmarshalJSON(data []byte) error {
 	var alias struct {
-		GUID         string             `json:"guid,omitempty"`
-		Protocol     string             `json:"protocol,omitempty"`
-		Host         string             `json:"host,omitempty"`
-		Path         string             `json:"path,omitempty"`
-		Port         int                `json:"port,omitempty"`
-		URL          string             `json:"url,omitempty"`
-		Destinations []RouteDestination `json:"destinations,omitempty"`
-		Metadata     *Metadata          `json:"metadata,omitempty"`
-		Options      map[string]*string `json:"options,omitempty"`
+		GUID         string                  `json:"guid,omitempty"`
+		Protocol     string                  `json:"protocol,omitempty"`
+		Host         string                  `json:"host,omitempty"`
+		Path         string                  `json:"path,omitempty"`
+		Port         int                     `json:"port,omitempty"`
+		URL          string                  `json:"url,omitempty"`
+		Destinations []LocalRouteDestination `json:"destinations,omitempty"`
+		Metadata     *Metadata               `json:"metadata,omitempty"`
+		Options      map[string]*string      `json:"options,omitempty"`
 
 		Relationships struct {
 			Space struct {
@@ -125,7 +125,7 @@ func (r *Route) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (r *Route) FormattedOptions() string {
+func (r *LocalRoute) FormattedOptions() string {
 	var routeOpts = []string{}
 	formattedOptions := ""
 	if r.Options != nil && len(r.Options) > 0 {

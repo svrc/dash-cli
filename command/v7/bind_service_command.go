@@ -63,13 +63,13 @@ func (cmd BindServiceCommand) Execute(args []string) error {
 		return err
 	case completed:
 		cmd.UI.DisplayOK()
-		cmd.UI.DisplayText("TIP: Use 'cf restage {{.AgentName}}' to ensure your env variable changes take effect", cmd.names())
+		cmd.UI.DisplayText("TIP: Use 'dash restage {{.AgentName}}' to ensure your env variable changes take effect", cmd.names())
 		return nil
 	default:
 		cmd.UI.DisplayOK()
-		cmd.UI.DisplayText("Binding in progress. Use 'cf service {{.ServiceInstanceName}}' to check operation status.", cmd.names())
+		cmd.UI.DisplayText("Binding in progress. Use 'dash service {{.ServiceInstanceName}}' to check operation status.", cmd.names())
 		cmd.UI.DisplayNewline()
-		cmd.UI.DisplayText("TIP: Once this operation succeeds, use 'cf restage {{.AgentName}}' to ensure your env variable changes take effect", cmd.names())
+		cmd.UI.DisplayText("TIP: Once this operation succeeds, use 'dash restage {{.AgentName}}' to ensure your env variable changes take effect", cmd.names())
 		return nil
 	}
 }

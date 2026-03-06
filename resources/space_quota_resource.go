@@ -36,8 +36,8 @@ func (sq SpaceQuota) MarshalJSON() ([]byte, error) {
 	}
 
 	routeLimits := map[string]interface{}{}
-	if sq.Routes.TotalRoutes != nil {
-		routeLimits["total_routes"] = sq.Routes.TotalRoutes
+	if sq.Routes.TotalLocalRoutes != nil {
+		routeLimits["total_routes"] = sq.Routes.TotalLocalRoutes
 	}
 	if sq.Routes.TotalReservedPorts != nil {
 		routeLimits["total_reserved_ports"] = sq.Routes.TotalReservedPorts

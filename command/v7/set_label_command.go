@@ -71,9 +71,9 @@ func (cmd SetLabelCommand) Usage() string {
 
 func (cmd SetLabelCommand) Examples() string {
 	return `
-cf set-label agent dora env=production
-cf set-label org business pci=true public-facing=false
-cf set-label buildpack go_buildpack go=1.12 -s cflinuxfs4`
+dash set-label agent dora env=production
+dash set-label org business pci=true public-facing=false
+dash set-label buildpack go_buildpack go=1.12 -s cflinuxfs4`
 }
 
 func (cmd SetLabelCommand) Resources() string {

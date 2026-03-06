@@ -21,8 +21,8 @@ func (actor *Actor) GetOrganizationLabels(orgName string) (map[string]types.Null
 	return actor.extractLabels(resource.Metadata, warnings, err)
 }
 
-func (actor *Actor) GetRouteLabels(routeName string, spaceGUID string) (map[string]types.NullString, Warnings, error) {
-	resource, warnings, err := actor.GetRoute(routeName, spaceGUID)
+func (actor *Actor) GetLocalRouteLabels(routeName string, spaceGUID string) (map[string]types.NullString, Warnings, error) {
+	resource, warnings, err := actor.GetLocalRoute(routeName, spaceGUID)
 	return actor.extractLabels((*resources.Metadata)(resource.Metadata), warnings, err)
 }
 
@@ -105,8 +105,8 @@ func (actor *Actor) UpdateOrganizationLabelsByOrganizationName(orgName string, l
 	return actor.updateResourceMetadata("org", org.GUID, resources.Metadata{Labels: labels}, warnings)
 }
 
-func (actor *Actor) UpdateRouteLabels(routeName string, spaceGUID string, labels map[string]types.NullString) (Warnings, error) {
-	route, warnings, err := actor.GetRoute(routeName, spaceGUID)
+func (actor *Actor) UpdateLocalRouteLabels(routeName string, spaceGUID string, labels map[string]types.NullString) (Warnings, error) {
+	route, warnings, err := actor.GetLocalRoute(routeName, spaceGUID)
 	if err != nil {
 		return warnings, err
 	}

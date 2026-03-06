@@ -64,7 +64,7 @@ func (cmd UpgradeServiceCommand) Execute(args []string) error {
 	case complete:
 		cmd.UI.DisplayTextWithFlavor("Upgrade of service instance {{.ServiceInstanceName}} complete.", cmd.serviceInstanceName())
 	default:
-		cmd.UI.DisplayTextWithFlavor("Upgrade in progress. Use 'cf services' or 'cf service {{.ServiceInstanceName}}' to check operation status.", cmd.serviceInstanceName())
+		cmd.UI.DisplayTextWithFlavor("Upgrade in progress. Use 'dash services' or 'dash service {{.ServiceInstanceName}}' to check operation status.", cmd.serviceInstanceName())
 	}
 
 	cmd.UI.DisplayOK()

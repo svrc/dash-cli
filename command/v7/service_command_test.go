@@ -624,7 +624,7 @@ var _ = Describe("service command", func() {
 						Say(`There is an upgrade available for this service.\n`),
 						Say(`Upgrade description: really cool upgrade\n`),
 						Say(`with juicy bits\n`),
-						Say(`TIP: You can upgrade using 'cf upgrade-service %s'\n`, serviceInstanceName),
+						Say(`TIP: You can upgrade using 'dash upgrade-service %s'\n`, serviceInstanceName),
 					))
 				})
 			})

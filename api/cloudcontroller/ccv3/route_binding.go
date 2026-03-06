@@ -5,22 +5,22 @@ import (
 	"code.dash.sh/cli/v9/resources"
 )
 
-func (client *Client) CreateRouteBinding(binding resources.RouteBinding) (JobURL, Warnings, error) {
+func (client *Client) CreateRouteBinding(binding resources.LocalRouteBinding) (JobURL, Warnings, error) {
 	return client.MakeRequest(RequestParams{
 		RequestName: internal.PostRouteBindingRequest,
 		RequestBody: binding,
 	})
 }
 
-func (client *Client) GetRouteBindings(query ...Query) ([]resources.RouteBinding, IncludedResources, Warnings, error) {
-	var result []resources.RouteBinding
+func (client *Client) GetRouteBindings(query ...Query) ([]resources.LocalRouteBinding, IncludedResources, Warnings, error) {
+	var result []resources.LocalRouteBinding
 
 	included, warnings, err := client.MakeListRequest(RequestParams{
 		RequestName:  internal.GetRouteBindingsRequest,
 		Query:        query,
-		ResponseBody: resources.RouteBinding{},
+		ResponseBody: resources.LocalRouteBinding{},
 		AppendToList: func(item interface{}) error {
-			result = append(result, item.(resources.RouteBinding))
+			result = append(result, item.(resources.LocalRouteBinding))
 			return nil
 		},
 	})

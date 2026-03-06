@@ -91,24 +91,24 @@ type FakeConfig struct {
 	binaryVersionReturnsOnCall map[int]struct {
 		result1 string
 	}
-	CFPasswordStub        func() string
-	cFPasswordMutex       sync.RWMutex
-	cFPasswordArgsForCall []struct {
+	DASHPasswordStub        func() string
+	dASHPasswordMutex       sync.RWMutex
+	dASHPasswordArgsForCall []struct {
 	}
-	cFPasswordReturns struct {
+	dASHPasswordReturns struct {
 		result1 string
 	}
-	cFPasswordReturnsOnCall map[int]struct {
+	dASHPasswordReturnsOnCall map[int]struct {
 		result1 string
 	}
-	CFUsernameStub        func() string
-	cFUsernameMutex       sync.RWMutex
-	cFUsernameArgsForCall []struct {
+	DASHUsernameStub        func() string
+	dASHUsernameMutex       sync.RWMutex
+	dASHUsernameArgsForCall []struct {
 	}
-	cFUsernameReturns struct {
+	dASHUsernameReturns struct {
 		result1 string
 	}
-	cFUsernameReturnsOnCall map[int]struct {
+	dASHUsernameReturnsOnCall map[int]struct {
 		result1 string
 	}
 	CNBCredentialsStub        func() (map[string]interface{}, error)
@@ -1100,14 +1100,14 @@ func (fake *FakeConfig) BinaryVersionReturnsOnCall(i int, result1 string) {
 }
 
 func (fake *FakeConfig) DASHPassword() string {
-	fake.cFPasswordMutex.Lock()
-	ret, specificReturn := fake.cFPasswordReturnsOnCall[len(fake.cFPasswordArgsForCall)]
-	fake.cFPasswordArgsForCall = append(fake.cFPasswordArgsForCall, struct {
+	fake.dASHPasswordMutex.Lock()
+	ret, specificReturn := fake.dASHPasswordReturnsOnCall[len(fake.dASHPasswordArgsForCall)]
+	fake.dASHPasswordArgsForCall = append(fake.dASHPasswordArgsForCall, struct {
 	}{})
 	stub := fake.DASHPasswordStub
-	fakeReturns := fake.cFPasswordReturns
-	fake.recordInvocation("CFPassword", []interface{}{})
-	fake.cFPasswordMutex.Unlock()
+	fakeReturns := fake.dASHPasswordReturns
+	fake.recordInvocation("DASHPassword", []interface{}{})
+	fake.dASHPasswordMutex.Unlock()
 	if stub != nil {
 		return stub()
 	}
@@ -1117,50 +1117,50 @@ func (fake *FakeConfig) DASHPassword() string {
 	return fakeReturns.result1
 }
 
-func (fake *FakeConfig) CFPasswordCallCount() int {
-	fake.cFPasswordMutex.RLock()
-	defer fake.cFPasswordMutex.RUnlock()
-	return len(fake.cFPasswordArgsForCall)
+func (fake *FakeConfig) DASHPasswordCallCount() int {
+	fake.dASHPasswordMutex.RLock()
+	defer fake.dASHPasswordMutex.RUnlock()
+	return len(fake.dASHPasswordArgsForCall)
 }
 
-func (fake *FakeConfig) CFPasswordCalls(stub func() string) {
-	fake.cFPasswordMutex.Lock()
-	defer fake.cFPasswordMutex.Unlock()
+func (fake *FakeConfig) DASHPasswordCalls(stub func() string) {
+	fake.dASHPasswordMutex.Lock()
+	defer fake.dASHPasswordMutex.Unlock()
 	fake.DASHPasswordStub = stub
 }
 
-func (fake *FakeConfig) CFPasswordReturns(result1 string) {
-	fake.cFPasswordMutex.Lock()
-	defer fake.cFPasswordMutex.Unlock()
+func (fake *FakeConfig) DASHPasswordReturns(result1 string) {
+	fake.dASHPasswordMutex.Lock()
+	defer fake.dASHPasswordMutex.Unlock()
 	fake.DASHPasswordStub = nil
-	fake.cFPasswordReturns = struct {
+	fake.dASHPasswordReturns = struct {
 		result1 string
 	}{result1}
 }
 
-func (fake *FakeConfig) CFPasswordReturnsOnCall(i int, result1 string) {
-	fake.cFPasswordMutex.Lock()
-	defer fake.cFPasswordMutex.Unlock()
+func (fake *FakeConfig) DASHPasswordReturnsOnCall(i int, result1 string) {
+	fake.dASHPasswordMutex.Lock()
+	defer fake.dASHPasswordMutex.Unlock()
 	fake.DASHPasswordStub = nil
-	if fake.cFPasswordReturnsOnCall == nil {
-		fake.cFPasswordReturnsOnCall = make(map[int]struct {
+	if fake.dASHPasswordReturnsOnCall == nil {
+		fake.dASHPasswordReturnsOnCall = make(map[int]struct {
 			result1 string
 		})
 	}
-	fake.cFPasswordReturnsOnCall[i] = struct {
+	fake.dASHPasswordReturnsOnCall[i] = struct {
 		result1 string
 	}{result1}
 }
 
 func (fake *FakeConfig) DASHUsername() string {
-	fake.cFUsernameMutex.Lock()
-	ret, specificReturn := fake.cFUsernameReturnsOnCall[len(fake.cFUsernameArgsForCall)]
-	fake.cFUsernameArgsForCall = append(fake.cFUsernameArgsForCall, struct {
+	fake.dASHUsernameMutex.Lock()
+	ret, specificReturn := fake.dASHUsernameReturnsOnCall[len(fake.dASHUsernameArgsForCall)]
+	fake.dASHUsernameArgsForCall = append(fake.dASHUsernameArgsForCall, struct {
 	}{})
 	stub := fake.DASHUsernameStub
-	fakeReturns := fake.cFUsernameReturns
-	fake.recordInvocation("CFUsername", []interface{}{})
-	fake.cFUsernameMutex.Unlock()
+	fakeReturns := fake.dASHUsernameReturns
+	fake.recordInvocation("DASHUsername", []interface{}{})
+	fake.dASHUsernameMutex.Unlock()
 	if stub != nil {
 		return stub()
 	}
@@ -1170,37 +1170,37 @@ func (fake *FakeConfig) DASHUsername() string {
 	return fakeReturns.result1
 }
 
-func (fake *FakeConfig) CFUsernameCallCount() int {
-	fake.cFUsernameMutex.RLock()
-	defer fake.cFUsernameMutex.RUnlock()
-	return len(fake.cFUsernameArgsForCall)
+func (fake *FakeConfig) DASHUsernameCallCount() int {
+	fake.dASHUsernameMutex.RLock()
+	defer fake.dASHUsernameMutex.RUnlock()
+	return len(fake.dASHUsernameArgsForCall)
 }
 
-func (fake *FakeConfig) CFUsernameCalls(stub func() string) {
-	fake.cFUsernameMutex.Lock()
-	defer fake.cFUsernameMutex.Unlock()
+func (fake *FakeConfig) DASHUsernameCalls(stub func() string) {
+	fake.dASHUsernameMutex.Lock()
+	defer fake.dASHUsernameMutex.Unlock()
 	fake.DASHUsernameStub = stub
 }
 
-func (fake *FakeConfig) CFUsernameReturns(result1 string) {
-	fake.cFUsernameMutex.Lock()
-	defer fake.cFUsernameMutex.Unlock()
+func (fake *FakeConfig) DASHUsernameReturns(result1 string) {
+	fake.dASHUsernameMutex.Lock()
+	defer fake.dASHUsernameMutex.Unlock()
 	fake.DASHUsernameStub = nil
-	fake.cFUsernameReturns = struct {
+	fake.dASHUsernameReturns = struct {
 		result1 string
 	}{result1}
 }
 
-func (fake *FakeConfig) CFUsernameReturnsOnCall(i int, result1 string) {
-	fake.cFUsernameMutex.Lock()
-	defer fake.cFUsernameMutex.Unlock()
+func (fake *FakeConfig) DASHUsernameReturnsOnCall(i int, result1 string) {
+	fake.dASHUsernameMutex.Lock()
+	defer fake.dASHUsernameMutex.Unlock()
 	fake.DASHUsernameStub = nil
-	if fake.cFUsernameReturnsOnCall == nil {
-		fake.cFUsernameReturnsOnCall = make(map[int]struct {
+	if fake.dASHUsernameReturnsOnCall == nil {
+		fake.dASHUsernameReturnsOnCall = make(map[int]struct {
 			result1 string
 		})
 	}
-	fake.cFUsernameReturnsOnCall[i] = struct {
+	fake.dASHUsernameReturnsOnCall[i] = struct {
 		result1 string
 	}{result1}
 }
@@ -4162,10 +4162,10 @@ func (fake *FakeConfig) Invocations() map[string][][]interface{} {
 	defer fake.binaryNameMutex.RUnlock()
 	fake.binaryVersionMutex.RLock()
 	defer fake.binaryVersionMutex.RUnlock()
-	fake.cFPasswordMutex.RLock()
-	defer fake.cFPasswordMutex.RUnlock()
-	fake.cFUsernameMutex.RLock()
-	defer fake.cFUsernameMutex.RUnlock()
+	fake.dASHPasswordMutex.RLock()
+	defer fake.dASHPasswordMutex.RUnlock()
+	fake.dASHUsernameMutex.RLock()
+	defer fake.dASHUsernameMutex.RUnlock()
 	fake.cNBCredentialsMutex.RLock()
 	defer fake.cNBCredentialsMutex.RUnlock()
 	fake.colorEnabledMutex.RLock()

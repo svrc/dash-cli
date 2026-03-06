@@ -103,7 +103,7 @@ var _ = Describe("delete-service command", func() {
 				Expect(testUI.Err).To(Say("delete warning"))
 				Expect(testUI.Out).To(SatisfyAll(
 					Say("\n"),
-					Say(`Delete in progress. Use 'cf services' or 'cf service %s' to check operation status\.\n`, serviceInstanceName),
+					Say(`Delete in progress. Use 'dash services' or 'dash service %s' to check operation status\.\n`, serviceInstanceName),
 					Say("OK\n"),
 				))
 			})
@@ -280,7 +280,7 @@ var _ = Describe("delete-service command", func() {
 
 	It("prompts the user", func() {
 		Expect(testUI.Out).To(SatisfyAll(
-			Say(`This action impacts all resources scoped to this service instance, including service bindings, service keys and route bindings\.`),
+			Say(`This action impacts all resources scoped to this service instance, including service bindings, service keys and local route bindings\.`),
 			Say(`This will remove the service instance from any spaces where it has been shared\.`),
 			Say(`Really delete the service instance %s\? \[yN\]:`, serviceInstanceName),
 		))

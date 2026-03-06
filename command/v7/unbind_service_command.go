@@ -79,7 +79,7 @@ func (cmd UnbindServiceCommand) Execute(args []string) error {
 			cmd.UI.DisplayOK()
 		default:
 			cmd.UI.DisplayOK()
-			cmd.UI.DisplayText("Unbinding in progress. Use 'cf service {{.ServiceInstanceName}}' to check operation status.", cmd.names())
+			cmd.UI.DisplayText("Unbinding in progress. Use 'dash service {{.ServiceInstanceName}}' to check operation status.", cmd.names())
 		}
 	}
 	return nil

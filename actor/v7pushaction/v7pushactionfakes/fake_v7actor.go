@@ -89,7 +89,7 @@ type FakeV7Actor struct {
 		result2 v7action.Warnings
 		result3 error
 	}
-	CreateRouteStub        func(string, string, string, string, int, map[string]*string) (resources.Route, v7action.Warnings, error)
+	CreateRouteStub        func(string, string, string, string, int, map[string]*string) (resources.LocalRoute, v7action.Warnings, error)
 	createRouteMutex       sync.RWMutex
 	createRouteArgsForCall []struct {
 		arg1 string
@@ -100,12 +100,12 @@ type FakeV7Actor struct {
 		arg6 map[string]*string
 	}
 	createRouteReturns struct {
-		result1 resources.Route
+		result1 resources.LocalRoute
 		result2 v7action.Warnings
 		result3 error
 	}
 	createRouteReturnsOnCall map[int]struct {
-		result1 resources.Route
+		result1 resources.LocalRoute
 		result2 v7action.Warnings
 		result3 error
 	}
@@ -141,18 +141,18 @@ type FakeV7Actor struct {
 		result2 v7action.Warnings
 		result3 error
 	}
-	GetApplicationRoutesStub        func(string) ([]resources.Route, v7action.Warnings, error)
+	GetApplicationRoutesStub        func(string) ([]resources.LocalRoute, v7action.Warnings, error)
 	getApplicationRoutesMutex       sync.RWMutex
 	getApplicationRoutesArgsForCall []struct {
 		arg1 string
 	}
 	getApplicationRoutesReturns struct {
-		result1 []resources.Route
+		result1 []resources.LocalRoute
 		result2 v7action.Warnings
 		result3 error
 	}
 	getApplicationRoutesReturnsOnCall map[int]struct {
-		result1 []resources.Route
+		result1 []resources.LocalRoute
 		result2 v7action.Warnings
 		result3 error
 	}
@@ -202,7 +202,7 @@ type FakeV7Actor struct {
 		result2 v7action.Warnings
 		result3 error
 	}
-	GetRouteByAttributesStub        func(resources.Domain, string, string, int) (resources.Route, v7action.Warnings, error)
+	GetRouteByAttributesStub        func(resources.Domain, string, string, int) (resources.LocalRoute, v7action.Warnings, error)
 	getRouteByAttributesMutex       sync.RWMutex
 	getRouteByAttributesArgsForCall []struct {
 		arg1 resources.Domain
@@ -211,27 +211,27 @@ type FakeV7Actor struct {
 		arg4 int
 	}
 	getRouteByAttributesReturns struct {
-		result1 resources.Route
+		result1 resources.LocalRoute
 		result2 v7action.Warnings
 		result3 error
 	}
 	getRouteByAttributesReturnsOnCall map[int]struct {
-		result1 resources.Route
+		result1 resources.LocalRoute
 		result2 v7action.Warnings
 		result3 error
 	}
-	GetRouteDestinationByAppGUIDStub        func(resources.Route, string) (resources.RouteDestination, error)
+	GetRouteDestinationByAppGUIDStub        func(resources.LocalRoute, string) (resources.LocalRouteDestination, error)
 	getRouteDestinationByAppGUIDMutex       sync.RWMutex
 	getRouteDestinationByAppGUIDArgsForCall []struct {
-		arg1 resources.Route
+		arg1 resources.LocalRoute
 		arg2 string
 	}
 	getRouteDestinationByAppGUIDReturns struct {
-		result1 resources.RouteDestination
+		result1 resources.LocalRouteDestination
 		result2 error
 	}
 	getRouteDestinationByAppGUIDReturnsOnCall map[int]struct {
-		result1 resources.RouteDestination
+		result1 resources.LocalRouteDestination
 		result2 error
 	}
 	MapRouteStub        func(string, string, string, int) (v7action.Warnings, error)
@@ -469,19 +469,19 @@ type FakeV7Actor struct {
 		result1 v7action.Warnings
 		result2 error
 	}
-	UpdateRouteStub        func(string, map[string]*string) (resources.Route, v7action.Warnings, error)
+	UpdateRouteStub        func(string, map[string]*string) (resources.LocalRoute, v7action.Warnings, error)
 	updateRouteMutex       sync.RWMutex
 	updateRouteArgsForCall []struct {
 		arg1 string
 		arg2 map[string]*string
 	}
 	updateRouteReturns struct {
-		result1 resources.Route
+		result1 resources.LocalRoute
 		result2 v7action.Warnings
 		result3 error
 	}
 	updateRouteReturnsOnCall map[int]struct {
-		result1 resources.Route
+		result1 resources.LocalRoute
 		result2 v7action.Warnings
 		result3 error
 	}
@@ -860,7 +860,7 @@ func (fake *FakeV7Actor) CreateDockerPackageByApplicationReturnsOnCall(i int, re
 	}{result1, result2, result3}
 }
 
-func (fake *FakeV7Actor) CreateRoute(arg1 string, arg2 string, arg3 string, arg4 string, arg5 int, arg6 map[string]*string) (resources.Route, v7action.Warnings, error) {
+func (fake *FakeV7Actor) CreateLocalRoute(arg1 string, arg2 string, arg3 string, arg4 string, arg5 int, arg6 map[string]*string) (resources.LocalRoute, v7action.Warnings, error) {
 	fake.createRouteMutex.Lock()
 	ret, specificReturn := fake.createRouteReturnsOnCall[len(fake.createRouteArgsForCall)]
 	fake.createRouteArgsForCall = append(fake.createRouteArgsForCall, struct {
@@ -873,7 +873,7 @@ func (fake *FakeV7Actor) CreateRoute(arg1 string, arg2 string, arg3 string, arg4
 	}{arg1, arg2, arg3, arg4, arg5, arg6})
 	stub := fake.CreateRouteStub
 	fakeReturns := fake.createRouteReturns
-	fake.recordInvocation("CreateRoute", []interface{}{arg1, arg2, arg3, arg4, arg5, arg6})
+	fake.recordInvocation("CreateLocalRoute", []interface{}{arg1, arg2, arg3, arg4, arg5, arg6})
 	fake.createRouteMutex.Unlock()
 	if stub != nil {
 		return stub(arg1, arg2, arg3, arg4, arg5, arg6)
@@ -890,7 +890,7 @@ func (fake *FakeV7Actor) CreateRouteCallCount() int {
 	return len(fake.createRouteArgsForCall)
 }
 
-func (fake *FakeV7Actor) CreateRouteCalls(stub func(string, string, string, string, int, map[string]*string) (resources.Route, v7action.Warnings, error)) {
+func (fake *FakeV7Actor) CreateRouteCalls(stub func(string, string, string, string, int, map[string]*string) (resources.LocalRoute, v7action.Warnings, error)) {
 	fake.createRouteMutex.Lock()
 	defer fake.createRouteMutex.Unlock()
 	fake.CreateRouteStub = stub
@@ -903,30 +903,30 @@ func (fake *FakeV7Actor) CreateRouteArgsForCall(i int) (string, string, string, 
 	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3, argsForCall.arg4, argsForCall.arg5, argsForCall.arg6
 }
 
-func (fake *FakeV7Actor) CreateRouteReturns(result1 resources.Route, result2 v7action.Warnings, result3 error) {
+func (fake *FakeV7Actor) CreateRouteReturns(result1 resources.LocalRoute, result2 v7action.Warnings, result3 error) {
 	fake.createRouteMutex.Lock()
 	defer fake.createRouteMutex.Unlock()
 	fake.CreateRouteStub = nil
 	fake.createRouteReturns = struct {
-		result1 resources.Route
+		result1 resources.LocalRoute
 		result2 v7action.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeV7Actor) CreateRouteReturnsOnCall(i int, result1 resources.Route, result2 v7action.Warnings, result3 error) {
+func (fake *FakeV7Actor) CreateRouteReturnsOnCall(i int, result1 resources.LocalRoute, result2 v7action.Warnings, result3 error) {
 	fake.createRouteMutex.Lock()
 	defer fake.createRouteMutex.Unlock()
 	fake.CreateRouteStub = nil
 	if fake.createRouteReturnsOnCall == nil {
 		fake.createRouteReturnsOnCall = make(map[int]struct {
-			result1 resources.Route
+			result1 resources.LocalRoute
 			result2 v7action.Warnings
 			result3 error
 		})
 	}
 	fake.createRouteReturnsOnCall[i] = struct {
-		result1 resources.Route
+		result1 resources.LocalRoute
 		result2 v7action.Warnings
 		result3 error
 	}{result1, result2, result3}
@@ -1068,7 +1068,7 @@ func (fake *FakeV7Actor) GetApplicationDropletsReturnsOnCall(i int, result1 []re
 	}{result1, result2, result3}
 }
 
-func (fake *FakeV7Actor) GetApplicationRoutes(arg1 string) ([]resources.Route, v7action.Warnings, error) {
+func (fake *FakeV7Actor) GetApplicationLocalRoutes(arg1 string) ([]resources.LocalRoute, v7action.Warnings, error) {
 	fake.getApplicationRoutesMutex.Lock()
 	ret, specificReturn := fake.getApplicationRoutesReturnsOnCall[len(fake.getApplicationRoutesArgsForCall)]
 	fake.getApplicationRoutesArgsForCall = append(fake.getApplicationRoutesArgsForCall, struct {
@@ -1076,7 +1076,7 @@ func (fake *FakeV7Actor) GetApplicationRoutes(arg1 string) ([]resources.Route, v
 	}{arg1})
 	stub := fake.GetApplicationRoutesStub
 	fakeReturns := fake.getApplicationRoutesReturns
-	fake.recordInvocation("GetApplicationRoutes", []interface{}{arg1})
+	fake.recordInvocation("GetApplicationLocalRoutes", []interface{}{arg1})
 	fake.getApplicationRoutesMutex.Unlock()
 	if stub != nil {
 		return stub(arg1)
@@ -1093,7 +1093,7 @@ func (fake *FakeV7Actor) GetApplicationRoutesCallCount() int {
 	return len(fake.getApplicationRoutesArgsForCall)
 }
 
-func (fake *FakeV7Actor) GetApplicationRoutesCalls(stub func(string) ([]resources.Route, v7action.Warnings, error)) {
+func (fake *FakeV7Actor) GetApplicationRoutesCalls(stub func(string) ([]resources.LocalRoute, v7action.Warnings, error)) {
 	fake.getApplicationRoutesMutex.Lock()
 	defer fake.getApplicationRoutesMutex.Unlock()
 	fake.GetApplicationRoutesStub = stub
@@ -1106,30 +1106,30 @@ func (fake *FakeV7Actor) GetApplicationRoutesArgsForCall(i int) string {
 	return argsForCall.arg1
 }
 
-func (fake *FakeV7Actor) GetApplicationRoutesReturns(result1 []resources.Route, result2 v7action.Warnings, result3 error) {
+func (fake *FakeV7Actor) GetApplicationRoutesReturns(result1 []resources.LocalRoute, result2 v7action.Warnings, result3 error) {
 	fake.getApplicationRoutesMutex.Lock()
 	defer fake.getApplicationRoutesMutex.Unlock()
 	fake.GetApplicationRoutesStub = nil
 	fake.getApplicationRoutesReturns = struct {
-		result1 []resources.Route
+		result1 []resources.LocalRoute
 		result2 v7action.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeV7Actor) GetApplicationRoutesReturnsOnCall(i int, result1 []resources.Route, result2 v7action.Warnings, result3 error) {
+func (fake *FakeV7Actor) GetApplicationRoutesReturnsOnCall(i int, result1 []resources.LocalRoute, result2 v7action.Warnings, result3 error) {
 	fake.getApplicationRoutesMutex.Lock()
 	defer fake.getApplicationRoutesMutex.Unlock()
 	fake.GetApplicationRoutesStub = nil
 	if fake.getApplicationRoutesReturnsOnCall == nil {
 		fake.getApplicationRoutesReturnsOnCall = make(map[int]struct {
-			result1 []resources.Route
+			result1 []resources.LocalRoute
 			result2 v7action.Warnings
 			result3 error
 		})
 	}
 	fake.getApplicationRoutesReturnsOnCall[i] = struct {
-		result1 []resources.Route
+		result1 []resources.LocalRoute
 		result2 v7action.Warnings
 		result3 error
 	}{result1, result2, result3}
@@ -1342,7 +1342,7 @@ func (fake *FakeV7Actor) GetDomainReturnsOnCall(i int, result1 resources.Domain,
 	}{result1, result2, result3}
 }
 
-func (fake *FakeV7Actor) GetRouteByAttributes(arg1 resources.Domain, arg2 string, arg3 string, arg4 int) (resources.Route, v7action.Warnings, error) {
+func (fake *FakeV7Actor) GetLocalRouteByAttributes(arg1 resources.Domain, arg2 string, arg3 string, arg4 int) (resources.LocalRoute, v7action.Warnings, error) {
 	fake.getRouteByAttributesMutex.Lock()
 	ret, specificReturn := fake.getRouteByAttributesReturnsOnCall[len(fake.getRouteByAttributesArgsForCall)]
 	fake.getRouteByAttributesArgsForCall = append(fake.getRouteByAttributesArgsForCall, struct {
@@ -1353,7 +1353,7 @@ func (fake *FakeV7Actor) GetRouteByAttributes(arg1 resources.Domain, arg2 string
 	}{arg1, arg2, arg3, arg4})
 	stub := fake.GetRouteByAttributesStub
 	fakeReturns := fake.getRouteByAttributesReturns
-	fake.recordInvocation("GetRouteByAttributes", []interface{}{arg1, arg2, arg3, arg4})
+	fake.recordInvocation("GetLocalRouteByAttributes", []interface{}{arg1, arg2, arg3, arg4})
 	fake.getRouteByAttributesMutex.Unlock()
 	if stub != nil {
 		return stub(arg1, arg2, arg3, arg4)
@@ -1370,7 +1370,7 @@ func (fake *FakeV7Actor) GetRouteByAttributesCallCount() int {
 	return len(fake.getRouteByAttributesArgsForCall)
 }
 
-func (fake *FakeV7Actor) GetRouteByAttributesCalls(stub func(resources.Domain, string, string, int) (resources.Route, v7action.Warnings, error)) {
+func (fake *FakeV7Actor) GetRouteByAttributesCalls(stub func(resources.Domain, string, string, int) (resources.LocalRoute, v7action.Warnings, error)) {
 	fake.getRouteByAttributesMutex.Lock()
 	defer fake.getRouteByAttributesMutex.Unlock()
 	fake.GetRouteByAttributesStub = stub
@@ -1383,45 +1383,45 @@ func (fake *FakeV7Actor) GetRouteByAttributesArgsForCall(i int) (resources.Domai
 	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3, argsForCall.arg4
 }
 
-func (fake *FakeV7Actor) GetRouteByAttributesReturns(result1 resources.Route, result2 v7action.Warnings, result3 error) {
+func (fake *FakeV7Actor) GetRouteByAttributesReturns(result1 resources.LocalRoute, result2 v7action.Warnings, result3 error) {
 	fake.getRouteByAttributesMutex.Lock()
 	defer fake.getRouteByAttributesMutex.Unlock()
 	fake.GetRouteByAttributesStub = nil
 	fake.getRouteByAttributesReturns = struct {
-		result1 resources.Route
+		result1 resources.LocalRoute
 		result2 v7action.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeV7Actor) GetRouteByAttributesReturnsOnCall(i int, result1 resources.Route, result2 v7action.Warnings, result3 error) {
+func (fake *FakeV7Actor) GetRouteByAttributesReturnsOnCall(i int, result1 resources.LocalRoute, result2 v7action.Warnings, result3 error) {
 	fake.getRouteByAttributesMutex.Lock()
 	defer fake.getRouteByAttributesMutex.Unlock()
 	fake.GetRouteByAttributesStub = nil
 	if fake.getRouteByAttributesReturnsOnCall == nil {
 		fake.getRouteByAttributesReturnsOnCall = make(map[int]struct {
-			result1 resources.Route
+			result1 resources.LocalRoute
 			result2 v7action.Warnings
 			result3 error
 		})
 	}
 	fake.getRouteByAttributesReturnsOnCall[i] = struct {
-		result1 resources.Route
+		result1 resources.LocalRoute
 		result2 v7action.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeV7Actor) GetRouteDestinationByAppGUID(arg1 resources.Route, arg2 string) (resources.RouteDestination, error) {
+func (fake *FakeV7Actor) GetLocalRouteDestinationByAppGUID(arg1 resources.LocalRoute, arg2 string) (resources.LocalRouteDestination, error) {
 	fake.getRouteDestinationByAppGUIDMutex.Lock()
 	ret, specificReturn := fake.getRouteDestinationByAppGUIDReturnsOnCall[len(fake.getRouteDestinationByAppGUIDArgsForCall)]
 	fake.getRouteDestinationByAppGUIDArgsForCall = append(fake.getRouteDestinationByAppGUIDArgsForCall, struct {
-		arg1 resources.Route
+		arg1 resources.LocalRoute
 		arg2 string
 	}{arg1, arg2})
 	stub := fake.GetRouteDestinationByAppGUIDStub
 	fakeReturns := fake.getRouteDestinationByAppGUIDReturns
-	fake.recordInvocation("GetRouteDestinationByAppGUID", []interface{}{arg1, arg2})
+	fake.recordInvocation("GetLocalRouteDestinationByAppGUID", []interface{}{arg1, arg2})
 	fake.getRouteDestinationByAppGUIDMutex.Unlock()
 	if stub != nil {
 		return stub(arg1, arg2)
@@ -1438,46 +1438,46 @@ func (fake *FakeV7Actor) GetRouteDestinationByAppGUIDCallCount() int {
 	return len(fake.getRouteDestinationByAppGUIDArgsForCall)
 }
 
-func (fake *FakeV7Actor) GetRouteDestinationByAppGUIDCalls(stub func(resources.Route, string) (resources.RouteDestination, error)) {
+func (fake *FakeV7Actor) GetRouteDestinationByAppGUIDCalls(stub func(resources.LocalRoute, string) (resources.LocalRouteDestination, error)) {
 	fake.getRouteDestinationByAppGUIDMutex.Lock()
 	defer fake.getRouteDestinationByAppGUIDMutex.Unlock()
 	fake.GetRouteDestinationByAppGUIDStub = stub
 }
 
-func (fake *FakeV7Actor) GetRouteDestinationByAppGUIDArgsForCall(i int) (resources.Route, string) {
+func (fake *FakeV7Actor) GetRouteDestinationByAppGUIDArgsForCall(i int) (resources.LocalRoute, string) {
 	fake.getRouteDestinationByAppGUIDMutex.RLock()
 	defer fake.getRouteDestinationByAppGUIDMutex.RUnlock()
 	argsForCall := fake.getRouteDestinationByAppGUIDArgsForCall[i]
 	return argsForCall.arg1, argsForCall.arg2
 }
 
-func (fake *FakeV7Actor) GetRouteDestinationByAppGUIDReturns(result1 resources.RouteDestination, result2 error) {
+func (fake *FakeV7Actor) GetRouteDestinationByAppGUIDReturns(result1 resources.LocalRouteDestination, result2 error) {
 	fake.getRouteDestinationByAppGUIDMutex.Lock()
 	defer fake.getRouteDestinationByAppGUIDMutex.Unlock()
 	fake.GetRouteDestinationByAppGUIDStub = nil
 	fake.getRouteDestinationByAppGUIDReturns = struct {
-		result1 resources.RouteDestination
+		result1 resources.LocalRouteDestination
 		result2 error
 	}{result1, result2}
 }
 
-func (fake *FakeV7Actor) GetRouteDestinationByAppGUIDReturnsOnCall(i int, result1 resources.RouteDestination, result2 error) {
+func (fake *FakeV7Actor) GetRouteDestinationByAppGUIDReturnsOnCall(i int, result1 resources.LocalRouteDestination, result2 error) {
 	fake.getRouteDestinationByAppGUIDMutex.Lock()
 	defer fake.getRouteDestinationByAppGUIDMutex.Unlock()
 	fake.GetRouteDestinationByAppGUIDStub = nil
 	if fake.getRouteDestinationByAppGUIDReturnsOnCall == nil {
 		fake.getRouteDestinationByAppGUIDReturnsOnCall = make(map[int]struct {
-			result1 resources.RouteDestination
+			result1 resources.LocalRouteDestination
 			result2 error
 		})
 	}
 	fake.getRouteDestinationByAppGUIDReturnsOnCall[i] = struct {
-		result1 resources.RouteDestination
+		result1 resources.LocalRouteDestination
 		result2 error
 	}{result1, result2}
 }
 
-func (fake *FakeV7Actor) MapRoute(arg1 string, arg2 string, arg3 string, arg4 int) (v7action.Warnings, error) {
+func (fake *FakeV7Actor) MapLocalRoute(arg1 string, arg2 string, arg3 string, arg4 int) (v7action.Warnings, error) {
 	fake.mapRouteMutex.Lock()
 	ret, specificReturn := fake.mapRouteReturnsOnCall[len(fake.mapRouteArgsForCall)]
 	fake.mapRouteArgsForCall = append(fake.mapRouteArgsForCall, struct {
@@ -1488,7 +1488,7 @@ func (fake *FakeV7Actor) MapRoute(arg1 string, arg2 string, arg3 string, arg4 in
 	}{arg1, arg2, arg3, arg4})
 	stub := fake.MapRouteStub
 	fakeReturns := fake.mapRouteReturns
-	fake.recordInvocation("MapRoute", []interface{}{arg1, arg2, arg3, arg4})
+	fake.recordInvocation("MapLocalRoute", []interface{}{arg1, arg2, arg3, arg4})
 	fake.mapRouteMutex.Unlock()
 	if stub != nil {
 		return stub(arg1, arg2, arg3, arg4)
@@ -2350,7 +2350,7 @@ func (fake *FakeV7Actor) StopApplicationReturnsOnCall(i int, result1 v7action.Wa
 	}{result1, result2}
 }
 
-func (fake *FakeV7Actor) UnmapRoute(arg1 string, arg2 string) (v7action.Warnings, error) {
+func (fake *FakeV7Actor) UnmapLocalRoute(arg1 string, arg2 string) (v7action.Warnings, error) {
 	fake.unmapRouteMutex.Lock()
 	ret, specificReturn := fake.unmapRouteReturnsOnCall[len(fake.unmapRouteArgsForCall)]
 	fake.unmapRouteArgsForCall = append(fake.unmapRouteArgsForCall, struct {
@@ -2359,7 +2359,7 @@ func (fake *FakeV7Actor) UnmapRoute(arg1 string, arg2 string) (v7action.Warnings
 	}{arg1, arg2})
 	stub := fake.UnmapRouteStub
 	fakeReturns := fake.unmapRouteReturns
-	fake.recordInvocation("UnmapRoute", []interface{}{arg1, arg2})
+	fake.recordInvocation("UnmapLocalRoute", []interface{}{arg1, arg2})
 	fake.unmapRouteMutex.Unlock()
 	if stub != nil {
 		return stub(arg1, arg2)
@@ -2548,7 +2548,7 @@ func (fake *FakeV7Actor) UpdateProcessByTypeAndApplicationReturnsOnCall(i int, r
 	}{result1, result2}
 }
 
-func (fake *FakeV7Actor) UpdateRoute(arg1 string, arg2 map[string]*string) (resources.Route, v7action.Warnings, error) {
+func (fake *FakeV7Actor) UpdateLocalRoute(arg1 string, arg2 map[string]*string) (resources.LocalRoute, v7action.Warnings, error) {
 	fake.updateRouteMutex.Lock()
 	ret, specificReturn := fake.updateRouteReturnsOnCall[len(fake.updateRouteArgsForCall)]
 	fake.updateRouteArgsForCall = append(fake.updateRouteArgsForCall, struct {
@@ -2557,7 +2557,7 @@ func (fake *FakeV7Actor) UpdateRoute(arg1 string, arg2 map[string]*string) (reso
 	}{arg1, arg2})
 	stub := fake.UpdateRouteStub
 	fakeReturns := fake.updateRouteReturns
-	fake.recordInvocation("UpdateRoute", []interface{}{arg1, arg2})
+	fake.recordInvocation("UpdateLocalRoute", []interface{}{arg1, arg2})
 	fake.updateRouteMutex.Unlock()
 	if stub != nil {
 		return stub(arg1, arg2)
@@ -2574,7 +2574,7 @@ func (fake *FakeV7Actor) UpdateRouteCallCount() int {
 	return len(fake.updateRouteArgsForCall)
 }
 
-func (fake *FakeV7Actor) UpdateRouteCalls(stub func(string, map[string]*string) (resources.Route, v7action.Warnings, error)) {
+func (fake *FakeV7Actor) UpdateRouteCalls(stub func(string, map[string]*string) (resources.LocalRoute, v7action.Warnings, error)) {
 	fake.updateRouteMutex.Lock()
 	defer fake.updateRouteMutex.Unlock()
 	fake.UpdateRouteStub = stub
@@ -2587,30 +2587,30 @@ func (fake *FakeV7Actor) UpdateRouteArgsForCall(i int) (string, map[string]*stri
 	return argsForCall.arg1, argsForCall.arg2
 }
 
-func (fake *FakeV7Actor) UpdateRouteReturns(result1 resources.Route, result2 v7action.Warnings, result3 error) {
+func (fake *FakeV7Actor) UpdateRouteReturns(result1 resources.LocalRoute, result2 v7action.Warnings, result3 error) {
 	fake.updateRouteMutex.Lock()
 	defer fake.updateRouteMutex.Unlock()
 	fake.UpdateRouteStub = nil
 	fake.updateRouteReturns = struct {
-		result1 resources.Route
+		result1 resources.LocalRoute
 		result2 v7action.Warnings
 		result3 error
 	}{result1, result2, result3}
 }
 
-func (fake *FakeV7Actor) UpdateRouteReturnsOnCall(i int, result1 resources.Route, result2 v7action.Warnings, result3 error) {
+func (fake *FakeV7Actor) UpdateRouteReturnsOnCall(i int, result1 resources.LocalRoute, result2 v7action.Warnings, result3 error) {
 	fake.updateRouteMutex.Lock()
 	defer fake.updateRouteMutex.Unlock()
 	fake.UpdateRouteStub = nil
 	if fake.updateRouteReturnsOnCall == nil {
 		fake.updateRouteReturnsOnCall = make(map[int]struct {
-			result1 resources.Route
+			result1 resources.LocalRoute
 			result2 v7action.Warnings
 			result3 error
 		})
 	}
 	fake.updateRouteReturnsOnCall[i] = struct {
-		result1 resources.Route
+		result1 resources.LocalRoute
 		result2 v7action.Warnings
 		result3 error
 	}{result1, result2, result3}

@@ -17,7 +17,7 @@ func (TriggerLegacyPushError) LegacyMain() {}
 func (e TriggerLegacyPushError) Error() string {
 	switch {
 	case len(e.DomainHostRelated) > 0:
-		return fmt.Sprintf(`Deprecation warning: Route component attributes 'domain', 'domains', 'host', 'hosts' and 'no-hostname' are deprecated. Found: %s.
+		return fmt.Sprintf(`Deprecation warning: Local route component attributes 'domain', 'domains', 'host', 'hosts' and 'no-hostname' are deprecated. Found: %s.
 Please see https://docs.cloudfoundry.org/devguide/deploy-agents/manifest-attributes.html#deprecated for the currently supported syntax and other agent manifest deprecations. This feature will be removed in the future.
 `, strings.Join(e.DomainHostRelated, ", "))
 	case len(e.GlobalRelated) > 0:

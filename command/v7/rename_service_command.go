@@ -38,7 +38,7 @@ func (cmd RenameServiceCommand) Execute(args []string) error {
 		cmd.UI.DisplayOK()
 		return nil
 	case actionerror.ServiceInstanceNotFoundError:
-		cmd.UI.DisplayText("TIP: Use 'cf services' to view all services in this org and space.")
+		cmd.UI.DisplayText("TIP: Use 'dash services' to view all services in this org and space.")
 		return translatableerror.ServiceInstanceNotFoundError{Name: e.Name}
 	default:
 		return err
@@ -46,7 +46,7 @@ func (cmd RenameServiceCommand) Execute(args []string) error {
 }
 
 func (cmd RenameServiceCommand) Usage() string {
-	return "cf rename-service SERVICE_INSTANCE NEW_SERVICE_INSTANCE"
+	return "dash rename-service SERVICE_INSTANCE NEW_SERVICE_INSTANCE"
 }
 
 func (cmd RenameServiceCommand) displayMessage() error {

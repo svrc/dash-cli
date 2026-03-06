@@ -224,7 +224,7 @@ var _ = Describe("unbind-service Command", func() {
 					Say(`Deleting service binding %s\.\.\.\n`, fakeBindingGUID),
 					Say(`OK\n`),
 					Say(`\n`),
-					Say(`Unbinding in progress. Use 'cf service %s' to check operation status\.\n`, fakeServiceInstanceName),
+					Say(`Unbinding in progress. Use 'dash service %s' to check operation status\.\n`, fakeServiceInstanceName),
 				))
 
 				Expect(testUI.Err).To(SatisfyAll(

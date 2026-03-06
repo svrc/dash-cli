@@ -20,7 +20,7 @@ type SetLabelActor interface {
 	UpdateBuildpackLabelsByBuildpackNameAndStackAndLifecycle(string, string, string, map[string]types.NullString) (v7action.Warnings, error)
 	UpdateDomainLabelsByDomainName(string, map[string]types.NullString) (v7action.Warnings, error)
 	UpdateOrganizationLabelsByOrganizationName(string, map[string]types.NullString) (v7action.Warnings, error)
-	UpdateRouteLabels(string, string, map[string]types.NullString) (v7action.Warnings, error)
+	UpdateLocalRouteLabels(string, string, map[string]types.NullString) (v7action.Warnings, error)
 	UpdateSpaceLabelsBySpaceName(string, string, map[string]types.NullString) (v7action.Warnings, error)
 	UpdateStackLabelsByStackName(string, map[string]types.NullString) (v7action.Warnings, error)
 	UpdateServiceInstanceLabels(string, string, map[string]types.NullString) (v7action.Warnings, error)
@@ -94,7 +94,7 @@ func (cmd *LabelUpdater) Execute(targetResource TargetResource, labels map[strin
 		warnings, err = cmd.Actor.UpdateOrganizationLabelsByOrganizationName(cmd.targetResource.ResourceName, cmd.labels)
 	case Route:
 		cmd.displayMessageWithOrgAndSpace()
-		warnings, err = cmd.Actor.UpdateRouteLabels(cmd.targetResource.ResourceName, cmd.Config.TargetedSpace().GUID, cmd.labels)
+		warnings, err = cmd.Actor.UpdateLocalRouteLabels(cmd.targetResource.ResourceName, cmd.Config.TargetedSpace().GUID, cmd.labels)
 	case ServiceBroker:
 		cmd.displayMessageDefault()
 		warnings, err = cmd.Actor.UpdateServiceBrokerLabelsByServiceBrokerName(cmd.targetResource.ResourceName, cmd.labels)

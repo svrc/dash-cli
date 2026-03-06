@@ -427,7 +427,7 @@ var _ = Describe("marketplace command", func() {
 				Expect(testUI.Out).To(Say(`offering-1\s+plan-1\s+about offering 1\s+service-broker-1`))
 				Expect(testUI.Out).To(Say(`offering-2\s+plan-2, plan-3\s+about offering 2\s+service-broker-2`))
 				Expect(testUI.Out).To(Say(`\n\n`))
-				Expect(testUI.Out).To(Say(`TIP: Use 'cf marketplace -e SERVICE_OFFERING' to view descriptions of individual plans of a given service offering\.`))
+				Expect(testUI.Out).To(Say(`TIP: Use 'dash marketplace -e SERVICE_OFFERING' to view descriptions of individual plans of a given service offering\.`))
 
 				Expect(testUI.Err).To(Say("warning 1"))
 				Expect(testUI.Err).To(Say("warning 2"))
@@ -446,7 +446,7 @@ var _ = Describe("marketplace command", func() {
 					Expect(testUI.Out).To(Say(`offering-1\s+about offering 1\s+service-broker-1`))
 					Expect(testUI.Out).To(Say(`offering-2\s+about offering 2\s+service-broker-2`))
 					Expect(testUI.Out).To(Say(`\n\n`))
-					Expect(testUI.Out).To(Say(`TIP: Use 'cf marketplace -e SERVICE_OFFERING' to view descriptions of individual plans of a given service offering\.`))
+					Expect(testUI.Out).To(Say(`TIP: Use 'dash marketplace -e SERVICE_OFFERING' to view descriptions of individual plans of a given service offering\.`))
 
 					Expect(testUI.Err).To(Say("warning 1"))
 					Expect(testUI.Err).To(Say("warning 2"))

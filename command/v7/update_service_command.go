@@ -27,7 +27,7 @@ type UpdateServiceCommand struct {
 func (cmd UpdateServiceCommand) Execute(args []string) error {
 	if cmd.Upgrade {
 		return fmt.Errorf(
-			`Upgrading is no longer supported via updates, please run "cf upgrade-service %s" instead.`,
+			`Upgrading is no longer supported via updates, please run "dash upgrade-service %s" instead.`,
 			cmd.RequiredArgs.ServiceInstance,
 		)
 	}
@@ -73,7 +73,7 @@ func (cmd UpdateServiceCommand) Execute(args []string) error {
 	case complete:
 		cmd.UI.DisplayTextWithFlavor("Update of service instance {{.ServiceInstance}} complete.", cmd.serviceInstanceName())
 	default:
-		cmd.UI.DisplayTextWithFlavor("Update in progress. Use 'cf services' or 'cf service {{.ServiceInstance}}' to check operation status.", cmd.serviceInstanceName())
+		cmd.UI.DisplayTextWithFlavor("Update in progress. Use 'dash services' or 'dash service {{.ServiceInstance}}' to check operation status.", cmd.serviceInstanceName())
 	}
 
 	cmd.UI.DisplayOK()

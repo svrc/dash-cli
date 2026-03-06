@@ -108,7 +108,7 @@ var _ = Describe("create-private-domain Command", func() {
 				Expect(testUI.Err).To(Say("warnings-1"))
 				Expect(testUI.Err).To(Say("warnings-2"))
 				Expect(testUI.Out).To(Say("OK"))
-				Expect(testUI.Out).To(Say("TIP: Domain '%s' is a private domain. Run 'cf share-private-domain' to share this domain with a different org.", domainName))
+				Expect(testUI.Out).To(Say("TIP: Domain '%s' is a private domain. Run 'dash share-private-domain' to share this domain with a different org.", domainName))
 			})
 
 			It("creates the domain", func() {

@@ -37,8 +37,8 @@ func (actor Actor) CreateSpaceQuota(spaceQuotaName string, orgGuid string, limit
 				TotalServiceInstances: limits.TotalServiceInstances,
 				PaidServicePlans:      limits.PaidServicesAllowed,
 			},
-			Routes: resources.RouteLimit{
-				TotalRoutes:        limits.TotalRoutes,
+			Routes: resources.LocalRouteLimit{
+				TotalLocalRoutes:   limits.TotalLocalRoutes,
 				TotalReservedPorts: limits.TotalReservedPorts,
 			},
 		},
@@ -140,8 +140,8 @@ func (actor Actor) UpdateSpaceQuota(currentName, orgGUID, newName string, limits
 				TotalServiceInstances: limits.TotalServiceInstances,
 				PaidServicePlans:      limits.PaidServicesAllowed,
 			},
-			Routes: resources.RouteLimit{
-				TotalRoutes:        limits.TotalRoutes,
+			Routes: resources.LocalRouteLimit{
+				TotalLocalRoutes:   limits.TotalLocalRoutes,
 				TotalReservedPorts: limits.TotalReservedPorts,
 			},
 		},

@@ -7,34 +7,34 @@ import (
 	"strconv"
 )
 
-type RouteCommand struct {
+type LocalRouteCommand struct {
 	BaseCommand
 
 	RequiredArgs    flag.Domain      `positional-args:"yes"`
-	Hostname        string           `long:"hostname" short:"n" description:"Hostname used to identify the HTTP route"`
-	Path            flag.V7RoutePath `long:"path" description:"Path used to identify the HTTP route"`
-	Port            int              `long:"port" description:"Port used to identify the TCP route"`
-	relatedCommands interface{}      `related_commands:"create-route, delete-route, routes"`
+	Hostname        string           `long:"hostname" short:"n" description:"Hostname used to identify the HTTP local route"`
+	Path            flag.V7RoutePath `long:"path" description:"Path used to identify the HTTP local route"`
+	Port            int              `long:"port" description:"Port used to identify the TCP local route"`
+	relatedCommands interface{}      `related_commands:"create-local-route, delete-local-route, local-routes"`
 }
 
-func (cmd RouteCommand) Usage() string {
+func (cmd LocalRouteCommand) Usage() string {
 	return `
-Display an HTTP route:
-   CF_NAME route DOMAIN [--hostname HOSTNAME] [--path PATH]
+Display an HTTP local route:
+   CF_NAME local-route DOMAIN [--hostname HOSTNAME] [--path PATH]
 
-Display a TCP route:
-   CF_NAME route DOMAIN --port PORT`
+Display a TCP local route:
+   CF_NAME local-route DOMAIN --port PORT`
 }
 
-func (cmd RouteCommand) Examples() string {
+func (cmd LocalRouteCommand) Examples() string {
 	return `
-CF_NAME route example.com                      # example.com
-CF_NAME route example.com -n myhost --path foo # myhost.example.com/foo
-CF_NAME route example.com --path foo           # example.com/foo
-CF_NAME route example.com --port 5000          # example.com:5000`
+CF_NAME local-route example.com                      # example.com
+CF_NAME local-route example.com -n myhost --path foo # myhost.example.com/foo
+CF_NAME local-route example.com --path foo           # example.com/foo
+CF_NAME local-route example.com --port 5000          # example.com:5000`
 }
 
-func (cmd RouteCommand) Execute(args []string) error {
+func (cmd LocalRouteCommand) Execute(args []string) error {
 	err := cmd.SharedActor.CheckTarget(true, false)
 	if err != nil {
 		return err
@@ -63,7 +63,7 @@ func (cmd RouteCommand) Execute(args []string) error {
 
 	}
 
-	cmd.UI.DisplayTextWithFlavor(" Showing route {{.HostName}}{{.DomainName}}{{.Port}}{{.PathName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
+	cmd.UI.DisplayTextWithFlavor(" Showing local route {{.HostName}}{{.DomainName}}{{.Port}}{{.PathName}} in org {{.OrgName}} / space {{.SpaceName}} as {{.Username}}...", map[string]interface{}{
 		"HostName":   hostName,
 		"DomainName": cmd.RequiredArgs.Domain,
 		"PathName":   cmd.Path.Path,
@@ -74,7 +74,7 @@ func (cmd RouteCommand) Execute(args []string) error {
 	})
 	cmd.UI.DisplayNewline()
 
-	route, warnings, err := cmd.Actor.GetRouteByAttributes(domain, cmd.Hostname, cmd.Path.Path, cmd.Port)
+	route, warnings, err := cmd.Actor.GetLocalRouteByAttributes(domain, cmd.Hostname, cmd.Path.Path, cmd.Port)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		return err
@@ -109,7 +109,7 @@ func (cmd RouteCommand) Execute(args []string) error {
 	return nil
 }
 
-func (cmd RouteCommand) displayDestinations(route resources.Route, appMap map[string]resources.Agent) {
+func (cmd LocalRouteCommand) displayDestinations(route resources.LocalRoute, appMap map[string]resources.Agent) {
 	destinations := route.Destinations
 	if len(destinations) > 0 {
 		var keyValueTable = [][]string{

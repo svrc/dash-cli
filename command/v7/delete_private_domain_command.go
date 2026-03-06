@@ -83,7 +83,7 @@ func (cmd DeletePrivateDomainCommand) Execute(args []string) error {
 
 	cmd.UI.DisplayOK()
 
-	cmd.UI.DisplayText("TIP: Run 'cf domains' to view available domains.")
+	cmd.UI.DisplayText("TIP: Run 'dash domains' to view available domains.")
 
 	return nil
 }

@@ -14,7 +14,7 @@ import (
 	. "github.com/onsi/gomega"
 )
 
-var _ = Describe("RouteBinding", func() {
+var _ = Describe("LocalRouteBinding", func() {
 	var (
 		requester *ccv3fakes.FakeRequester
 		client    *Client
@@ -30,7 +30,7 @@ var _ = Describe("RouteBinding", func() {
 			It("returns warnings and no errors", func() {
 				requester.MakeRequestReturns("fake-job-url", Warnings{"fake-warning"}, nil)
 
-				binding := resources.RouteBinding{
+				binding := resources.LocalRouteBinding{
 					ServiceInstanceGUID: "fake-service-instance-guid",
 					RouteGUID:           "fake-route-guid",
 				}
@@ -53,7 +53,7 @@ var _ = Describe("RouteBinding", func() {
 			It("returns errors and warnings", func() {
 				requester.MakeRequestReturns("", Warnings{"fake-warning"}, errors.New("bang"))
 
-				jobURL, warnings, err := client.CreateRouteBinding(resources.RouteBinding{})
+				jobURL, warnings, err := client.CreateRouteBinding(resources.LocalRouteBinding{})
 
 				Expect(jobURL).To(BeEmpty())
 				Expect(warnings).To(ConsistOf("fake-warning"))
@@ -65,7 +65,7 @@ var _ = Describe("RouteBinding", func() {
 	Describe("GetRouteBindings", func() {
 		var (
 			query      []Query
-			bindings   []resources.RouteBinding
+			bindings   []resources.LocalRouteBinding
 			included   IncludedResources
 			warnings   Warnings
 			executeErr error
@@ -74,7 +74,7 @@ var _ = Describe("RouteBinding", func() {
 		BeforeEach(func() {
 			requester.MakeListRequestCalls(func(requestParams RequestParams) (IncludedResources, Warnings, error) {
 				for i := 1; i <= 3; i++ {
-					Expect(requestParams.AppendToList(resources.RouteBinding{
+					Expect(requestParams.AppendToList(resources.LocalRouteBinding{
 						GUID:                fmt.Sprintf("route-binding-%d-guid", i),
 						ServiceInstanceGUID: fmt.Sprintf("si-%d-guid", i),
 					})).NotTo(HaveOccurred())
@@ -96,7 +96,7 @@ var _ = Describe("RouteBinding", func() {
 			actualParams := requester.MakeListRequestArgsForCall(0)
 			Expect(actualParams.RequestName).To(Equal(internal.GetRouteBindingsRequest))
 			Expect(actualParams.Query).To(ConsistOf(Query{Key: ServiceInstanceGUIDFilter, Values: []string{"si-1-guid", "si-2-guid", "si-3-guid", "si-4-guid"}}))
-			Expect(actualParams.ResponseBody).To(BeAssignableToTypeOf(resources.RouteBinding{}))
+			Expect(actualParams.ResponseBody).To(BeAssignableToTypeOf(resources.LocalRouteBinding{}))
 		})
 
 		It("returns a list of route bindings", func() {
@@ -104,15 +104,15 @@ var _ = Describe("RouteBinding", func() {
 			Expect(warnings).To(ConsistOf("warning-1", "warning-2"))
 
 			Expect(bindings).To(ConsistOf(
-				resources.RouteBinding{
+				resources.LocalRouteBinding{
 					GUID:                "route-binding-1-guid",
 					ServiceInstanceGUID: "si-1-guid",
 				},
-				resources.RouteBinding{
+				resources.LocalRouteBinding{
 					GUID:                "route-binding-2-guid",
 					ServiceInstanceGUID: "si-2-guid",
 				},
-				resources.RouteBinding{
+				resources.LocalRouteBinding{
 					GUID:                "route-binding-3-guid",
 					ServiceInstanceGUID: "si-3-guid",
 				},

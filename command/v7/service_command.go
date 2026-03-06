@@ -212,7 +212,7 @@ func (cmd ServiceCommand) displayUpgrades(serviceInstanceWithDetails v7action.Se
 		cmd.UI.DisplayText(indent+"Upgrade description: {{.Description}}", map[string]interface{}{
 			"Description": serviceInstanceWithDetails.UpgradeStatus.Description,
 		})
-		cmd.UI.DisplayText(indent+"TIP: You can upgrade using 'cf upgrade-service {{.InstanceName}}'", map[string]interface{}{
+		cmd.UI.DisplayText(indent+"TIP: You can upgrade using 'dash upgrade-service {{.InstanceName}}'", map[string]interface{}{
 			"InstanceName": serviceInstanceWithDetails.Name,
 		})
 	case v7action.ServiceInstanceUpgradeNotAvailable:

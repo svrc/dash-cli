@@ -167,7 +167,7 @@ var _ = Describe("bind-service Command", func() {
 				Expect(testUI.Out).To(SatisfyAll(
 					Say(`OK\n`),
 					Say(`\n`),
-					Say(`TIP: Use 'cf restage %s' to ensure your env variable changes take effect\n`, fakeAppName),
+					Say(`TIP: Use 'dash restage %s' to ensure your env variable changes take effect\n`, fakeAppName),
 				))
 
 				Expect(testUI.Err).To(Say("fake warning"))
@@ -200,7 +200,7 @@ var _ = Describe("bind-service Command", func() {
 				Expect(testUI.Out).To(SatisfyAll(
 					Say(`OK\n`),
 					Say(`\n`),
-					Say(`TIP: Use 'cf restage %s' to ensure your env variable changes take effect\n`, fakeAppName),
+					Say(`TIP: Use 'dash restage %s' to ensure your env variable changes take effect\n`, fakeAppName),
 				))
 
 				Expect(testUI.Err).To(SatisfyAll(
@@ -236,9 +236,9 @@ var _ = Describe("bind-service Command", func() {
 				Expect(testUI.Out).To(SatisfyAll(
 					Say(`OK\n`),
 					Say(`\n`),
-					Say(`Binding in progress. Use 'cf service %s' to check operation status.\n`, fakeServiceInstanceName),
+					Say(`Binding in progress. Use 'dash service %s' to check operation status.\n`, fakeServiceInstanceName),
 					Say(`\n`),
-					Say(`TIP: Once this operation succeeds, use 'cf restage %s' to ensure your env variable changes take effect\n`, fakeAppName),
+					Say(`TIP: Once this operation succeeds, use 'dash restage %s' to ensure your env variable changes take effect\n`, fakeAppName),
 				))
 
 				Expect(testUI.Err).To(SatisfyAll(
@@ -311,7 +311,7 @@ var _ = Describe("bind-service Command", func() {
 					Say(`\n`),
 					Say(`OK\n`),
 					Say(`\n`),
-					Say(`TIP: Use 'cf restage %s' to ensure your env variable changes take effect\n`, fakeAppName),
+					Say(`TIP: Use 'dash restage %s' to ensure your env variable changes take effect\n`, fakeAppName),
 				))
 
 				Expect(testUI.Err).To(SatisfyAll(

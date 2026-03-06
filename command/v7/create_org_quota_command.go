@@ -15,7 +15,7 @@ type CreateOrgQuotaCommand struct {
 	PaidServicePlans      bool                        `long:"allow-paid-service-plans" description:"Allow provisioning instances of paid service plans. (Default: disallowed)."`
 	PerProcessMemory      flag.MegabytesWithUnlimited `short:"i" description:"Maximum amount of memory a process can have (e.g. 1024M, 1G, 10G). (Default: unlimited)."`
 	TotalMemory           flag.MegabytesWithUnlimited `short:"m" description:"Total amount of memory all processes can have (e.g. 1024M, 1G, 10G).  -1 represents an unlimited amount. (Default: 0)."`
-	TotalRoutes           flag.IntegerLimit           `short:"r" description:"Total number of routes. -1 represents an unlimited amount. (Default: 0)."`
+	TotalLocalRoutes      flag.IntegerLimit           `short:"r" description:"Total number of routes. -1 represents an unlimited amount. (Default: 0)."`
 	TotalReservedPorts    flag.IntegerLimit           `long:"reserved-route-ports" description:"Maximum number of routes that may be created with ports. -1 represents an unlimited amount. (Default: 0)."`
 	TotalServiceInstances flag.IntegerLimit           `short:"s" description:"Total number of service instances. -1 represents an unlimited amount. (Default: 0)."`
 	TotalLogVolume        flag.BytesWithUnlimited     `short:"l" description:"Total log volume per second all processes can have, in bytes (e.g. 128B, 4K, 1M). -1 represents an unlimited amount. (Default: -1)."`
@@ -49,7 +49,7 @@ func (cmd CreateOrgQuotaCommand) Execute(args []string) error {
 		TotalInstances:        convertIntegerLimitFlagToNullInt(cmd.NumAppInstances),
 		PaidServicesAllowed:   &cmd.PaidServicePlans,
 		TotalServiceInstances: convertIntegerLimitFlagToNullInt(cmd.TotalServiceInstances),
-		TotalRoutes:           convertIntegerLimitFlagToNullInt(cmd.TotalRoutes),
+		TotalLocalRoutes:      convertIntegerLimitFlagToNullInt(cmd.TotalLocalRoutes),
 		TotalReservedPorts:    convertIntegerLimitFlagToNullInt(cmd.TotalReservedPorts),
 		TotalLogVolume:        convertBytesFlagToNullInt(cmd.TotalLogVolume),
 	})

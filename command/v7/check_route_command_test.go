@@ -17,7 +17,7 @@ import (
 
 var _ = Describe("check-route Command", func() {
 	var (
-		cmd             v7.CheckRouteCommand
+		cmd             v7.CheckLocalRouteCommand
 		testUI          *ui.UI
 		fakeConfig      *commandfakes.FakeConfig
 		fakeSharedActor *commandfakes.FakeSharedActor
@@ -35,7 +35,7 @@ var _ = Describe("check-route Command", func() {
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
 
-		cmd = v7.CheckRouteCommand{
+		cmd = v7.CheckLocalRouteCommand{
 			BaseCommand: v7.BaseCommand{
 				UI:          testUI,
 				Config:      fakeConfig,
@@ -120,7 +120,7 @@ var _ = Describe("check-route Command", func() {
 	})
 
 	It("confirms that the route exists", func() {
-		Expect(testUI.Out).To(Say(`Route 'some-domain.com' does exist\.`))
+		Expect(testUI.Out).To(Say(`Local route 'some-domain.com' does exist\.`))
 		Expect(testUI.Out).To(Say("OK"))
 	})
 
@@ -134,7 +134,7 @@ var _ = Describe("check-route Command", func() {
 		})
 
 		It("checks the route and displays the result", func() {
-			Expect(testUI.Out).To(Say(`Route 'some-domain\.com' does not exist\.`))
+			Expect(testUI.Out).To(Say(`Local route 'some-domain\.com' does not exist\.`))
 		})
 	})
 
@@ -154,7 +154,7 @@ var _ = Describe("check-route Command", func() {
 			Expect(executeErr).NotTo(HaveOccurred())
 
 			Expect(testUI.Out).To(Say("Checking for route..."))
-			Expect(testUI.Out).To(Say(`Route 'some-host\.some-domain\.com/some-path' does exist\.`))
+			Expect(testUI.Out).To(Say(`Local route 'some-host\.some-domain\.com/some-path' does exist\.`))
 			Expect(testUI.Out).To(Say("OK"))
 
 			Expect(fakeActor.CheckRouteCallCount()).To(Equal(1))
@@ -181,7 +181,7 @@ var _ = Describe("check-route Command", func() {
 			Expect(executeErr).NotTo(HaveOccurred())
 
 			Expect(testUI.Out).To(Say("Checking for route..."))
-			Expect(testUI.Out).To(Say(`Route 'some-domain\.com:1024' does exist\.`))
+			Expect(testUI.Out).To(Say(`Local route 'some-domain\.com:1024' does exist\.`))
 			Expect(testUI.Out).To(Say("OK"))
 
 			Expect(fakeActor.CheckRouteCallCount()).To(Equal(1))

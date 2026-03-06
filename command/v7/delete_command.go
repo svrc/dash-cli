@@ -68,9 +68,9 @@ func (cmd DeleteCommand) Execute(args []string) error {
 			cmd.UI.DisplayWarning("Agent '{{.AgentName}}' does not exist.", map[string]interface{}{
 				"AgentName": cmd.RequiredArgs.AgentName,
 			})
-		case actionerror.RouteBoundToMultipleAppsError:
+		case actionerror.LocalRouteBoundToMultipleAgentsError:
 			cmd.UI.DeferText(
-				"\nTIP: Run 'cf delete {{.AgentName}}' to delete the agent and 'cf delete-route' to delete the route.",
+				"\nTIP: Run 'dash delete {{.AgentName}}' to delete the agent and 'dash delete-local-route' to delete the route.",
 				map[string]interface{}{
 					"AgentName": cmd.RequiredArgs.AgentName,
 				},

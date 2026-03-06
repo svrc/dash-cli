@@ -18,7 +18,7 @@ import (
 
 var _ = Describe("update Command", func() {
 	var (
-		cmd             v7.UpdateDestinationCommand
+		cmd             v7.UpdateLocalRouteDestinationCommand
 		testUI          *ui.UI
 		fakeConfig      *commandfakes.FakeConfig
 		fakeSharedActor *commandfakes.FakeSharedActor
@@ -51,7 +51,7 @@ var _ = Describe("update Command", func() {
 		hostname = "hostname"
 		path = "path"
 
-		cmd = v7.UpdateDestinationCommand{
+		cmd = v7.UpdateLocalRouteDestinationCommand{
 			BaseCommand: v7.BaseCommand{
 				UI:          testUI,
 				Config:      fakeConfig,
@@ -180,7 +180,7 @@ var _ = Describe("update Command", func() {
 				When("getting the route errors", func() {
 					BeforeEach(func() {
 						fakeActor.GetRouteByAttributesReturns(
-							resources.Route{},
+							resources.LocalRoute{},
 							v7action.Warnings{"get-route-warnings"},
 							errors.New("get-route-error"),
 						)
@@ -216,9 +216,9 @@ var _ = Describe("update Command", func() {
 				When("the requested route does not exist", func() {
 					BeforeEach(func() {
 						fakeActor.GetRouteByAttributesReturns(
-							resources.Route{},
+							resources.LocalRoute{},
 							v7action.Warnings{"get-route-warnings"},
-							actionerror.RouteNotFoundError{},
+							actionerror.LocalRouteNotFoundError{},
 						)
 					})
 
@@ -248,7 +248,7 @@ var _ = Describe("update Command", func() {
 				When("the requested route exists", func() {
 					BeforeEach(func() {
 						fakeActor.GetRouteByAttributesReturns(
-							resources.Route{GUID: "route-guid"},
+							resources.LocalRoute{GUID: "route-guid"},
 							v7action.Warnings{"get-route-warnings"},
 							nil,
 						)
@@ -256,7 +256,7 @@ var _ = Describe("update Command", func() {
 					When("getting the destination errors", func() {
 						BeforeEach(func() {
 							fakeActor.GetRouteDestinationByAppGUIDReturns(
-								resources.RouteDestination{},
+								resources.LocalRouteDestination{},
 								errors.New("get-destination-error"),
 							)
 						})
@@ -290,7 +290,7 @@ var _ = Describe("update Command", func() {
 					When("the destination already exists", func() {
 						BeforeEach(func() {
 							fakeActor.GetRouteDestinationByAppGUIDReturns(
-								resources.RouteDestination{
+								resources.LocalRouteDestination{
 									GUID: "route-dst-guid",
 									App: resources.RouteDestinationApp{
 										GUID: "existing-agent-guid",
@@ -332,7 +332,7 @@ var _ = Describe("update Command", func() {
 							BeforeEach(func() {
 								fakeActor.UpdateDestinationReturns(v7action.Warnings{"update-dest-warnings"}, errors.New("map-route-error"))
 								fakeActor.GetRouteDestinationByAppGUIDReturns(
-									resources.RouteDestination{
+									resources.LocalRouteDestination{
 										GUID: "route-dst-guid",
 										App: resources.RouteDestinationApp{
 											GUID: "existing-agent-guid",

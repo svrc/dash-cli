@@ -121,7 +121,7 @@ var _ = Describe("create-shared-domain Command", func() {
 				Expect(testUI.Err).To(Say("warnings-1"))
 				Expect(testUI.Err).To(Say("warnings-2"))
 				Expect(testUI.Out).To(Say("OK"))
-				Expect(testUI.Out).To(Say("TIP: Domain '%s' is shared with all orgs. Run 'cf domains' to view available domains.", domainName))
+				Expect(testUI.Out).To(Say("TIP: Domain '%s' is shared with all orgs. Run 'dash domains' to view available domains.", domainName))
 			})
 
 			It("creates the domain", func() {

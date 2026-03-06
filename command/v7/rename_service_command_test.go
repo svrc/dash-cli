@@ -125,7 +125,7 @@ var _ = Describe("rename-service command test", func() {
 
 		It("prints a tip, warnings and returns an error", func() {
 			Expect(testUI.Err).To(Say("rename instance warning"))
-			Expect(testUI.Out).To(Say(`TIP: Use 'cf services' to view all services in this org and space\.`))
+			Expect(testUI.Out).To(Say(`TIP: Use 'dash services' to view all services in this org and space\.`))
 			Expect(executeErr).To(MatchError(translatableerror.ServiceInstanceNotFoundError{Name: currentName}))
 		})
 	})

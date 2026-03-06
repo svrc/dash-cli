@@ -20,7 +20,7 @@ import (
 
 var _ = Describe("unmap-route Command", func() {
 	var (
-		cmd             UnmapRouteCommand
+		cmd             UnmapLocalRouteCommand
 		testUI          *ui.UI
 		fakeConfig      *commandfakes.FakeConfig
 		fakeSharedActor *commandfakes.FakeSharedActor
@@ -60,7 +60,7 @@ var _ = Describe("unmap-route Command", func() {
 		userName = "steve"
 		port = 0
 
-		cmd = UnmapRouteCommand{
+		cmd = UnmapLocalRouteCommand{
 			RequiredArgs: flag.AgentDomain{App: appName, Domain: domain},
 			Hostname:     hostname,
 			Path:         flag.V7RoutePath{Path: path},
@@ -98,13 +98,13 @@ var _ = Describe("unmap-route Command", func() {
 		)
 
 		fakeActor.GetRouteByAttributesReturns(
-			resources.Route{GUID: "route-guid"},
+			resources.LocalRoute{GUID: "route-guid"},
 			v7action.Warnings{"get-route-warnings"},
 			nil,
 		)
 
 		fakeActor.GetRouteDestinationByAppGUIDReturns(
-			resources.RouteDestination{GUID: "destination-guid"},
+			resources.LocalRouteDestination{GUID: "destination-guid"},
 			nil,
 		)
 
@@ -193,7 +193,7 @@ var _ = Describe("unmap-route Command", func() {
 	When("getting the route errors", func() {
 		BeforeEach(func() {
 			fakeActor.GetRouteByAttributesReturns(
-				resources.Route{},
+				resources.LocalRoute{},
 				v7action.Warnings{"get-route-warnings"},
 				errors.New("get-route-error"),
 			)
@@ -260,14 +260,14 @@ var _ = Describe("unmap-route Command", func() {
 	When("getting the route destination fails because the agent is not mapped", func() {
 		BeforeEach(func() {
 			fakeActor.GetRouteDestinationByAppGUIDReturns(
-				resources.RouteDestination{},
-				actionerror.RouteDestinationNotFoundError{},
+				resources.LocalRouteDestination{},
+				actionerror.LocalRouteDestinationNotFoundError{},
 			)
 		})
 
 		It("prints a message and returns without an error", func() {
 			Expect(executeErr).NotTo(HaveOccurred())
-			Expect(testUI.Out).To(Say("Route to be unmapped is not currently mapped to the agent."))
+			Expect(testUI.Out).To(Say("Local route to be unmapped is not currently mapped to the agent."))
 			Expect(testUI.Out).To(Say("OK"))
 		})
 	})

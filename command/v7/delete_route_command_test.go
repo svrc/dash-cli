@@ -19,7 +19,7 @@ import (
 
 var _ = Describe("delete-route Command", func() {
 	var (
-		cmd             DeleteRouteCommand
+		cmd             DeleteLocalRouteCommand
 		testUI          *ui.UI
 		fakeConfig      *commandfakes.FakeConfig
 		fakeSharedActor *commandfakes.FakeSharedActor
@@ -47,7 +47,7 @@ var _ = Describe("delete-route Command", func() {
 		path = "/path"
 		port = 1234
 
-		cmd = DeleteRouteCommand{
+		cmd = DeleteLocalRouteCommand{
 			RequiredArgs: flag.Domain{Domain: domain},
 			Hostname:     hostname,
 			Path:         flag.V7RoutePath{Path: path},
@@ -126,7 +126,7 @@ var _ = Describe("delete-route Command", func() {
 				Expect(testUI.Err).To(Say("some-warning"))
 				Expect(testUI.Out).To(Say(`Deleting route %s.%s%s:%d\.\.\.`, hostname, domain, path, port))
 				Expect(testUI.Out).To(Say("OK"))
-				Expect(testUI.Out).NotTo(Say("Route 'some-domain' does not exist"))
+				Expect(testUI.Out).NotTo(Say("Local route 'some-domain' does not exist"))
 			})
 		})
 
@@ -200,7 +200,7 @@ var _ = Describe("delete-route Command", func() {
 			BeforeEach(func() {
 				fakeActor.DeleteRouteReturns(
 					v7action.Warnings{"some-warning"},
-					actionerror.RouteNotFoundError{
+					actionerror.LocalRouteNotFoundError{
 						Host:       hostname,
 						DomainName: domain,
 						Path:       path},
@@ -212,7 +212,7 @@ var _ = Describe("delete-route Command", func() {
 
 				Expect(testUI.Err).To(Say("some-warning"))
 				Expect(testUI.Out).To(Say(`Deleting route %s.%s%s:%d\.\.\.`, hostname, domain, path, port))
-				Expect(testUI.Out).To(Say(`Unable to delete\. Route with host '%s', domain '%s', and path '%s' not found.`, hostname, domain, path))
+				Expect(testUI.Out).To(Say(`Unable to delete\. Local route with host '%s', domain '%s', and path '%s' not found.`, hostname, domain, path))
 				Expect(testUI.Out).To(Say("OK"))
 			})
 		})

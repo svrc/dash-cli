@@ -422,7 +422,7 @@ var _ = Describe("cleanup-outdated-service-bindings Command", func() {
 					Say(`Deleting service binding %s\.\.\.\n`, fakeBindingGUID2),
 					Say(`OK\n`),
 					Say(`\n`),
-					Say(`Unbinding in progress. Use 'cf service %s' to check operation status\.\n`, fakeServiceInstanceName2),
+					Say(`Unbinding in progress. Use 'dash service %s' to check operation status\.\n`, fakeServiceInstanceName2),
 				))
 
 				Expect(testUI.Err).To(SatisfyAll(

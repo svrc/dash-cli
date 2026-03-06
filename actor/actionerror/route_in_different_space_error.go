@@ -1,11 +1,11 @@
 package actionerror
 
-// RouteInDifferentSpaceError is returned when the route exists in a different
+// LocalRouteInDifferentSpaceError is returned when the local route exists in a different
 // space than the one requesting it.
-type RouteInDifferentSpaceError struct {
+type LocalRouteInDifferentSpaceError struct {
 	Route string
 }
 
-func (RouteInDifferentSpaceError) Error() string {
-	return "route registered to another space"
+func (LocalRouteInDifferentSpaceError) Error() string {
+	return "local route registered to another space"
 }

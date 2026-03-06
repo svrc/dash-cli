@@ -2,11 +2,11 @@ package actionerror
 
 import "fmt"
 
-// RouteOptionSupportError is returned when route options are not supported
-type RouteOptionSupportError struct {
+// LocalRouteOptionSupportError is returned when local route options are not supported
+type LocalRouteOptionSupportError struct {
 	ErrorText string
 }
 
-func (e RouteOptionSupportError) Error() string {
-	return fmt.Sprintf("Route option support: '%s'", e.ErrorText)
+func (e LocalRouteOptionSupportError) Error() string {
+	return fmt.Sprintf("Local route option support: '%s'", e.ErrorText)
 }

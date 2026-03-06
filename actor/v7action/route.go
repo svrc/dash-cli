@@ -17,8 +17,8 @@ import (
 	"code.dash.sh/cli/v9/util/sorting"
 )
 
-type RouteSummary struct {
-	resources.Route
+type LocalRouteSummary struct {
+	resources.LocalRoute
 	AppNames            []string
 	AppProtocols        []string
 	AppPorts            []string
@@ -27,16 +27,16 @@ type RouteSummary struct {
 	ServiceInstanceName string
 }
 
-func (actor Actor) CreateRoute(spaceGUID, domainName, hostname, path string, port int, options map[string]*string) (resources.Route, Warnings, error) {
+func (actor Actor) CreateLocalRoute(spaceGUID, domainName, hostname, path string, port int, options map[string]*string) (resources.LocalRoute, Warnings, error) {
 	allWarnings := Warnings{}
 	domain, warnings, err := actor.GetDomainByName(domainName)
 	allWarnings = append(allWarnings, warnings...)
 
 	if err != nil {
-		return resources.Route{}, allWarnings, err
+		return resources.LocalRoute{}, allWarnings, err
 	}
 
-	route, apiWarnings, err := actor.CloudControllerClient.CreateRoute(resources.Route{
+	route, apiWarnings, err := actor.CloudControllerClient.CreateRoute(resources.LocalRoute{
 		SpaceGUID:  spaceGUID,
 		DomainGUID: domain.GUID,
 		Host:       hostname,
@@ -49,18 +49,18 @@ func (actor Actor) CreateRoute(spaceGUID, domainName, hostname, path string, por
 	allWarnings = append(allWarnings, actorWarnings...)
 
 	if _, ok := err.(ccerror.RouteNotUniqueError); ok {
-		return resources.Route{}, allWarnings, actionerror.RouteAlreadyExistsError{Err: err}
+		return resources.LocalRoute{}, allWarnings, actionerror.LocalRouteAlreadyExistsError{Err: err}
 	}
 
 	return route, allWarnings, err
 }
 
-func (actor Actor) GetRouteDestinations(routeGUID string) ([]resources.RouteDestination, Warnings, error) {
+func (actor Actor) GetLocalRouteDestinations(routeGUID string) ([]resources.LocalRouteDestination, Warnings, error) {
 	destinations, warnings, err := actor.CloudControllerClient.GetRouteDestinations(routeGUID)
 
-	var actorDestinations []resources.RouteDestination
+	var actorDestinations []resources.LocalRouteDestination
 	for _, dst := range destinations {
-		actorDestinations = append(actorDestinations, resources.RouteDestination{
+		actorDestinations = append(actorDestinations, resources.LocalRouteDestination{
 			GUID: dst.GUID,
 			App:  resources.RouteDestinationApp(dst.App),
 		})
@@ -69,21 +69,21 @@ func (actor Actor) GetRouteDestinations(routeGUID string) ([]resources.RouteDest
 	return actorDestinations, Warnings(warnings), err
 }
 
-func (actor Actor) GetRouteDestinationByAppGUID(route resources.Route, appGUID string) (resources.RouteDestination, error) {
+func (actor Actor) GetLocalRouteDestinationByAppGUID(route resources.LocalRoute, appGUID string) (resources.LocalRouteDestination, error) {
 	for _, destination := range route.Destinations {
 		if destination.App.GUID == appGUID && destination.App.Process.Type == constant.ProcessTypeWeb {
 			return destination, nil
 		}
 	}
 
-	return resources.RouteDestination{}, actionerror.RouteDestinationNotFoundError{
+	return resources.LocalRouteDestination{}, actionerror.LocalRouteDestinationNotFoundError{
 		AppGUID:     appGUID,
 		ProcessType: constant.ProcessTypeWeb,
 		RouteGUID:   route.GUID,
 	}
 }
 
-func (actor Actor) GetRoutesBySpace(spaceGUID string, labelSelector string) ([]resources.Route, Warnings, error) {
+func (actor Actor) GetLocalRoutesBySpace(spaceGUID string, labelSelector string) ([]resources.LocalRoute, Warnings, error) {
 	allWarnings := Warnings{}
 	queries := []ccv3.Query{
 		{Key: ccv3.SpaceGUIDFilter, Values: []string{spaceGUID}},
@@ -145,7 +145,7 @@ func (actor Actor) parseRoutePath(routePath string) (string, string, string, res
 	return host, path, port, domain, allWarnings, err
 }
 
-func (actor Actor) GetRoute(routePath string, spaceGUID string) (resources.Route, Warnings, error) {
+func (actor Actor) GetLocalRoute(routePath string, spaceGUID string) (resources.LocalRoute, Warnings, error) {
 	filters := []ccv3.Query{
 		{Key: ccv3.SpaceGUIDFilter, Values: []string{spaceGUID}},
 		{Key: ccv3.PerPage, Values: []string{"1"}},
@@ -154,7 +154,7 @@ func (actor Actor) GetRoute(routePath string, spaceGUID string) (resources.Route
 
 	host, path, port, domain, allWarnings, err := actor.parseRoutePath(routePath)
 	if err != nil {
-		return resources.Route{}, allWarnings, err
+		return resources.LocalRoute{}, allWarnings, err
 	}
 
 	filters = append(filters, ccv3.Query{Key: ccv3.DomainGUIDFilter,
@@ -176,10 +176,10 @@ func (actor Actor) GetRoute(routePath string, spaceGUID string) (resources.Route
 	routes, warnings, err := actor.CloudControllerClient.GetRoutes(filters...)
 	allWarnings = append(allWarnings, warnings...)
 	if err != nil {
-		return resources.Route{}, allWarnings, err
+		return resources.LocalRoute{}, allWarnings, err
 	}
 	if len(routes) == 0 {
-		return resources.Route{}, allWarnings, actionerror.RouteNotFoundError{
+		return resources.LocalRoute{}, allWarnings, actionerror.LocalRouteNotFoundError{
 			Host:       host,
 			DomainName: domain.Name,
 			Path:       path,
@@ -189,7 +189,7 @@ func (actor Actor) GetRoute(routePath string, spaceGUID string) (resources.Route
 	return routes[0], allWarnings, nil
 }
 
-func (actor Actor) GetRoutesByOrg(orgGUID string, labelSelector string) ([]resources.Route, Warnings, error) {
+func (actor Actor) GetLocalRoutesByOrg(orgGUID string, labelSelector string) ([]resources.LocalRoute, Warnings, error) {
 	allWarnings := Warnings{}
 	queries := []ccv3.Query{
 		{Key: ccv3.OrganizationGUIDFilter, Values: []string{orgGUID}},
@@ -208,7 +208,7 @@ func (actor Actor) GetRoutesByOrg(orgGUID string, labelSelector string) ([]resou
 	return routes, allWarnings, nil
 }
 
-func (actor Actor) GetApplicationMapForRoute(route resources.Route) (map[string]resources.Agent, Warnings, error) {
+func (actor Actor) GetApplicationMapForRoute(route resources.LocalRoute) (map[string]resources.Agent, Warnings, error) {
 	var v7Warning Warnings
 	apps, v7Warning, err := actor.GetApplicationsByGUIDs(extract.UniqueList("Destinations.App.GUID", route))
 
@@ -219,11 +219,11 @@ func (actor Actor) GetApplicationMapForRoute(route resources.Route) (map[string]
 	return appMap, v7Warning, err
 }
 
-func (actor Actor) GetRouteSummaries(routes []resources.Route) ([]RouteSummary, Warnings, error) {
+func (actor Actor) GetLocalRouteSummaries(routes []resources.LocalRoute) ([]LocalRouteSummary, Warnings, error) {
 	var (
 		spaces           []resources.Space
 		apps             []resources.Agent
-		routeBindings    []resources.RouteBinding
+		routeBindings    []resources.LocalRouteBinding
 		serviceInstances []resources.ServiceInstance
 	)
 
@@ -275,7 +275,7 @@ func (actor Actor) GetRouteSummaries(routes []resources.Route) ([]RouteSummary, 
 		serviceInstanceNameByRouteGUID[routeBinding.RouteGUID] = serviceInstanceNameByGUID[routeBinding.ServiceInstanceGUID]
 	}
 
-	var routeSummaries []RouteSummary
+	var routeSummaries []LocalRouteSummary
 	for _, route := range routes {
 		var appNames []string
 
@@ -307,8 +307,8 @@ func (actor Actor) GetRouteSummaries(routes []resources.Route) ([]RouteSummary, 
 			sort.Strings(appPorts)
 		}
 
-		routeSummaries = append(routeSummaries, RouteSummary{
-			Route:               route,
+		routeSummaries = append(routeSummaries, LocalRouteSummary{
+			LocalRoute:          route,
 			AppNames:            appNames,
 			AppProtocols:        appProtocols,
 			AppPorts:            appPorts,
@@ -325,7 +325,7 @@ func (actor Actor) GetRouteSummaries(routes []resources.Route) ([]RouteSummary, 
 	return routeSummaries, Warnings(warnings), nil
 }
 
-func (actor Actor) DeleteOrphanedRoutes(spaceGUID string) (Warnings, error) {
+func (actor Actor) DeleteOrphanedLocalRoutes(spaceGUID string) (Warnings, error) {
 	var allWarnings Warnings
 
 	jobURL, warnings, err := actor.CloudControllerClient.DeleteOrphanedRoutes(spaceGUID)
@@ -340,7 +340,7 @@ func (actor Actor) DeleteOrphanedRoutes(spaceGUID string) (Warnings, error) {
 	return allWarnings, err
 }
 
-func (actor Actor) DeleteRoute(domainName, hostname, path string, port int) (Warnings, error) {
+func (actor Actor) DeleteLocalRoute(domainName, hostname, path string, port int) (Warnings, error) {
 	allWarnings := Warnings{}
 	domain, warnings, err := actor.GetDomainByName(domainName)
 	allWarnings = append(allWarnings, warnings...)
@@ -354,7 +354,7 @@ func (actor Actor) DeleteRoute(domainName, hostname, path string, port int) (War
 		return allWarnings, err
 	}
 
-	route, actorWarnings, err := actor.GetRouteByAttributes(domain, hostname, path, port)
+	route, actorWarnings, err := actor.GetLocalRouteByAttributes(domain, hostname, path, port)
 
 	allWarnings = append(allWarnings, actorWarnings...)
 
@@ -376,9 +376,9 @@ func (actor Actor) DeleteRoute(domainName, hostname, path string, port int) (War
 	return allWarnings, err
 }
 
-func (actor Actor) GetRouteByAttributes(domain resources.Domain, hostname string, path string, port int) (resources.Route, Warnings, error) {
+func (actor Actor) GetLocalRouteByAttributes(domain resources.Domain, hostname string, path string, port int) (resources.LocalRoute, Warnings, error) {
 	var (
-		routes     []resources.Route
+		routes     []resources.LocalRoute
 		ccWarnings ccv3.Warnings
 		err        error
 	)
@@ -397,11 +397,11 @@ func (actor Actor) GetRouteByAttributes(domain resources.Domain, hostname string
 
 	routes, ccWarnings, err = actor.CloudControllerClient.GetRoutes(queries...)
 	if err != nil {
-		return resources.Route{}, Warnings(ccWarnings), err
+		return resources.LocalRoute{}, Warnings(ccWarnings), err
 	}
 
 	if len(routes) < 1 {
-		return resources.Route{}, Warnings(ccWarnings), actionerror.RouteNotFoundError{
+		return resources.LocalRoute{}, Warnings(ccWarnings), actionerror.LocalRouteNotFoundError{
 			DomainName: domain.Name,
 			Host:       hostname,
 			Path:       path,
@@ -412,34 +412,34 @@ func (actor Actor) GetRouteByAttributes(domain resources.Domain, hostname string
 	return routes[0], Warnings(ccWarnings), nil
 }
 
-func (actor Actor) MapRoute(routeGUID string, appGUID string, destinationProtocol string, destinationPort int) (Warnings, error) {
+func (actor Actor) MapLocalRoute(routeGUID string, appGUID string, destinationProtocol string, destinationPort int) (Warnings, error) {
 	warnings, err := actor.CloudControllerClient.MapRoute(routeGUID, appGUID, destinationProtocol, destinationPort)
 	return Warnings(warnings), err
 }
 
-func (actor Actor) UpdateRoute(routeGUID string, options map[string]*string) (resources.Route, Warnings, error) {
+func (actor Actor) UpdateLocalRoute(routeGUID string, options map[string]*string) (resources.LocalRoute, Warnings, error) {
 	route, warnings, err := actor.CloudControllerClient.UpdateRoute(routeGUID, options)
 	return route, Warnings(warnings), err
 }
 
-func (actor Actor) UpdateDestination(routeGUID string, destinationGUID string, protocol string) (Warnings, error) {
+func (actor Actor) UpdateLocalRouteDestination(routeGUID string, destinationGUID string, protocol string) (Warnings, error) {
 	warnings, err := actor.CloudControllerClient.UpdateDestination(routeGUID, destinationGUID, protocol)
 	return Warnings(warnings), err
 }
-func (actor Actor) UnmapRoute(routeGUID string, destinationGUID string) (Warnings, error) {
+func (actor Actor) UnmapLocalRoute(routeGUID string, destinationGUID string) (Warnings, error) {
 	warnings, err := actor.CloudControllerClient.UnmapRoute(routeGUID, destinationGUID)
 	return Warnings(warnings), err
 }
-func (actor Actor) ShareRoute(routeGUID string, spaceGUID string) (Warnings, error) {
+func (actor Actor) ShareLocalRoute(routeGUID string, spaceGUID string) (Warnings, error) {
 	warnings, err := actor.CloudControllerClient.ShareRoute(routeGUID, spaceGUID)
 	return Warnings(warnings), err
 }
 
-func (actor Actor) UnshareRoute(routeGUID string, spaceGUID string) (Warnings, error) {
+func (actor Actor) UnshareLocalRoute(routeGUID string, spaceGUID string) (Warnings, error) {
 	warnings, err := actor.CloudControllerClient.UnshareRoute(routeGUID, spaceGUID)
 	return Warnings(warnings), err
 }
-func (actor Actor) GetApplicationRoutes(appGUID string) ([]resources.Route, Warnings, error) {
+func (actor Actor) GetApplicationLocalRoutes(appGUID string) ([]resources.LocalRoute, Warnings, error) {
 	allWarnings := Warnings{}
 
 	routes, warnings, err := actor.CloudControllerClient.GetApplicationRoutes(appGUID)
@@ -455,7 +455,7 @@ func (actor Actor) GetApplicationRoutes(appGUID string) ([]resources.Route, Warn
 	return routes, allWarnings, nil
 }
 
-func (actor Actor) MoveRoute(routeGUID string, spaceGUID string) (Warnings, error) {
+func (actor Actor) MoveLocalRoute(routeGUID string, spaceGUID string) (Warnings, error) {
 	warnings, err := actor.CloudControllerClient.MoveRoute(routeGUID, spaceGUID)
 	return Warnings(warnings), err
 }

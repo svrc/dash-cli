@@ -7,18 +7,18 @@ import (
 	"code.dash.sh/cli/v9/command/v7/shared"
 )
 
-type UnbindRouteServiceCommand struct {
+type UnbindLocalRouteServiceCommand struct {
 	BaseCommand
 
-	RequiredArgs    flag.RouteServiceArgs `positional-args:"yes"`
-	Force           bool                  `short:"f" description:"Force unbinding without confirmation"`
-	Hostname        string                `long:"hostname" short:"n" description:"Hostname used in combination with DOMAIN to specify the route to unbind"`
-	Path            flag.V7RoutePath      `long:"path" description:"Path used in combination with HOSTNAME and DOMAIN to specify the route to unbind"`
-	Wait            bool                  `short:"w" long:"wait" description:"Wait for the operation to complete"`
-	relatedCommands interface{}           `related_commands:"delete-service, routes, services"`
+	RequiredArgs    flag.LocalRouteServiceArgs `positional-args:"yes"`
+	Force           bool                       `short:"f" description:"Force unbinding without confirmation"`
+	Hostname        string                     `long:"hostname" short:"n" description:"Hostname used in combination with DOMAIN to specify the local route to unbind"`
+	Path            flag.V7RoutePath           `long:"path" description:"Path used in combination with HOSTNAME and DOMAIN to specify the local route to unbind"`
+	Wait            bool                       `short:"w" long:"wait" description:"Wait for the operation to complete"`
+	relatedCommands interface{}                `related_commands:"delete-service, local-routes, services"`
 }
 
-func (cmd UnbindRouteServiceCommand) Execute(args []string) error {
+func (cmd UnbindLocalRouteServiceCommand) Execute(args []string) error {
 	if err := cmd.SharedActor.CheckTarget(true, true); err != nil {
 		return err
 	}
@@ -39,7 +39,7 @@ func (cmd UnbindRouteServiceCommand) Execute(args []string) error {
 		return err
 	}
 
-	stream, warnings, err := cmd.Actor.DeleteRouteBinding(v7action.DeleteRouteBindingParams{
+	stream, warnings, err := cmd.Actor.DeleteLocalRouteBinding(v7action.DeleteLocalRouteBindingParams{
 		SpaceGUID:           cmd.Config.TargetedSpace().GUID,
 		ServiceInstanceName: cmd.RequiredArgs.ServiceInstance,
 		DomainName:          cmd.RequiredArgs.Domain,
@@ -49,7 +49,7 @@ func (cmd UnbindRouteServiceCommand) Execute(args []string) error {
 	cmd.UI.DisplayWarnings(warnings)
 	switch err.(type) {
 	case nil:
-	case actionerror.RouteBindingNotFoundError:
+	case actionerror.LocalRouteBindingNotFoundError:
 		cmd.displayNotFound()
 		return nil
 	default:
@@ -70,18 +70,18 @@ func (cmd UnbindRouteServiceCommand) Execute(args []string) error {
 	}
 }
 
-func (UnbindRouteServiceCommand) Usage() string {
-	return `CF_NAME unbind-route-service DOMAIN [--hostname HOSTNAME] [--path PATH] SERVICE_INSTANCE [-f]`
+func (UnbindLocalRouteServiceCommand) Usage() string {
+	return `CF_NAME unbind-local-route-service DOMAIN [--hostname HOSTNAME] [--path PATH] SERVICE_INSTANCE [-f]`
 }
 
-func (UnbindRouteServiceCommand) Examples() string {
-	return `CF_NAME unbind-route-service example.com --hostname myapp --path foo myratelimiter`
+func (UnbindLocalRouteServiceCommand) Examples() string {
+	return `CF_NAME unbind-local-route-service example.com --hostname myapp --path foo myratelimiter`
 }
 
-func (cmd UnbindRouteServiceCommand) displayPrompt() (bool, error) {
+func (cmd UnbindLocalRouteServiceCommand) displayPrompt() (bool, error) {
 	delete, err := cmd.UI.DisplayBoolPrompt(
 		false,
-		"Really unbind route {{.URL}} from service instance {{.ServiceInstance}}?",
+		"Really unbind local route {{.URL}} from service instance {{.ServiceInstance}}?",
 		map[string]interface{}{
 			"URL":             desiredURL(cmd.RequiredArgs.Domain, cmd.Hostname, cmd.Path.Path, 0),
 			"ServiceInstance": cmd.RequiredArgs.ServiceInstance,
@@ -94,14 +94,14 @@ func (cmd UnbindRouteServiceCommand) displayPrompt() (bool, error) {
 	return delete, nil
 }
 
-func (cmd UnbindRouteServiceCommand) displayIntro() error {
+func (cmd UnbindLocalRouteServiceCommand) displayIntro() error {
 	user, err := cmd.Actor.GetCurrentUser()
 	if err != nil {
 		return err
 	}
 
 	cmd.UI.DisplayTextWithFlavor(
-		"Unbinding route {{.URL}} from service instance {{.ServiceInstance}} in org {{.Org}} / space {{.Space}} as {{.User}}...",
+		"Unbinding local route {{.URL}} from service instance {{.ServiceInstance}} in org {{.Org}} / space {{.Space}} as {{.User}}...",
 		map[string]interface{}{
 			"URL":             desiredURL(cmd.RequiredArgs.Domain, cmd.Hostname, cmd.Path.Path, 0),
 			"ServiceInstance": cmd.RequiredArgs.ServiceInstance,
@@ -114,9 +114,9 @@ func (cmd UnbindRouteServiceCommand) displayIntro() error {
 	return nil
 }
 
-func (cmd UnbindRouteServiceCommand) displayNotFound() {
+func (cmd UnbindLocalRouteServiceCommand) displayNotFound() {
 	cmd.UI.DisplayText(
-		"Route {{.URL}} was not bound to service instance {{.ServiceInstance}}.",
+		"Local route {{.URL}} was not bound to service instance {{.ServiceInstance}}.",
 		map[string]interface{}{
 			"URL":             desiredURL(cmd.RequiredArgs.Domain, cmd.Hostname, cmd.Path.Path, 0),
 			"ServiceInstance": cmd.RequiredArgs.ServiceInstance,

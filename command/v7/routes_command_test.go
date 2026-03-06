@@ -19,7 +19,7 @@ import (
 
 var _ = Describe("routes Command", func() {
 	var (
-		cmd             RoutesCommand
+		cmd             LocalRoutesCommand
 		testUI          *ui.UI
 		fakeConfig      *commandfakes.FakeConfig
 		fakeSharedActor *commandfakes.FakeSharedActor
@@ -41,7 +41,7 @@ var _ = Describe("routes Command", func() {
 		binaryName = "faceman"
 		fakeConfig.BinaryNameReturns(binaryName)
 
-		cmd = RoutesCommand{
+		cmd = LocalRoutesCommand{
 			BaseCommand: BaseCommand{
 				UI:          testUI,
 				Config:      fakeConfig,
@@ -102,11 +102,11 @@ var _ = Describe("routes Command", func() {
 
 		When("getting routes succeeds", func() {
 			var (
-				routes []resources.Route
+				routes []resources.LocalRoute
 			)
 
 			BeforeEach(func() {
-				routes = []resources.Route{
+				routes = []resources.LocalRoute{
 					{GUID: "route-guid-3", Host: "host-1"},
 					{GUID: "route-guid-1"},
 					{GUID: "route-guid-2", Host: "host-3", Path: "/path/2"},
@@ -127,27 +127,27 @@ var _ = Describe("routes Command", func() {
 
 			When("getting route summaries succeeds", func() {
 				var (
-					routeSummaries []v7action.RouteSummary
+					routeSummaries []v7action.LocalRouteSummary
 				)
 
 				BeforeEach(func() {
-					routeSummaries = []v7action.RouteSummary{
+					routeSummaries = []v7action.LocalRouteSummary{
 						{
 							DomainName:          "domain1",
 							SpaceName:           "space-1",
-							Route:               resources.Route{GUID: "route-guid-1"},
+							LocalRoute:          resources.LocalRoute{GUID: "route-guid-1"},
 							ServiceInstanceName: "si-1",
 						},
 						{
 							DomainName: "domain2",
 							SpaceName:  "space-2",
-							Route:      resources.Route{GUID: "route-guid-2", Host: "host-3", Path: "/path/2"},
+							LocalRoute: resources.LocalRoute{GUID: "route-guid-2", Host: "host-3", Path: "/path/2"},
 						},
 						{
 							DomainName: "domain3",
 							SpaceName:  "space-3",
-							Route: resources.Route{GUID: "route-guid-3", Host: "host-1",
-								Destinations: []resources.RouteDestination{
+							LocalRoute: resources.LocalRoute{GUID: "route-guid-3", Host: "host-1",
+								Destinations: []resources.LocalRouteDestination{
 									{GUID: "app1-guid", Protocol: "http1"},
 									{GUID: "app2-guid", Protocol: "http2"},
 								},
@@ -159,14 +159,14 @@ var _ = Describe("routes Command", func() {
 						{
 							DomainName: "tcp.domain",
 							SpaceName:  "space-3",
-							Route:      resources.Route{GUID: "route-guid-3", Port: 1024},
+							LocalRoute: resources.LocalRoute{GUID: "route-guid-3", Port: 1024},
 							AppNames:   []string{"app1", "app2"},
 						},
 						{
 							DomainName: "domain4",
 							SpaceName:  "space-3",
-							Route: resources.Route{GUID: "route-guid-3", Port: 1024,
-								Destinations: []resources.RouteDestination{
+							LocalRoute: resources.LocalRoute{GUID: "route-guid-3", Port: 1024,
+								Destinations: []resources.LocalRouteDestination{
 									{GUID: "app1-guid", Protocol: "http1"},
 									{GUID: "app2-guid", Protocol: "http1"},
 								},

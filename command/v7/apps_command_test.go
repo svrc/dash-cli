@@ -126,7 +126,7 @@ var _ = Describe("agents Command", func() {
 						State: constant.ApplicationStarted,
 					},
 					ProcessSummaries: []v7action.ProcessSummary{{Process: resources.Process{Type: "process-type"}}},
-					Routes:           []resources.Route{},
+					Routes:           []resources.LocalRoute{},
 				},
 			}, v7action.Warnings{"warning-1", "warning-2"}, expectedErr)
 		})
@@ -187,7 +187,7 @@ var _ = Describe("agents Command", func() {
 								},
 							},
 						},
-						Routes: []resources.Route{
+						Routes: []resources.LocalRoute{
 							{
 								Host:    "some-agent-1",
 								URL:     "some-agent-1.some-other-domain",
@@ -222,7 +222,7 @@ var _ = Describe("agents Command", func() {
 								},
 							},
 						},
-						Routes: []resources.Route{
+						Routes: []resources.LocalRoute{
 							{
 								Host: "some-agent-2",
 								URL:  "some-agent-2.some-domain",
@@ -322,7 +322,7 @@ var _ = Describe("agents Command", func() {
 						State: constant.ApplicationStarted,
 					},
 					ProcessSummaries: []v7action.ProcessSummary{},
-					Routes: []resources.Route{
+					Routes: []resources.LocalRoute{
 						{
 							Host: "some-agent-1",
 							URL:  "some-agent-1.some-domain",

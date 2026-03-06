@@ -97,17 +97,17 @@ var _ = Describe("delete Command", func() {
 
 		When("the route is mapped to a different agent", func() {
 			BeforeEach(func() {
-				fakeActor.DeleteApplicationByNameAndSpaceReturns(v7action.Warnings{"some-warning"}, actionerror.RouteBoundToMultipleAppsError{})
+				fakeActor.DeleteApplicationByNameAndSpaceReturns(v7action.Warnings{"some-warning"}, actionerror.LocalRouteBoundToMultipleAgentsError{})
 			})
 
 			It("returns the error", func() {
-				Expect(executeErr).To(MatchError(actionerror.RouteBoundToMultipleAppsError{}))
+				Expect(executeErr).To(MatchError(actionerror.LocalRouteBoundToMultipleAgentsError{}))
 			})
 
 			It("defers showing a tip", func() {
 				Expect(testUI.Out).NotTo(Say("TIP"))
 				testUI.FlushDeferred()
-				Expect(testUI.Out).To(Say(`\n\nTIP: Run 'cf delete some-agent' to delete the agent and 'cf delete-route' to delete the route\.`))
+				Expect(testUI.Out).To(Say(`\n\nTIP: Run 'dash delete some-agent' to delete the agent and 'dash delete-local-route' to delete the route\.`))
 			})
 		})
 	})

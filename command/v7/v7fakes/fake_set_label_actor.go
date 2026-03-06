@@ -82,7 +82,7 @@ type FakeSetLabelActor struct {
 		result1 v7action.Warnings
 		result2 error
 	}
-	UpdateRouteLabelsStub        func(string, string, map[string]types.NullString) (v7action.Warnings, error)
+	UpdateLocalRouteLabelsStub   func(string, string, map[string]types.NullString) (v7action.Warnings, error)
 	updateRouteLabelsMutex       sync.RWMutex
 	updateRouteLabelsArgsForCall []struct {
 		arg1 string
@@ -318,16 +318,16 @@ func (fake *FakeSetLabelActor) UpdateBuildpackLabelsByBuildpackNameAndStackAndLi
 	fake.updateBuildpackLabelsByBuildpackNameAndStackAndLifecycleArgsForCall = append(fake.updateBuildpackLabelsByBuildpackNameAndStackAndLifecycleArgsForCall, struct {
 		arg1 string
 		arg2 string
-        arg3 string
-        arg4 map[string]types.NullString
-    }{arg1, arg2, arg3, arg4})
-    stub := fake.UpdateBuildpackLabelsByBuildpackNameAndStackAndLifecycleStub
-    fakeReturns := fake.updateBuildpackLabelsByBuildpackNameAndStackAndLifecycleReturns
-    fake.recordInvocation("UpdateBuildpackLabelsByBuildpackNameAndStackAndLifecycle", []interface{}{arg1, arg2, arg3, arg4})
-    fake.updateBuildpackLabelsByBuildpackNameAndStackAndLifecycleMutex.Unlock()
-    if stub != nil {
-        return stub(arg1, arg2, arg3, arg4)
-    }
+		arg3 string
+		arg4 map[string]types.NullString
+	}{arg1, arg2, arg3, arg4})
+	stub := fake.UpdateBuildpackLabelsByBuildpackNameAndStackAndLifecycleStub
+	fakeReturns := fake.updateBuildpackLabelsByBuildpackNameAndStackAndLifecycleReturns
+	fake.recordInvocation("UpdateBuildpackLabelsByBuildpackNameAndStackAndLifecycle", []interface{}{arg1, arg2, arg3, arg4})
+	fake.updateBuildpackLabelsByBuildpackNameAndStackAndLifecycleMutex.Unlock()
+	if stub != nil {
+		return stub(arg1, arg2, arg3, arg4)
+	}
 	if specificReturn {
 		return ret.result1, ret.result2
 	}
@@ -509,7 +509,7 @@ func (fake *FakeSetLabelActor) UpdateOrganizationLabelsByOrganizationNameReturns
 	}{result1, result2}
 }
 
-func (fake *FakeSetLabelActor) UpdateRouteLabels(arg1 string, arg2 string, arg3 map[string]types.NullString) (v7action.Warnings, error) {
+func (fake *FakeSetLabelActor) UpdateLocalRouteLabels(arg1 string, arg2 string, arg3 map[string]types.NullString) (v7action.Warnings, error) {
 	fake.updateRouteLabelsMutex.Lock()
 	ret, specificReturn := fake.updateRouteLabelsReturnsOnCall[len(fake.updateRouteLabelsArgsForCall)]
 	fake.updateRouteLabelsArgsForCall = append(fake.updateRouteLabelsArgsForCall, struct {
@@ -517,9 +517,9 @@ func (fake *FakeSetLabelActor) UpdateRouteLabels(arg1 string, arg2 string, arg3 
 		arg2 string
 		arg3 map[string]types.NullString
 	}{arg1, arg2, arg3})
-	stub := fake.UpdateRouteLabelsStub
+	stub := fake.UpdateLocalRouteLabelsStub
 	fakeReturns := fake.updateRouteLabelsReturns
-	fake.recordInvocation("UpdateRouteLabels", []interface{}{arg1, arg2, arg3})
+	fake.recordInvocation("UpdateLocalRouteLabels", []interface{}{arg1, arg2, arg3})
 	fake.updateRouteLabelsMutex.Unlock()
 	if stub != nil {
 		return stub(arg1, arg2, arg3)
@@ -530,39 +530,39 @@ func (fake *FakeSetLabelActor) UpdateRouteLabels(arg1 string, arg2 string, arg3 
 	return fakeReturns.result1, fakeReturns.result2
 }
 
-func (fake *FakeSetLabelActor) UpdateRouteLabelsCallCount() int {
+func (fake *FakeSetLabelActor) UpdateLocalRouteLabelsCallCount() int {
 	fake.updateRouteLabelsMutex.RLock()
 	defer fake.updateRouteLabelsMutex.RUnlock()
 	return len(fake.updateRouteLabelsArgsForCall)
 }
 
-func (fake *FakeSetLabelActor) UpdateRouteLabelsCalls(stub func(string, string, map[string]types.NullString) (v7action.Warnings, error)) {
+func (fake *FakeSetLabelActor) UpdateLocalRouteLabelsCalls(stub func(string, string, map[string]types.NullString) (v7action.Warnings, error)) {
 	fake.updateRouteLabelsMutex.Lock()
 	defer fake.updateRouteLabelsMutex.Unlock()
-	fake.UpdateRouteLabelsStub = stub
+	fake.UpdateLocalRouteLabelsStub = stub
 }
 
-func (fake *FakeSetLabelActor) UpdateRouteLabelsArgsForCall(i int) (string, string, map[string]types.NullString) {
+func (fake *FakeSetLabelActor) UpdateLocalRouteLabelsArgsForCall(i int) (string, string, map[string]types.NullString) {
 	fake.updateRouteLabelsMutex.RLock()
 	defer fake.updateRouteLabelsMutex.RUnlock()
 	argsForCall := fake.updateRouteLabelsArgsForCall[i]
 	return argsForCall.arg1, argsForCall.arg2, argsForCall.arg3
 }
 
-func (fake *FakeSetLabelActor) UpdateRouteLabelsReturns(result1 v7action.Warnings, result2 error) {
+func (fake *FakeSetLabelActor) UpdateLocalRouteLabelsReturns(result1 v7action.Warnings, result2 error) {
 	fake.updateRouteLabelsMutex.Lock()
 	defer fake.updateRouteLabelsMutex.Unlock()
-	fake.UpdateRouteLabelsStub = nil
+	fake.UpdateLocalRouteLabelsStub = nil
 	fake.updateRouteLabelsReturns = struct {
 		result1 v7action.Warnings
 		result2 error
 	}{result1, result2}
 }
 
-func (fake *FakeSetLabelActor) UpdateRouteLabelsReturnsOnCall(i int, result1 v7action.Warnings, result2 error) {
+func (fake *FakeSetLabelActor) UpdateLocalRouteLabelsReturnsOnCall(i int, result1 v7action.Warnings, result2 error) {
 	fake.updateRouteLabelsMutex.Lock()
 	defer fake.updateRouteLabelsMutex.Unlock()
-	fake.UpdateRouteLabelsStub = nil
+	fake.UpdateLocalRouteLabelsStub = nil
 	if fake.updateRouteLabelsReturnsOnCall == nil {
 		fake.updateRouteLabelsReturnsOnCall = make(map[int]struct {
 			result1 v7action.Warnings

@@ -2,10 +2,10 @@ package actionerror
 
 import "fmt"
 
-type InvalidHTTPRouteSettings struct {
+type InvalidHTTPLocalRouteSettings struct {
 	Domain string
 }
 
-func (e InvalidHTTPRouteSettings) Error() string {
+func (e InvalidHTTPLocalRouteSettings) Error() string {
 	return fmt.Sprintln("Invalid HTTP settings for", e.Domain)
 }

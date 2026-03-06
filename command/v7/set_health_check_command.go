@@ -11,7 +11,7 @@ type SetHealthCheckCommand struct {
 	HTTPEndpoint      string                  `long:"endpoint" default:"/" description:"Path on the agent"`
 	InvocationTimeout flag.PositiveInteger    `long:"invocation-timeout" description:"Time (in seconds) that controls individual health check invocations"`
 	ProcessType       string                  `long:"process" default:"web" description:"Agent process to update"`
-	usage             interface{}             `usage:"CF_NAME set-health-check AGENT_NAME (process | port | http [--endpoint PATH]) [--process PROCESS] [--invocation-timeout INVOCATION_TIMEOUT]\n\nEXAMPLES:\n   cf set-health-check worker-agent process --process worker\n   cf set-health-check my-web-agent http --endpoint /foo\n   cf set-health-check my-web-agent http --invocation-timeout 10"`
+	usage             interface{}             `usage:"CF_NAME set-health-check AGENT_NAME (process | port | http [--endpoint PATH]) [--process PROCESS] [--invocation-timeout INVOCATION_TIMEOUT]\n\nEXAMPLES:\n   dash set-health-check worker-agent process --process worker\n   dash set-health-check my-web-agent http --endpoint /foo\n   dash set-health-check my-web-agent http --invocation-timeout 10"`
 }
 
 func (cmd SetHealthCheckCommand) Execute(args []string) error {

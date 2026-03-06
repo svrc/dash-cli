@@ -445,7 +445,7 @@ var _ = Describe("auth Command", func() {
 			})
 
 			It("returns an already logged in error", func() {
-				Expect(err).To(MatchError("Service account currently logged in. Use 'cf logout' to log out service account and try again."))
+				Expect(err).To(MatchError("Service account currently logged in. Use 'dash logout' to log out service account and try again."))
 				Expect(fakeConfig.UAAGrantTypeCallCount()).To(Equal(1))
 			})
 

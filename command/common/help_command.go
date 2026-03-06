@@ -206,7 +206,7 @@ func (cmd HelpCommand) displayCommonCommands() {
 	cmd.UI.DisplayNonWrappingTable(sharedaction.CommonCommandsIndent, cmd.globalOptionsTableData(), 25)
 	cmd.UI.DisplayNewline()
 
-	cmd.UI.DisplayTextWithFlavor("TIP: Use '{{.FullHelpCommand}}' to see all commands.", map[string]interface{}{"FullHelpCommand": "cf help -a"})
+	cmd.UI.DisplayTextWithFlavor("TIP: Use '{{.FullHelpCommand}}' to see all commands.", map[string]interface{}{"FullHelpCommand": cmd.Config.BinaryName() + " help -a"})
 }
 
 func (cmd HelpCommand) displayCommand() error {
@@ -315,12 +315,12 @@ func (cmd HelpCommand) displayCommand() error {
 
 func (cmd HelpCommand) environmentalVariablesTableData() [][]string {
 	return [][]string{
-		{"CF_COLOR=false", cmd.UI.TranslateText("Do not colorize output")},
-		{"CF_DIAL_TIMEOUT=6", cmd.UI.TranslateText("Max wait time to establish a connection, including name resolution, in seconds")},
-		{"CF_HOME=path/to/dir/", cmd.UI.TranslateText("Override path to default config directory")},
-		{"CF_PLUGIN_HOME=path/to/dir/", cmd.UI.TranslateText("Override path to default plugin config directory")},
-		{"CF_TRACE=true", cmd.UI.TranslateText("Print API request diagnostics to stdout")},
-		{"CF_TRACE=path/to/trace.log", cmd.UI.TranslateText("Append API request diagnostics to a log file")},
+		{"DASH_COLOR=false", cmd.UI.TranslateText("Do not colorize output")},
+		{"DASH_DIAL_TIMEOUT=6", cmd.UI.TranslateText("Max wait time to establish a connection, including name resolution, in seconds")},
+		{"DASH_HOME=path/to/dir/", cmd.UI.TranslateText("Override path to default config directory")},
+		{"DASH_PLUGIN_HOME=path/to/dir/", cmd.UI.TranslateText("Override path to default plugin config directory")},
+		{"DASH_TRACE=true", cmd.UI.TranslateText("Print API request diagnostics to stdout")},
+		{"DASH_TRACE=path/to/trace.log", cmd.UI.TranslateText("Append API request diagnostics to a log file")},
 		{"all_proxy=proxy.example.com:8080", cmd.UI.TranslateText("Specify a proxy server to enable proxying for all requests")},
 		{"https_proxy=proxy.example.com:8080", cmd.UI.TranslateText("Enable proxying for HTTP requests")},
 	}

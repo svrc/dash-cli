@@ -3,7 +3,7 @@ package common
 import "code.dash.sh/cli/v9/command"
 
 type VersionCommand struct {
-	usage  interface{} `usage:"CF_NAME version\n\n   'cf -v' and 'cf --version' are also accepted."`
+	usage  interface{} `usage:"CF_NAME version\n\n   'dash -v' and 'dash --version' are also accepted."`
 	UI     command.UI
 	Config command.Config
 }

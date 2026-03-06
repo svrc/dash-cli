@@ -400,7 +400,7 @@ var _ = Describe("Organization Quota Actions", func() {
 				TotalInstances:        &types.NullInt{Value: 0, IsSet: false},
 				TotalServiceInstances: &types.NullInt{Value: 0, IsSet: true},
 				PaidServicesAllowed:   &trueValue,
-				TotalRoutes:           &types.NullInt{Value: 6, IsSet: true},
+				TotalLocalRoutes:      &types.NullInt{Value: 6, IsSet: true},
 				TotalReservedPorts:    &types.NullInt{Value: 5, IsSet: true},
 				TotalLogVolume:        &types.NullInt{Value: 512, IsSet: true},
 			}
@@ -448,8 +448,8 @@ var _ = Describe("Organization Quota Actions", func() {
 							TotalServiceInstances: &types.NullInt{Value: 0, IsSet: true},
 							PaidServicePlans:      nil,
 						},
-						Routes: resources.RouteLimit{
-							TotalRoutes:        &types.NullInt{Value: 0, IsSet: true},
+						Routes: resources.LocalRouteLimit{
+							TotalLocalRoutes:   &types.NullInt{Value: 0, IsSet: true},
 							TotalReservedPorts: &types.NullInt{Value: 0, IsSet: true},
 						},
 					},
@@ -483,7 +483,7 @@ var _ = Describe("Organization Quota Actions", func() {
 					TotalInstances:        &types.NullInt{Value: -1, IsSet: true},
 					PaidServicesAllowed:   &falseValue,
 					TotalServiceInstances: &types.NullInt{Value: -1, IsSet: true},
-					TotalRoutes:           &types.NullInt{Value: -1, IsSet: true},
+					TotalLocalRoutes:      &types.NullInt{Value: -1, IsSet: true},
 					TotalReservedPorts:    &types.NullInt{Value: -1, IsSet: true},
 					TotalLogVolume:        &types.NullInt{Value: -1, IsSet: true},
 				}
@@ -500,8 +500,8 @@ var _ = Describe("Organization Quota Actions", func() {
 							TotalServiceInstances: &types.NullInt{Value: 0, IsSet: false},
 							PaidServicePlans:      &falseValue,
 						},
-						Routes: resources.RouteLimit{
-							TotalRoutes:        &types.NullInt{Value: 0, IsSet: false},
+						Routes: resources.LocalRouteLimit{
+							TotalLocalRoutes:   &types.NullInt{Value: 0, IsSet: false},
 							TotalReservedPorts: &types.NullInt{Value: 0, IsSet: false},
 						},
 					},
@@ -541,8 +541,8 @@ var _ = Describe("Organization Quota Actions", func() {
 							TotalServiceInstances: &types.NullInt{Value: 0, IsSet: true},
 							PaidServicePlans:      &trueValue,
 						},
-						Routes: resources.RouteLimit{
-							TotalRoutes:        &types.NullInt{Value: 6, IsSet: true},
+						Routes: resources.LocalRouteLimit{
+							TotalLocalRoutes:   &types.NullInt{Value: 6, IsSet: true},
 							TotalReservedPorts: &types.NullInt{Value: 5, IsSet: true},
 						},
 					},
@@ -583,7 +583,7 @@ var _ = Describe("Organization Quota Actions", func() {
 				TotalInstances:        &types.NullInt{Value: 0, IsSet: false},
 				TotalServiceInstances: &types.NullInt{Value: 0, IsSet: true},
 				PaidServicesAllowed:   &trueValue,
-				TotalRoutes:           &types.NullInt{Value: 6, IsSet: true},
+				TotalLocalRoutes:      &types.NullInt{Value: 6, IsSet: true},
 				TotalReservedPorts:    &types.NullInt{Value: 5, IsSet: true},
 				TotalLogVolume:        &types.NullInt{Value: 64, IsSet: true},
 			}
@@ -637,8 +637,8 @@ var _ = Describe("Organization Quota Actions", func() {
 							TotalServiceInstances: nil,
 							PaidServicePlans:      nil,
 						},
-						Routes: resources.RouteLimit{
-							TotalRoutes:        nil,
+						Routes: resources.LocalRouteLimit{
+							TotalLocalRoutes:   nil,
 							TotalReservedPorts: nil,
 						},
 					},
@@ -677,7 +677,7 @@ var _ = Describe("Organization Quota Actions", func() {
 					TotalInstances:        &types.NullInt{Value: -1, IsSet: true},
 					PaidServicesAllowed:   &falseValue,
 					TotalServiceInstances: &types.NullInt{Value: -1, IsSet: true},
-					TotalRoutes:           &types.NullInt{Value: -1, IsSet: true},
+					TotalLocalRoutes:      &types.NullInt{Value: -1, IsSet: true},
 					TotalReservedPorts:    &types.NullInt{Value: -1, IsSet: true},
 					TotalLogVolume:        &types.NullInt{Value: -1, IsSet: true},
 				}
@@ -694,8 +694,8 @@ var _ = Describe("Organization Quota Actions", func() {
 							TotalServiceInstances: &types.NullInt{Value: 0, IsSet: false},
 							PaidServicePlans:      &falseValue,
 						},
-						Routes: resources.RouteLimit{
-							TotalRoutes:        &types.NullInt{Value: 0, IsSet: false},
+						Routes: resources.LocalRouteLimit{
+							TotalLocalRoutes:   &types.NullInt{Value: 0, IsSet: false},
 							TotalReservedPorts: &types.NullInt{Value: 0, IsSet: false},
 						},
 					},
@@ -740,8 +740,8 @@ var _ = Describe("Organization Quota Actions", func() {
 							TotalServiceInstances: &types.NullInt{Value: 0, IsSet: true},
 							PaidServicePlans:      &trueValue,
 						},
-						Routes: resources.RouteLimit{
-							TotalRoutes:        &types.NullInt{Value: 6, IsSet: true},
+						Routes: resources.LocalRouteLimit{
+							TotalLocalRoutes:   &types.NullInt{Value: 6, IsSet: true},
 							TotalReservedPorts: &types.NullInt{Value: 5, IsSet: true},
 						},
 					},
@@ -788,8 +788,8 @@ var _ = Describe("Organization Quota Actions", func() {
 							TotalServiceInstances: &types.NullInt{Value: 0, IsSet: true},
 							PaidServicePlans:      &trueValue,
 						},
-						Routes: resources.RouteLimit{
-							TotalRoutes:        &types.NullInt{Value: 6, IsSet: true},
+						Routes: resources.LocalRouteLimit{
+							TotalLocalRoutes:   &types.NullInt{Value: 6, IsSet: true},
 							TotalReservedPorts: &types.NullInt{Value: 5, IsSet: true},
 						},
 					},

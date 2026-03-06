@@ -56,7 +56,7 @@ func (display AgentSummaryDisplayer) AppDisplay(summary v7action.DetailedAgentSu
 	display.displayProcessTable(summary, displayStartCommand)
 }
 
-func routeSummary(rs []resources.Route) string {
+func routeSummary(rs []resources.LocalRoute) string {
 	formattedRoutes := []string{}
 	for _, route := range rs {
 		formattedRoutes = append(formattedRoutes, route.URL)
@@ -185,7 +185,7 @@ func (display AgentSummaryDisplayer) displayProcessTable(summary v7action.Detail
 
 		if summary.Deployment.Strategy == constant.DeploymentStrategyCanary && summary.Deployment.StatusReason == constant.DeploymentStatusReasonPaused {
 			display.UI.DisplayNewline()
-			display.UI.DisplayText(fmt.Sprintf("Please run `cf continue-deployment %s` to promote the canary deployment, or `cf cancel-deployment %s` to rollback to the previous version.", summary.Agent.Name, summary.Agent.Name))
+			display.UI.DisplayText(fmt.Sprintf("Please run `dash continue-deployment %s` to promote the canary deployment, or `dash cancel-deployment %s` to rollback to the previous version.", summary.Agent.Name, summary.Agent.Name))
 		}
 	}
 }

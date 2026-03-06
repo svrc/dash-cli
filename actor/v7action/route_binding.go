@@ -9,7 +9,7 @@ import (
 	"code.dash.sh/cli/v9/util/railway"
 )
 
-type CreateRouteBindingParams struct {
+type CreateLocalRouteBindingParams struct {
 	SpaceGUID           string
 	ServiceInstanceName string
 	DomainName          string
@@ -18,7 +18,7 @@ type CreateRouteBindingParams struct {
 	Parameters          types.OptionalObject
 }
 
-type DeleteRouteBindingParams struct {
+type DeleteLocalRouteBindingParams struct {
 	SpaceGUID           string
 	ServiceInstanceName string
 	DomainName          string
@@ -26,17 +26,17 @@ type DeleteRouteBindingParams struct {
 	Path                string
 }
 
-type getRouteForBindingParams struct {
+type getLocalRouteForBindingParams struct {
 	SpaceGUID  string
 	DomainName string
 	Hostname   string
 	Path       string
 }
 
-func (actor Actor) CreateRouteBinding(params CreateRouteBindingParams) (chan PollJobEvent, Warnings, error) {
+func (actor Actor) CreateLocalRouteBinding(params CreateLocalRouteBindingParams) (chan PollJobEvent, Warnings, error) {
 	var (
 		serviceInstance resources.ServiceInstance
-		route           resources.Route
+		route           resources.LocalRoute
 		jobURL          ccv3.JobURL
 		stream          chan PollJobEvent
 	)
@@ -47,7 +47,7 @@ func (actor Actor) CreateRouteBinding(params CreateRouteBindingParams) (chan Pol
 			return
 		},
 		func() (warnings ccv3.Warnings, err error) {
-			route, warnings, err = actor.getRouteForBinding(getRouteForBindingParams{
+			route, warnings, err = actor.getLocalRouteForBinding(getLocalRouteForBindingParams{
 				SpaceGUID:  params.SpaceGUID,
 				DomainName: params.DomainName,
 				Hostname:   params.Hostname,
@@ -56,7 +56,7 @@ func (actor Actor) CreateRouteBinding(params CreateRouteBindingParams) (chan Pol
 			return
 		},
 		func() (warnings ccv3.Warnings, err error) {
-			jobURL, warnings, err = actor.createRouteBinding(serviceInstance.GUID, route.GUID, params.Parameters)
+			jobURL, warnings, err = actor.createLocalRouteBinding(serviceInstance.GUID, route.GUID, params.Parameters)
 			return
 		},
 		func() (warnings ccv3.Warnings, err error) {
@@ -68,11 +68,11 @@ func (actor Actor) CreateRouteBinding(params CreateRouteBindingParams) (chan Pol
 	return stream, Warnings(warnings), err
 }
 
-func (actor Actor) DeleteRouteBinding(params DeleteRouteBindingParams) (chan PollJobEvent, Warnings, error) {
+func (actor Actor) DeleteLocalRouteBinding(params DeleteLocalRouteBindingParams) (chan PollJobEvent, Warnings, error) {
 	var (
 		serviceInstance resources.ServiceInstance
-		route           resources.Route
-		binding         resources.RouteBinding
+		route           resources.LocalRoute
+		binding         resources.LocalRouteBinding
 		jobURL          ccv3.JobURL
 		stream          chan PollJobEvent
 	)
@@ -83,7 +83,7 @@ func (actor Actor) DeleteRouteBinding(params DeleteRouteBindingParams) (chan Pol
 			return
 		},
 		func() (warnings ccv3.Warnings, err error) {
-			route, warnings, err = actor.getRouteForBinding(getRouteForBindingParams{
+			route, warnings, err = actor.getLocalRouteForBinding(getLocalRouteForBindingParams{
 				SpaceGUID:  params.SpaceGUID,
 				DomainName: params.DomainName,
 				Hostname:   params.Hostname,
@@ -92,7 +92,7 @@ func (actor Actor) DeleteRouteBinding(params DeleteRouteBindingParams) (chan Pol
 			return
 		},
 		func() (warnings ccv3.Warnings, err error) {
-			binding, warnings, err = actor.getRouteBinding(serviceInstance.GUID, route.GUID)
+			binding, warnings, err = actor.getLocalRouteBinding(serviceInstance.GUID, route.GUID)
 			return
 		},
 		func() (warnings ccv3.Warnings, err error) {
@@ -108,8 +108,8 @@ func (actor Actor) DeleteRouteBinding(params DeleteRouteBindingParams) (chan Pol
 	return stream, Warnings(warnings), err
 }
 
-func (actor Actor) createRouteBinding(serviceInstanceGUID, routeGUID string, parameters types.OptionalObject) (ccv3.JobURL, ccv3.Warnings, error) {
-	jobURL, warnings, err := actor.CloudControllerClient.CreateRouteBinding(resources.RouteBinding{
+func (actor Actor) createLocalRouteBinding(serviceInstanceGUID, routeGUID string, parameters types.OptionalObject) (ccv3.JobURL, ccv3.Warnings, error) {
+	jobURL, warnings, err := actor.CloudControllerClient.CreateRouteBinding(resources.LocalRouteBinding{
 		ServiceInstanceGUID: serviceInstanceGUID,
 		RouteGUID:           routeGUID,
 		Parameters:          parameters,
@@ -124,7 +124,7 @@ func (actor Actor) createRouteBinding(serviceInstanceGUID, routeGUID string, par
 	}
 }
 
-func (actor Actor) getRouteBinding(serviceInstanceGUID, routeGUID string) (resources.RouteBinding, ccv3.Warnings, error) {
+func (actor Actor) getLocalRouteBinding(serviceInstanceGUID, routeGUID string) (resources.LocalRouteBinding, ccv3.Warnings, error) {
 	bindings, _, warnings, err := actor.CloudControllerClient.GetRouteBindings(
 		ccv3.Query{Key: ccv3.RouteGUIDFilter, Values: []string{routeGUID}},
 		ccv3.Query{Key: ccv3.ServiceInstanceGUIDFilter, Values: []string{serviceInstanceGUID}},
@@ -134,18 +134,18 @@ func (actor Actor) getRouteBinding(serviceInstanceGUID, routeGUID string) (resou
 
 	switch {
 	case err != nil:
-		return resources.RouteBinding{}, warnings, err
+		return resources.LocalRouteBinding{}, warnings, err
 	case len(bindings) == 0:
-		return resources.RouteBinding{}, warnings, actionerror.RouteBindingNotFoundError{}
+		return resources.LocalRouteBinding{}, warnings, actionerror.LocalRouteBindingNotFoundError{}
 	default:
 		return bindings[0], warnings, nil
 	}
 }
 
-func (actor Actor) getRouteForBinding(params getRouteForBindingParams) (resources.Route, ccv3.Warnings, error) {
+func (actor Actor) getLocalRouteForBinding(params getLocalRouteForBindingParams) (resources.LocalRoute, ccv3.Warnings, error) {
 	var (
 		domain resources.Domain
-		routes []resources.Route
+		routes []resources.LocalRoute
 	)
 
 	warnings, err := railway.Sequentially(
@@ -167,9 +167,9 @@ func (actor Actor) getRouteForBinding(params getRouteForBindingParams) (resource
 
 	switch {
 	case err != nil:
-		return resources.Route{}, warnings, err
+		return resources.LocalRoute{}, warnings, err
 	case len(routes) == 0:
-		return resources.Route{}, warnings, actionerror.RouteNotFoundError{
+		return resources.LocalRoute{}, warnings, actionerror.LocalRouteNotFoundError{
 			Host:       params.Hostname,
 			DomainName: domain.Name,
 			Path:       params.Path,

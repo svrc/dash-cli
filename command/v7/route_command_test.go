@@ -18,7 +18,7 @@ import (
 
 var _ = Describe("route Command", func() {
 	var (
-		cmd             v7.RouteCommand
+		cmd             v7.LocalRouteCommand
 		testUI          *ui.UI
 		fakeConfig      *commandfakes.FakeConfig
 		fakeSharedActor *commandfakes.FakeSharedActor
@@ -40,7 +40,7 @@ var _ = Describe("route Command", func() {
 
 		domainName = "some-domain.com"
 
-		cmd = v7.RouteCommand{
+		cmd = v7.LocalRouteCommand{
 			BaseCommand: v7.BaseCommand{
 				UI:          testUI,
 				Config:      fakeConfig,
@@ -61,7 +61,7 @@ var _ = Describe("route Command", func() {
 		)
 
 		fakeActor.GetRouteByAttributesReturns(
-			resources.Route{GUID: "route-guid"},
+			resources.LocalRoute{GUID: "route-guid"},
 			v7action.Warnings{"get-route-warnings"},
 			nil,
 		)
@@ -128,7 +128,7 @@ var _ = Describe("route Command", func() {
 	})
 
 	Describe("getting the routes", func() {
-		It("calls GetRouteByAttributes and displaying warnings", func() {
+		It("calls GetLocalRouteByAttributes and displaying warnings", func() {
 			Expect(testUI.Err).To(Say("route-warning"))
 
 			Expect(fakeActor.GetRouteByAttributesCallCount()).To(Equal(1))
@@ -143,7 +143,7 @@ var _ = Describe("route Command", func() {
 		When("getting the route errors", func() {
 			BeforeEach(func() {
 				fakeActor.GetRouteByAttributesReturns(
-					resources.Route{},
+					resources.LocalRoute{},
 					v7action.Warnings{"get-route-warnings"},
 					errors.New("get-route-error"),
 				)
@@ -187,18 +187,18 @@ var _ = Describe("route Command", func() {
 			cmd.Hostname = "some-host"
 
 			destAppA := resources.RouteDestinationApp{GUID: "abc", Process: struct{ Type string }{"web"}}
-			destinationA := resources.RouteDestination{App: destAppA, Port: 8080, Protocol: "http1"}
+			destinationA := resources.LocalRouteDestination{App: destAppA, Port: 8080, Protocol: "http1"}
 
 			destAppB := resources.RouteDestinationApp{GUID: "123", Process: struct{ Type string }{"web"}}
-			destinationB := resources.RouteDestination{App: destAppB, Port: 1337, Protocol: "http2"}
+			destinationB := resources.LocalRouteDestination{App: destAppB, Port: 1337, Protocol: "http2"}
 
-			destinations := []resources.RouteDestination{destinationA, destinationB}
+			destinations := []resources.LocalRouteDestination{destinationA, destinationB}
 
 			lbLCVal := "least-connection"
 			lbLeastConnections := &lbLCVal
 			options = map[string]*string{"loadbalancing": lbLeastConnections}
 
-			route := resources.Route{GUID: "route-guid", Host: cmd.Hostname, Path: cmd.Path.Path, Protocol: "http", Destinations: destinations, Options: options}
+			route := resources.LocalRoute{GUID: "route-guid", Host: cmd.Hostname, Path: cmd.Path.Path, Protocol: "http", Destinations: destinations, Options: options}
 
 			fakeActor.GetRouteByAttributesReturns(
 				route,

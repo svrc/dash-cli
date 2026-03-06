@@ -759,7 +759,7 @@ var _ = Describe("LabelUpdater", func() {
 			fakeActor.GetCurrentUserReturns(configv3.User{Name: "some-user"}, nil)
 			fakeConfig.TargetedOrganizationReturns(configv3.Organization{Name: "fake-org"})
 			fakeConfig.TargetedSpaceReturns(configv3.Space{Name: "fake-space", GUID: "space-guid"})
-			fakeActor.UpdateRouteLabelsReturns(v7action.Warnings{"some-warning-1", "some-warning-2"},
+			fakeActor.UpdateLocalRouteLabelsReturns(v7action.Warnings{"some-warning-1", "some-warning-2"},
 				nil)
 		})
 
@@ -775,8 +775,8 @@ var _ = Describe("LabelUpdater", func() {
 			})
 
 			It("passes the right parameters to the actor", func() {
-				Expect(fakeActor.UpdateRouteLabelsCallCount()).To(Equal(1))
-				name, spaceGUID, labels := fakeActor.UpdateRouteLabelsArgsForCall(0)
+				Expect(fakeActor.UpdateLocalRouteLabelsCallCount()).To(Equal(1))
+				name, spaceGUID, labels := fakeActor.UpdateLocalRouteLabelsArgsForCall(0)
 				Expect(name).To(Equal(resourceName), "failed to pass route name")
 				Expect(labels).To(BeEquivalentTo(expectedMap))
 				Expect(spaceGUID).To(Equal("space-guid"))
@@ -790,7 +790,7 @@ var _ = Describe("LabelUpdater", func() {
 
 			It("calls the right actor", func() {
 				Expect(executeErr).ToNot(HaveOccurred())
-				Expect(fakeActor.UpdateRouteLabelsCallCount()).To(Equal(1))
+				Expect(fakeActor.UpdateLocalRouteLabelsCallCount()).To(Equal(1))
 			})
 
 			It("displays a message in the right case", func() {
@@ -801,7 +801,7 @@ var _ = Describe("LabelUpdater", func() {
 
 		When("updating the route labels fails", func() {
 			BeforeEach(func() {
-				fakeActor.UpdateRouteLabelsReturns(v7action.Warnings{"some-warning-1", "some-warning-2"},
+				fakeActor.UpdateLocalRouteLabelsReturns(v7action.Warnings{"some-warning-1", "some-warning-2"},
 					errors.New("api call failed"))
 			})
 

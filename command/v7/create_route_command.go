@@ -7,40 +7,40 @@ import (
 	"code.dash.sh/cli/v9/command"
 	"code.dash.sh/cli/v9/resources"
 
-    "code.dash.sh/cli/v9/actor/actionerror"
-    "code.dash.sh/cli/v9/command/flag"
+	"code.dash.sh/cli/v9/actor/actionerror"
+	"code.dash.sh/cli/v9/command/flag"
 )
 
-type CreateRouteCommand struct {
+type CreateLocalRouteCommand struct {
 	BaseCommand
 
 	RequiredArgs    flag.Domain      `positional-args:"yes"`
-	Hostname        string           `long:"hostname" short:"n" description:"Hostname for the HTTP route (required for shared domains)"`
-	Path            flag.V7RoutePath `long:"path" description:"Path for the HTTP route"`
-	Port            int              `long:"port" description:"Port for the TCP route (default: random port)"`
-	Options         []string         `long:"option" short:"o" description:"Set the value of a per-route option"`
-	relatedCommands interface{}      `related_commands:"check-route, update-route, domains, map-route, routes, unmap-route"`
+	Hostname        string           `long:"hostname" short:"n" description:"Hostname for the HTTP local route (required for shared domains)"`
+	Path            flag.V7RoutePath `long:"path" description:"Path for the HTTP local route"`
+	Port            int              `long:"port" description:"Port for the TCP local route (default: random port)"`
+	Options         []string         `long:"option" short:"o" description:"Set the value of a per-local-route option"`
+	relatedCommands interface{}      `related_commands:"check-local-route, update-local-route, domains, map-local-route, local-routes, unmap-local-route"`
 }
 
-func (cmd CreateRouteCommand) Usage() string {
+func (cmd CreateLocalRouteCommand) Usage() string {
 	return `
-Create an HTTP route:
-   CF_NAME create-route DOMAIN [--hostname HOSTNAME] [--path PATH] [--option OPTION=VALUE]
-Create a TCP route:
-   CF_NAME create-route DOMAIN [--port PORT] [--option OPTION=VALUE]`
+Create an HTTP local route:
+   CF_NAME create-local-route DOMAIN [--hostname HOSTNAME] [--path PATH] [--option OPTION=VALUE]
+Create a TCP local route:
+   CF_NAME create-local-route DOMAIN [--port PORT] [--option OPTION=VALUE]`
 }
 
-func (cmd CreateRouteCommand) Examples() string {
+func (cmd CreateLocalRouteCommand) Examples() string {
 	return `
-CF_NAME create-route example.com                                                     # example.com
-CF_NAME create-route example.com --hostname myapp                                    # myapp.example.com
-CF_NAME create-route example.com --hostname myapp --path foo                         # myapp.example.com/foo
-CF_NAME create-route example.com --port 5000                                         # example.com:5000
-CF_NAME create-route example.com --hostname myapp -o loadbalancing=least-connection  # myapp.example.com with a per-route option
+CF_NAME create-local-route example.com                                                     # example.com
+CF_NAME create-local-route example.com --hostname myapp                                    # myapp.example.com
+CF_NAME create-local-route example.com --hostname myapp --path foo                         # myapp.example.com/foo
+CF_NAME create-local-route example.com --port 5000                                         # example.com:5000
+CF_NAME create-local-route example.com --hostname myapp -o loadbalancing=least-connection  # myapp.example.com with a per-local-route option
 `
 }
 
-func (cmd CreateRouteCommand) Execute(args []string) error {
+func (cmd CreateLocalRouteCommand) Execute(args []string) error {
 	err := cmd.SharedActor.CheckTarget(true, true)
 	if err != nil {
 		return err
@@ -60,7 +60,7 @@ func (cmd CreateRouteCommand) Execute(args []string) error {
 	spaceGUID := cmd.Config.TargetedSpace().GUID
 	url := desiredURL(domain, hostname, pathName, port)
 
-	cmd.UI.DisplayTextWithFlavor("Creating route {{.URL}} for org {{.Organization}} / space {{.Space}} as {{.User}}...",
+	cmd.UI.DisplayTextWithFlavor("Creating local route {{.URL}} for org {{.Organization}} / space {{.Space}} as {{.User}}...",
 		map[string]interface{}{
 			"URL":          url,
 			"User":         user.Name,
@@ -73,7 +73,7 @@ func (cmd CreateRouteCommand) Execute(args []string) error {
 		var wrongOptSpec *string
 		routeOptions, wrongOptSpec = resources.CreateRouteOptions(cmd.Options)
 		if wrongOptSpec != nil {
-			return actionerror.RouteOptionError{
+			return actionerror.LocalRouteOptionError{
 				Name:       *wrongOptSpec,
 				DomainName: domain,
 				Path:       pathName,
@@ -81,11 +81,11 @@ func (cmd CreateRouteCommand) Execute(args []string) error {
 			}
 		}
 	}
-	route, warnings, err := cmd.Actor.CreateRoute(spaceGUID, domain, hostname, pathName, port, routeOptions)
+	route, warnings, err := cmd.Actor.CreateLocalRoute(spaceGUID, domain, hostname, pathName, port, routeOptions)
 
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
-		if _, ok := err.(actionerror.RouteAlreadyExistsError); ok {
+		if _, ok := err.(actionerror.LocalRouteAlreadyExistsError); ok {
 			cmd.UI.DisplayWarning(err.Error())
 			cmd.UI.DisplayOK()
 			return nil
@@ -93,7 +93,7 @@ func (cmd CreateRouteCommand) Execute(args []string) error {
 		return err
 	}
 
-	cmd.UI.DisplayText("Route {{.URL}} has been created.",
+	cmd.UI.DisplayText("Local route {{.URL}} has been created.",
 		map[string]interface{}{
 			"URL": route.URL,
 		})
@@ -122,10 +122,10 @@ func desiredURL(domain, hostname, path string, port int) string {
 	return url
 }
 
-func (cmd CreateRouteCommand) validateAPIVersionForPerRouteOptions() error {
+func (cmd CreateLocalRouteCommand) validateAPIVersionForPerRouteOptions() error {
 	err := command.MinimumCCAPIVersionCheck(cmd.Config.APIVersion(), ccversion.MinVersionPerRouteOpts)
 	if err != nil {
-		cmd.UI.DisplayWarning("Your CC API version ({{.APIVersion}}) does not support per-route options. Those will be ignored. Upgrade to a newer version of the API (minimum version {{.MinSupportedVersion}}).", map[string]interface{}{
+		cmd.UI.DisplayWarning("Your CC API version ({{.APIVersion}}) does not support per-local-route options. Those will be ignored. Upgrade to a newer version of the API (minimum version {{.MinSupportedVersion}}).", map[string]interface{}{
 			"APIVersion":          cmd.Config.APIVersion(),
 			"MinSupportedVersion": ccversion.MinVersionPerRouteOpts,
 		})

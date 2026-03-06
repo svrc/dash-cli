@@ -61,7 +61,7 @@ func (cmd DeleteServiceCommand) Execute(args []string) error {
 	case true:
 		cmd.UI.DisplayTextWithFlavor("Service instance {{.ServiceInstanceName}} deleted.", cmd.serviceInstanceName())
 	default:
-		cmd.UI.DisplayText("Delete in progress. Use 'cf services' or 'cf service {{.ServiceInstanceName}}' to check operation status.", cmd.serviceInstanceName())
+		cmd.UI.DisplayText("Delete in progress. Use 'dash services' or 'dash service {{.ServiceInstanceName}}' to check operation status.", cmd.serviceInstanceName())
 	}
 
 	cmd.UI.DisplayOK()
@@ -93,7 +93,7 @@ func (cmd DeleteServiceCommand) displayEvent() error {
 }
 
 func (cmd DeleteServiceCommand) displayPrompt() (bool, error) {
-	cmd.UI.DisplayText("This action impacts all resources scoped to this service instance, including service bindings, service keys and route bindings.")
+	cmd.UI.DisplayText("This action impacts all resources scoped to this service instance, including service bindings, service keys and local route bindings.")
 	cmd.UI.DisplayText("This will remove the service instance from any spaces where it has been shared.")
 
 	delete, err := cmd.UI.DisplayBoolPrompt(

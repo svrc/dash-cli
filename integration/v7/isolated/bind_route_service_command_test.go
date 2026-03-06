@@ -117,7 +117,7 @@ var _ = Describe("bind-route-service command", func() {
 
 		routeBindingStateForSI := func(serviceInstanceName string) string {
 			var receiver struct {
-				Resources []resources.RouteBinding `json:"resources"`
+				Resources []resources.LocalRouteBinding `json:"resources"`
 			}
 			helpers.Curlf(&receiver, "/v3/service_route_bindings?service_instance_names=%s", serviceInstanceName)
 			Expect(receiver.Resources).To(HaveLen(1))
@@ -230,7 +230,7 @@ var _ = Describe("bind-route-service command", func() {
 					Eventually(session).Should(Exit(0))
 
 					var receiver struct {
-						Resources []resources.RouteBinding `json:"resources"`
+						Resources []resources.LocalRouteBinding `json:"resources"`
 					}
 					helpers.Curlf(&receiver, "/v3/service_route_bindings?service_instance_names=%s", serviceInstanceName)
 					Expect(receiver.Resources).To(HaveLen(1))

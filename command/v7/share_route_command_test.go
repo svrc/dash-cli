@@ -18,7 +18,7 @@ import (
 
 var _ = Describe("share-route Command", func() {
 	var (
-		cmd             v7.ShareRouteCommand
+		cmd             v7.ShareLocalRouteCommand
 		testUI          *ui.UI
 		fakeConfig      *commandfakes.FakeConfig
 		fakeSharedActor *commandfakes.FakeSharedActor
@@ -47,7 +47,7 @@ var _ = Describe("share-route Command", func() {
 		hostname = "myHostname"
 		path = "myPath"
 
-		cmd = v7.ShareRouteCommand{
+		cmd = v7.ShareLocalRouteCommand{
 			BaseCommand: v7.BaseCommand{
 				UI:          testUI,
 				Config:      fakeConfig,
@@ -137,9 +137,9 @@ var _ = Describe("share-route Command", func() {
 			When("the requested route does not exist", func() {
 				BeforeEach(func() {
 					fakeActor.GetRouteByAttributesReturns(
-						resources.Route{},
+						resources.LocalRoute{},
 						v7action.Warnings{"get-route-warnings"},
-						actionerror.RouteNotFoundError{},
+						actionerror.LocalRouteNotFoundError{},
 					)
 				})
 
@@ -164,7 +164,7 @@ var _ = Describe("share-route Command", func() {
 			When("the requested route exists", func() {
 				BeforeEach(func() {
 					fakeActor.GetRouteByAttributesReturns(
-						resources.Route{GUID: "route-guid"},
+						resources.LocalRoute{GUID: "route-guid"},
 						v7action.Warnings{"get-route-warnings"},
 						nil,
 					)

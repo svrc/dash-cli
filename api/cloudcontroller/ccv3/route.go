@@ -5,8 +5,8 @@ import (
 	"code.dash.sh/cli/v9/resources"
 )
 
-func (client Client) CreateRoute(route resources.Route) (resources.Route, Warnings, error) {
-	var responseBody resources.Route
+func (client Client) CreateRoute(route resources.LocalRoute) (resources.LocalRoute, Warnings, error) {
+	var responseBody resources.LocalRoute
 
 	_, warnings, err := client.MakeRequest(RequestParams{
 		RequestName:  internal.PostRouteRequest,
@@ -36,15 +36,15 @@ func (client Client) DeleteRoute(routeGUID string) (JobURL, Warnings, error) {
 	return jobURL, warnings, err
 }
 
-func (client Client) GetApplicationRoutes(appGUID string) ([]resources.Route, Warnings, error) {
-	var routes []resources.Route
+func (client Client) GetApplicationRoutes(appGUID string) ([]resources.LocalRoute, Warnings, error) {
+	var routes []resources.LocalRoute
 
 	_, warnings, err := client.MakeListRequest(RequestParams{
 		RequestName:  internal.GetApplicationRoutesRequest,
 		URIParams:    internal.Params{"app_guid": appGUID},
-		ResponseBody: resources.Route{},
+		ResponseBody: resources.LocalRoute{},
 		AppendToList: func(item interface{}) error {
-			routes = append(routes, item.(resources.Route))
+			routes = append(routes, item.(resources.LocalRoute))
 			return nil
 		},
 	})
@@ -52,9 +52,9 @@ func (client Client) GetApplicationRoutes(appGUID string) ([]resources.Route, Wa
 	return routes, warnings, err
 }
 
-func (client Client) GetRouteDestinations(routeGUID string) ([]resources.RouteDestination, Warnings, error) {
+func (client Client) GetRouteDestinations(routeGUID string) ([]resources.LocalRouteDestination, Warnings, error) {
 	var responseBody struct {
-		Destinations []resources.RouteDestination `json:"destinations"`
+		Destinations []resources.LocalRouteDestination `json:"destinations"`
 	}
 
 	_, warnings, err := client.MakeRequest(RequestParams{
@@ -66,15 +66,15 @@ func (client Client) GetRouteDestinations(routeGUID string) ([]resources.RouteDe
 	return responseBody.Destinations, warnings, err
 }
 
-func (client Client) GetRoutes(query ...Query) ([]resources.Route, Warnings, error) {
-	var routes []resources.Route
+func (client Client) GetRoutes(query ...Query) ([]resources.LocalRoute, Warnings, error) {
+	var routes []resources.LocalRoute
 
 	_, warnings, err := client.MakeListRequest(RequestParams{
 		RequestName:  internal.GetRoutesRequest,
 		Query:        query,
-		ResponseBody: resources.Route{},
+		ResponseBody: resources.LocalRoute{},
 		AppendToList: func(item interface{}) error {
-			routes = append(routes, item.(resources.Route))
+			routes = append(routes, item.(resources.LocalRoute))
 			return nil
 		},
 	})
@@ -82,9 +82,9 @@ func (client Client) GetRoutes(query ...Query) ([]resources.Route, Warnings, err
 	return routes, warnings, err
 }
 
-func (client Client) UpdateRoute(routeGUID string, options map[string]*string) (resources.Route, Warnings, error) {
-	var responseBody resources.Route
-	var route = resources.Route{}
+func (client Client) UpdateRoute(routeGUID string, options map[string]*string) (resources.LocalRoute, Warnings, error) {
+	var responseBody resources.LocalRoute
+	var route = resources.LocalRoute{}
 	var uriParams = internal.Params{"route_guid": routeGUID}
 
 	route.Options = options

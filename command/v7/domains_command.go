@@ -13,7 +13,7 @@ type DomainsCommand struct {
 	BaseCommand
 
 	usage           interface{} `usage:"CF_NAME domains\n\nEXAMPLES:\n   CF_NAME domains\n   CF_NAME domains --labels 'environment in (production,staging),tier in (backend)'\n   CF_NAME domains --labels 'env=dev,!chargeback-code,tier in (backend,worker)'"`
-	relatedCommands interface{} `related_commands:"create-private-domain, create-route, create-shared-domain, routes, set-label"`
+	relatedCommands interface{} `related_commands:"create-private-domain, create-local-route, create-shared-domain, local-routes, set-label"`
 	Labels          string      `long:"labels" description:"Selector to filter domains by labels"`
 }
 

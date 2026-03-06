@@ -5,32 +5,32 @@ import (
 	"code.dash.sh/cli/v9/command/flag"
 )
 
-type MoveRouteCommand struct {
+type MoveLocalRouteCommand struct {
 	BaseCommand
 
 	RequireArgs      flag.Domain      `positional-args:"yes"`
-	Hostname         string           `long:"hostname" short:"n" description:"Hostname for the HTTP route (required for shared domains)"`
-	Path             flag.V7RoutePath `long:"path" description:"Path for the HTTP route"`
+	Hostname         string           `long:"hostname" short:"n" description:"Hostname for the HTTP local route (required for shared domains)"`
+	Path             flag.V7RoutePath `long:"path" description:"Path for the HTTP local route"`
 	DestinationOrg   string           `short:"o" description:"The org of the destination agent (Default: targeted org)"`
 	DestinationSpace string           `short:"s" description:"The space of the destination agent (Default: targeted space)"`
 
-	relatedCommands interface{} `related_commands:"create-route, map-route, unmap-route, routes"`
+	relatedCommands interface{} `related_commands:"create-local-route, map-local-route, unmap-local-route, local-routes"`
 }
 
-func (cmd MoveRouteCommand) Usage() string {
+func (cmd MoveLocalRouteCommand) Usage() string {
 	return `
-	Transfers the ownership of a route to a another space:
-	CF_NAME move-route DOMAIN [--hostname HOSTNAME] [--path PATH] -s OTHER_SPACE [-o OTHER_ORG]`
+	Transfers ownership of a local route to another space:
+	CF_NAME move-local-route DOMAIN [--hostname HOSTNAME] [--path PATH] -s OTHER_SPACE [-o OTHER_ORG]`
 }
 
-func (cmd MoveRouteCommand) Examples() string {
+func (cmd MoveLocalRouteCommand) Examples() string {
 	return `
-	CF_NAME move-route example.com --hostname myHost --path foo -s TargetSpace -o TargetOrg        # myhost.example.com/foo
-	CF_NAME move-route example.com --hostname myHost -s TargetSpace                                # myhost.example.com
-	CF_NAME move-route example.com --hostname myHost -s TargetSpace -o TargetOrg                   # myhost.example.com`
+	CF_NAME move-local-route example.com --hostname myHost --path foo -s TargetSpace -o TargetOrg        # myhost.example.com/foo
+	CF_NAME move-local-route example.com --hostname myHost -s TargetSpace                                # myhost.example.com
+	CF_NAME move-local-route example.com --hostname myHost -s TargetSpace -o TargetOrg                   # myhost.example.com`
 }
 
-func (cmd MoveRouteCommand) Execute(args []string) error {
+func (cmd MoveLocalRouteCommand) Execute(args []string) error {
 	err := cmd.SharedActor.CheckTarget(true, true)
 	if err != nil {
 		return err
@@ -48,11 +48,11 @@ func (cmd MoveRouteCommand) Execute(args []string) error {
 	}
 
 	path := cmd.Path.Path
-	route, warnings, err := cmd.Actor.GetRouteByAttributes(domain, cmd.Hostname, path, 0)
+	route, warnings, err := cmd.Actor.GetLocalRouteByAttributes(domain, cmd.Hostname, path, 0)
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
-		if _, ok := err.(actionerror.RouteNotFoundError); ok {
-			cmd.UI.DisplayText("Can not transfer ownership of route:")
+		if _, ok := err.(actionerror.LocalRouteNotFoundError); ok {
+			cmd.UI.DisplayText("Can not transfer ownership of local route:")
 			return err
 		}
 	}
@@ -67,7 +67,7 @@ func (cmd MoveRouteCommand) Execute(args []string) error {
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		if _, ok := err.(actionerror.OrganizationNotFoundError); ok {
-			cmd.UI.DisplayText("Can not transfer ownership of route:")
+			cmd.UI.DisplayText("Can not transfer ownership of local route:")
 			return err
 		}
 	}
@@ -76,19 +76,19 @@ func (cmd MoveRouteCommand) Execute(args []string) error {
 	cmd.UI.DisplayWarnings(warnings)
 	if err != nil {
 		if _, ok := err.(actionerror.SpaceNotFoundError); ok {
-			cmd.UI.DisplayText("Can not transfer ownership of route:")
+			cmd.UI.DisplayText("Can not transfer ownership of local route:")
 			return err
 		}
 	}
 
 	url := desiredURL(domain.Name, cmd.Hostname, path, 0)
-	cmd.UI.DisplayTextWithFlavor("Move ownership of route {{.URL}} to space {{.DestinationSpace}} as {{.User}}",
+	cmd.UI.DisplayTextWithFlavor("Move ownership of local route {{.URL}} to space {{.DestinationSpace}} as {{.User}}",
 		map[string]interface{}{
 			"URL":              url,
 			"DestinationSpace": cmd.DestinationSpace,
 			"User":             user.Name,
 		})
-	warnings, err = cmd.Actor.MoveRoute(
+	warnings, err = cmd.Actor.MoveLocalRoute(
 		route.GUID,
 		targetedSpace.GUID,
 	)

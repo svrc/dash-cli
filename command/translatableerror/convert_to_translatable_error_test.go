@@ -112,16 +112,16 @@ var _ = Describe("ConvertToTranslatableError", func() {
 			actionerror.InvalidBuildpacksError{},
 			InvalidBuildpacksError{}),
 
-		Entry("actionerror.InvalidHTTPRouteSettings -> PortNotAllowedWithHTTPDomainError",
-			actionerror.InvalidHTTPRouteSettings{Domain: "some-domain"},
+		Entry("actionerror.InvalidHTTPLocalRouteSettings -> PortNotAllowedWithHTTPDomainError",
+			actionerror.InvalidHTTPLocalRouteSettings{Domain: "some-domain"},
 			PortNotAllowedWithHTTPDomainError{Domain: "some-domain"}),
 
-		Entry("actionerror.InvalidRouteError -> InvalidRouteError",
-			actionerror.InvalidRouteError{Route: "some-invalid-route"},
-			InvalidRouteError{Route: "some-invalid-route"}),
+		Entry("actionerror.InvalidLocalRouteError -> InvalidLocalRouteError",
+			actionerror.InvalidLocalRouteError{Route: "some-invalid-route"},
+			InvalidLocalRouteError{Route: "some-invalid-route"}),
 
-		Entry("actionerror.InvalidTCPRouteSettings -> HostAndPathNotAllowedWithTCPDomainError",
-			actionerror.InvalidTCPRouteSettings{Domain: "some-domain"},
+		Entry("actionerror.InvalidTCPLocalRouteSettings -> HostAndPathNotAllowedWithTCPDomainError",
+			actionerror.InvalidTCPLocalRouteSettings{Domain: "some-domain"},
 			HostAndPathNotAllowedWithTCPDomainError{Domain: "some-domain"}),
 
 		Entry("actionerror.MissingNameError -> AgentNameOrManifestRequiredError",
@@ -234,13 +234,13 @@ var _ = Describe("ConvertToTranslatableError", func() {
 			actionerror.RevisionAmbiguousError{Version: 1},
 			RevisionAmbiguousError{Version: 1}),
 
-		Entry("actionerror.RouteInDifferentSpaceError -> RouteInDifferentSpaceError",
-			actionerror.RouteInDifferentSpaceError{Route: "some-route"},
-			RouteInDifferentSpaceError{Route: "some-route"}),
+		Entry("actionerror.LocalRouteInDifferentSpaceError -> LocalRouteInDifferentSpaceError",
+			actionerror.LocalRouteInDifferentSpaceError{Route: "some-route"},
+			LocalRouteInDifferentSpaceError{Route: "some-route"}),
 
-		Entry("actionerror.RoutePathWithTCPDomainError -> RoutePathWithTCPDomainError",
-			actionerror.RoutePathWithTCPDomainError{},
-			RoutePathWithTCPDomainError{}),
+		Entry("actionerror.LocalRoutePathWithTCPDomainError -> LocalRoutePathWithTCPDomainError",
+			actionerror.LocalRoutePathWithTCPDomainError{},
+			LocalRoutePathWithTCPDomainError{}),
 
 		Entry("actionerror.RouterGroupNotFoundError -> RouterGroupNotFoundError",
 			actionerror.RouterGroupNotFoundError{Name: "some-group"},
@@ -279,9 +279,9 @@ var _ = Describe("ConvertToTranslatableError", func() {
 			actionerror.TaskWorkersUnavailableError{Message: "fooo: Banana Pants"},
 			RunTaskError{Message: "Task workers are unavailable."}),
 
-		Entry("actionerror.TCPRouteOptionsNotProvidedError-> TCPRouteOptionsNotProvidedError",
-			actionerror.TCPRouteOptionsNotProvidedError{},
-			TCPRouteOptionsNotProvidedError{}),
+		Entry("actionerror.TCPLocalRouteOptionsNotProvidedError-> TCPLocalRouteOptionsNotProvidedError",
+			actionerror.TCPLocalRouteOptionsNotProvidedError{},
+			TCPLocalRouteOptionsNotProvidedError{}),
 
 		Entry("actionerror.TriggerLegacyPushError -> TriggerLegacyPushError",
 			actionerror.TriggerLegacyPushError{DomainHostRelated: []string{"domain", "host"}},

@@ -7,7 +7,7 @@ import (
 
 	"code.dash.sh/cli/v9/actor/actionerror"
 	"code.dash.sh/cli/v9/actor/v7action"
-    "code.dash.sh/cli/v9/api/cloudcontroller/ccversion"
+	"code.dash.sh/cli/v9/api/cloudcontroller/ccversion"
 	"code.dash.sh/cli/v9/command/commandfakes"
 	"code.dash.sh/cli/v9/command/flag"
 	. "code.dash.sh/cli/v9/command/v7"
@@ -23,7 +23,7 @@ import (
 
 var _ = Describe("create-route Command", func() {
 	var (
-		cmd             CreateRouteCommand
+		cmd             CreateLocalRouteCommand
 		testUI          *ui.UI
 		fakeConfig      *commandfakes.FakeConfig
 		fakeSharedActor *commandfakes.FakeSharedActor
@@ -69,7 +69,7 @@ var _ = Describe("create-route Command", func() {
 	})
 
 	JustBeforeEach(func() {
-		cmd = CreateRouteCommand{
+		cmd = CreateLocalRouteCommand{
 			RequiredArgs: flag.Domain{
 				Domain: domainName,
 			},
@@ -114,7 +114,7 @@ var _ = Describe("create-route Command", func() {
 				GUID: "some-org-guid",
 			})
 
-			fakeActor.CreateRouteReturns(resources.Route{
+			fakeActor.CreateRouteReturns(resources.LocalRoute{
 				URL: domainName,
 			}, v7action.Warnings{"warnings-1", "warnings-2"}, nil)
 		})
@@ -139,7 +139,7 @@ var _ = Describe("create-route Command", func() {
 			BeforeEach(func() {
 				path = "/lion"
 
-				fakeActor.CreateRouteReturns(resources.Route{
+				fakeActor.CreateRouteReturns(resources.LocalRoute{
 					URL: domainName + path,
 				}, v7action.Warnings{"warnings-1", "warnings-2"}, nil)
 			})
@@ -147,14 +147,14 @@ var _ = Describe("create-route Command", func() {
 			It("prints information about the created route ", func() {
 				Expect(executeErr).NotTo(HaveOccurred())
 				Expect(testUI.Out).To(Say(`Creating route %s%s for org %s / space %s as the-user\.\.\.`, domainName, path, orgName, spaceName))
-				Expect(testUI.Out).To(Say("Route %s%s has been created.", domainName, path))
+				Expect(testUI.Out).To(Say("Local route %s%s has been created.", domainName, path))
 				Expect(testUI.Out).To(Say("OK"))
 			})
 		})
 
 		When("creating the route errors", func() {
 			BeforeEach(func() {
-				fakeActor.CreateRouteReturns(resources.Route{}, v7action.Warnings{"warnings-1", "warnings-2"}, errors.New("err-create-route"))
+				fakeActor.CreateRouteReturns(resources.LocalRoute{}, v7action.Warnings{"warnings-1", "warnings-2"}, errors.New("err-create-route"))
 			})
 
 			It("returns an error and displays warnings", func() {
@@ -184,14 +184,14 @@ var _ = Describe("create-route Command", func() {
 			})
 
 			It("does not create a route and gives an error message", func() {
-				Expect(executeErr).To(MatchError(actionerror.RouteOptionError{Name: "loadbalancing", DomainName: domainName, Path: path, Host: hostname}))
+				Expect(executeErr).To(MatchError(actionerror.LocalRouteOptionError{Name: "loadbalancing", DomainName: domainName, Path: path, Host: hostname}))
 				Expect(fakeActor.CreateRouteCallCount()).To(Equal(0))
 			})
 		})
 
 		When("creating the route is successful", func() {
 			BeforeEach(func() {
-				fakeActor.CreateRouteReturns(resources.Route{
+				fakeActor.CreateRouteReturns(resources.LocalRoute{
 					URL:     domainName,
 					Options: options,
 				}, v7action.Warnings{"warnings-1", "warnings-2"}, nil)
@@ -207,7 +207,7 @@ var _ = Describe("create-route Command", func() {
 
 			When("in a version of CAPI that does not support options", func() {
 				BeforeEach(func() {
-					fakeActor.CreateRouteReturns(resources.Route{
+					fakeActor.CreateRouteReturns(resources.LocalRoute{
 						URL: domainName,
 					}, v7action.Warnings{"warnings-1", "warnings-2"}, nil)
 					cmdOptions = []string{}
@@ -229,7 +229,7 @@ var _ = Describe("create-route Command", func() {
 				BeforeEach(func() {
 					hostname = "flan"
 
-					fakeActor.CreateRouteReturns(resources.Route{
+					fakeActor.CreateRouteReturns(resources.LocalRoute{
 						URL: hostname + "." + domainName,
 					}, v7action.Warnings{"warnings-1", "warnings-2"}, nil)
 				})
@@ -255,7 +255,7 @@ var _ = Describe("create-route Command", func() {
 				BeforeEach(func() {
 					port = 1234
 
-					fakeActor.CreateRouteReturns(resources.Route{
+					fakeActor.CreateRouteReturns(resources.LocalRoute{
 						URL: domainName + ":" + fmt.Sprintf("%d", port),
 					}, v7action.Warnings{"warnings-1", "warnings-2"}, nil)
 				})
@@ -282,7 +282,7 @@ var _ = Describe("create-route Command", func() {
 
 		When("the route already exists", func() {
 			BeforeEach(func() {
-				fakeActor.CreateRouteReturns(resources.Route{}, v7action.Warnings{"some-warning"}, actionerror.RouteAlreadyExistsError{Err: errors.New("api error for a route that already exists")})
+				fakeActor.CreateRouteReturns(resources.LocalRoute{}, v7action.Warnings{"some-warning"}, actionerror.LocalRouteAlreadyExistsError{Err: errors.New("api error for a route that already exists")})
 			})
 
 			It("displays all warnings, that the route already exists, and does not error", func() {

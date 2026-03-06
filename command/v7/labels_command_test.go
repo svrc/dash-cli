@@ -169,7 +169,7 @@ var _ = Describe("labels command", func() {
 						"bUiLdPaCK":        fakeLabelsActor.GetBuildpackLabelsCallCount,
 						"dOmAiN":           fakeLabelsActor.GetDomainLabelsCallCount,
 						"oRg":              fakeLabelsActor.GetOrganizationLabelsCallCount,
-						"rOuTe":            fakeLabelsActor.GetRouteLabelsCallCount,
+						"rOuTe":            fakeLabelsActor.GetLocalRouteLabelsCallCount,
 						"sErViCe-BrOkEr":   fakeLabelsActor.GetServiceBrokerLabelsCallCount,
 						"serVice-OfferIng": fakeLabelsActor.GetServiceOfferingLabelsCallCount,
 						"serVice-PlAn":     fakeLabelsActor.GetServicePlanLabelsCallCount,
@@ -430,7 +430,7 @@ var _ = Describe("labels command", func() {
 					ResourceType: "route",
 					ResourceName: "foo.example.com/the-path",
 				}
-				fakeLabelsActor.GetRouteLabelsReturns(
+				fakeLabelsActor.GetLocalRouteLabelsReturns(
 					map[string]types.NullString{
 						"some-other-label": types.NewNullString("some-other-value"),
 						"some-label":       types.NewNullString("some-value"),
@@ -449,8 +449,8 @@ var _ = Describe("labels command", func() {
 			})
 
 			It("retrieves the labels associated with the route", func() {
-				Expect(fakeLabelsActor.GetRouteLabelsCallCount()).To(Equal(1))
-				routeName, spaceGUID := fakeLabelsActor.GetRouteLabelsArgsForCall(0)
+				Expect(fakeLabelsActor.GetLocalRouteLabelsCallCount()).To(Equal(1))
+				routeName, spaceGUID := fakeLabelsActor.GetLocalRouteLabelsArgsForCall(0)
 				Expect(routeName).To(Equal("foo.example.com/the-path"))
 				Expect(spaceGUID).To(Equal("some-space-guid"))
 			})
@@ -463,7 +463,7 @@ var _ = Describe("labels command", func() {
 
 			When("CAPI returns warnings", func() {
 				BeforeEach(func() {
-					fakeLabelsActor.GetRouteLabelsReturns(
+					fakeLabelsActor.GetLocalRouteLabelsReturns(
 						map[string]types.NullString{
 							"some-other-label": types.NewNullString("some-other-value"),
 							"some-label":       types.NewNullString("some-value"),
@@ -480,7 +480,7 @@ var _ = Describe("labels command", func() {
 
 			When("there is an error retrieving the route", func() {
 				BeforeEach(func() {
-					fakeLabelsActor.GetRouteLabelsReturns(
+					fakeLabelsActor.GetLocalRouteLabelsReturns(
 						map[string]types.NullString{},
 						v7action.Warnings([]string{"some-warning-1", "some-warning-2"}),
 						errors.New("boom"))

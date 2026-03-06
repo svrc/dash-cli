@@ -25,7 +25,7 @@ var _ = Describe("Route Binding Action", func() {
 		actor = NewActor(fakeCloudControllerClient, nil, nil, nil, nil, nil)
 	})
 
-	Describe("CreateRouteBinding", func() {
+	Describe("CreateLocalRouteBinding", func() {
 		const (
 			serviceInstanceName = "fake-service-instance-name"
 			serviceInstanceGUID = "fake-service-instance-guid"
@@ -39,7 +39,7 @@ var _ = Describe("Route Binding Action", func() {
 		)
 
 		var (
-			params         CreateRouteBindingParams
+			params         CreateLocalRouteBindingParams
 			warnings       Warnings
 			executionError error
 			stream         chan PollJobEvent
@@ -67,7 +67,7 @@ var _ = Describe("Route Binding Action", func() {
 			)
 
 			fakeCloudControllerClient.GetRoutesReturns(
-				[]resources.Route{{
+				[]resources.LocalRoute{{
 					GUID: routeGUID,
 				}},
 				ccv3.Warnings{"get route warning"},
@@ -89,7 +89,7 @@ var _ = Describe("Route Binding Action", func() {
 				}
 			}()
 
-			params = CreateRouteBindingParams{
+			params = CreateLocalRouteBindingParams{
 				SpaceGUID:           spaceGUID,
 				ServiceInstanceName: serviceInstanceName,
 				DomainName:          domainName,
@@ -102,7 +102,7 @@ var _ = Describe("Route Binding Action", func() {
 		})
 
 		JustBeforeEach(func() {
-			stream, warnings, executionError = actor.CreateRouteBinding(params)
+			stream, warnings, executionError = actor.CreateLocalRouteBinding(params)
 		})
 
 		It("returns an event stream, warnings, and no errors", func() {
@@ -220,7 +220,7 @@ var _ = Describe("Route Binding Action", func() {
 			When("not found", func() {
 				BeforeEach(func() {
 					fakeCloudControllerClient.GetRoutesReturns(
-						[]resources.Route{},
+						[]resources.LocalRoute{},
 						ccv3.Warnings{"get route warning"},
 						nil,
 					)
@@ -231,7 +231,7 @@ var _ = Describe("Route Binding Action", func() {
 
 				It("returns an error and warnings", func() {
 					Expect(warnings).To(ContainElement("get domain warning"))
-					Expect(executionError).To(MatchError(actionerror.RouteNotFoundError{
+					Expect(executionError).To(MatchError(actionerror.LocalRouteNotFoundError{
 						Host:       hostname,
 						DomainName: domainName,
 						Path:       path,
@@ -242,7 +242,7 @@ var _ = Describe("Route Binding Action", func() {
 			When("fails", func() {
 				BeforeEach(func() {
 					fakeCloudControllerClient.GetRoutesReturns(
-						[]resources.Route{},
+						[]resources.LocalRoute{},
 						ccv3.Warnings{"get route warning"},
 						errors.New("pow"),
 					)
@@ -258,7 +258,7 @@ var _ = Describe("Route Binding Action", func() {
 		Describe("initiating the create", func() {
 			It("makes the correct call", func() {
 				Expect(fakeCloudControllerClient.CreateRouteBindingCallCount()).To(Equal(1))
-				Expect(fakeCloudControllerClient.CreateRouteBindingArgsForCall(0)).To(Equal(resources.RouteBinding{
+				Expect(fakeCloudControllerClient.CreateRouteBindingArgsForCall(0)).To(Equal(resources.LocalRouteBinding{
 					ServiceInstanceGUID: serviceInstanceGUID,
 					RouteGUID:           routeGUID,
 					Parameters: types.NewOptionalObject(map[string]interface{}{
@@ -310,7 +310,7 @@ var _ = Describe("Route Binding Action", func() {
 		})
 	})
 
-	Describe("DeleteRouteBinding", func() {
+	Describe("DeleteLocalRouteBinding", func() {
 		const (
 			serviceInstanceName = "fake-service-instance-name"
 			serviceInstanceGUID = "fake-service-instance-guid"
@@ -325,7 +325,7 @@ var _ = Describe("Route Binding Action", func() {
 		)
 
 		var (
-			params         DeleteRouteBindingParams
+			params         DeleteLocalRouteBindingParams
 			warnings       Warnings
 			executionError error
 			stream         chan PollJobEvent
@@ -353,7 +353,7 @@ var _ = Describe("Route Binding Action", func() {
 			)
 
 			fakeCloudControllerClient.GetRoutesReturns(
-				[]resources.Route{{
+				[]resources.LocalRoute{{
 					GUID: routeGUID,
 				}},
 				ccv3.Warnings{"get route warning"},
@@ -361,7 +361,7 @@ var _ = Describe("Route Binding Action", func() {
 			)
 
 			fakeCloudControllerClient.GetRouteBindingsReturns(
-				[]resources.RouteBinding{{
+				[]resources.LocalRouteBinding{{
 					GUID: routeBindingGUID,
 				}},
 				ccv3.IncludedResources{},
@@ -384,7 +384,7 @@ var _ = Describe("Route Binding Action", func() {
 				}
 			}()
 
-			params = DeleteRouteBindingParams{
+			params = DeleteLocalRouteBindingParams{
 				SpaceGUID:           spaceGUID,
 				ServiceInstanceName: serviceInstanceName,
 				DomainName:          domainName,
@@ -394,7 +394,7 @@ var _ = Describe("Route Binding Action", func() {
 		})
 
 		JustBeforeEach(func() {
-			stream, warnings, executionError = actor.DeleteRouteBinding(params)
+			stream, warnings, executionError = actor.DeleteLocalRouteBinding(params)
 		})
 
 		It("returns an event stream, warnings, and no errors", func() {
@@ -513,7 +513,7 @@ var _ = Describe("Route Binding Action", func() {
 			When("not found", func() {
 				BeforeEach(func() {
 					fakeCloudControllerClient.GetRoutesReturns(
-						[]resources.Route{},
+						[]resources.LocalRoute{},
 						ccv3.Warnings{"get route warning"},
 						nil,
 					)
@@ -524,7 +524,7 @@ var _ = Describe("Route Binding Action", func() {
 
 				It("returns an error and warnings", func() {
 					Expect(warnings).To(ContainElement("get domain warning"))
-					Expect(executionError).To(MatchError(actionerror.RouteNotFoundError{
+					Expect(executionError).To(MatchError(actionerror.LocalRouteNotFoundError{
 						Host:       hostname,
 						DomainName: domainName,
 						Path:       path,
@@ -535,7 +535,7 @@ var _ = Describe("Route Binding Action", func() {
 			When("fails", func() {
 				BeforeEach(func() {
 					fakeCloudControllerClient.GetRoutesReturns(
-						[]resources.Route{},
+						[]resources.LocalRoute{},
 						ccv3.Warnings{"get route warning"},
 						errors.New("pow"),
 					)
@@ -562,7 +562,7 @@ var _ = Describe("Route Binding Action", func() {
 			When("not found", func() {
 				BeforeEach(func() {
 					fakeCloudControllerClient.GetRouteBindingsReturns(
-						[]resources.RouteBinding{},
+						[]resources.LocalRouteBinding{},
 						ccv3.IncludedResources{},
 						ccv3.Warnings{"get bindings warning"},
 						nil,
@@ -571,14 +571,14 @@ var _ = Describe("Route Binding Action", func() {
 
 				It("returns an error and warnings", func() {
 					Expect(warnings).To(ContainElement("get bindings warning"))
-					Expect(executionError).To(MatchError(actionerror.RouteBindingNotFoundError{}))
+					Expect(executionError).To(MatchError(actionerror.LocalRouteBindingNotFoundError{}))
 				})
 			})
 
 			When("fails", func() {
 				BeforeEach(func() {
 					fakeCloudControllerClient.GetRouteBindingsReturns(
-						[]resources.RouteBinding{},
+						[]resources.LocalRouteBinding{},
 						ccv3.IncludedResources{},
 						ccv3.Warnings{"get bindings warning"},
 						errors.New("boom"),
